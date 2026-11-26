@@ -1,0 +1,84 @@
+---
+title: Description
+description: 입력 규칙이나 데이터 사용 안내처럼 필드의 보충 설명을 표시합니다.
+---
+
+## Usage
+
+TextField 안에서 Description을 사용하면 입력의 `aria-describedby`에 설명 ID가 자동으로 연결됩니다. 입력에 오류가 생기면 TextField가 설명을 숨기고 오류 문구를 연결합니다. [TextField](/docs/components/text-field) · [FieldError](/docs/components/field-error)
+
+Description을 단독으로 사용할 때는 해당 `id`를 입력의 `aria-describedby`에 지정합니다.
+
+<DescriptionExample name="usage" label="이메일 입력에 연결된 설명" />
+
+## Examples
+
+### With Form Fields
+
+비밀번호처럼 입력 조건이 있는 필드에 안내를 붙일 수 있습니다.
+
+<DescriptionExample name="with-form-fields" label="비밀번호 입력 규칙" />
+
+### Integration with Checkbox
+
+Checkbox의 `description` 슬롯은 Description을 렌더링하고, 설명을 실제 체크박스 입력에 연결합니다. 슬롯에 설명 문구를 넣으면 됩니다.
+
+<DescriptionExample name="with-checkbox" label="체크박스의 설명 슬롯" />
+
+## Customization
+
+### Custom CSS
+
+`class`로 특정 Description의 스타일을 바꿀 수 있습니다. 이 예제는 설명의 줄 높이와 자간을 조정합니다.
+
+<DescriptionExample name="custom-styles" label="사용자 정의 스타일이 적용된 설명" />
+
+### Global CSS
+
+모든 Description에 적용할 스타일은 `jds-components` 뒤에 선언한 앱 레이어에 작성합니다.
+
+```css
+@layer jds-theme, jds-base, jds-components, app-components;
+
+@layer app-components {
+  .jds-description {
+    color: var(--foreground);
+  }
+}
+```
+
+## Styling Reference
+
+### CSS Classes
+
+| 클래스 | 적용 요소 |
+| --- | --- |
+| `.jds-description` | 12px 글자 크기, 16px 줄 높이, 자동 줄바꿈과 `--muted` 색상을 적용합니다. |
+
+공개 슬롯 이름은 `data-slot="description"`입니다.
+
+## API Reference
+
+### Description
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `id` | `string` | — | 컨트롤의 `aria-describedby`에서 참조할 ID입니다. |
+| `class` | `string` | — | 설명에 추가할 CSS 클래스입니다. |
+| `element-type` | `span \| p \| div` | `span` | 렌더링할 HTML 요소입니다. |
+| 기본 슬롯 | `Blade slot` | — | 설명으로 표시할 텍스트나 마크업입니다. |
+
+`data-*`, `aria-*` 등 추가 HTML 속성은 렌더링된 요소에 전달됩니다.
+
+## Accessibility
+
+필드 이름은 [Label](/docs/components/label)의 `for`와 필드의 `id`로 연결합니다. 보충 설명은 `aria-describedby`로 연결합니다. 여러 설명을 참조할 때는 `aria-describedby`에 ID를 공백으로 구분해 적습니다.
+
+## Related Components
+
+- [Input](/docs/components/input)
+- [TextArea](/docs/components/text-area)
+- [Label](/docs/components/label)
+- [Checkbox](/docs/components/checkbox)
+
+[HeroUI Description 문서](https://heroui.com/en/docs/react/components/description) · [원본 구현](https://github.com/heroui-inc/heroui/blob/v3.2.7/packages/react/src/components/description/description.tsx) · [원본 스타일](https://github.com/heroui-inc/heroui/blob/v3.2.7/packages/styles/components/description.css)

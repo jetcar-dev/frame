@@ -1,0 +1,125 @@
+---
+title: Kbd
+description: 키보드 입력과 단축키 조합을 표시합니다.
+---
+
+## Usage
+
+<KbdExample name="usage" label="키보드 조합 기본 예제" />
+
+## Anatomy
+
+`<x-jds::kbd>` 안에서 Kbd.Abbr로 키 기호를, Kbd.Content로 문자나 숫자를 표시합니다. 여러 키를 함께 누르는 조합은 누르는 순서대로 배치합니다.
+
+```blade
+<x-jds::kbd>
+    <x-jds::kbd.abbr key-value="command" />
+    <x-jds::kbd.content>K</x-jds::kbd.content>
+</x-jds::kbd>
+```
+
+`key-value`를 사용하면 키 기호와 `title`이 자동으로 지정됩니다. 직접 표기하려면 `<x-jds::kbd.abbr title="Command">⌘</x-jds::kbd.abbr>`처럼 작성합니다.
+
+## Examples
+
+### Variants
+
+`default`는 중립 배경을, `light`는 투명 배경을 사용합니다. 두 변형의 높이와 글자색은 같은 테마 값을 사용합니다.
+
+<KbdExample name="variants" label="기본 배경과 투명 배경 단축키" />
+
+### Navigation Keys
+
+방향키와 Page Up, Page Down, Home, End는 Kbd.Abbr만으로 표시할 수 있습니다.
+
+<KbdExample name="navigation" label="방향키와 페이지 이동 키" />
+
+### Inline Usage
+
+설명 문장 안에 Kbd를 배치해 사용자가 누를 키를 표시합니다.
+
+<KbdExample name="inline" label="설명 문장에 포함된 단축키" />
+
+### Instructional Text
+
+동작 이름과 키 조합을 함께 배치하면 각 단축키의 목적을 바로 확인할 수 있습니다.
+
+<KbdExample name="instructional" label="동작과 단축키 목록" />
+
+### Special Keys
+
+Enter, Escape, Tab, Space 등의 키를 기호로 표시할 수 있습니다.
+
+<KbdExample name="special" label="Enter, Escape, Tab과 Space 기호" />
+
+## Customization
+
+### Custom Styles
+
+테마 토큰으로 배경과 글자색을 지정하거나 CSS 클래스로 여백을 조정할 수 있습니다.
+
+<KbdExample name="custom-styles" label="색상과 좌우 여백을 변경한 단축키" />
+
+### Global CSS
+
+```css
+@layer jds-theme, jds-base, jds-components, app-components;
+
+@layer app-components {
+    .jds-kbd__abbr {
+        font-weight: 600;
+    }
+}
+```
+
+## Styling Reference
+
+### CSS Classes
+
+| 클래스 | 적용 요소 |
+| --- | --- |
+| `.jds-kbd` | 키 조합을 감싸는 `kbd` |
+| `.jds-kbd--default`, `.jds-kbd--light` | 중립 또는 투명 배경 |
+| `.jds-kbd__abbr` | 키 기호를 표시하는 `abbr` |
+| `.jds-kbd__content` | 문자나 숫자를 표시하는 `span` |
+
+## API Reference
+
+### Kbd
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `variant` | `default \| light` | `default` | 배경 스타일입니다. |
+| `class` | `string` | — | 루트에 추가할 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | — | Abbr과 Content를 조합합니다. |
+
+### Kbd.Abbr
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `key-value` | 아래 키 목록 참고 | — | 자동으로 표시할 키 기호입니다. |
+| `title` | `string` | 지정한 키의 이름 | 기호를 풀어 쓴 이름입니다. |
+| `class` | `string` | — | 약어에 추가할 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | — | `key-value`를 생략할 때 표시할 기호나 텍스트입니다. |
+
+### Kbd.Content
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `class` | `string` | — | 키 텍스트에 추가할 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | — | 키의 문자나 숫자입니다. |
+
+### Key Values
+
+| 종류 | `key-value` |
+| --- | --- |
+| 조합 키 | `command`, `shift`, `ctrl`, `option`, `alt`, `win` |
+| 특수 키 | `enter`, `delete`, `escape`, `tab`, `space`, `capslock`, `help` |
+| 이동 키 | `up`, `down`, `left`, `right`, `pageup`, `pagedown`, `home`, `end` |
+| 기능 키 | `fn` |
+
+## Related Components
+
+- [InputGroup의 단축키 표시](/docs/components/input-group#keyboard-shortcut)
+
+[HeroUI Kbd 문서](https://heroui.com/en/docs/react/components/kbd) · [원본 스타일](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/kbd.css)

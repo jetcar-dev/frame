@@ -1,4 +1,4 @@
-const selector = 'button.jds-button';
+const selector = 'button:is(.jds-button, .jds-close-button)';
 const blocked = ':disabled, [aria-disabled="true"], [data-pending="true"]';
 const pointerPresses = new Map();
 const pendingStates = new WeakMap();
@@ -165,7 +165,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 document.addEventListener('click', (event) => {
   const button = findButton(event.target);
-  if (button?.dataset.jdsRipple !== 'true' || reducedMotion.matches) return;
+  if (!button?.matches('.jds-button[data-jds-ripple="true"]') || reducedMotion.matches) return;
 
   const rect = button.getBoundingClientRect();
   const x = event.detail ? event.clientX - rect.left : rect.width / 2;

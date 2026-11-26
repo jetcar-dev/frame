@@ -23,9 +23,13 @@
         @endisset
     </label>
     @isset($description)
-        <div {{ $description->attributes->merge(['id' => $descriptionId, 'data-slot' => 'description']) }}>{{ $description }}</div>
+        <x-jds::description element-type="div" :attributes="$description->attributes->merge(['id' => $descriptionId])">
+            {{ $description }}
+        </x-jds::description>
     @endisset
     @isset($error)
-        <div {{ $error->attributes->merge(['id' => $errorId, 'data-slot' => 'field-error']) }}>{{ $error }}</div>
+        <x-jds::field-error element-type="div" :attributes="$error->attributes->merge(['id' => $errorId])">
+            {{ $error }}
+        </x-jds::field-error>
     @endisset
 </div>

@@ -14,11 +14,18 @@ final class Input extends Component
 
     private const MASKABLE_TYPES = ['text', 'tel', 'search', 'url', 'password'];
 
+    public string $variant;
+
+    private bool $usesDefaultVariant;
+
     public function __construct(
-        public string $variant = 'primary',
+        ?string $variant = null,
         public bool $fullWidth = false,
         public ?string $mask = null,
     ) {
+        $this->variant = $variant ?? 'primary';
+        $this->usesDefaultVariant = $variant === null;
+
         if (! in_array($this->variant, self::VARIANTS, true)) {
             throw new InvalidArgumentException("Invalid JDS input variant: {$this->variant}.");
         }
@@ -32,7 +39,7 @@ final class Input extends Component
         }
     }
 
-    public function inputAttributes(ComponentAttributeBag $attributes): ComponentAttributeBag
+    public function inputAttributes(ComponentAttributeBag $attributes, ?string $fieldVariant = null, bool $grouped = false): ComponentAttributeBag
     {
         $normalized = FieldAttributes::normalizeAriaStates($attributes->getAttributes());
 
@@ -61,13 +68,15 @@ final class Input extends Component
             );
         }
 
-        return (new ComponentAttributeBag($normalized))->class([
+        $variant = $this->usesDefaultVariant ? ($fieldVariant ?? $this->variant) : $this->variant;
+
+        return (new ComponentAttributeBag($normalized))->class($grouped ? ['jds-input-group__input'] : [
             'jds-input',
-            "jds-input--{$this->variant}",
+            "jds-input--{$variant}",
             'jds-input--full-width' => $this->fullWidth,
         ])->merge([
             'type' => 'text',
-            'data-slot' => 'input',
+            'data-slot' => $grouped ? 'input-group-input' : 'input',
             'data-jds-mask' => $this->mask,
         ]);
     }

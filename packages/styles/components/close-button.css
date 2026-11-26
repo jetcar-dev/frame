@@ -1,0 +1,80 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-close-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  margin: 0;
+  padding: var(--spacing);
+  border: 0 solid;
+  border-radius: calc(var(--radius) * 1.5);
+  background: transparent;
+  font: inherit;
+  font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: var(--cursor-interactive);
+  transform: translateZ(0);
+  transform-origin: center;
+  transition:
+    transform 250ms var(--ease-out-quart),
+    color 150ms var(--ease-out),
+    background-color 100ms var(--ease-out),
+    box-shadow 150ms var(--ease-out);
+}
+
+.jds-close-button:focus-visible:not([data-focused]),
+.jds-close-button[data-focus-visible="true"] {
+  outline: none;
+  box-shadow:
+    0 0 0 var(--ring-offset-width) var(--background),
+    0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus);
+}
+
+.jds-close-button:disabled,
+.jds-close-button[aria-disabled="true"] {
+  opacity: var(--disabled-opacity);
+  cursor: var(--cursor-disabled);
+  pointer-events: none;
+}
+
+.jds-close-button[data-pending="true"] {
+  pointer-events: none;
+}
+
+.jds-close-button svg {
+  flex-shrink: 0;
+  align-self: center;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  margin: calc(var(--spacing) * 0.5) calc(var(--spacing) * -0.5);
+  pointer-events: none;
+}
+
+.jds-close-button--default {
+  background-color: var(--default);
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .jds-close-button--default:hover,
+  .jds-close-button--default[data-hovered="true"] {
+    background-color: var(--default-hover);
+  }
+}
+
+.jds-close-button--default:active,
+.jds-close-button--default[data-pressed="true"] {
+  transform: scale(0.93);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-close-button {
+    transition-property: none;
+  }
+}

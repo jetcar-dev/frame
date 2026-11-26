@@ -1,0 +1,71 @@
+<button type="button" class="playground-toggle" aria-label="스피너 설정" aria-expanded="false" aria-controls="spinner-playground">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 8h6m5 0h7M3 16h9m5 0h4" />
+        <circle cx="11.5" cy="8" r="2.5" />
+        <circle cx="14.5" cy="16" r="2.5" />
+    </svg>
+</button>
+
+<form id="spinner-playground" data-demo-playground hidden>
+    <button type="reset" class="playground-reset" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 11a8 8 0 1 1 2 6M4 5v6h6" />
+        </svg>
+        Reset
+    </button>
+    <label class="playground-field">
+        color
+        <select name="color">
+            <option>current</option>
+            <option selected>accent</option>
+            <option>success</option>
+            <option>warning</option>
+            <option>danger</option>
+        </select>
+    </label>
+    <label class="playground-field">
+        size
+        <select name="size">
+            <option>sm</option>
+            <option selected>md</option>
+            <option>lg</option>
+            <option>xl</option>
+        </select>
+    </label>
+</form>
+
+<script>
+    const playground = document.getElementById('spinner-playground');
+    const toggle = document.querySelector('.playground-toggle');
+    const spinner = document.querySelector('.demo-actions [data-slot="spinner"]');
+    const color = playground.elements.namedItem('color');
+    const size = playground.elements.namedItem('size');
+    const reset = playground.querySelector('[type="reset"]');
+    const variants = [...color.options, ...size.options].map(option => 'jds-spinner--' + option.value);
+
+    function updatePreview() {
+        spinner.classList.remove(...variants);
+        spinner.classList.add('jds-spinner--' + color.value, 'jds-spinner--' + size.value);
+        reset.disabled = color.value === 'accent' && size.value === 'md';
+    }
+
+    function setOpen(open) {
+        playground.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+    }
+
+    new ResizeObserver(() => {
+        const height = Math.ceil(document.body.getBoundingClientRect().height);
+        window.parent.postMessage({type: 'jds:field-preview-height', height}, '*');
+    }).observe(document.body);
+
+    toggle.addEventListener('click', () => setOpen(playground.hidden));
+    playground.addEventListener('change', updatePreview);
+    playground.addEventListener('reset', () => requestAnimationFrame(updatePreview));
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !playground.hidden) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+</script>

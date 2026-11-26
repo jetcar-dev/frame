@@ -1,0 +1,89 @@
+---
+title: Spinner
+description: 요청 처리나 데이터 로딩처럼 완료 시간을 알 수 없는 상태를 표시합니다.
+---
+
+## Usage
+
+<SpinnerExample name="usage" label="기본 스피너와 크기·색상 설정" />
+
+기본 크기는 `md`, 색상은 `accent`입니다. 화면 읽기 프로그램에는 `role="status"`와 기본 이름 `Loading`이 제공됩니다. 작업에 맞는 이름은 `aria-label="저장 중"`처럼 지정합니다.
+
+## Examples
+
+### Colors
+
+`color="current"`는 주변 글자색을 따릅니다. 나머지 값은 각 테마의 색상 토큰을 사용합니다.
+
+<SpinnerExample name="colors" label="스피너 색상 다섯 가지" />
+
+### Sizes
+
+기본 테마에서 `sm`은 16px, `md`는 24px, `lg`는 32px, `xl`은 40px입니다.
+
+<SpinnerExample name="sizes" label="스피너 크기 네 가지" />
+
+### Speed
+
+기본은 750ms에 한 바퀴 회전합니다. `--jds-spinner-duration`으로 개별 Spinner의 속도를 바꿀 수 있습니다. 운영체제의 모션 감소 설정을 켜거나 Spinner 또는 상위 요소에 `data-reduce-motion="true"`를 지정하면 회전이 멈추고 표시가 유지됩니다.
+
+<SpinnerExample name="speed" label="스피너 회전 속도 비교" />
+
+## Customization
+
+### Custom Styles
+
+기존 색상 외의 색을 쓰려면 `color="current"`를 지정해 원하는 글자색을 적용합니다.
+
+<SpinnerExample name="custom-styles" label="표면 위에 배치한 스피너" />
+
+### Global CSS
+
+앱 전체의 회전 속도를 바꾸려면 JDS 컴포넌트 레이어 뒤에서 CSS 변수를 설정합니다.
+
+```css
+@layer jds-theme, jds-base, jds-components, app-components;
+
+@layer app-components {
+    .jds-spinner {
+        --jds-spinner-duration: 1s;
+    }
+}
+```
+
+## Styling Reference
+
+### CSS Classes
+
+| 클래스 | 적용 요소 |
+| --- | --- |
+| `.jds-spinner` | 스피너의 기본 크기와 회전 |
+| `.jds-spinner--sm`, `.jds-spinner--md`, `.jds-spinner--lg`, `.jds-spinner--xl` | 크기 |
+| `.jds-spinner--current`, `.jds-spinner--accent`, `.jds-spinner--success`, `.jds-spinner--warning`, `.jds-spinner--danger` | 색상 |
+
+## API Reference
+
+### Spinner
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `size` | `sm \| md \| lg \| xl` | `md` | 스피너 크기입니다. |
+| `color` | `current \| accent \| success \| warning \| danger` | `accent` | 스피너 색상입니다. |
+| `aria-label` | `string` | `Loading` | 보조 기술에 전달하는 상태 이름입니다. |
+| `class` | `string` | — | 스피너에 추가할 클래스입니다. |
+| `hidden` | `boolean` | `false` | 스피너를 숨깁니다. |
+
+로딩 상태를 글자로 이미 전달하는 영역에서는 `aria-hidden="true"`로 스피너를 장식으로 표시할 수 있습니다. `id`, `aria-*`, `data-*` 속성은 루트 요소에 적용됩니다.
+
+## Related Components
+
+[Button](/docs/components/button)의 진행 중 상태에 Spinner를 직접 배치할 때는 버튼 상태가 이미 전달되므로 Spinner를 장식으로 표시할 수 있습니다.
+
+```blade
+<x-jds::button is-pending>
+    <x-jds::spinner size="sm" color="current" aria-hidden="true" />
+    저장 중
+</x-jds::button>
+```
+
+[HeroUI Spinner 문서](https://heroui.com/en/docs/react/components/spinner) · [원본 스타일](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/spinner.css)

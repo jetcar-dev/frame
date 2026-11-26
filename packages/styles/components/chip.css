@@ -1,0 +1,49 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-chip {
+  --chip-bg: var(--default);
+  --chip-fg: currentColor;
+
+  display: inline-flex;
+  box-sizing: border-box;
+  width: fit-content;
+  flex-shrink: 0;
+  align-items: center;
+  gap: calc(var(--spacing) * .5);
+  padding: calc(var(--spacing) * .5) calc(var(--spacing) * 2);
+  border-radius: calc(var(--radius) * 2);
+  background-color: var(--chip-bg);
+  color: var(--chip-fg);
+  font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.jds-chip__label {
+  box-sizing: border-box;
+  padding-inline: calc(var(--spacing) * .5);
+}
+
+.jds-chip[hidden]:not([hidden="until-found"]) { display: none; }
+
+.jds-chip--sm { padding: 0 var(--spacing); }
+.jds-chip--lg { padding: var(--spacing) calc(var(--spacing) * 3); font-size: .875rem; }
+
+.jds-chip--accent { --chip-fg: var(--accent-soft-foreground); }
+.jds-chip--default { --chip-fg: var(--default-foreground); }
+.jds-chip--success { --chip-fg: var(--success-soft-foreground); }
+.jds-chip--warning { --chip-fg: var(--warning-soft-foreground); }
+.jds-chip--danger { --chip-fg: var(--danger-soft-foreground); }
+
+.jds-chip--tertiary { --chip-bg: transparent; }
+
+.jds-chip--primary.jds-chip--accent { --chip-bg: var(--accent); --chip-fg: var(--accent-foreground); }
+.jds-chip--primary.jds-chip--success { --chip-bg: var(--success); --chip-fg: var(--success-foreground); }
+.jds-chip--primary.jds-chip--warning { --chip-bg: var(--warning); --chip-fg: var(--warning-foreground); }
+.jds-chip--primary.jds-chip--danger { --chip-bg: var(--danger); --chip-fg: var(--danger-foreground); }
+
+.jds-chip--soft.jds-chip--accent { --chip-bg: var(--accent-soft); }
+.jds-chip--soft.jds-chip--default { --chip-bg: var(--default-soft); --chip-fg: var(--default-soft-foreground); }
+.jds-chip--soft.jds-chip--success { --chip-bg: var(--success-soft); }
+.jds-chip--soft.jds-chip--warning { --chip-bg: var(--warning-soft); }
+.jds-chip--soft.jds-chip--danger { --chip-bg: var(--danger-soft); }

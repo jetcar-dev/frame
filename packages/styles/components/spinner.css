@@ -1,0 +1,36 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-spinner {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  pointer-events: none;
+  animation: jds-spinner-rotate var(--jds-spinner-duration, 750ms) linear infinite;
+}
+
+.jds-spinner[hidden]:not([hidden="until-found"]) { display: none; }
+
+.jds-spinner > [data-slot="spinner-icon"] {
+  width: 100%;
+  height: 100%;
+}
+
+.jds-spinner--sm { width: calc(var(--spacing) * 4); height: calc(var(--spacing) * 4); }
+.jds-spinner--lg { width: calc(var(--spacing) * 8); height: calc(var(--spacing) * 8); }
+.jds-spinner--xl { width: calc(var(--spacing) * 10); height: calc(var(--spacing) * 10); }
+
+.jds-spinner--current { color: inherit; }
+.jds-spinner--accent { color: var(--accent); }
+.jds-spinner--danger { color: var(--danger); }
+.jds-spinner--success { color: var(--success); }
+.jds-spinner--warning { color: var(--warning); }
+
+@keyframes jds-spinner-rotate {
+  to { transform: rotate(360deg); }
+}
+
+.jds-spinner:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-spinner { animation: none; }
+}

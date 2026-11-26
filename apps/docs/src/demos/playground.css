@@ -49,19 +49,29 @@
     }
 }
 
-body:is([data-component="checkbox"], [data-component="input"], [data-component="textarea"])[data-playground],
-body:is([data-component="checkbox"], [data-component="input"], [data-component="textarea"])[data-playground] .demo-actions {
+body:is([data-component="checkbox"], [data-component="input"], [data-component="textarea"], [data-component="radio-group"], [data-component="spinner"])[data-playground],
+body:is([data-component="checkbox"], [data-component="input"], [data-component="textarea"], [data-component="radio-group"], [data-component="spinner"])[data-playground] .demo-actions {
     min-height: 340px;
 }
 
-body:is([data-component="checkbox"], [data-component="input"], [data-component="textarea"]) [data-demo-playground] {
+body:is([data-component="checkbox"], [data-component="input"], [data-component="textarea"], [data-component="radio-group"], [data-component="spinner"]) [data-demo-playground] {
     --preview-background: var(--background);
 }
 
-@media (width < 36rem) {
-    body:is([data-component="checkbox"], [data-component="input"], [data-component="textarea"]) .demo-actions { padding: 16px; }
+body:is([data-component="radio-group"], [data-component="spinner"]) [data-demo-playground] {
+    gap: 20px;
+    padding-block-end: 24px;
+}
 
-    body:is([data-component="checkbox"], [data-component="input"], [data-component="textarea"]) [data-demo-playground] {
+@media (width >= 36rem) {
+    body:is([data-component="radio-group"], [data-component="spinner"]) [data-demo-playground] { width: 240px; }
+    body:is([data-component="radio-group"], [data-component="spinner"]):has([data-demo-playground]:not([hidden])) .demo-actions { margin-inline-end: 240px; }
+}
+
+@media (width < 36rem) {
+    body:is([data-component="checkbox"], [data-component="input"], [data-component="textarea"], [data-component="radio-group"], [data-component="spinner"]) .demo-actions { padding: 16px; }
+
+    body:is([data-component="checkbox"], [data-component="input"], [data-component="textarea"], [data-component="radio-group"], [data-component="spinner"]) [data-demo-playground] {
         position: static;
         width: 100%;
         padding: 16px;

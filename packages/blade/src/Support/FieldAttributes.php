@@ -27,4 +27,20 @@ final class FieldAttributes
 
         return $attributes;
     }
+
+    public static function idReferences(?string ...$values): ?string
+    {
+        $ids = preg_split('/\s+/', trim(implode(' ', $values)), flags: PREG_SPLIT_NO_EMPTY);
+
+        return $ids === [] ? null : implode(' ', array_unique($ids));
+    }
+
+    public static function replaceDescriptionReference(string $html, string $marker, ?string $ids): string
+    {
+        return preg_replace_callback('/ aria-describedby="([^"]*'.preg_quote($marker, '/').'[^"]*)"/', function (array $match) use ($marker, $ids) {
+            $references = self::idReferences(str_replace($marker, $ids ?? '', $match[1]));
+
+            return $references === null ? '' : ' aria-describedby="'.$references.'"';
+        }, $html);
+    }
 }

@@ -7,6 +7,8 @@ description: 입력 필드에 이름을 붙이고, 레이블을 클릭하면 연
 
 Label의 `for`와 Input의 `id`에 같은 값을 지정합니다.
 
+Label과 Input 또는 TextArea를 `.jds-textfield`의 자식으로 배치하면 입력의 필수·비활성·오류 상태가 레이블에도 적용됩니다.
+
 <LabelExample name="usage" label="이름 입력 필드에 연결된 Label" />
 
 ## Examples
@@ -89,6 +91,7 @@ Label의 `is-invalid`는 글자에 오류 색상을 적용합니다. Input의 `a
 | 속성 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `for` | `string` | — | 연결할 폼 컨트롤의 `id`입니다. |
+| `element-type` | `label \| span` | `label` | 렌더링할 요소입니다. Checkbox의 `content` 슬롯에서는 `span`을 사용합니다. |
 | `is-required` | `boolean` | `false` | 필수 입력 별표를 표시합니다. |
 | `is-disabled` | `boolean` | `false` | Label의 비활성 스타일을 적용합니다. |
 | `is-invalid` | `boolean` | `false` | Label에 오류 색상을 적용합니다. |

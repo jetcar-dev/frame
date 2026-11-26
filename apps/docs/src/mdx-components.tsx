@@ -1,6 +1,6 @@
 import defaultComponents from 'fumadocs-ui/mdx';
 import {AgentFilePreview} from '@/components/agent-file-preview';
-import {ButtonExample, CardExample, CheckboxExample, InputExample, LabelExample, SeparatorExample, SurfaceExample, TextAreaExample} from '@/components/blade-example';
+import {AvatarExample, BadgeExample, ButtonExample, CardExample, CheckboxExample, ChipExample, CloseButtonExample, DescriptionExample, FieldErrorExample, InputExample, InputGroupExample, KbdExample, LabelExample, LinkExample, RadioGroupExample, SeparatorExample, SpinnerExample, SurfaceExample, SwitchExample, TextAreaExample, TextFieldExample} from '@/components/blade-example';
 
 const DefaultCodeBlock = defaultComponents.pre;
 
@@ -8,14 +8,27 @@ export function getMDXComponents() {
   return {
     ...defaultComponents,
     AgentFilePreview,
+    AvatarExample,
+    BadgeExample,
     ButtonExample,
     CardExample,
     CheckboxExample,
+    ChipExample,
+    CloseButtonExample,
+    DescriptionExample,
+    FieldErrorExample,
     InputExample,
+    InputGroupExample,
+    KbdExample,
     LabelExample,
+    LinkExample,
+    RadioGroupExample,
     SeparatorExample,
+    SpinnerExample,
     SurfaceExample,
+    SwitchExample,
     TextAreaExample,
+    TextFieldExample,
     pre: (props: Parameters<typeof DefaultCodeBlock>[0]) => (
       <DefaultCodeBlock
         {...props}

@@ -1,5 +1,5 @@
 (() => {
-  const selector = 'input.jds-input[data-jds-mask]';
+  const selector = 'input:is(.jds-input, .jds-input-group__input)[data-jds-mask]';
   const supportedTypes = new Set(['text', 'tel', 'search', 'url', 'password']);
   const characterRules = {9: /^[0-9]$/, a: /^[A-Za-z]$/, k: /^\p{Script=Hangul}$/u};
 

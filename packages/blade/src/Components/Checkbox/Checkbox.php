@@ -18,9 +18,15 @@ final class Checkbox extends Component
         public bool $isIndeterminate = false,
         public bool $isInvalid = false,
         public bool $isReadOnly = false,
+        public bool $rounded = false,
+        public string $size = 'md',
     ) {
         if (! in_array($this->variant, ['primary', 'secondary'], true)) {
             throw new InvalidArgumentException("Invalid JDS checkbox variant: {$this->variant}.");
+        }
+
+        if (! in_array($this->size, ['sm', 'md', 'lg', 'xl'], true)) {
+            throw new InvalidArgumentException("Invalid JDS checkbox size: {$this->size}.");
         }
     }
 
@@ -39,7 +45,12 @@ final class Checkbox extends Component
     public function fieldAttributes(ComponentAttributeBag $attributes): ComponentAttributeBag
     {
         return $attributes->filter(fn ($value, $name) => ! $this->isInputAttribute($name))
-            ->class(['jds-checkbox', "jds-checkbox--{$this->variant}"])
+            ->class([
+                'jds-checkbox',
+                "jds-checkbox--{$this->variant}",
+                'jds-checkbox--rounded' => $this->rounded,
+                "jds-checkbox--{$this->size}" => $this->size !== 'md',
+            ])
             ->merge(['data-slot' => 'checkbox']);
     }
 

@@ -19,11 +19,13 @@ type ExampleProps<Component extends BladeExampleComponent> = {
 async function BladeExample<Component extends BladeExampleComponent>({
   component, name, label,
 }: ExampleProps<Component> & {component: Component}) {
-  const hasFieldPlayground = name === 'usage' && (component === 'checkbox' || component === 'input' || component === 'textarea');
+  const hasFieldPlayground = name === 'usage'
+    && (component === 'checkbox' || component === 'input' || component === 'textarea' || component === 'textfield' || component === 'radio-group' || component === 'spinner' || component === 'switch');
   const hasPlayground = hasFieldPlayground || (name === 'usage' && component === 'button');
-  const hasResizablePreview = component === 'textarea' && name === 'rows';
+  const hasResizablePreview = (component === 'textarea' && name === 'rows')
+    || (component === 'radio-group' && !hasPlayground) || (component === 'switch' && name === 'form');
   const hasForm = (component === 'card' && name === 'with-form') || (component === 'input' && name === 'action-types')
-    || (component === 'checkbox' && name === 'form');
+    || ((component === 'checkbox' || component === 'switch') && name === 'form') || (component === 'radio-group' && name === 'validation');
   const PreviewFrame = hasFieldPlayground || hasResizablePreview ? FieldPreviewFrame : 'iframe';
   const [blade, html, {font, theme, base, styles, script, previewStyles}, playground] = await Promise.all([
     readBladeExample(component, name),
@@ -43,11 +45,17 @@ async function BladeExample<Component extends BladeExampleComponent>({
       const content = document.getElementById('resizable-preview');
       new ResizeObserver(() => {
         const bodyStyle = getComputedStyle(document.body);
-        const height = Math.ceil(content.getBoundingClientRect().height
-          + parseFloat(bodyStyle.paddingBlockStart) + parseFloat(bodyStyle.paddingBlockEnd));
+        const height = Math.max(220, Math.ceil(content.getBoundingClientRect().height
+          + parseFloat(bodyStyle.paddingBlockStart) + parseFloat(bodyStyle.paddingBlockEnd)));
         window.parent.postMessage({type: 'jds:field-preview-height', height}, '*');
       }).observe(content);
     </script>`;
+  // Fragment links in srcdoc otherwise resolve against the parent document's URL.
+  const localFragments = component === 'link' ? `<script>
+      for (const link of document.querySelectorAll('a[href^="#"]')) {
+        link.setAttribute('href', new URL(link.getAttribute('href'), document.URL).href);
+      }
+    </script>` : '';
   const code = await highlight(source, {
     lang: 'blade',
     themes: {light: 'github-light', dark: 'github-dark'},
@@ -66,6 +74,12 @@ async function BladeExample<Component extends BladeExampleComponent>({
       }
       @layer jds-base { ${base} }
       @layer jds-components { ${componentStyles} }
+      :root {
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
       body {
         display: flex;
         flex-wrap: wrap;
@@ -81,9 +95,17 @@ async function BladeExample<Component extends BladeExampleComponent>({
         font-family: "Pretendard Variable", "Pretendard", system-ui, sans-serif;
       }
       body:is([data-component="card"], [data-component="surface"]) { line-height: 1.5; }
+      body[data-component="link"] { line-height: 1.75; }
+      :where(:root[data-preview-sm]) body[data-component="avatar"][data-example="variants"] { padding: 32px; }
+      :where(:root[data-preview-sm]) body[data-component="badge"][data-example="variants"] { padding: 32px; }
+      :where(:root[data-preview-sm]) body[data-component="chip"][data-example="variants"] { padding: 32px; }
+      :where(:root[data-preview-sm]) body[data-component="kbd"]:is([data-example="variants"], [data-example="instructional"]) { padding: 32px; }
+      :where(:root[data-preview-sm]) body[data-component="link"][data-example="underline-and-offset"] { padding: 32px; }
       @media (width >= 34rem) {
         body:is([data-component="card"], [data-component="surface"]) { padding: 32px; }
       }
+      :where(:root[data-preview-sm]) body[data-component="radio-group"]:not([data-playground]) { padding: 32px; }
+      :where(:root[data-preview-sm]) body[data-component="switch"]:not([data-playground]) { padding: 32px; }
       :where(:root[data-preview-sm]) body:is([data-component="input"], [data-component="textarea"]) { padding: 32px; }
       body[data-playground] { display: block; padding: 0; }
       .demo-actions {
@@ -132,7 +154,7 @@ async function BladeExample<Component extends BladeExampleComponent>({
     </script>
     <body data-component="${component}" data-example="${name}" ${hasPlayground ? 'data-playground' : ''}>
       ${hasResizablePreview ? resizablePreview : previewHtml}
-      ${playground}${script ? `<script>${script}</script>` : ''}
+      ${localFragments}${playground}${script ? `<script>${script}</script>` : ''}
     </body>
     </html>`;
 
@@ -163,6 +185,14 @@ async function BladeExample<Component extends BladeExampleComponent>({
   );
 }
 
+export function AvatarExample(props: ExampleProps<'avatar'>) {
+  return <BladeExample component="avatar" {...props} />;
+}
+
+export function BadgeExample(props: ExampleProps<'badge'>) {
+  return <BladeExample component="badge" {...props} />;
+}
+
 export function ButtonExample(props: ExampleProps<'button'>) {
   return <BladeExample component="button" {...props} />;
 }
@@ -175,22 +205,66 @@ export function CheckboxExample(props: ExampleProps<'checkbox'>) {
   return <BladeExample component="checkbox" {...props} />;
 }
 
+export function ChipExample(props: ExampleProps<'chip'>) {
+  return <BladeExample component="chip" {...props} />;
+}
+
+export function CloseButtonExample(props: ExampleProps<'close-button'>) {
+  return <BladeExample component="close-button" {...props} />;
+}
+
+export function DescriptionExample(props: ExampleProps<'description'>) {
+  return <BladeExample component="description" {...props} />;
+}
+
+export function FieldErrorExample(props: ExampleProps<'field-error'>) {
+  return <BladeExample component="field-error" {...props} />;
+}
+
 export function InputExample(props: ExampleProps<'input'>) {
   return <BladeExample component="input" {...props} />;
+}
+
+export function InputGroupExample(props: ExampleProps<'input-group'>) {
+  return <BladeExample component="input-group" {...props} />;
+}
+
+export function KbdExample(props: ExampleProps<'kbd'>) {
+  return <BladeExample component="kbd" {...props} />;
 }
 
 export function LabelExample(props: ExampleProps<'label'>) {
   return <BladeExample component="label" {...props} />;
 }
 
+export function LinkExample(props: ExampleProps<'link'>) {
+  return <BladeExample component="link" {...props} />;
+}
+
+export function RadioGroupExample(props: ExampleProps<'radio-group'>) {
+  return <BladeExample component="radio-group" {...props} />;
+}
+
 export function SeparatorExample(props: ExampleProps<'separator'>) {
   return <BladeExample component="separator" {...props} />;
+}
+
+export function SpinnerExample(props: ExampleProps<'spinner'>) {
+  return <BladeExample component="spinner" {...props} />;
 }
 
 export function SurfaceExample(props: ExampleProps<'surface'>) {
   return <BladeExample component="surface" {...props} />;
 }
 
+export function SwitchExample(props: ExampleProps<'switch'>) {
+  return <BladeExample component="switch" {...props} />;
+}
+
 export function TextAreaExample(props: ExampleProps<'textarea'>) {
   return <BladeExample component="textarea" {...props} />;
+}
+
+export function TextFieldExample(props: ExampleProps<'textfield'>) {
+  return <BladeExample component="textfield" {...props} />;
 }

@@ -1,0 +1,28 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-field-error {
+  box-sizing: border-box;
+  height: 0;
+  padding-inline: var(--spacing);
+  opacity: 0;
+  color: var(--danger);
+  font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
+  font-size: 0.75rem;
+  line-height: calc(1 / 0.75);
+  overflow-wrap: break-word;
+  transition: opacity 150ms var(--ease-out), height 350ms var(--ease-smooth);
+}
+
+.jds-field-error[data-visible] {
+  height: auto;
+  opacity: 1;
+}
+
+.jds-field-error[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-field-error {
+    transition-property: none;
+  }
+}

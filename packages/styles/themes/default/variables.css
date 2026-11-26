@@ -17,8 +17,11 @@
   --cursor-disabled: not-allowed;
   --ease-smooth: ease;
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
   --accent: oklch(0.6204 0.195 253.83);
   --accent-foreground: var(--snow);
+  --success: oklch(0.7329 0.1935 150.81);
+  --success-foreground: var(--eclipse);
 }
 
 :root,
@@ -29,7 +32,11 @@
 .dark,
 [data-theme="dark"] {
   --danger-foreground: var(--snow);
+  --warning-foreground: var(--eclipse);
+  --default-soft: color-mix(in oklab, var(--default) 50%, transparent);
+  --default-soft-foreground: var(--default-foreground);
   --focus: var(--accent);
+  --link: var(--foreground);
   --surface-foreground: var(--foreground);
   --surface-secondary-foreground: var(--foreground);
   --surface-tertiary-foreground: var(--foreground);
@@ -40,6 +47,7 @@
   --danger-hover: color-mix(in oklab, var(--danger) 90%, var(--danger-foreground) 10%);
   --danger-soft: color-mix(in oklab, var(--danger) 15%, transparent);
   --danger-soft-hover: color-mix(in oklab, var(--danger) 20%, transparent);
+  --success-hover: color-mix(in oklab, var(--success) 90%, var(--success-foreground) 10%);
   --field-placeholder: var(--muted);
   --field-hover: color-mix(in oklab, var(--field-background, var(--default)) 90%, var(--field-foreground, var(--foreground)) 2%);
   --field-focus: var(--field-background, var(--default));
@@ -67,9 +75,16 @@
   --default: oklch(94% 0.001 286.375);
   --default-foreground: var(--eclipse);
   --danger: oklch(0.6532 0.2328 25.74);
+  --warning: oklch(0.7819 0.1585 72.33);
   --border: oklch(90% 0.004 286.32);
   --accent-soft-foreground: color-mix(in oklab, var(--accent) 70%, var(--foreground) 30%);
+  --accent-soft: color-mix(in oklab, var(--accent) 15%, transparent);
   --danger-soft-foreground: color-mix(in oklab, var(--danger) 70%, var(--foreground) 40%);
+  --success-soft: color-mix(in oklab, var(--success) 15%, transparent);
+  --success-soft-foreground: color-mix(in oklab, var(--success) 80%, var(--foreground) 60%);
+  --success-soft-hover: color-mix(in oklab, var(--success) 20%, transparent);
+  --warning-soft: color-mix(in oklab, var(--warning) 15%, transparent);
+  --warning-soft-foreground: color-mix(in oklab, var(--warning) 80%, var(--foreground) 70%);
 }
 
 .dark,
@@ -89,12 +104,21 @@
   --default: oklch(27.4% 0.006 286.033);
   --default-foreground: var(--snow);
   --danger: oklch(0.594 0.1967 24.63);
+  --warning: oklch(0.8203 0.1388 76.34);
   --border: oklch(28% 0.006 286.033);
   --accent-soft-foreground: color-mix(in oklab, var(--accent) 80%, var(--foreground) 30%);
+  --accent-soft: color-mix(in oklab, var(--accent) 12%, transparent);
   --danger-soft-foreground: color-mix(in oklab, var(--danger) 80%, var(--foreground) 30%);
+  --success-soft: color-mix(in oklab, var(--success) 12%, transparent);
+  --success-soft-foreground: color-mix(in oklab, var(--success) 80%, var(--foreground) 30%);
+  --success-soft-hover: color-mix(in oklab, var(--success) 16%, transparent);
+  --warning-soft: color-mix(in oklab, var(--warning) 12%, transparent);
+  --warning-soft-foreground: color-mix(in oklab, var(--warning) 80%, var(--foreground) 30%);
 }
 
 [data-vibrant-palette="true"] {
   --accent-soft-foreground: color-mix(in oklab, var(--accent) 92%, var(--foreground) 8%);
   --danger-soft-foreground: color-mix(in oklab, var(--danger) 92%, var(--foreground) 8%);
+  --success-soft-foreground: color-mix(in oklab, var(--success) 92%, var(--foreground) 8%);
+  --warning-soft-foreground: color-mix(in oklab, var(--warning) 92%, var(--foreground) 8%);
 }

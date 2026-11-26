@@ -1,0 +1,159 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-radio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing);
+  min-width: 0;
+  cursor: var(--cursor-interactive);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.jds-radio > :is([data-slot="description"], [data-slot="field-error"]) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding-inline-start: calc(var(--spacing) * 7);
+  color: var(--muted);
+  cursor: default;
+  text-wrap: wrap;
+  user-select: none;
+}
+
+.jds-radio:is([data-disabled="true"], [aria-disabled="true"], :has(.jds-radio__input:disabled)),
+.jds-radio:is([data-disabled="true"], [aria-disabled="true"], :has(.jds-radio__input:disabled)) :is([data-slot="description"], [data-slot="field-error"]) {
+  opacity: var(--disabled-opacity);
+  cursor: var(--cursor-disabled);
+  pointer-events: none;
+}
+
+.jds-radio__content {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  max-width: 100%;
+  color: var(--foreground);
+  font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: calc(1.25 / 0.875);
+  cursor: inherit;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.jds-radio__content > [data-slot="label"] { cursor: var(--cursor-interactive); }
+
+.jds-radio__input {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  margin: -1px;
+  white-space: nowrap;
+}
+
+.jds-radio__control {
+  --radio-control-bg: var(--field-background, var(--default));
+  --radio-control-hover: var(--field-hover);
+  --radio-control-shadow: var(--field-shadow);
+  --radio-control-ring: 0 0 0 0 transparent;
+  --radio-control-ring-offset: 0 0 0 0 transparent;
+
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  flex: none;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  align-items: center;
+  justify-content: center;
+  border: var(--field-border-width, var(--border-width)) solid var(--field-border);
+  border-radius: 0.5rem;
+  background-color: var(--radio-control-bg);
+  box-shadow: var(--radio-control-ring-offset), var(--radio-control-ring), var(--radio-control-shadow);
+  cursor: var(--cursor-interactive);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    transform 100ms var(--ease-out);
+}
+
+.jds-radio__indicator {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.jds-radio__indicator:empty::before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  border-radius: 0.5rem;
+  background-color: var(--radio-control-bg);
+  scale: 1;
+  transition: scale 200ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+
+.jds-radio:has(.jds-radio__input:checked) .jds-radio__control {
+  border-color: transparent;
+  background-color: var(--accent);
+}
+
+.jds-radio:has(.jds-radio__input:checked) .jds-radio__indicator:empty::before {
+  background-color: var(--accent-foreground);
+  scale: 0.4286;
+}
+
+@media (hover: hover) {
+  .jds-radio .jds-radio__content:is(:hover, [data-hovered="true"]) .jds-radio__control {
+    border-color: var(--field-border-hover);
+  }
+
+  .jds-radio:not(:has(.jds-radio__input:checked)) .jds-radio__content:is(:hover, [data-hovered="true"]) .jds-radio__indicator:empty::before {
+    background-color: var(--radio-control-hover);
+  }
+}
+
+.jds-radio__content:is(:active, [data-pressed="true"]) .jds-radio__control {
+  scale: 0.95;
+}
+
+.jds-radio:has(.jds-radio__input:checked) .jds-radio__content:is(:active, [data-pressed="true"]) .jds-radio__control {
+  background-color: var(--accent-hover);
+}
+
+.jds-radio:has(.jds-radio__input:checked) .jds-radio__content:is(:active, [data-pressed="true"]) .jds-radio__indicator:empty::before {
+  scale: 0.5714;
+}
+
+.jds-radio:is([data-invalid="true"], [aria-invalid="true"]) .jds-radio__control {
+  outline: 1px solid var(--danger);
+}
+
+.jds-radio:has(.jds-radio__input:focus-visible, .jds-radio__content:focus-visible, .jds-radio__content[data-focus-visible="true"]) .jds-radio__control {
+  --radio-control-ring-offset: 0 0 0 var(--radio-focus-gap, var(--ring-offset-width)) var(--background);
+  --radio-control-ring: 0 0 0 calc(2px + var(--radio-focus-gap, var(--ring-offset-width))) var(--focus);
+  outline-style: none;
+}
+
+.jds-radio:is([data-invalid="true"], [aria-invalid="true"]):has(.jds-radio__input:checked) .jds-radio__control {
+  --radio-focus-gap: 3px;
+  outline-style: solid;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-radio__control,
+  .jds-radio__indicator:empty::before { transition-property: none; }
+}

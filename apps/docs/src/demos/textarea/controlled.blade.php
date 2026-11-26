@@ -5,9 +5,9 @@
         aria-describedby="announcement-description"
         placeholder="Compose an announcement..."
     />
-    <p id="announcement-description" style="margin: 0; color: var(--muted); font-size: .75rem; line-height: 1rem;">
+    <x-jds::description id="announcement-description">
         글자 수 <span id="announcement-count">0</span> / 280
-    </p>
+    </x-jds::description>
 </div>
 
 <script>

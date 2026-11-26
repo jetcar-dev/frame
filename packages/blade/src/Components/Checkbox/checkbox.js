@@ -91,7 +91,9 @@
   new MutationObserver(records => {
     for (const record of records) {
       if (record.type === 'attributes') {
-        if (record.target.matches(selector)) initialize(record.target);
+        if (!record.target.matches(selector)) continue;
+        if (record.attributeName === 'data-jds-indeterminate') initialize(record.target);
+        else sync(record.target);
       } else {
         record.addedNodes.forEach(visit);
       }
@@ -100,6 +102,6 @@
     childList: true,
     subtree: true,
     attributes: true,
-    attributeFilter: ['data-jds-indeterminate'],
+    attributeFilter: ['data-jds-indeterminate', 'aria-invalid', 'disabled', 'required', 'aria-readonly'],
   });
 })();

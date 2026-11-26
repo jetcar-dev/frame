@@ -11,24 +11,32 @@ use Jetcar\Jds\Support\FieldAttributes;
 
 final class TextArea extends Component
 {
+    public string $variant;
+
+    private bool $usesDefaultVariant;
+
     public function __construct(
-        public string $variant = 'primary',
+        ?string $variant = null,
         public bool $fullWidth = false,
     ) {
+        $this->variant = $variant ?? 'primary';
+        $this->usesDefaultVariant = $variant === null;
+
         if (! in_array($this->variant, ['primary', 'secondary'], true)) {
             throw new InvalidArgumentException("Invalid JDS textarea variant: {$this->variant}.");
         }
     }
 
-    public function textareaAttributes(ComponentAttributeBag $attributes): ComponentAttributeBag
+    public function textareaAttributes(ComponentAttributeBag $attributes, ?string $fieldVariant = null, bool $grouped = false): ComponentAttributeBag
     {
         $normalized = FieldAttributes::normalizeAriaStates($attributes->except('value')->getAttributes());
+        $variant = $this->usesDefaultVariant ? ($fieldVariant ?? $this->variant) : $this->variant;
 
-        return (new ComponentAttributeBag($normalized))->class([
+        return (new ComponentAttributeBag($normalized))->class($grouped ? ['jds-input-group__input'] : [
             'jds-textarea',
-            "jds-textarea--{$this->variant}",
+            "jds-textarea--{$variant}",
             'jds-textarea--full-width' => $this->fullWidth,
-        ])->merge(['data-slot' => 'textarea']);
+        ])->merge(['data-slot' => $grouped ? 'input-group-textarea' : 'textarea']);
     }
 
     public function initialValue(ComponentAttributeBag $attributes, ComponentSlot $slot): string

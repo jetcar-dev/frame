@@ -1,0 +1,130 @@
+---
+title: Avatar
+description: 프로필 이미지와 이미지가 없을 때 표시할 이니셜이나 아이콘을 구성합니다.
+---
+
+## Usage
+
+<AvatarExample name="usage" label="프로필 사진과 이니셜이 있는 Avatar" />
+
+## Anatomy
+
+`Avatar.Image`에 사진을 지정하고 `Avatar.Fallback`에 이니셜이나 아이콘을 넣습니다. 사진을 불러오는 중이거나 실패하면 대체 콘텐츠가 표시됩니다. 사진이 로드되면 대체 콘텐츠는 화면과 접근성 트리에서 숨겨집니다. JDS JavaScript가 이미지 상태를 자동으로 처리합니다.
+
+```blade
+<x-jds::avatar>
+    <x-jds::avatar.image src="/profiles/soyun.webp" alt="서윤" />
+    <x-jds::avatar.fallback role="img" aria-label="서윤">서</x-jds::avatar.fallback>
+</x-jds::avatar>
+```
+
+이름이 사진 옆에 표시되는 경우에는 이미지의 `alt`를 비워 두고 대체 콘텐츠에 `aria-hidden="true"`를 지정할 수 있습니다.
+
+## Examples
+
+### Sizes
+
+`sm`은 32px, `md`는 40px, `lg`는 48px입니다. 기본 크기는 `md`입니다.
+
+<AvatarExample name="sizes" label="Avatar 크기 세 가지" />
+
+### Colors
+
+`color`는 대체 콘텐츠에 적용됩니다. 기본 변형은 중립 배경을 쓰고 지정한 색상을 이니셜이나 아이콘에 적용합니다.
+
+<AvatarExample name="colors" label="Avatar 대체 콘텐츠 색상 다섯 가지" />
+
+### Variants
+
+`variant="soft"`는 대체 콘텐츠의 배경에도 지정한 색상을 옅게 적용합니다.
+
+<AvatarExample name="variants" label="Avatar 변형과 색상 비교표" />
+
+### Fallback Content
+
+사진 없이 이니셜이나 아이콘만 표시할 수도 있습니다. `:delay-ms="600"`을 지정하면 600ms가 지난 뒤에도 사진이 준비되지 않았을 때 대체 콘텐츠를 표시합니다.
+
+<AvatarExample name="fallback" label="이니셜, 아이콘, 600ms 지연, 사용자 정의 대체 콘텐츠" />
+
+## Customization
+
+### Responsive Image
+
+`Avatar.Image`에 `srcset`과 `sizes`를 전달하거나, `<picture>` 안에 넣어 해상도나 화면 너비에 맞는 이미지를 선택할 수 있습니다.
+
+<AvatarExample name="responsive-image" label="화면 밀도에 따라 사진을 선택하는 Avatar" />
+
+### Custom Styles
+
+`--avatar-radius`를 지정해 모서리 반경을 조절합니다. 반경은 이미지와 대체 콘텐츠를 함께 감싸는 Avatar에 적용됩니다.
+
+<AvatarExample name="custom-styles" label="모서리 반경을 조절한 Avatar" />
+
+### Global CSS
+
+```css
+@layer jds-theme, jds-base, jds-components, app-components;
+
+@layer app-components {
+    .jds-avatar--profile {
+        --avatar-size: 4rem;
+        border: 2px solid var(--accent);
+    }
+}
+```
+
+## Styling Reference
+
+### CSS Classes
+
+| 클래스 | 적용 요소 또는 값 |
+| --- | --- |
+| `.jds-avatar` | 프로필 이미지와 대체 콘텐츠를 감싸는 본체 |
+| `.jds-avatar__image` | 이미지 |
+| `.jds-avatar__fallback` | 이니셜, 아이콘 등 대체 콘텐츠 |
+| `.jds-avatar--sm`, `.jds-avatar--md`, `.jds-avatar--lg` | 본체와 대체 텍스트 크기 |
+| `.jds-avatar--soft` | 옅은 색상 배경 |
+| `.jds-avatar__fallback--default`, `.jds-avatar__fallback--accent`, `.jds-avatar__fallback--success`, `.jds-avatar__fallback--warning`, `.jds-avatar__fallback--danger` | 대체 콘텐츠의 색상 |
+
+## API Reference
+
+### Avatar
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `size` | `sm \| md \| lg` | `md` | Avatar 크기입니다. |
+| `color` | `default \| accent \| success \| warning \| danger` | `default` | 대체 콘텐츠의 색상입니다. |
+| `variant` | `default \| soft` | `default` | 대체 콘텐츠의 배경 스타일입니다. |
+| `class` | `string` | — | 본체에 추가할 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | — | Image와 Fallback을 넣습니다. |
+
+### Avatar.Image
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `src` | `string` | — | 이미지 주소입니다. |
+| `srcset` | `string` | — | 브라우저가 상황에 따라 선택할 이미지 후보입니다. |
+| `sizes` | `string` | — | 너비가 지정된 `srcset` 후보를 선택할 때 사용할 표시 너비입니다. |
+| `alt` | `string` | `""` | 이미지의 대체 텍스트입니다. |
+| `loading` | `eager \| lazy` | 브라우저 기본값 | 이미지 로딩 시점입니다. |
+| `crossorigin` | `anonymous \| use-credentials` | — | 다른 출처의 이미지를 요청할 때의 인증 정보 설정입니다. |
+| `class` | `string` | — | 이미지에 추가할 클래스입니다. |
+
+`width`, `height`, `decoding`, `referrerpolicy` 등 HTML 이미지 속성은 `<img>`에 전달됩니다. 앱에서 로딩 결과를 사용하려면 이미지의 네이티브 `load`·`error` 이벤트를 사용합니다.
+
+### Avatar.Fallback
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `delay-ms` | `int` | `0` | 대체 콘텐츠를 표시하기까지 기다릴 시간입니다. 단위는 ms입니다. |
+| `color` | `default \| accent \| success \| warning \| danger` | Avatar의 `color` | 대체 콘텐츠에 별도로 지정할 색상입니다. |
+| `class` | `string` | — | 대체 콘텐츠에 추가할 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | — | 이니셜이나 아이콘을 넣습니다. |
+
+## Related Components
+
+- [Badge](/docs/components/badge)
+- [Separator](/docs/components/separator)
+- [Card](/docs/components/card)
+
+[HeroUI Avatar 문서](https://heroui.com/en/docs/react/components/avatar) · [원본 스타일](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/avatar.css)

@@ -4,9 +4,12 @@
     onreset="this.querySelector('output').textContent = '입력 초기화';"
 >
     <x-jds::input type="hidden" name="source" value="예제 폼" />
-    <label>메모 <x-jds::input name="note" placeholder="초기화 전에 입력해 보세요" full-width /></label>
+    <div class="jds-textfield">
+        <x-jds::label for="action-note">메모</x-jds::label>
+        <x-jds::input id="action-note" name="note" placeholder="초기화 전에 입력해 보세요" full-width />
+    </div>
 
-    <div>
+    <div class="input-action-buttons">
         <x-jds::input type="button" value="확인" onclick="this.form.querySelector('output').textContent = '버튼 클릭';" />
         <x-jds::input type="submit" value="제출" />
         <x-jds::input type="reset" value="초기화" />
@@ -24,8 +27,7 @@
 
 <style>
     .input-actions { display: grid; gap: .75rem; width: min(100%, 22rem); font-size: .875rem; }
-    .input-actions label { display: grid; gap: .25rem; }
-    .input-actions > div { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    .input-action-buttons { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
     .input-actions [type="image"] { padding: 0; }
     .input-actions output { min-height: 1.25rem; }
 </style>

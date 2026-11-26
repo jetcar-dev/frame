@@ -9,7 +9,9 @@ description: 표준 HTML 속성을 지원하는 한 줄 입력 컴포넌트입�
 
 기본 테마에서 Input 높이는 화면 너비 640px 미만에서 40px, 640px 이상에서 36px입니다. 기본 `md` [Button](/docs/components/button)은 768px부터 36px로 바뀝니다.
 
-입력 필드의 이름은 `<label for>`와 Input의 `id`를 연결해 지정합니다. 화면에 레이블이 없는 경우 `aria-label`을 사용하세요. `required`, `type`, `pattern`으로 브라우저 검증을 적용할 수 있습니다. 서버 검증에서 오류가 나면 `aria-invalid="true"`를 설정하고 `aria-describedby`로 오류 메시지를 연결하세요.
+입력 필드의 이름은 `<label for>`와 Input의 `id`를 연결해 지정합니다. 화면에 레이블이 없는 경우 `aria-label`을 사용하세요. `required`, `type`, `pattern`으로 브라우저 검증을 적용할 수 있습니다. 서버 검증에서 오류가 나면 `aria-invalid="true"`를 설정하고 `aria-describedby`로 [FieldError](/docs/components/field-error)를 연결하세요.
+
+Label, Description, FieldError를 Input과 묶을 때는 [필드 구성 예제](/docs/components/field-error#usage)를 참고하세요.
 
 ## Examples
 
@@ -193,6 +195,7 @@ Blade에서 조건에 따라 불리언 속성을 전달하려면 `:disabled="$lo
 
 ## Related Components
 
+- [InputGroup](/docs/components/input-group)
 - [TextArea](/docs/components/text-area)
 - [Surface](/docs/components/surface)
 - [Card](/docs/components/card)

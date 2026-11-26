@@ -1,0 +1,25 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-textfield {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+}
+
+.jds-textfield > [data-slot="field-error"] {
+  display: none;
+}
+
+.jds-textfield:is(
+  [data-invalid="true"],
+  [aria-invalid="true"],
+  :has(> :is(.jds-input, .jds-textarea):is([data-invalid="true"], [aria-invalid]:not([aria-invalid="false"], [aria-invalid=""])))
+) {
+  > .jds-label { color: var(--danger); }
+  > [data-slot="description"] { display: none; }
+  > [data-slot="field-error"]:not([hidden], :empty) { display: block; }
+}
+
+.jds-textfield--full-width,
+.jds-textfield--full-width > :is(.jds-input, .jds-textarea, .jds-input-group) {
+  width: 100%;
+}

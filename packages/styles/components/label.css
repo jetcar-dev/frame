@@ -8,6 +8,7 @@
 }
 
 .jds-label--required::after,
+.jds-textfield:has(> :is(.jds-input, .jds-textarea)[required]) > .jds-label::after,
 [data-required="true"]:not([role="group"]):not([role="radiogroup"]):not([role="checkboxgroup"])
   > .jds-label::after,
 [data-required="true"]:not([data-slot="radio"]):not([data-slot="checkbox"]) > .jds-label::after {
@@ -17,6 +18,7 @@
 }
 
 .jds-label--disabled,
+.jds-textfield:has(> :is(.jds-input, .jds-textarea):is(:disabled, [data-disabled="true"], [aria-disabled="true"])) > .jds-label,
 [data-disabled="true"] .jds-label {
   opacity: var(--disabled-opacity);
   cursor: var(--cursor-disabled);

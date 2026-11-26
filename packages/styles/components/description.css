@@ -1,0 +1,9 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-description {
+  color: var(--muted);
+  font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
+  font-size: 0.75rem;
+  line-height: calc(1 / 0.75);
+  text-wrap: wrap;
+  overflow-wrap: break-word;
+}

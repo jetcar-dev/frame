@@ -23,9 +23,11 @@
     </fieldset>
 
     <div class="playground-states">
-        <label>disabled <input type="checkbox" role="switch" name="disabled"></label>
+        <label><span data-disabled-label>disabled</span> <input type="checkbox" role="switch" name="disabled"></label>
         <label data-checkbox-setting hidden>is-indeterminate <input type="checkbox" role="switch" name="indeterminate"></label>
-        <label data-checkbox-setting hidden>is-invalid <input type="checkbox" role="switch" name="invalid"></label>
+        <label data-checkbox-setting data-textfield-setting hidden>is-invalid <input type="checkbox" role="switch" name="invalid"></label>
+        <label data-textfield-setting hidden>is-read-only <input type="checkbox" role="switch" name="readonly"></label>
+        <label data-textfield-setting hidden>is-required <input type="checkbox" role="switch" name="required"></label>
     </div>
 </form>
 
@@ -34,12 +36,15 @@
     const toggle = document.querySelector('.playground-toggle');
     const field = document.querySelector('.demo-actions :is(input, textarea)');
     const isCheckbox = field.matches('input[data-jds-checkbox-input]');
+    const isTextField = field.parentElement.matches('[data-slot="textfield"]');
     const variantTarget = isCheckbox ? field.closest('.jds-checkbox') : field;
     const fieldClass = isCheckbox ? 'jds-checkbox' : `jds-${field.tagName.toLowerCase()}`;
     const variant = playground.elements.namedItem('variant');
     const disabled = playground.elements.namedItem('disabled');
     const indeterminate = playground.elements.namedItem('indeterminate');
     const invalid = playground.elements.namedItem('invalid');
+    const readOnly = playground.elements.namedItem('readonly');
+    const required = playground.elements.namedItem('required');
     const reset = playground.querySelector('[type="reset"]');
 
     if (isCheckbox) {
@@ -49,6 +54,11 @@
             indeterminate.checked = field.indeterminate;
             syncReset();
         });
+    }
+
+    if (isTextField) {
+        playground.querySelector('[data-disabled-label]').textContent = 'is-disabled';
+        playground.querySelectorAll('[data-textfield-setting]').forEach(label => label.hidden = false);
     }
 
     new ResizeObserver(() => {
@@ -65,17 +75,24 @@
         variantTarget.classList.toggle(`${fieldClass}--primary`, variant.value === 'primary');
         variantTarget.classList.toggle(`${fieldClass}--secondary`, variant.value === 'secondary');
         field.disabled = disabled.checked;
-        if (isCheckbox) {
-            field.indeterminate = indeterminate.checked;
+        if (isCheckbox || isTextField) {
             if (invalid.checked) field.setAttribute('aria-invalid', 'true');
             else field.removeAttribute('aria-invalid');
+        }
+        if (isCheckbox) {
+            field.indeterminate = indeterminate.checked;
             field.dispatchEvent(new Event('input', {bubbles: true}));
+        }
+        if (isTextField) {
+            field.readOnly = readOnly.checked;
+            field.required = required.checked;
         }
         syncReset();
     }
 
     function syncReset() {
         reset.disabled = variant.value === 'primary' && !disabled.checked && !indeterminate.checked && !invalid.checked
+            && !readOnly.checked && !required.checked
             && !(isCheckbox && field.checked);
     }
 

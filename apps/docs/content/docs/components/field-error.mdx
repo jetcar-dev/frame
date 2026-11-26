@@ -1,0 +1,112 @@
+---
+title: FieldError
+description: 폼 필드의 검증 오류를 입력 가까이에 표시합니다.
+---
+
+## Usage
+
+Label, Input 또는 TextArea 한 개, Description, FieldError를 TextField 안에 배치합니다. 입력에 `aria-invalid="true"`가 설정되면 레이블이 오류 색상으로 바뀝니다. TextField가 FieldError를 표시하고 그 ID를 입력의 `aria-describedby`에 연결합니다. [TextField](/docs/components/text-field)
+
+<FieldErrorExample name="usage" label="사용자 이름 길이에 따라 표시되는 오류" />
+
+## Examples
+
+### Basic Validation
+
+Laravel에서 입력을 검증한 뒤 `@error`로 해당 필드의 오류를 표시할 수 있습니다.
+
+```blade
+<x-jds::text-field name="email" type="email" :value="old('email')" :is-invalid="$errors->has('email')">
+    <x-jds::label>Email</x-jds::label>
+    <x-jds::input />
+
+    @error('email')
+        <x-jds::field-error>{{ $message }}</x-jds::field-error>
+    @enderror
+</x-jds::text-field>
+```
+
+### With Dynamic Messages
+
+브라우저의 `validationMessage`에서 현재 검증 실패 이유를 읽을 수 있습니다. 아래 TextArea는 `required`와 `minlength` 위반에 따라 서로 다른 메시지를 표시합니다.
+
+<FieldErrorExample name="dynamic-messages" label="TextArea 규칙에 따라 바뀌는 오류" />
+
+### Custom Validation Logic
+
+애플리케이션에서 자체 검증 규칙을 정할 수 있습니다. Usage 예제의 `input` 핸들러와 같은 방식으로 결과에 따라 오류 표시와 ARIA 속성을 갱신하세요.
+
+```javascript
+const value = email.value.trim();
+const invalid = value.length > 0 && !value.includes('@');
+```
+
+### Multiple Error Messages
+
+Laravel의 `$errors->get('username')`처럼 여러 메시지를 받으면 한 FieldError 안에 목록으로 표시할 수 있습니다. 목록을 사용할 때는 `element-type="div"`를 지정합니다.
+
+<FieldErrorExample name="multiple-messages" label="한 입력에 연결된 여러 오류 메시지" />
+
+### With Checkbox
+
+Checkbox의 `error` 슬롯은 FieldError를 렌더링하고 실제 입력에 연결합니다. [Checkbox의 Invalid 예제](/docs/components/checkbox#invalid)와 같은 구성입니다. 기본 레이블은 `--foreground`, 체크박스의 오류 테두리는 `--danger`, 아래 오류 문구는 `--muted` 색상으로 표시됩니다.
+
+<FieldErrorExample name="with-checkbox" label="Checkbox 검증 실패 메시지" />
+
+## Customization
+
+### Custom CSS
+
+`class`로 특정 오류 문구의 스타일을 바꿀 수 있습니다.
+
+<FieldErrorExample name="custom-styles" label="글자 굵기를 바꾼 오류 메시지" />
+
+### Global CSS
+
+공통 스타일을 적용하려면 `jds-components` 뒤에 앱 레이어를 선언하세요.
+
+```css
+@layer jds-theme, jds-base, jds-components, app-components;
+
+@layer app-components {
+  .jds-field-error {
+    font-weight: 500;
+  }
+}
+```
+
+## Styling Reference
+
+### CSS Classes
+
+| 클래스 | 적용 요소 |
+| --- | --- |
+| `.jds-field-error` | 12px 글자 크기, 16px 줄 높이, 오류 색상과 긴 단어 줄바꿈 |
+
+기본 출력에 `data-slot="field-error"`와 표시 상태인 `data-visible`이 적용됩니다. Checkbox 안의 오류는 레이블에 맞춰 들여쓰고 `--muted` 색상을 사용합니다.
+
+## API Reference
+
+### FieldError
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `id` | `string` | — | 입력의 `aria-describedby`에서 참조할 ID입니다. |
+| `class` | `string` | — | 오류에 추가할 CSS 클래스입니다. |
+| `element-type` | `span \| p \| div` | `span` | 렌더링할 HTML 요소입니다. |
+| `hidden` | `boolean` | `false` | 오류 메시지를 숨깁니다. |
+| 기본 슬롯 | `Blade slot` | — | 표시할 오류 문구 또는 마크업입니다. |
+
+`data-*`, `aria-*` 등 추가 HTML 속성은 렌더링된 요소에 전달됩니다.
+
+## Accessibility
+
+오류 메시지의 ID를 `aria-describedby`에 지정하면 보조 기술에서 오류를 필드의 설명으로 읽습니다. 값이 유효해지면 오류 ID를 제거하고, 화면에 표시하는 [Description](/docs/components/description)이 있으면 그 ID로 연결합니다.
+
+## Related Components
+
+- [Input](/docs/components/input)
+- [TextArea](/docs/components/text-area)
+- [Checkbox](/docs/components/checkbox)
+
+[HeroUI FieldError 문서](https://heroui.com/en/docs/react/components/field-error) · [원본 구현](https://github.com/heroui-inc/heroui/blob/v3.2.7/packages/react/src/components/field-error/field-error.tsx) · [원본 스타일](https://github.com/heroui-inc/heroui/blob/v3.2.7/packages/styles/components/field-error.css)

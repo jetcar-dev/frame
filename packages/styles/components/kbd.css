@@ -1,0 +1,42 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-kbd {
+  display: inline-flex;
+  box-sizing: border-box;
+  height: calc(var(--spacing) * 6);
+  align-items: center;
+  padding-inline: calc(var(--spacing) * 2);
+  border-radius: var(--radius);
+  background-color: var(--default);
+  color: var(--muted);
+  font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: calc(1.25 / .875);
+  text-align: center;
+  white-space: nowrap;
+  word-spacing: -.25rem;
+}
+
+.jds-kbd > :where(:not(:last-child)) { margin-inline-end: calc(var(--spacing) * .5); }
+
+.jds-kbd:where(:dir(rtl), [dir="rtl"] *) > :where(:not(:last-child)) {
+  margin-inline-start: calc(var(--spacing) * .5);
+  margin-inline-end: 0;
+}
+
+.jds-kbd__abbr,
+.jds-kbd__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jds-kbd__abbr {
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+}
+
+.jds-kbd--light { background-color: transparent; }
+
+:is(.jds-kbd, .jds-kbd__abbr, .jds-kbd__content)[hidden]:not([hidden="until-found"]) { display: none; }

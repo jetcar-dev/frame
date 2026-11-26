@@ -7,13 +7,13 @@
     <form onsubmit="event.preventDefault(); const feedback = this.querySelector('output'); feedback.value = '예제의 폼 입력을 확인했습니다.'; feedback.hidden = false;">
         <x-jds::card.content>
             <div class="login-fields">
-                <div class="login-field">
-                    <label for="card-email">이메일</label>
-                    <input id="card-email" type="email" name="email" autocomplete="username" placeholder="name@example.com" required />
+                <div class="jds-textfield">
+                    <x-jds::label for="card-email">이메일</x-jds::label>
+                    <x-jds::input id="card-email" type="email" name="email" autocomplete="username" placeholder="name@example.com" variant="secondary" required full-width />
                 </div>
-                <div class="login-field">
-                    <label for="card-password">비밀번호</label>
-                    <input id="card-password" type="password" name="password" autocomplete="current-password" placeholder="••••••••" required />
+                <div class="jds-textfield">
+                    <x-jds::label for="card-password">비밀번호</x-jds::label>
+                    <x-jds::input id="card-password" type="password" name="password" autocomplete="current-password" placeholder="••••••••" variant="secondary" required full-width />
                 </div>
             </div>
         </x-jds::card.content>
@@ -27,10 +27,6 @@
 
 <style>
     .login-fields { display: grid; gap: 1rem; }
-    .login-field { display: grid; gap: .25rem; font-size: .875rem; line-height: 1.25rem; }
-    .login-field input { box-sizing: border-box; width: 100%; height: 2.25rem; padding: .5rem .75rem; border: 0; border-radius: .75rem; background: var(--default); color: inherit; font: inherit; }
-    .login-field input:hover { background: var(--default-hover); }
-    .login-field input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
     .login-help { padding: 0; border: 0; background: transparent; color: var(--foreground); font: inherit; font-size: .875rem; line-height: 1.25rem; cursor: pointer; }
     .login-help:hover { text-decoration: underline; }
     .login-feedback { position: absolute; inset: 100% 0 auto; margin-top: .25rem; color: var(--muted); font-size: .875rem; text-align: center; }

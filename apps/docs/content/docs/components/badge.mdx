@@ -1,0 +1,126 @@
+---
+title: Badge
+description: 이미지나 버튼의 모서리에 알림 수, 짧은 레이블, 상태 점을 표시합니다.
+---
+
+## Usage
+
+<BadgeExample name="usage" label="알림 수, 새 항목, 온라인 상태 배지" />
+
+## Anatomy
+
+Badge.Anchor 안에 기준 요소와 Badge를 함께 배치합니다. 텍스트나 숫자는 Badge.Label로 자동으로 감싸집니다. 아이콘은 슬롯에 바로 넣을 수 있습니다.
+
+```blade
+<x-jds::badge.anchor>
+    <x-jds::button aria-describedby="inbox-count">받은 편지함</x-jds::button>
+    <x-jds::badge id="inbox-count" color="danger" size="sm">5</x-jds::badge>
+</x-jds::badge.anchor>
+```
+
+버튼에 포커스했을 때 알림 수도 전달하려면 버튼의 `aria-describedby`에 배지의 ID를 연결합니다.
+
+## Examples
+
+### Variants
+
+`primary`는 지정한 색상으로 배경을 채웁니다. `secondary`는 중립 배경에 색상이 있는 글자를 표시하고, `soft`는 지정한 색상을 옅게 배경에 적용합니다.
+
+<BadgeExample name="variants" label="Primary, Secondary, Soft 변형과 색상" />
+
+### Sizes
+
+최소 가로·세로는 `sm` 16px, `md` 28px, `lg` 32px입니다. 표시할 글자가 더 길면 그 너비만큼 배지가 늘어납니다.
+
+<BadgeExample name="sizes" label="배지 크기 세 가지" />
+
+### Colors
+
+기본 색상은 `default`입니다. `accent`, `success`, `warning`, `danger`는 라이트·다크 테마 토큰을 사용합니다.
+
+<BadgeExample name="colors" label="배지 색상 다섯 가지" />
+
+### Placements
+
+`placement`로 기준 요소의 모서리 네 곳 중 하나를 선택합니다. 기본 위치는 오른쪽 위입니다.
+
+<BadgeExample name="placements" label="기준 요소의 모서리 네 곳에 배치한 배지" />
+
+### Dot Badge
+
+슬롯을 비워 상태 점을 표시할 수 있습니다. 점만으로 의미를 전달할 때는 `role="img"`와 `aria-label="온라인"`처럼 이름을 지정합니다. 같은 정보가 옆에 텍스트로 있다면 점에 `aria-hidden="true"`를 지정할 수 있습니다.
+
+<BadgeExample name="dot" label="상태 점 배지" />
+
+### With Content
+
+숫자, 짧은 텍스트, 아이콘을 넣을 수 있습니다. 아이콘만으로 의미를 전달하는 경우에도 배지에 접근 가능한 이름을 지정합니다.
+
+<BadgeExample name="with-content" label="숫자, 텍스트, 아이콘 배지" />
+
+## Customization
+
+### Custom Styles
+
+추가 클래스로 배지의 최소 너비나 글자 모양을 바꿀 수 있습니다. Label 자체에 속성을 전달하려면 `<x-jds::badge.label>`을 사용합니다.
+
+<BadgeExample name="custom-styles" label="폭과 글자 모양을 바꾼 배지" />
+
+### Global CSS
+
+```css
+@layer jds-theme, jds-base, jds-components, app-components;
+
+@layer app-components {
+    .jds-badge__label {
+        font-weight: 600;
+    }
+}
+```
+
+## Styling Reference
+
+### CSS Classes
+
+| 클래스 | 적용 요소 또는 값 |
+| --- | --- |
+| `.jds-badge` | 배지 본체 |
+| `.jds-badge-anchor` | 상대 위치가 지정된 기준 래퍼 |
+| `.jds-badge__label` | 텍스트 레이블과 좌우 여백 |
+| `.jds-badge--primary`, `.jds-badge--secondary`, `.jds-badge--soft` | 배경과 글자색 조합 |
+| `.jds-badge--default`, `.jds-badge--accent`, `.jds-badge--success`, `.jds-badge--warning`, `.jds-badge--danger` | 색상 |
+| `.jds-badge--sm`, `.jds-badge--md`, `.jds-badge--lg` | 최소 크기, 글자 크기와 모서리 반경 |
+| `.jds-badge--top-right`, `.jds-badge--top-left`, `.jds-badge--bottom-right`, `.jds-badge--bottom-left` | 앵커의 모서리와 배지 오프셋 |
+
+## API Reference
+
+### Badge
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `color` | `default \| accent \| success \| warning \| danger` | `default` | 테마 색상입니다. |
+| `variant` | `primary \| secondary \| soft` | `primary` | 배경과 글자색의 조합입니다. |
+| `size` | `sm \| md \| lg` | `md` | 배지의 최소 크기입니다. |
+| `placement` | `top-right \| top-left \| bottom-right \| bottom-left` | `top-right` | Anchor 안에서의 위치입니다. |
+| `class` | `string` | — | 배지 본체에 추가할 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | — | 숫자, 텍스트 또는 아이콘입니다. 비우면 상태 점이 표시됩니다. |
+
+### Badge.Anchor
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `class` | `string` | — | 기준 래퍼에 추가할 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | — | 기준 요소와 Badge를 넣습니다. |
+
+### Badge.Label
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `class` | `string` | — | 레이블에 추가할 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | — | 표시할 텍스트입니다. |
+
+## Related Components
+
+- [Button](/docs/components/button)
+
+[HeroUI Badge 문서](https://heroui.com/en/docs/react/components/badge) · [원본 스타일](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/badge.css)

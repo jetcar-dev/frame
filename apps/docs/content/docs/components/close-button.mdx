@@ -1,0 +1,107 @@
+---
+title: CloseButton
+description: 대화상자, 알림 또는 화면의 특정 영역을 닫는 아이콘 버튼입니다.
+---
+
+## Usage
+
+<CloseButtonExample name="usage" label="기본 닫기 버튼" />
+
+기본 X 아이콘은 자동으로 표시됩니다. 버튼을 누를 때 실행할 닫기 동작은 `click` 이벤트에 연결합니다.
+
+## Examples
+
+### Interactive
+
+클릭하거나 포커스가 있을 때 `Enter` 또는 `Space`를 누르면 횟수가 갱신됩니다. 같은 이벤트에 대화상자의 `close()` 같은 닫기 동작을 연결할 수 있습니다.
+
+<CloseButtonExample name="interactive" label="누른 횟수를 보여 주는 닫기 버튼" />
+
+### With Custom Icon
+
+기본 슬롯에 SVG를 넣어 X 아이콘을 교체할 수 있습니다. 버튼의 `aria-label`로 동작의 이름을 지정하고, 장식용 SVG에는 `aria-hidden="true"`를 붙입니다.
+
+<CloseButtonExample name="with-custom-icon" label="사용자 정의 아이콘이 있는 닫기 버튼" />
+
+## Customization
+
+### Custom CSS
+
+`class`로 특정 버튼의 스타일을 바꿀 수 있습니다. 이 예제는 기본 24px 크기를 32px로 바꾸고 원형 모서리를 적용합니다.
+
+<CloseButtonExample name="custom-styles" label="32px 원형 닫기 버튼" />
+
+### Global CSS
+
+모든 CloseButton에 공통 스타일을 적용하려면 `jds-components` 뒤에 앱 레이어를 선언하세요.
+
+```css
+@layer jds-theme, jds-base, jds-components, app-components;
+
+@layer app-components {
+  .jds-close-button--default {
+    background-color: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  @media (hover: hover) {
+    .jds-close-button--default:hover,
+    .jds-close-button--default[data-hovered="true"] {
+      background-color: var(--danger-soft-hover);
+    }
+  }
+}
+```
+
+## Styling Reference
+
+### CSS Classes
+
+| 클래스 | 적용 요소 |
+| --- | --- |
+| `.jds-close-button` | 버튼 크기, 아이콘 배치, 포커스 링, 전환 |
+| `.jds-close-button--default` | 기본 배경과 전경색, 호버와 누름 스타일 |
+
+버튼에는 `data-slot="close-button"`, 기본 아이콘에는 `data-slot="close-button-icon"`이 적용됩니다.
+
+### Interactive States
+
+- **Hover** — `:hover` 또는 `[data-hovered="true"]`
+- **Pressed** — `:active` 또는 `[data-pressed="true"]`
+- **Focus** — `:focus-visible:not([data-focused])` 또는 `[data-focus-visible="true"]`
+- **Disabled** — `:disabled` 또는 `[aria-disabled="true"]`
+- **Pending** — `[data-pending="true"]`
+
+## API Reference
+
+### CloseButton
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `variant` | `default` | `default` | 기본 닫기 버튼의 배경과 글자색을 적용합니다. |
+| `type` | `button \| submit \| reset` | `button` | 네이티브 버튼의 동작을 지정합니다. |
+| `is-disabled` | `boolean` | `false` | 버튼을 누르거나 포커스하는 것을 막습니다. HTML `disabled`도 사용할 수 있습니다. |
+| `is-pending` | `boolean` | `false` | 버튼의 포커스를 유지하면서 실행이 끝날 때까지 다시 누르는 것을 막습니다. |
+| `onclick` | `string` | — | 버튼을 누를 때 실행할 이벤트 핸들러입니다. |
+| `class` | `string` | — | 버튼에 추가할 CSS 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | X 아이콘 | 버튼에 표시할 사용자 정의 아이콘을 넣습니다. |
+
+### HTML 및 접근성 속성
+
+`id`, `data-*` 등 전달한 HTML 속성은 실제 `button`에 적용됩니다.
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `aria-label` | `string` | `Close` | 버튼의 접근성 이름입니다. 페이지 언어와 동작에 맞는 이름을 지정할 수 있습니다. |
+| `aria-labelledby` | `string` | — | 지정한 요소의 텍스트를 접근성 이름으로 사용합니다. 이 속성을 쓰면 기본 `aria-label`은 생략됩니다. |
+| `aria-describedby` | `string` | — | 버튼에 부가 설명을 연결합니다. |
+
+### State Attributes
+
+버튼의 브라우저 스크립트가 마우스와 키보드 조작에 따라 `data-hovered`, `data-pressed`, `data-focused`, `data-focus-visible`을 갱신합니다. 이 속성을 CSS 선택자로 사용할 수 있습니다.
+
+## Related Components
+
+- [Button](/docs/components/button)
+
+[HeroUI CloseButton 문서](https://heroui.com/en/docs/react/components/close-button) · [원본 구현](https://github.com/heroui-inc/heroui/blob/v3.2.7/packages/react/src/components/close-button/close-button.tsx) · [원본 스타일](https://github.com/heroui-inc/heroui/blob/v3.2.7/packages/styles/components/close-button.css)

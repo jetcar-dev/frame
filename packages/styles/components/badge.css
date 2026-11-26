@@ -1,0 +1,72 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-badge {
+  --badge-bg: var(--default);
+  --badge-fg: var(--default-foreground);
+  --badge-border: var(--background);
+
+  display: inline-flex;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * .5);
+  min-width: calc(var(--spacing) * 7);
+  min-height: calc(var(--spacing) * 7);
+  border: 1px solid var(--badge-border);
+  border-radius: calc(var(--radius) * 3);
+  background-color: var(--badge-bg);
+  background-clip: padding-box;
+  color: var(--badge-fg);
+  font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.34;
+}
+
+.jds-badge__label { padding-inline: calc(var(--spacing) * .5); }
+
+.jds-badge-anchor {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+:is(.jds-badge, .jds-badge-anchor, .jds-badge__label)[hidden]:not([hidden="until-found"]) { display: none; }
+
+.jds-badge--sm {
+  min-width: calc(var(--spacing) * 4);
+  min-height: calc(var(--spacing) * 4);
+  border-radius: calc(var(--radius) * 1.5);
+  font-size: .625rem;
+}
+
+.jds-badge--lg {
+  min-width: calc(var(--spacing) * 8);
+  min-height: calc(var(--spacing) * 8);
+  border-radius: calc(var(--radius) * 2);
+  font-size: .875rem;
+  line-height: 1.43;
+}
+
+.jds-badge--accent { --badge-fg: var(--accent-soft-foreground); }
+.jds-badge--default { --badge-fg: var(--default-foreground); }
+.jds-badge--success { --badge-fg: var(--success-soft-foreground); }
+.jds-badge--warning { --badge-fg: var(--warning-soft-foreground); }
+.jds-badge--danger { --badge-fg: var(--danger-soft-foreground); }
+
+.jds-badge--top-right { position: absolute; top: 0; right: 0; transform: translate(25%, -25%); }
+.jds-badge--top-left { position: absolute; top: 0; left: 0; transform: translate(-25%, -25%); }
+.jds-badge--bottom-right { position: absolute; bottom: 0; right: 0; transform: translate(25%, 25%); }
+.jds-badge--bottom-left { position: absolute; bottom: 0; left: 0; transform: translate(-25%, 25%); }
+
+.jds-badge--primary.jds-badge--accent { --badge-bg: var(--accent); --badge-fg: var(--accent-foreground); }
+.jds-badge--primary.jds-badge--default { --badge-bg: var(--default); --badge-fg: var(--default-foreground); }
+.jds-badge--primary.jds-badge--success { --badge-bg: var(--success); --badge-fg: var(--success-foreground); }
+.jds-badge--primary.jds-badge--warning { --badge-bg: var(--warning); --badge-fg: var(--warning-foreground); }
+.jds-badge--primary.jds-badge--danger { --badge-bg: var(--danger); --badge-fg: var(--danger-foreground); }
+
+.jds-badge--soft.jds-badge--accent { --badge-bg: var(--accent-soft); }
+.jds-badge--soft.jds-badge--default { --badge-bg: var(--default-soft); --badge-fg: var(--default-soft-foreground); }
+.jds-badge--soft.jds-badge--success { --badge-bg: var(--success-soft); }
+.jds-badge--soft.jds-badge--warning { --badge-bg: var(--warning-soft); }
+.jds-badge--soft.jds-badge--danger { --badge-bg: var(--danger-soft); }

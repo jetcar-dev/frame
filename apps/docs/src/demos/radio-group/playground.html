@@ -1,0 +1,88 @@
+<button type="button" class="playground-toggle" aria-label="라디오 그룹 설정" aria-expanded="false" aria-controls="radio-playground">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 8h6m5 0h7M3 16h9m5 0h4" />
+        <circle cx="11.5" cy="8" r="2.5" />
+        <circle cx="14.5" cy="16" r="2.5" />
+    </svg>
+</button>
+
+<form id="radio-playground" data-demo-playground hidden>
+    <button type="reset" class="playground-reset" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 11a8 8 0 1 1 2 6M4 5v6h6" />
+        </svg>
+        Reset
+    </button>
+    <fieldset class="playground-size">
+        <legend>variant</legend>
+        <div class="playground-segments" data-field-variants>
+            <label><input type="radio" name="variant" value="primary" checked>primary</label>
+            <label><input type="radio" name="variant" value="secondary">secondary</label>
+        </div>
+    </fieldset>
+    <fieldset class="playground-size">
+        <legend>orientation</legend>
+        <div class="playground-segments" data-field-variants>
+            <label><input type="radio" name="orientation" value="vertical" checked>vertical</label>
+            <label><input type="radio" name="orientation" value="horizontal">horizontal</label>
+        </div>
+    </fieldset>
+    <div class="playground-states">
+        <label>is-disabled <input type="checkbox" role="switch" name="disabled"></label>
+        <label>is-invalid <input type="checkbox" role="switch" name="invalid"></label>
+    </div>
+</form>
+
+<script>
+    const playground = document.getElementById('radio-playground');
+    const toggle = document.querySelector('.playground-toggle');
+    const group = document.querySelector('.demo-actions [role="radiogroup"]');
+    const radios = [...group.querySelectorAll('input[type="radio"]')];
+    const variant = playground.elements.namedItem('variant');
+    const orientation = playground.elements.namedItem('orientation');
+    const disabled = playground.elements.namedItem('disabled');
+    const invalid = playground.elements.namedItem('invalid');
+    const reset = playground.querySelector('[type="reset"]');
+
+    function updateReset() {
+        reset.disabled = [variant.value === 'primary', orientation.value === 'vertical', !disabled.checked, !invalid.checked]
+            .every(Boolean) && radios.every(radio => radio.checked === radio.defaultChecked);
+    }
+
+    function updatePreview() {
+        group.classList.toggle('jds-radio-group--primary', variant.value === 'primary');
+        group.classList.toggle('jds-radio-group--secondary', variant.value === 'secondary');
+        group.dataset.orientation = orientation.value;
+        group.setAttribute('aria-orientation', orientation.value);
+        group.setAttribute('aria-disabled', String(disabled.checked));
+        group.setAttribute('aria-invalid', String(invalid.checked));
+        if (disabled.checked) group.dataset.disabled = 'true';
+        else delete group.dataset.disabled;
+        for (const radio of radios) radio.disabled = disabled.checked;
+        updateReset();
+    }
+
+    function setOpen(open) {
+        playground.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+    }
+
+    new ResizeObserver(() => {
+        const height = Math.ceil(document.body.getBoundingClientRect().height);
+        window.parent.postMessage({type: 'jds:field-preview-height', height}, '*');
+    }).observe(document.body);
+
+    toggle.addEventListener('click', () => setOpen(playground.hidden));
+    playground.addEventListener('change', updatePreview);
+    group.addEventListener('change', updateReset);
+    playground.addEventListener('reset', () => requestAnimationFrame(() => {
+        for (const radio of radios) radio.checked = radio.defaultChecked;
+        updatePreview();
+    }));
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !playground.hidden) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+</script>

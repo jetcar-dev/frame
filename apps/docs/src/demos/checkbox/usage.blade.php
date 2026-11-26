@@ -1,1 +1,1 @@
-<x-jds::checkbox name="basic-terms">Accept terms and conditions</x-jds::checkbox>
+<x-jds::checkbox name="basic-terms">이용약관에 동의하세요</x-jds::checkbox>

@@ -1,0 +1,200 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-switch {
+  --switch-track-width: 2.5rem;
+  --switch-track-height: 1.25rem;
+  --switch-thumb-width: 1.375rem;
+  --switch-thumb-height: 1rem;
+  --switch-track-radius: calc(var(--radius) * 1.5);
+  --switch-thumb-radius: var(--radius);
+  --switch-control-bg: var(--default);
+  --switch-control-bg-hover: color-mix(in oklab, var(--switch-control-bg), transparent 20%);
+  --switch-control-bg-pressed: var(--switch-control-bg-hover);
+  --switch-control-bg-checked: var(--accent);
+  --switch-control-bg-checked-hover: var(--accent-hover);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing);
+  cursor: var(--cursor-interactive);
+  font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.jds-switch--sm {
+  --switch-track-width: 2rem;
+  --switch-track-height: 1rem;
+  --switch-thumb-width: 1.03125rem;
+  --switch-thumb-height: 0.75rem;
+  --switch-track-radius: var(--radius);
+  --switch-thumb-radius: calc(var(--radius) * 0.75);
+}
+
+.jds-switch--lg {
+  --switch-track-width: 3rem;
+  --switch-track-height: 1.5rem;
+  --switch-thumb-width: 1.71875rem;
+  --switch-thumb-height: 1.25rem;
+  --switch-thumb-radius: calc(var(--radius) * 1.5);
+}
+
+.jds-switch__content {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  color: var(--foreground);
+  cursor: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: calc(1.25 / 0.875);
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.jds-switch__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+.jds-switch__control {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: var(--switch-track-width);
+  height: var(--switch-track-height);
+  flex-shrink: 0;
+  align-items: center;
+  overflow: hidden;
+  border-radius: var(--switch-track-radius);
+  background-color: var(--switch-control-bg);
+  transition:
+    background-color 250ms var(--ease-smooth),
+    box-shadow 150ms var(--ease-out);
+}
+
+.jds-switch__thumb {
+  --switch-thumb-offset: calc(100% - var(--switch-thumb-width) - var(--spacing));
+
+  position: relative;
+  inset-inline-start: 0;
+  display: flex;
+  box-sizing: border-box;
+  width: var(--switch-thumb-width);
+  height: var(--switch-thumb-height);
+  margin-inline-start: calc(var(--spacing) * 0.5);
+  transform: translateZ(0);
+  border-radius: var(--switch-thumb-radius);
+  background-color: #fff;
+  color: #000;
+  box-shadow: var(--field-shadow);
+  transition:
+    inset-inline-start 300ms var(--ease-out-fluid, cubic-bezier(0.32, 0.72, 0, 1)),
+    background-color 200ms var(--ease-out);
+}
+
+.jds-switch__thumb > * {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.jds-switch > :is([data-slot="description"], [data-slot="field-error"]) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding-inline-start: calc(var(--switch-track-width) + 0.75rem);
+}
+
+.jds-switch > [data-slot="field-error"] {
+  padding-inline-end: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: calc(1 / 0.75);
+  transition: none;
+}
+
+.jds-switch:not([data-invalid="true"]) > [data-slot="field-error"] {
+  display: none;
+}
+
+.jds-switch :is([data-slot="label"], [data-slot="description"]) {
+  user-select: none;
+}
+
+.jds-switch [data-slot="description"] {
+  cursor: default;
+}
+
+.jds-switch__content [data-slot="label"] {
+  cursor: inherit;
+}
+
+.jds-switch__content:has(> .jds-switch__input:focus-visible) .jds-switch__control,
+.jds-switch__content[data-focus-visible="true"] .jds-switch__control {
+  box-shadow:
+    0 0 0 var(--ring-offset-width) var(--background),
+    0 0 0 calc(2px + var(--ring-offset-width)) var(--focus);
+}
+
+.jds-switch:is([data-disabled="true"], :has(> .jds-switch__content > .jds-switch__input:disabled)),
+.jds-switch:is([data-disabled="true"], :has(> .jds-switch__content > .jds-switch__input:disabled)) > :is([data-slot="description"], [data-slot="field-error"]) {
+  opacity: var(--disabled-opacity);
+  cursor: var(--cursor-disabled);
+  pointer-events: none;
+}
+
+.jds-switch__content:has(> .jds-switch__input:disabled) .jds-switch__thumb {
+  background-color: color-mix(in oklab, var(--default-foreground) 20%, transparent);
+}
+
+.jds-switch:is(:hover, :has(> [data-hovered="true"])) .jds-switch__control {
+  background-color: var(--switch-control-bg-hover);
+}
+
+.jds-switch:is(:active, :has(> [data-pressed="true"])) .jds-switch__control {
+  background-color: var(--switch-control-bg-pressed);
+}
+
+.jds-switch__content:has(> .jds-switch__input:checked) .jds-switch__control {
+  background-color: var(--switch-control-bg-checked);
+}
+
+.jds-switch__content:has(> .jds-switch__input:checked) .jds-switch__thumb {
+  inset-inline-start: var(--switch-thumb-offset);
+  background-color: var(--accent-foreground);
+  color: var(--accent);
+  box-shadow: 0 0 5px #00000005, 0 2px 10px #0000000f, 0 0 1px #0000004d;
+}
+
+.jds-switch__content:has(> .jds-switch__input:disabled:checked) .jds-switch__thumb {
+  opacity: 0.4;
+}
+
+.jds-switch:is(:hover, :active, :has(> :is([data-hovered="true"], [data-pressed="true"]))) .jds-switch__content:has(> .jds-switch__input:checked) .jds-switch__control {
+  background-color: var(--switch-control-bg-checked-hover);
+}
+
+:is(.jds-switch__control, .jds-switch__thumb):is([data-reduce-motion="true"], [data-reduce-motion="true"] *) {
+  transition-property: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-switch__control, .jds-switch__thumb {
+    transition-property: none;
+  }
+}
+
+:where(.jds-switch, .jds-switch__content, .jds-switch__control, .jds-switch__thumb, .jds-switch__icon)[hidden] {
+  display: none;
+}

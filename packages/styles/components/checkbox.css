@@ -1,5 +1,9 @@
 /* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
 .jds-checkbox {
+  --jds-checkbox-size: calc(var(--spacing) * 4);
+  --jds-checkbox-checkmark-size: calc(var(--spacing) * 2.5);
+  --jds-checkbox-radius: calc(var(--radius) * 0.75);
+
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -8,6 +12,24 @@
   cursor: var(--cursor-interactive);
   font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
   -webkit-tap-highlight-color: transparent;
+}
+
+.jds-checkbox--sm {
+  --jds-checkbox-size: calc(var(--spacing) * 3);
+  --jds-checkbox-checkmark-size: calc(var(--spacing) * 2);
+}
+
+.jds-checkbox--lg {
+  --jds-checkbox-size: calc(var(--spacing) * 5);
+}
+
+.jds-checkbox--xl {
+  --jds-checkbox-size: calc(var(--spacing) * 6);
+  --jds-checkbox-checkmark-size: calc(var(--spacing) * 4);
+}
+
+.jds-checkbox--rounded {
+  --jds-checkbox-radius: 9999px;
 }
 
 .jds-checkbox > :is([data-slot="description"], [data-slot="field-error"]) {
@@ -27,6 +49,11 @@
 
 .jds-checkbox:not([data-invalid="true"]) > [data-slot="field-error"] {
   display: none;
+}
+
+.jds-checkbox > [data-slot="field-error"] {
+  padding-inline-end: 0;
+  transition: none;
 }
 
 .jds-checkbox:is([data-disabled="true"], :has(.jds-checkbox__input:disabled)),
@@ -74,11 +101,11 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: calc(var(--spacing) * 4);
-  height: calc(var(--spacing) * 4);
+  width: var(--jds-checkbox-size);
+  height: var(--jds-checkbox-size);
   overflow: hidden;
   border: var(--field-border-width, var(--border-width)) solid var(--field-border);
-  border-radius: calc(var(--radius) * 0.75);
+  border-radius: var(--jds-checkbox-radius);
   background-color: var(--field-background, var(--default));
   box-shadow: var(--jds-checkbox-ring-offset), var(--jds-checkbox-ring), var(--jds-checkbox-shadow);
   cursor: var(--cursor-interactive);
@@ -94,7 +121,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  border-radius: calc(var(--radius) * 0.75);
+  border-radius: var(--jds-checkbox-radius);
   background-color: var(--accent);
   opacity: 0;
   pointer-events: none;
@@ -178,8 +205,8 @@
 }
 
 .jds-checkbox__indicator [data-slot="checkbox-default-indicator--checkmark"] {
-  width: calc(var(--spacing) * 2.5);
-  height: calc(var(--spacing) * 2.5);
+  width: var(--jds-checkbox-checkmark-size);
+  height: var(--jds-checkbox-checkmark-size);
   color: var(--accent-foreground);
   stroke-width: 2.5px;
   stroke-dashoffset: 66;

@@ -1,0 +1,237 @@
+---
+title: InputGroup
+description: 입력 앞뒤에 아이콘, 단위, 버튼을 배치해 한 필드로 구성합니다.
+---
+
+## Usage
+
+<InputGroupExample name="usage" label="이메일 아이콘을 붙인 입력" />
+
+## Anatomy
+
+Input이나 TextArea 한 개와 선택적인 Prefix, Suffix를 배치합니다. TextField로 감싸면 Label, Description, FieldError가 실제 입력에 연결됩니다.
+
+```blade
+<x-jds::text-field name="amount">
+    <x-jds::label>금액</x-jds::label>
+    <x-jds::input-group>
+        <x-jds::input-group.prefix>₩</x-jds::input-group.prefix>
+        <x-jds::input-group.input mask="comma" placeholder="0" />
+        <x-jds::input-group.suffix>원</x-jds::input-group.suffix>
+    </x-jds::input-group>
+</x-jds::text-field>
+```
+
+## Examples
+
+### Variants
+
+`primary`는 그림자가 있는 기본 스타일입니다. `secondary`는 그림자가 없는 스타일입니다. TextField의 `variant`가 안쪽 InputGroup에도 적용되며, InputGroup에 직접 지정한 값이 우선합니다.
+
+<InputGroupExample name="variants" label="Primary와 Secondary 입력 그룹" />
+
+### In Surface
+
+Surface 안에서는 `variant="secondary"`를 사용합니다.
+
+<InputGroupExample name="on-surface" label="Surface 위의 이메일 입력 그룹" />
+
+### Loading State
+
+Suffix에 진행 표시를 배치할 수 있습니다.
+
+<InputGroupExample name="loading" label="Suffix에 로딩 표시가 있는 입력" />
+
+### Required Field
+
+TextField의 `is-required`는 Label의 별표와 InputGroup 안쪽 입력의 `required`에 적용됩니다.
+
+<InputGroupExample name="required" label="필수 이메일과 금액 입력" />
+
+### Disabled State
+
+TextField의 `is-disabled`는 그룹의 비활성 스타일과 실제 입력에 적용됩니다. Prefix나 Suffix에 버튼을 넣었다면 버튼의 비활성 상태도 지정합니다.
+
+<InputGroupExample name="disabled" label="비활성화된 입력 그룹" />
+
+### Full Width
+
+`full-width`는 그룹 너비를 부모에 맞춥니다.
+
+<InputGroupExample name="full-width" label="부모 너비에 맞춘 입력 그룹" />
+
+### Text Prefix
+
+<InputGroupExample name="text-prefix" label="웹 주소 앞에 붙인 HTTPS 접두사" />
+
+### Text Suffix
+
+<InputGroupExample name="text-suffix" label="웹 주소 뒤에 붙인 도메인 확장자" />
+
+### Icon Prefix and Text Suffix
+
+<InputGroupExample name="icon-and-text" label="아이콘과 도메인 확장자를 함께 배치한 입력" />
+
+### Copy Button Suffix
+
+복사 버튼에서 실제 입력의 `value`를 읽어 클립보드에 쓸 수 있습니다.
+
+<InputGroupExample name="copy-suffix" label="웹 주소 복사 버튼이 있는 입력" />
+
+### Icon Prefix and Copy Button
+
+<InputGroupExample name="icon-and-copy" label="웹 아이콘과 복사 버튼이 있는 입력" />
+
+### Password Toggle
+
+버튼과 입력에 각각 `id`를 지정하고 `getElementById`로 찾습니다. 버튼을 누르면 입력의 `type`이 `password`와 `text` 사이에서 전환됩니다.
+
+<InputGroupExample name="password-toggle" label="비밀번호 표시 전환" />
+
+### Keyboard Shortcut
+
+<InputGroupExample name="keyboard-shortcut" label="단축키 안내를 표시하는 입력" />
+
+### Badge Suffix
+
+짧은 등급 표시는 [Chip](/docs/components/chip)을 InputGroup.Suffix 안에 배치합니다.
+
+<InputGroupExample name="badge-suffix" label="Pro 배지를 표시하는 입력" />
+
+### Validation
+
+오류 상태에서는 그룹에 오류 테두리가 표시됩니다. TextField에 FieldError를 넣으면 오류 문구가 입력에 자동으로 연결됩니다.
+
+<InputGroupExample name="validation" label="오류가 있는 이메일과 금액 입력" />
+
+### With Prefix Icon
+
+<InputGroupExample name="prefix-icon" label="입력 앞의 이메일 아이콘" />
+
+### With Suffix Icon
+
+<InputGroupExample name="suffix-icon" label="입력 뒤의 이메일 아이콘" />
+
+### With Prefix and Suffix
+
+<InputGroupExample name="prefix-and-suffix" label="입력 양쪽에 통화 기호와 단위를 배치한 예제" />
+
+### Currency Mask
+
+`mask="comma"`로 입력값에 천 단위 구분을 적용합니다. Suffix에 넣은 `원`은 화면에 표시되며 폼에는 입력의 서식이 적용된 값이 전달됩니다.
+
+<InputGroupExample name="currency-mask" label="천 단위 콤마와 원 단위 표시" />
+
+### With TextArea
+
+여러 줄 입력에는 `<x-jds::input-group.textarea>`를 사용합니다. 기본 배치에서는 Prefix와 Suffix가 입력의 위쪽에 정렬됩니다.
+
+<InputGroupExample name="textarea" label="여러 줄 입력과 동작 버튼" />
+
+### Usage Example
+
+<InputGroupExample name="email-confirmation" label="이메일 아이콘과 확인 버튼을 조합한 입력" />
+
+### TextArea Usage Example
+
+<InputGroupExample name="textarea-validation" label="글자 수에 따라 오류를 표시하는 여러 줄 입력" />
+
+## Customization
+
+### Custom Styles
+
+<InputGroupExample name="custom-styles" label="배경과 테두리를 지정한 입력 그룹" />
+
+### Global CSS
+
+그룹 전체 스타일은 `.jds-input-group`, 내부 입력과 양쪽 요소는 각각의 하위 클래스로 지정합니다.
+
+```css
+@layer jds-theme, jds-base, jds-components, app-components;
+
+@layer app-components {
+    .jds-input-group {
+        --field-border-width: 1px;
+        --field-border: var(--border);
+    }
+}
+```
+
+## Styling Reference
+
+### CSS Classes
+
+| 클래스 | 적용 요소 |
+| --- | --- |
+| `.jds-input-group` | 배경, 테두리, 포커스 링을 표시하는 컨테이너 |
+| `.jds-input-group__input` | 배경이 투명한 Input 또는 TextArea |
+| `.jds-input-group__prefix` | 입력 앞쪽 영역 |
+| `.jds-input-group__suffix` | 입력 뒤쪽 영역 |
+| `.jds-input-group--primary` | 기본 입력 배경과 그림자 |
+| `.jds-input-group--secondary` | 중립 배경과 그림자 없는 스타일 |
+| `.jds-input-group--full-width` | 부모에 맞춘 너비 |
+
+### Interactive States
+
+| 상태 | 스타일 또는 속성 |
+| --- | --- |
+| Hover | `data-hovered="true"` 또는 `:hover` |
+| Focus Within | `data-focus-within="true"`. 입력에 포커스가 오면 그룹에 포커스 링이 표시됩니다. |
+| Focus Visible | `data-focus-visible="true"` |
+| Invalid | `data-invalid="true"`. 포커스가 오면 오류 색상의 링이 표시됩니다. |
+| Disabled | `data-disabled="true"` 또는 `aria-disabled="true"` |
+| Read Only | 그룹의 `is-read-only`를 지정하면 `data-readonly="true"`가 적용됩니다. |
+
+한 줄 Input이 있는 그룹을 클릭하면 해당 입력에 포커스가 이동합니다. 버튼은 Tab으로 접근할 수 있습니다.
+
+## API Reference
+
+### InputGroup
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `variant` | `primary \| secondary` | `primary` | 그룹의 변형입니다. 생략 시 TextField의 변형을 따릅니다. |
+| `full-width` | `boolean` | `false` | 그룹을 부모 너비만큼 확장합니다. |
+| `is-disabled` | `boolean` | — | 그룹의 비활성 스타일을 지정합니다. 생략 시 TextField의 입력 상태를 따릅니다. |
+| `is-invalid` | `boolean` | — | 그룹의 오류 스타일을 지정합니다. 생략 시 TextField의 입력 상태를 따릅니다. |
+| `is-read-only` | `boolean` | `false` | 그룹에 읽기 전용 상태 속성을 표시합니다. 값 편집을 막으려면 TextField나 입력에 읽기 전용 속성을 지정합니다. |
+| `role` | `group \| region \| presentation` | `group` | 접근성 역할입니다. TextField 안에서는 기본으로 `presentation`을 사용합니다. |
+| `id`, `class`, `style`, `aria-*`, `data-*` | HTML 속성 | — | 그룹 컨테이너에 적용합니다. |
+| 기본 슬롯 | `Blade slot` | — | Prefix, 한 개의 Input 또는 TextArea, Suffix를 배치합니다. |
+
+### InputGroup.Input
+
+`<x-jds::input-group.input>`은 네이티브 `input`으로 렌더링됩니다.
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `type` | `string` | `text` | 입력 타입입니다. |
+| `mask` | `string` | — | Input과 같은 입력 마스크입니다. |
+| `id`, `name`, `value`, `placeholder`, `aria-*` 등 | HTML 속성 | — | 실제 입력에 전달됩니다. |
+
+### InputGroup.TextArea
+
+`<x-jds::input-group.textarea>`는 네이티브 `textarea`로 렌더링됩니다.
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `rows`, `cols`, `maxlength`, `placeholder`, `aria-*` 등 | HTML 속성 | — | 실제 TextArea에 전달됩니다. |
+| `value` 또는 기본 슬롯 | `string` | — | TextArea의 초기값입니다. |
+
+### InputGroup.Prefix / InputGroup.Suffix
+
+두 컴포넌트는 각각 `div`를 렌더링하고 전달받은 HTML 속성과 슬롯 내용을 적용합니다.
+
+| 태그 | 기본 슬롯 | 공개 `data-slot` |
+| --- | --- | --- |
+| `<x-jds::input-group.prefix>` | 입력 앞의 텍스트, 아이콘, 버튼 | `input-group-prefix` |
+| `<x-jds::input-group.suffix>` | 입력 뒤의 텍스트, 아이콘, 버튼 | `input-group-suffix` |
+
+## Related Components
+
+- [TextField](/docs/components/text-field)
+- [Input](/docs/components/input)
+- [TextArea](/docs/components/text-area)
+- [FieldError](/docs/components/field-error)
+
+[HeroUI InputGroup 문서](https://heroui.com/en/docs/react/components/input-group) · [원본 스타일](https://github.com/heroui-inc/heroui/blob/v3.2.7/packages/styles/components/input-group.css)
