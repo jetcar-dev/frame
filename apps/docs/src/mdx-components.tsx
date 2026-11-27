@@ -1,6 +1,6 @@
 import defaultComponents from 'fumadocs-ui/mdx';
 import {AgentFilePreview} from '@/components/agent-file-preview';
-import {AvatarExample, BadgeExample, ButtonExample, CardExample, CheckboxExample, ChipExample, CloseButtonExample, DescriptionExample, FieldErrorExample, InputExample, InputGroupExample, KbdExample, LabelExample, LinkExample, RadioGroupExample, SeparatorExample, SpinnerExample, SurfaceExample, SwitchExample, TextAreaExample, TextFieldExample} from '@/components/blade-example';
+import {AlertExample, AvatarExample, BadgeExample, ButtonExample, ButtonGroupExample, CardExample, CheckboxExample, ChipExample, CloseButtonExample, DescriptionExample, FieldErrorExample, InputExample, InputGroupExample, KbdExample, LabelExample, LinkExample, MeterExample, ProgressBarExample, ProgressCircleExample, RadioGroupExample, SeparatorExample, SkeletonExample, SpinnerExample, SurfaceExample, SwitchExample, TextAreaExample, TextFieldExample} from '@/components/blade-example';
 
 const DefaultCodeBlock = defaultComponents.pre;
 
@@ -8,9 +8,11 @@ export function getMDXComponents() {
   return {
     ...defaultComponents,
     AgentFilePreview,
+    AlertExample,
     AvatarExample,
     BadgeExample,
     ButtonExample,
+    ButtonGroupExample,
     CardExample,
     CheckboxExample,
     ChipExample,
@@ -22,8 +24,12 @@ export function getMDXComponents() {
     KbdExample,
     LabelExample,
     LinkExample,
+    MeterExample,
+    ProgressBarExample,
+    ProgressCircleExample,
     RadioGroupExample,
     SeparatorExample,
+    SkeletonExample,
     SpinnerExample,
     SurfaceExample,
     SwitchExample,

@@ -1,6 +1,7 @@
 import {highlight} from 'fumadocs-core/highlight';
 import {CodeBlock, Pre} from 'fumadocs-ui/components/codeblock';
 import {FieldPreviewFrame} from '@/components/field-preview-frame';
+import {ProgressExample} from '@/components/progress-example';
 import {
   readBladeExample,
   readPlayground,
@@ -9,20 +10,30 @@ import {
   type BladeExampleComponent,
   type BladeExampleName,
 } from '@/lib/blade-examples';
-import {previewMediumViewport, previewSmallViewport} from '@/lib/preview-breakpoints';
+import {previewLargeViewport, previewMediumViewport, previewSmallViewport} from '@/lib/preview-breakpoints';
 
 type ExampleProps<Component extends BladeExampleComponent> = {
   name: BladeExampleName<Component>;
   label: string;
 };
 
+function applyPreviewBreakpoints(styles: string) {
+  return styles
+    .replaceAll(`@media ${previewSmallViewport} {`, ':where(:root[data-preview-sm]) {')
+    .replaceAll(`@media ${previewMediumViewport} {`, ':where(:root[data-preview-md]) {')
+    .replaceAll(`@media ${previewLargeViewport} {`, ':where(:root[data-preview-lg]) {');
+}
+
 async function BladeExample<Component extends BladeExampleComponent>({
   component, name, label,
 }: ExampleProps<Component> & {component: Component}) {
-  const hasFieldPlayground = name === 'usage'
-    && (component === 'checkbox' || component === 'input' || component === 'textarea' || component === 'textfield' || component === 'radio-group' || component === 'spinner' || component === 'switch');
+  const hasProgressPlayground = name === 'usage'
+    && (component === 'meter' || component === 'progress-bar' || component === 'progress-circle');
+  const hasFieldPlayground = hasProgressPlayground || (name === 'usage'
+    && (component === 'checkbox' || component === 'input' || component === 'textarea' || component === 'textfield'
+      || component === 'radio-group' || component === 'spinner' || component === 'switch'));
   const hasPlayground = hasFieldPlayground || (name === 'usage' && component === 'button');
-  const hasResizablePreview = (component === 'textarea' && name === 'rows')
+  const hasResizablePreview = component === 'alert' || component === 'button-group' || (component === 'textarea' && name === 'rows')
     || (component === 'radio-group' && !hasPlayground) || (component === 'switch' && name === 'form');
   const hasForm = (component === 'card' && name === 'with-form') || (component === 'input' && name === 'action-types')
     || ((component === 'checkbox' || component === 'switch') && name === 'form') || (component === 'radio-group' && name === 'validation');
@@ -36,19 +47,24 @@ async function BladeExample<Component extends BladeExampleComponent>({
   const source = blade.trim();
   const canExpandCode = hasPlayground || source.split('\n').length > 5;
   // Package breakpoints follow the page viewport. Demo layout can still use the iframe width.
-  const componentStyles = styles
-    .replaceAll(`@media ${previewSmallViewport} {`, ':where(:root[data-preview-sm]) {')
-    .replaceAll(`@media ${previewMediumViewport} {`, ':where(:root[data-preview-md]) {');
-  const previewHtml = hasPlayground ? `<div class="demo-actions">${html}</div>` : html;
-  const resizablePreview = `<div id="resizable-preview" style="display: flex; justify-content: center; width: 100%;">${html}</div>
+  const componentStyles = applyPreviewBreakpoints(styles);
+  const followsPageViewport = component === 'alert' || (component === 'skeleton' && name === 'animation-types')
+    || (component === 'progress-bar' && name === 'custom-value');
+  const exampleHtml = followsPageViewport ? applyPreviewBreakpoints(html) : html;
+  const previewHtml = hasPlayground ? `<div class="demo-actions">${html}</div>` : exampleHtml;
+  const resizablePreview = `<div id="resizable-preview" style="display: flex; justify-content: center; width: 100%;">${exampleHtml}</div>
     <script>
       const content = document.getElementById('resizable-preview');
-      new ResizeObserver(() => {
+      function sendPreviewHeight() {
         const bodyStyle = getComputedStyle(document.body);
-        const height = Math.max(220, Math.ceil(content.getBoundingClientRect().height
+        const height = Math.max(${name === 'usage' ? 340 : 220}, Math.ceil(content.getBoundingClientRect().height
           + parseFloat(bodyStyle.paddingBlockStart) + parseFloat(bodyStyle.paddingBlockEnd)));
         window.parent.postMessage({type: 'jds:field-preview-height', height}, '*');
-      }).observe(content);
+      }
+      new ResizeObserver(sendPreviewHeight).observe(content);
+      window.addEventListener('message', (event) => {
+        if (event.source === window.parent && event.data?.type === 'jds:field-preview-measure') sendPreviewHeight();
+      });
     </script>`;
   // Fragment links in srcdoc otherwise resolve against the parent document's URL.
   const localFragments = component === 'link' ? `<script>
@@ -96,6 +112,9 @@ async function BladeExample<Component extends BladeExampleComponent>({
       }
       body:is([data-component="card"], [data-component="surface"]) { line-height: 1.5; }
       body[data-component="link"] { line-height: 1.75; }
+      body:is([data-component="alert"], [data-component="button-group"]) { padding-inline: 20px; }
+      :where(:root[data-preview-sm]) body:is([data-component="alert"], [data-component="button-group"]) { padding: 32px; }
+      body:is([data-component="button-group"], [data-component="meter"], [data-component="progress-bar"]) { color: color-mix(in oklab, var(--foreground) 90%, transparent); }
       :where(:root[data-preview-sm]) body[data-component="avatar"][data-example="variants"] { padding: 32px; }
       :where(:root[data-preview-sm]) body[data-component="badge"][data-example="variants"] { padding: 32px; }
       :where(:root[data-preview-sm]) body[data-component="chip"][data-example="variants"] { padding: 32px; }
@@ -106,6 +125,8 @@ async function BladeExample<Component extends BladeExampleComponent>({
       }
       :where(:root[data-preview-sm]) body[data-component="radio-group"]:not([data-playground]) { padding: 32px; }
       :where(:root[data-preview-sm]) body[data-component="switch"]:not([data-playground]) { padding: 32px; }
+      :where(:root[data-preview-sm]) body[data-component="skeleton"] { padding: 32px; }
+      :where(:root[data-preview-sm]) body:is([data-component="meter"], [data-component="progress-bar"], [data-component="progress-circle"]):not([data-playground]) { padding: 32px; }
       :where(:root[data-preview-sm]) body:is([data-component="input"], [data-component="textarea"]) { padding: 32px; }
       body[data-playground] { display: block; padding: 0; }
       .demo-actions {
@@ -132,25 +153,37 @@ async function BladeExample<Component extends BladeExampleComponent>({
     <script>
       const previewRoot = document.documentElement;
       const colorMode = matchMedia('(prefers-color-scheme: dark)');
+      const previewSizes = [
+        matchMedia('${previewSmallViewport}'),
+        matchMedia('${previewMediumViewport}'),
+        matchMedia('${previewLargeViewport}'),
+      ];
       let previewTheme;
+      let hasPageViewport = false;
       const syncTheme = () => {
         previewRoot.dataset.theme = previewTheme ?? (colorMode.matches ? 'dark' : 'light');
       };
-      const syncViewport = (small, medium) => {
+      const syncViewport = (small, medium, large) => {
         previewRoot.toggleAttribute('data-preview-sm', small);
         previewRoot.toggleAttribute('data-preview-md', medium);
+        previewRoot.toggleAttribute('data-preview-lg', large);
+      };
+      const syncFrameViewport = () => {
+        if (!hasPageViewport) syncViewport(...previewSizes.map(size => size.matches));
       };
       window.addEventListener('message', (event) => {
         if (event.source !== window.parent || event.data?.type !== 'jds:blade-preview-settings') return;
-        const {theme, smallViewport, mediumViewport} = event.data;
+        const {theme, smallViewport, mediumViewport, largeViewport} = event.data;
         if (theme !== 'dark' && theme !== 'light') return;
         previewTheme = theme;
+        hasPageViewport = true;
         syncTheme();
-        syncViewport(smallViewport === true, mediumViewport === true);
+        syncViewport(smallViewport === true, mediumViewport === true, largeViewport === true);
       });
       colorMode.addEventListener('change', syncTheme);
+      previewSizes.forEach(size => size.addEventListener('change', syncFrameViewport));
       syncTheme();
-      syncViewport(matchMedia('${previewSmallViewport}').matches, matchMedia('${previewMediumViewport}').matches);
+      syncFrameViewport();
     </script>
     <body data-component="${component}" data-example="${name}" ${hasPlayground ? 'data-playground' : ''}>
       ${hasResizablePreview ? resizablePreview : previewHtml}
@@ -158,24 +191,31 @@ async function BladeExample<Component extends BladeExampleComponent>({
     </body>
     </html>`;
 
+  const frame = {
+    className: name === 'usage' ? 'jds-demo-stage jds-demo-stage--usage' : 'jds-demo-stage',
+    'data-example': `${component}.${name}`,
+    loading: name === 'usage' ? 'eager' : 'lazy',
+    sandbox: hasForm ? 'allow-scripts allow-forms' : 'allow-scripts',
+    srcDoc,
+    title: label,
+  } as const;
+  const codeId = `${component}-code-${name}`;
+
   return (
     <div className="jds-demo-card not-prose my-6">
-      <PreviewFrame
-        className={name === 'usage' ? 'jds-demo-stage jds-demo-stage--usage' : 'jds-demo-stage'}
-        data-example={`${component}.${name}`}
-        loading={name === 'usage' ? 'eager' : 'lazy'}
-        sandbox={hasForm ? 'allow-scripts allow-forms' : 'allow-scripts'}
-        srcDoc={srcDoc}
-        title={label}
-      />
-      <div className="jds-demo-code" id={`${component}-code-${name}`}>
-        <CodeBlock data-line-numbers className="jds-demo-code-block" viewportProps={{'aria-label': 'Blade 코드'}}>
-          {code}
-        </CodeBlock>
-      </div>
+      {hasProgressPlayground ? <ProgressExample frame={frame} source={source} initialCode={code} codeId={codeId} /> : (
+        <>
+          <PreviewFrame {...frame} />
+          <div className="jds-demo-code" id={codeId}>
+            <CodeBlock data-line-numbers className="jds-demo-code-block" viewportProps={{'aria-label': 'Blade 코드'}}>
+              {code}
+            </CodeBlock>
+          </div>
+        </>
+      )}
       {canExpandCode && (
         <details className="jds-demo-code-toggle">
-          <summary aria-controls={`${component}-code-${name}`}>
+          <summary aria-controls={codeId}>
             <span className="jds-demo-code-more">코드 보기</span>
             <span className="jds-demo-code-less">코드 접기</span>
           </summary>
@@ -183,6 +223,10 @@ async function BladeExample<Component extends BladeExampleComponent>({
       )}
     </div>
   );
+}
+
+export function AlertExample(props: ExampleProps<'alert'>) {
+  return <BladeExample component="alert" {...props} />;
 }
 
 export function AvatarExample(props: ExampleProps<'avatar'>) {
@@ -195,6 +239,10 @@ export function BadgeExample(props: ExampleProps<'badge'>) {
 
 export function ButtonExample(props: ExampleProps<'button'>) {
   return <BladeExample component="button" {...props} />;
+}
+
+export function ButtonGroupExample(props: ExampleProps<'button-group'>) {
+  return <BladeExample component="button-group" {...props} />;
 }
 
 export function CardExample(props: ExampleProps<'card'>) {
@@ -241,12 +289,28 @@ export function LinkExample(props: ExampleProps<'link'>) {
   return <BladeExample component="link" {...props} />;
 }
 
+export function MeterExample(props: ExampleProps<'meter'>) {
+  return <BladeExample component="meter" {...props} />;
+}
+
+export function ProgressBarExample(props: ExampleProps<'progress-bar'>) {
+  return <BladeExample component="progress-bar" {...props} />;
+}
+
+export function ProgressCircleExample(props: ExampleProps<'progress-circle'>) {
+  return <BladeExample component="progress-circle" {...props} />;
+}
+
 export function RadioGroupExample(props: ExampleProps<'radio-group'>) {
   return <BladeExample component="radio-group" {...props} />;
 }
 
 export function SeparatorExample(props: ExampleProps<'separator'>) {
   return <BladeExample component="separator" {...props} />;
+}
+
+export function SkeletonExample(props: ExampleProps<'skeleton'>) {
+  return <BladeExample component="skeleton" {...props} />;
 }
 
 export function SpinnerExample(props: ExampleProps<'spinner'>) {

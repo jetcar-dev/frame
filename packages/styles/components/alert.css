@@ -1,0 +1,65 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-alert {
+  --alert-status-color: var(--foreground);
+
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  border-radius: min(32px, var(--radius-3xl, calc(var(--radius) * 3)));
+  background-color: var(--surface);
+  box-shadow: var(--surface-shadow);
+  font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
+}
+
+.jds-alert:where([hidden]) {
+  display: none;
+}
+
+.jds-alert__content {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex-grow: 1;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.jds-alert__indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing);
+  user-select: none;
+}
+
+.jds-alert__indicator [data-slot="alert-default-icon"] {
+  box-sizing: content-box;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+
+.jds-alert__title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: calc(var(--spacing) * 6);
+}
+
+.jds-alert__description {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+}
+
+.jds-alert :is(.jds-alert__indicator, .jds-alert__title) {
+  color: var(--alert-status-color);
+}
+
+.jds-alert--accent { --alert-status-color: var(--accent-soft-foreground); }
+.jds-alert--success { --alert-status-color: var(--success-soft-foreground); }
+.jds-alert--warning { --alert-status-color: var(--warning-soft-foreground); }
+.jds-alert--danger { --alert-status-color: var(--danger-soft-foreground); }

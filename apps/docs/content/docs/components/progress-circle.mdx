@@ -1,0 +1,122 @@
+---
+title: ProgressCircle
+description: 작업의 진행률이나 진행량을 알 수 없는 상태를 원형으로 표시합니다.
+---
+
+## Usage
+
+`value`에 현재값을 지정하고, `aria-label`로 진행 중인 작업의 이름을 붙입니다. 기본 범위는 0부터 100까지입니다.
+
+<ProgressCircleExample name="usage" label="60%까지 진행한 ProgressCircle" />
+
+## Anatomy
+
+Track은 SVG를 렌더링합니다. TrackCircle은 원 전체를 그리고, FillCircle은 진행한 만큼 12시 방향에서 시계 방향으로 채웁니다.
+
+```blade
+<x-jds::progress-circle value="60" aria-label="파일 동기화">
+    <x-jds::progress-circle.track>
+        <x-jds::progress-circle.track-circle />
+        <x-jds::progress-circle.fill-circle />
+    </x-jds::progress-circle.track>
+</x-jds::progress-circle>
+```
+
+## Examples
+
+### Sizes
+
+기본 지름은 `sm` 20px, `md` 28px, `lg` 36px입니다. 기본값은 `md`입니다.
+
+<ProgressCircleExample name="sizes" label="ProgressCircle 크기 세 가지" />
+
+### Colors
+
+`color`는 진행 중인 호에 적용됩니다. 기본 트랙은 `--default` 색상입니다.
+
+<ProgressCircleExample name="colors" label="ProgressCircle 색상 다섯 가지" />
+
+### Indeterminate
+
+진행량을 알 수 없으면 `is-indeterminate`를 지정합니다. 현재값을 접근성 트리에 전달하지 않고, 원 둘레의 ¼을 표시한 채 1초에 한 바퀴 돕니다.
+
+<ProgressCircleExample name="indeterminate" label="진행량을 알 수 없는 ProgressCircle" />
+
+### With Label
+
+완료율을 화면에도 표시하려면 원 옆에 텍스트를 배치합니다. 진행률 요소의 이름은 `aria-label`로 지정하거나, 외부 텍스트의 ID를 `aria-labelledby`로 연결할 수 있습니다.
+
+<ProgressCircleExample name="with-label" label="완료율 텍스트가 있는 ProgressCircle" />
+
+### Custom SVG Props
+
+Track의 기본 좌표계는 `viewBox="0 0 36 36"`입니다. TrackCircle과 FillCircle에 `cx`, `cy`, `r`, `stroke-width`를 전달해 두 원의 위치와 선 굵기를 조정합니다. 다른 반경에 맞춰 호의 길이도 조절할 때는 FillCircle에 `stroke-dasharray`와 `stroke-dashoffset`을 함께 지정합니다.
+
+<ProgressCircleExample name="custom-svg" label="SVG 선 굵기와 반경을 바꾼 ProgressCircle" />
+
+## Customization
+
+### Custom Styles
+
+`--progress-circle-track-stroke`와 `--progress-circle-stroke`로 트랙과 호의 색을 조절합니다. 예제의 바깥 영역은 56px이고, 실제 원은 `md` 크기인 28px입니다.
+
+<ProgressCircleExample name="custom-styles" label="트랙과 진행 색상을 바꾼 ProgressCircle" />
+
+### Global CSS
+
+```css
+@layer jds-theme, jds-base, jds-components, app-components;
+
+@layer app-components {
+    .jds-progress-circle.sync-progress {
+        --progress-circle-size: 3rem;
+        --progress-circle-stroke: var(--success);
+    }
+}
+```
+
+## Styling Reference
+
+### CSS Classes
+
+| 클래스 | 적용 요소 또는 값 |
+| --- | --- |
+| `.jds-progress-circle` | 진행률 본체 |
+| `.jds-progress-circle__track` | SVG |
+| `.jds-progress-circle__track-circle` | 트랙 원 |
+| `.jds-progress-circle__fill-circle` | 진행한 구간의 호 |
+| `.jds-progress-circle--sm`, `.jds-progress-circle--md`, `.jds-progress-circle--lg` | 원 크기 |
+| `.jds-progress-circle--default`, `.jds-progress-circle--accent`, `.jds-progress-circle--success`, `.jds-progress-circle--warning`, `.jds-progress-circle--danger` | 호의 색상 |
+
+값이 바뀌면 `stroke-dashoffset`이 300ms 동안 전환됩니다. 시스템 모션 감소 설정이나 `data-reduce-motion="true"`가 적용되면 전환과 회전이 멈춥니다.
+
+## API Reference
+
+### ProgressCircle
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `value` | `float` | `0` | 현재값입니다. 범위를 벗어나면 가장 가까운 경곗값을 사용합니다. |
+| `min-value` | `float` | `0` | 범위의 시작 값입니다. |
+| `max-value` | `float` | `100` | 범위의 끝 값입니다. `min-value` 이상이어야 합니다. |
+| `is-indeterminate` | `bool` | `false` | 진행량을 알 수 없는 상태로 표시합니다. |
+| `size` | `sm \| md \| lg` | `md` | SVG 크기입니다. |
+| `color` | `default \| accent \| success \| warning \| danger` | `accent` | 진행한 호의 색상입니다. |
+| `value-label` | `string` | 계산한 백분율 | 단위 등을 포함한 접근성 값 텍스트입니다. |
+| `class` | `string` | — | 본체에 추가할 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | — | Track을 배치합니다. |
+
+### ProgressCircle.Track · ProgressCircle.TrackCircle · ProgressCircle.FillCircle
+
+| 속성 | 타입 | 설명 |
+| --- | --- | --- |
+| `class` | `string` | 각 SVG 요소에 클래스를 추가합니다. |
+| SVG 속성 | `HTML attributes` | `viewBox`, `r`, `stroke-width` 등을 각 요소에 전달합니다. |
+| Track의 기본 슬롯 | `Blade slot` | TrackCircle과 FillCircle을 배치합니다. |
+
+## Related Components
+
+- [ProgressBar](/docs/components/progress-bar)
+- [Spinner](/docs/components/spinner)
+
+[HeroUI ProgressCircle 문서](https://heroui.com/en/docs/react/components/progress-circle) · [원본 스타일](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/progress-circle.css)

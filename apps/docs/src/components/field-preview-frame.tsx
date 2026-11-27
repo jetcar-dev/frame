@@ -2,20 +2,28 @@
 
 import {useEffect, useRef, useState, type ComponentPropsWithoutRef} from 'react';
 
-export function FieldPreviewFrame(props: ComponentPropsWithoutRef<'iframe'>) {
+export function FieldPreviewFrame({
+  onPreviewMessage,
+  ...props
+}: ComponentPropsWithoutRef<'iframe'> & {onPreviewMessage?: (data: unknown) => void}) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState<number>();
 
   useEffect(() => {
-    function resize(event: MessageEvent) {
-      if (event.source !== frame.current?.contentWindow || event.data?.type !== 'jds:field-preview-height') return;
+    function receiveMessage(event: MessageEvent) {
+      if (event.source !== frame.current?.contentWindow) return;
+      if (event.data?.type !== 'jds:field-preview-height') {
+        onPreviewMessage?.(event.data);
+        return;
+      }
       const nextHeight = event.data.height;
       if (Number.isInteger(nextHeight) && nextHeight >= 220 && nextHeight <= 1800) setHeight(nextHeight);
     }
 
-    window.addEventListener('message', resize);
-    return () => window.removeEventListener('message', resize);
-  }, []);
+    window.addEventListener('message', receiveMessage);
+    frame.current?.contentWindow?.postMessage({type: 'jds:field-preview-measure'}, '*');
+    return () => window.removeEventListener('message', receiveMessage);
+  }, [onPreviewMessage]);
 
   return <iframe {...props} ref={frame} style={height ? {height} : undefined} />;
 }

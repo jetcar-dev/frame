@@ -67,7 +67,7 @@ SVG 아이콘을 버튼 텍스트 앞이나 뒤에 넣으세요. 크기와 간�
 
 ### Adding Ripple Effect
 
-클릭한 지점에서 효과가 퍼지게 하려면 `data-jds-ripple="true"`를 지정하세요. JDS 브라우저 스크립트가 이 효과를 적용합니다.
+클릭한 지점에서 효과가 퍼지게 하려면 `data-jds-ripple="true"`를 지정하세요. JET 브라우저 스크립트가 이 효과를 적용합니다.
 
 <ButtonExample name="ripple-effect" label="리플 효과 버튼" />
 
@@ -89,7 +89,7 @@ SVG 아이콘을 버튼 텍스트 앞이나 뒤에 넣으세요. 크기와 간�
 
 ### Global CSS
 
-JDS 스타일보다 뒤에 선언되는 CSS 레이어에서 공개 클래스를 재정의합니다.
+JET 스타일보다 뒤에 선언되는 CSS 레이어에서 공개 클래스를 재정의합니다.
 
 ```css
 @layer jds-theme, jds-components, app-components;
@@ -171,7 +171,7 @@ JDS 스타일보다 뒤에 선언되는 CSS 레이어에서 공개 클래스를 
 
 ### HTML Attributes
 
-Blade의 추가 속성은 렌더링된 `<button>`에 적용됩니다. `class`는 JDS 클래스에 합쳐집니다.
+Blade의 추가 속성은 렌더링된 `<button>`에 적용됩니다. `class`는 JET 클래스에 합쳐집니다.
 
 | 속성 | 설명 |
 | --- | --- |
@@ -180,7 +180,7 @@ Blade의 추가 속성은 렌더링된 `<button>`에 적용됩니다. `class`는
 | `name`, `value`, `form` | 폼 연결과 버튼의 제출 값 |
 | `formaction`, `formenctype`, `formmethod`, `formnovalidate`, `formtarget` | 이 버튼으로 폼을 제출할 때 적용할 설정 |
 | `aria-*`, `data-*` | 접근성 정보와 사용자 정의 데이터. `data-slot`의 기본값은 `button` |
-| `data-jds-ripple="true"` | JDS 브라우저 스크립트로 클릭 시 리플 효과 적용 |
+| `data-jds-ripple="true"` | JET 브라우저 스크립트로 클릭 시 리플 효과 적용 |
 
 ### Events
 
@@ -211,7 +211,7 @@ Blade의 추가 속성은 렌더링된 `<button>`에 적용됩니다. `class`는
 
 ## Related Components
 
-- [JDS 컴포넌트 목록](/docs/components)
+- [JET 컴포넌트 목록](/docs/components)
 - [HeroUI ButtonGroup](https://heroui.com/en/docs/react/components/button-group)
 
 [HeroUI Button 문서](https://heroui.com/en/docs/react/components/button) · [원본 구현](https://github.com/heroui-inc/heroui/blob/v3/packages/react/src/components/button/button.tsx) · [원본 스타일](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/button.css)

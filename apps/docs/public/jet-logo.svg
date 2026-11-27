@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="235" viewBox="0 0 220 235">
+  <style>
+    svg { color: #17171a; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #fafafa; }
+    }
+  </style>
+  <path fill="currentColor" d="M177 13 H197 C204 13 208 19 205 25 L153 114 H208 C215 114 219 120 215 126 L205 141 Q202 146 196 146 H150 L173 181 C178 188 172 193 167 193 H145 Q139 193 135 187 L116 159 L81 217 Q78 223 71 223 H54 C47 223 42 217 46 210 L86 142 H19 C11 142 8 137 12 131 L23 115 Q27 109 34 109 H91 L64 69 C59 62 64 55 71 55 H93 Q99 55 103 61 L124 93 L168 19 Q171 13 177 13 Z"/>
+</svg>

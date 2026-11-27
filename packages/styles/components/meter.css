@@ -1,0 +1,91 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-meter {
+  --meter-fill: var(--accent);
+  --meter-height: 0.5rem;
+  --meter-radius: calc(var(--radius) * 0.5);
+
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  gap: var(--spacing);
+  grid-template-areas: "label output" "track track";
+  grid-template-columns: 1fr auto;
+  font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
+}
+
+.jds-meter:where([hidden]) {
+  display: none;
+}
+
+.jds-meter [data-slot="label"],
+.jds-meter__output {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: calc(1.25 / 0.875);
+}
+
+.jds-meter [data-slot="label"] {
+  grid-area: label;
+  width: fit-content;
+}
+
+.jds-meter__output {
+  grid-area: output;
+  font-variant-numeric: tabular-nums;
+}
+
+.jds-meter__track {
+  position: relative;
+  grid-area: track;
+  height: var(--meter-height);
+  overflow: hidden;
+  border-radius: var(--meter-radius);
+  background-color: var(--default);
+}
+
+.jds-meter__fill {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: var(--meter-percentage, 0%);
+  height: 100%;
+  border-radius: var(--meter-radius);
+  background-color: var(--meter-fill);
+  transition: width 300ms var(--ease-out);
+}
+
+.jds-meter:is(:disabled, [data-disabled="true"], [aria-disabled="true"]) {
+  opacity: var(--disabled-opacity);
+  cursor: var(--cursor-disabled);
+  pointer-events: none;
+}
+
+.jds-meter:is(:disabled, [data-disabled="true"], [aria-disabled="true"]) [data-slot="label"] {
+  opacity: 1;
+}
+
+.jds-meter--sm {
+  --meter-height: 0.25rem;
+  --meter-radius: calc(var(--radius) * 0.25);
+}
+
+.jds-meter--lg {
+  --meter-height: 0.75rem;
+  --meter-radius: calc(var(--radius) * 0.75);
+}
+
+.jds-meter--default { --meter-fill: var(--default-foreground); }
+.jds-meter--accent { --meter-fill: var(--accent); }
+.jds-meter--success { --meter-fill: var(--success); }
+.jds-meter--warning { --meter-fill: var(--warning); }
+.jds-meter--danger { --meter-fill: var(--danger); }
+
+.jds-meter .jds-meter__fill:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-meter .jds-meter__fill {
+    transition: none;
+  }
+}

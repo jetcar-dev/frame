@@ -12,6 +12,7 @@
   --field-border: transparent;
   --field-radius: calc(var(--radius) * 1.5);
   --disabled-opacity: 0.5;
+  --skeleton-animation: shimmer;
   --ring-offset-width: 2px;
   --cursor-interactive: pointer;
   --cursor-disabled: not-allowed;

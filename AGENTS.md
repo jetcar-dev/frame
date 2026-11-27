@@ -139,9 +139,11 @@ HeroUI의 루트와 하위 요소를 Blade로 조합할 수 있게 표현합니�
 
 ## 현재 컴포넌트
 
+- Alert — `<x-jds::alert>`. 상태 아이콘과 콘텐츠 구성은 [Alert 레퍼런스](apps/docs/content/docs/components/alert.mdx)에서 확인합니다.
 - Avatar — `<x-jds::avatar>`. 이미지와 대체 콘텐츠 구성은 [Avatar 레퍼런스](apps/docs/content/docs/components/avatar.mdx)에서 확인합니다.
 - Badge — `<x-jds::badge>`. 앵커, 배치와 상태 표시는 [Badge 레퍼런스](apps/docs/content/docs/components/badge.mdx)에서 확인합니다.
 - Button — `<x-jds::button>`. 지원 속성과 예제는 [Button 레퍼런스](apps/docs/content/docs/components/button.mdx)에서 확인합니다.
+- ButtonGroup — `<x-jds::button-group>`. 방향, 구분선과 버튼 속성 상속은 [ButtonGroup 레퍼런스](apps/docs/content/docs/components/button-group.mdx)에서 확인합니다.
 - Card — `<x-jds::card>`. 지원 속성과 예제는 [Card 레퍼런스](apps/docs/content/docs/components/card.mdx)에서 확인합니다.
 - Checkbox — `<x-jds::checkbox>`. 지원 속성과 예제는 [Checkbox 레퍼런스](apps/docs/content/docs/components/checkbox.mdx)에서 확인합니다.
 - Chip — `<x-jds::chip>`. 상태, 분류와 아이콘 조합은 [Chip 레퍼런스](apps/docs/content/docs/components/chip.mdx)에서 확인합니다.
@@ -149,6 +151,7 @@ HeroUI의 루트와 하위 요소를 Blade로 조합할 수 있게 표현합니�
 - Description — `<x-jds::description>`. 지원 속성과 예제는 [Description 레퍼런스](apps/docs/content/docs/components/description.mdx)에서 확인합니다.
 - FieldError — `<x-jds::field-error>`. 지원 속성과 예제는 [FieldError 레퍼런스](apps/docs/content/docs/components/field-error.mdx)에서 확인합니다.
 - Separator — `<x-jds::separator>`. 지원 속성과 예제는 [Separator 레퍼런스](apps/docs/content/docs/components/separator.mdx)에서 확인합니다.
+- Skeleton — `<x-jds::skeleton>`. 자리 표시자의 형태와 애니메이션은 [Skeleton 레퍼런스](apps/docs/content/docs/components/skeleton.mdx)에서 확인합니다.
 - Spinner — `<x-jds::spinner>`. 크기, 색상, 상태 이름은 [Spinner 레퍼런스](apps/docs/content/docs/components/spinner.mdx)에서 확인합니다.
 - Surface — `<x-jds::surface>`. 지원 속성과 기본 스타일은 [Surface 레퍼런스](apps/docs/content/docs/components/surface.mdx)에서 확인합니다.
 - Switch — `<x-jds::switch>`. 상태, 슬롯과 폼 동작은 [Switch 레퍼런스](apps/docs/content/docs/components/switch.mdx)에서 확인합니다.
@@ -157,6 +160,9 @@ HeroUI의 루트와 하위 요소를 Blade로 조합할 수 있게 표현합니�
 - Kbd — `<x-jds::kbd>`. 키 기호와 단축키 조합은 [Kbd 레퍼런스](apps/docs/content/docs/components/kbd.mdx)에서 확인합니다.
 - Label — `<x-jds::label>`. 지원 속성과 예제는 [Label 레퍼런스](apps/docs/content/docs/components/label.mdx)에서 확인합니다.
 - Link — `<x-jds::link>`. 링크 이동과 아이콘 구성은 [Link 레퍼런스](apps/docs/content/docs/components/link.mdx)에서 확인합니다.
+- Meter — `<x-jds::meter>`. 값 범위와 표시 형식은 [Meter 레퍼런스](apps/docs/content/docs/components/meter.mdx)에서 확인합니다.
+- ProgressBar — `<x-jds::progress-bar>`. 값 범위와 진행률을 알 수 없는 상태는 [ProgressBar 레퍼런스](apps/docs/content/docs/components/progress-bar.mdx)에서 확인합니다.
+- ProgressCircle — `<x-jds::progress-circle>`. 원형 진행률, 회전 동작, SVG 구성은 [ProgressCircle 레퍼런스](apps/docs/content/docs/components/progress-circle.mdx)에서 확인합니다.
 - RadioGroup — `<x-jds::radio-group>`. Radio의 구성과 선택 동작은 [RadioGroup 레퍼런스](apps/docs/content/docs/components/radio-group.mdx)에서 확인합니다.
 - TextArea — `<x-jds::textarea>`. 지원 속성과 예제는 [TextArea 레퍼런스](apps/docs/content/docs/components/text-area.mdx)에서 확인합니다.
 - TextField — `<x-jds::text-field>`. 지원 속성과 조합 예제는 [TextField 레퍼런스](apps/docs/content/docs/components/text-field.mdx)에서 확인합니다.

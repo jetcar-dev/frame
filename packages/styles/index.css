@@ -3,10 +3,15 @@
 @import url("./fonts/pretendard.css") layer(jds-theme);
 @import url("./themes/default/variables.css") layer(jds-theme);
 @import url("./base/content.css") layer(jds-base);
+@import url("./components/alert.css") layer(jds-components);
 @import url("./components/avatar.css") layer(jds-components);
 @import url("./components/badge.css") layer(jds-components);
 @import url("./components/link.css") layer(jds-components);
+@import url("./components/meter.css") layer(jds-components);
+@import url("./components/progress-bar.css") layer(jds-components);
+@import url("./components/progress-circle.css") layer(jds-components);
 @import url("./components/button.css") layer(jds-components);
+@import url("./components/button-group.css") layer(jds-components);
 @import url("./components/card.css") layer(jds-components);
 @import url("./components/checkbox.css") layer(jds-components);
 @import url("./components/chip.css") layer(jds-components);
@@ -21,6 +26,7 @@
 @import url("./components/radio.css") layer(jds-components);
 @import url("./components/radio-group.css") layer(jds-components);
 @import url("./components/separator.css") layer(jds-components);
+@import url("./components/skeleton.css") layer(jds-components);
 @import url("./components/spinner.css") layer(jds-components);
 @import url("./components/surface.css") layer(jds-components);
 @import url("./components/switch.css") layer(jds-components);

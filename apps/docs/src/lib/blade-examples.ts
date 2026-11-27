@@ -8,6 +8,10 @@ const exec = promisify(execFile);
 const root = resolve(process.cwd(), '..', '..');
 
 export const bladeExamples = {
+  alert: {
+    tag: 'AlertExample',
+    names: ['usage', 'custom-styles'],
+  },
   avatar: {
     tag: 'AvatarExample',
     names: ['usage', 'sizes', 'colors', 'variants', 'fallback', 'responsive-image', 'custom-styles'],
@@ -22,6 +26,10 @@ export const bladeExamples = {
       'usage', 'variants', 'sizes', 'with-icons', 'icon-only', 'loading', 'loading-state', 'full-width',
       'disabled', 'social', 'render-function', 'custom-variants', 'ripple-effect', 'custom-styles',
     ],
+  },
+  'button-group': {
+    tag: 'ButtonGroupExample',
+    names: ['usage', 'variants', 'sizes', 'orientation', 'with-icons', 'full-width', 'disabled', 'without-separator', 'custom-styles'],
   },
   card: {
     tag: 'CardExample',
@@ -77,6 +85,18 @@ export const bladeExamples = {
     tag: 'LinkExample',
     names: ['usage', 'icon-placement', 'underline-and-offset', 'custom-icon', 'disabled', 'custom-attributes', 'custom-styles'],
   },
+  meter: {
+    tag: 'MeterExample',
+    names: ['usage', 'sizes', 'colors', 'without-label', 'custom-value', 'custom-styles'],
+  },
+  'progress-bar': {
+    tag: 'ProgressBarExample',
+    names: ['usage', 'sizes', 'colors', 'without-label', 'indeterminate', 'custom-value', 'custom-styles'],
+  },
+  'progress-circle': {
+    tag: 'ProgressCircleExample',
+    names: ['usage', 'sizes', 'colors', 'indeterminate', 'with-label', 'custom-svg', 'custom-styles'],
+  },
   'radio-group': {
     tag: 'RadioGroupExample',
     names: [
@@ -87,6 +107,10 @@ export const bladeExamples = {
   separator: {
     tag: 'SeparatorExample',
     names: ['usage', 'variants', 'with-surface', 'vertical', 'with-content', 'decorative', 'custom-element', 'custom-styles'],
+  },
+  skeleton: {
+    tag: 'SkeletonExample',
+    names: ['usage', 'text-content', 'user-profile', 'list', 'grid', 'single-shimmer', 'animation-types', 'custom-styles'],
   },
   spinner: {
     tag: 'SpinnerExample',
@@ -124,14 +148,17 @@ export function readBladeExample<Component extends BladeExampleComponent>(compon
   return readFile(resolve(process.cwd(), 'src', 'demos', component, name + '.blade.php'), 'utf8');
 }
 
-export async function readPlayground(component: 'button' | 'checkbox' | 'input' | 'textarea' | 'textfield' | 'radio-group' | 'spinner' | 'switch') {
+export async function readPlayground(component: 'button' | 'checkbox' | 'input' | 'textarea' | 'textfield'
+  | 'meter' | 'progress-bar' | 'progress-circle' | 'radio-group' | 'spinner' | 'switch') {
   const demos = resolve(process.cwd(), 'src', 'demos');
   const file = component === 'button' || component === 'radio-group' || component === 'spinner'
     ? `${component}/playground.html`
     : 'field-playground.html';
   const [styles, controls] = await Promise.all([
     readFile(resolve(demos, 'playground.css'), 'utf8'),
-    component === 'switch' ? renderBladeView('switch.playground') : readFile(resolve(demos, file), 'utf8'),
+    component === 'switch' || component === 'meter' || component === 'progress-bar' || component === 'progress-circle'
+      ? renderBladeView(`${component}.playground`)
+      : readFile(resolve(demos, file), 'utf8'),
   ]);
   return `<style>${styles}</style>${controls}`;
 }
@@ -144,9 +171,11 @@ const readCommonStyles = cache(() => Promise.all([
 
 export const readPreviewAssets = cache(async (component: BladeExampleComponent) => {
   const components = {
+    alert: ['alert', 'button', 'close-button', 'spinner'],
     avatar: ['avatar', 'separator'],
     badge: ['badge', 'separator'],
     button: ['button'],
+    'button-group': ['button', 'button-group', 'chip'],
     card: ['card', 'button', 'field', 'input', 'label', 'textfield'],
     checkbox: ['checkbox', 'description', 'field-error', 'label', 'button'],
     chip: ['chip', 'separator'],
@@ -158,8 +187,12 @@ export const readPreviewAssets = cache(async (component: BladeExampleComponent) 
     kbd: ['kbd'],
     label: ['field', 'input', 'label', 'textfield'],
     link: ['link'],
+    meter: ['meter', 'label'],
+    'progress-bar': ['progress-bar', 'label', 'input-group', 'separator', 'switch'],
+    'progress-circle': ['progress-circle', 'label', 'switch'],
     'radio-group': ['radio', 'radio-group', 'label', 'description', 'field-error', 'surface', 'button'],
     separator: ['separator', 'surface'],
+    skeleton: ['skeleton'],
     spinner: ['spinner'],
     surface: ['surface', 'field', 'input', 'textarea'],
     switch: ['switch', 'label', 'description', 'field-error', 'button'],
@@ -173,6 +206,7 @@ export const readPreviewAssets = cache(async (component: BladeExampleComponent) 
     {components: ['input', 'input-group'], file: 'Input/input.js'},
     {components: ['input-group'], file: 'InputGroup/input-group.js'},
     {components: ['radio-group'], file: 'RadioGroup/radio-group.js'},
+    {components: ['skeleton'], file: 'Skeleton/skeleton.js'},
     {components: ['switch'], file: 'Switch/switch.js'},
     {components: ['textfield'], file: 'TextField/textfield.js'},
   ];

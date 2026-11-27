@@ -4,7 +4,7 @@ icon: Brush
 description: Blade에서 BEM 클래스, CSS 변수, 상태 선택자로 컴포넌트 스타일을 조정하는 방법
 ---
 
-JDS 스타일링은 Blade가 출력하는 HTML과 CSS를 기준으로 합니다. 공통 색상과 스타일 값은 테마 변수로 정하고, 컴포넌트의 구조와 변형은 BEM 클래스로 표현합니다. 아래 코드는 앱에 적용하는 스타일링 예제입니다.
+JET 스타일링은 Blade가 출력하는 HTML과 CSS를 기준으로 합니다. 공통 색상과 스타일 값은 테마 변수로 정하고, 컴포넌트의 구조와 변형은 BEM 클래스로 표현합니다. 아래 코드는 앱에 적용하는 스타일링 예제입니다.
 
 ## 기본 스타일링
 
@@ -158,7 +158,7 @@ for (const button of document.querySelectorAll('[data-favorite-toggle]')) {
 
 ## BEM 클래스
 
-JDS 공개 클래스는 HeroUI v3의 BEM 구조에 `jds-` 접두사를 붙입니다.
+JET 공개 클래스는 HeroUI v3의 BEM 구조에 `jds-` 접두사를 붙입니다.
 
 | 구분 | 예시 | 역할 |
 | --- | --- | --- |
@@ -316,18 +316,18 @@ toggle.addEventListener('click', () => {
 
 ## 컴포넌트 클래스 참고
 
-다음은 JDS 예제의 BEM 클래스입니다. 컴포넌트별 공개 클래스는 구현 범위가 확정되면 각 레퍼런스에 기록합니다.
+다음은 JET 예제의 BEM 클래스입니다. 컴포넌트별 공개 클래스는 구현 범위가 확정되면 각 레퍼런스에 기록합니다.
 
 | 컴포넌트 | 기본 클래스 | 하위 요소 | 변형과 옵션 |
 | --- | --- | --- | --- |
 | Button | `.jds-button` | — | `.jds-button--primary`, `.jds-button--sm`, `.jds-button--md`, `.jds-button--lg`, `.jds-button--icon-only` |
 | Accordion | `.jds-accordion` | `.jds-accordion__item`, `.jds-accordion__trigger`, `.jds-accordion__panel` | `.jds-accordion--surface` |
 
-HeroUI v3 스타일 소스의 `.accordion--surface`는 JDS에서 `.jds-accordion--surface`로 사용합니다. [HeroUI v3 컴포넌트 스타일 소스](https://github.com/heroui-inc/heroui/tree/v3/packages/styles/components)
+HeroUI v3 스타일 소스의 `.accordion--surface`는 JET에서 `.jds-accordion--surface`로 사용합니다. [HeroUI v3 컴포넌트 스타일 소스](https://github.com/heroui-inc/heroui/tree/v3/packages/styles/components)
 
 ## 관련 문서
 
 - [애니메이션](/docs/getting-started/animation)에서 상태 전환과 모션 감소를 적용합니다.
-- [컴포넌트](/docs/components)에서 JDS 레퍼런스를 확인합니다.
+- [컴포넌트](/docs/components)에서 JET 레퍼런스를 확인합니다.
 - [테마](/docs/getting-started/theming)에서 토큰, CSS 레이어, 스크롤바 설정을 확인합니다.
 - [디자인 원칙](/docs/getting-started/design-principles)에서 변형, 상태, 접근성 구현 기준을 확인합니다.

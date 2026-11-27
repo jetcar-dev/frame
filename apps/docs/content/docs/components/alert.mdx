@@ -1,0 +1,118 @@
+---
+title: Alert
+description: 페이지 안에서 안내, 성공, 경고와 오류 메시지를 표시합니다.
+---
+
+## Usage
+
+`status`를 지정하면 Indicator의 기본 아이콘과 Indicator·Title의 색상이 함께 바뀝니다. 설명은 필요한 경우에만 추가합니다.
+
+<AlertExample name="usage" label="다섯 가지 상태와 버튼, Spinner를 조합한 Alert" />
+
+## Anatomy
+
+Indicator와 Content를 배치하고 Content 안에 Title과 Description을 넣습니다. Indicator에 내용을 넣으면 해당 내용이 아이콘 자리에 표시됩니다.
+
+```blade
+<x-jds::alert status="success">
+    <x-jds::alert.indicator />
+    <x-jds::alert.content>
+        <x-jds::alert.title>저장 완료</x-jds::alert.title>
+        <x-jds::alert.description>변경사항을 저장했습니다.</x-jds::alert.description>
+    </x-jds::alert.content>
+</x-jds::alert>
+```
+
+## Customization
+
+### Custom Styles
+
+테마의 `--warning`과 `--surface` 토큰으로 강조 배경을 만들 수 있습니다. 아래 예제에서는 결제 수단의 만료 예정 안내를 강조합니다.
+
+<AlertExample name="custom-styles" label="경고 색상의 그라데이션을 적용한 Alert" />
+
+### Global CSS
+
+```css
+@layer jds-theme, jds-base, jds-components, app-components;
+
+@layer app-components {
+    .jds-alert.service-alert {
+        border-radius: 1rem;
+    }
+
+    .service-alert .jds-alert__title {
+        font-size: 1.125rem;
+        font-weight: 700;
+    }
+
+    .jds-alert--danger.service-alert {
+        border-inline-start: 4px solid var(--danger);
+    }
+}
+```
+
+## Styling Reference
+
+### CSS Classes
+
+| 클래스 | 적용 요소 또는 값 |
+| --- | --- |
+| `.jds-alert` | Alert 본체 |
+| `.jds-alert__indicator` | 기본 아이콘 또는 사용자 정의 표시 영역 |
+| `.jds-alert__content` | 제목과 설명을 묶는 영역 |
+| `.jds-alert__title` | 제목 |
+| `.jds-alert__description` | 설명 |
+| `.jds-alert--default`, `.jds-alert--accent`, `.jds-alert--success`, `.jds-alert--warning`, `.jds-alert--danger` | Indicator와 Title의 상태별 색상 |
+
+### Interactive States
+
+Button이나 CloseButton을 함께 배치할 수 있습니다. 새로고침, 재시도, 닫기는 앱에서 각 버튼의 클릭 동작으로 연결합니다.
+
+Alert가 페이지에 처음부터 표시되는 경우 일반 텍스트로 읽힙니다. 화면에서 메시지가 바뀔 때 스크린리더로 알리려면 일반 결과에는 `role="status"`, 즉시 전달할 오류에는 `role="alert"`를 지정할 수 있습니다.
+
+## API Reference
+
+### Alert
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `status` | `default \| accent \| success \| warning \| danger` | `default` | 상태에 맞는 아이콘과 색상을 정합니다. |
+| `class` | `string` | — | 본체에 추가할 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | — | Indicator, Content, 버튼 등을 배치합니다. |
+
+### Alert.Indicator
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `class` | `string` | — | 표시 영역에 추가할 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | 상태 아이콘 | 아이콘이나 Spinner를 배치합니다. |
+
+### Alert.Content
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `class` | `string` | — | 내용 영역에 추가할 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | — | Title과 Description 등을 배치합니다. |
+
+### Alert.Title
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `class` | `string` | — | 제목에 추가할 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | — | 제목 텍스트입니다. |
+
+### Alert.Description
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `element-type` | `span \| div` | `span` | 설명의 HTML 요소입니다. 목록이나 문단을 넣을 때는 `div`를 사용합니다. |
+| `class` | `string` | — | 설명에 추가할 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | — | 설명 텍스트 또는 콘텐츠입니다. |
+
+## Related Components
+
+- [CloseButton](/docs/components/close-button)
+- [Spinner](/docs/components/spinner)
+
+[HeroUI Alert 문서](https://heroui.com/en/docs/react/components/alert) · [원본 스타일](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/alert.css)

@@ -1,0 +1,62 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-progress-circle {
+  --progress-circle-size: 1.75rem;
+  --progress-circle-stroke: var(--accent);
+  --progress-circle-track-stroke: var(--default);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.jds-progress-circle:where([hidden]) { display: none; }
+
+.jds-progress-circle__track {
+  display: block;
+  width: var(--progress-circle-size);
+  height: var(--progress-circle-size);
+}
+
+.jds-progress-circle__track-circle { stroke: var(--progress-circle-track-stroke); }
+
+.jds-progress-circle__fill-circle {
+  stroke: var(--progress-circle-stroke);
+  transition: stroke-dashoffset 300ms var(--ease-out);
+}
+
+.jds-progress-circle:not([aria-valuenow]) .jds-progress-circle__track {
+  animation: jds-progress-circle-spin 1s linear infinite;
+}
+
+@keyframes jds-progress-circle-spin {
+  to { transform: rotate(360deg); }
+}
+
+.jds-progress-circle:is(:disabled, [data-disabled="true"], [aria-disabled="true"]) {
+  opacity: var(--disabled-opacity);
+  pointer-events: none;
+  cursor: var(--cursor-disabled);
+}
+
+.jds-progress-circle--sm { --progress-circle-size: 1.25rem; }
+.jds-progress-circle--lg { --progress-circle-size: 2.25rem; }
+
+.jds-progress-circle--default { --progress-circle-stroke: var(--default-foreground); }
+.jds-progress-circle--accent { --progress-circle-stroke: var(--accent); }
+.jds-progress-circle--success { --progress-circle-stroke: var(--success); }
+.jds-progress-circle--warning { --progress-circle-stroke: var(--warning); }
+.jds-progress-circle--danger { --progress-circle-stroke: var(--danger); }
+
+.jds-progress-circle .jds-progress-circle__track:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) {
+  animation: none;
+}
+
+.jds-progress-circle__fill-circle:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-progress-circle:not([aria-valuenow]) .jds-progress-circle__track { animation: none; }
+  .jds-progress-circle__fill-circle { transition: none; }
+}

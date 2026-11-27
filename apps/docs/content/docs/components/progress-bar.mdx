@@ -1,0 +1,125 @@
+---
+title: ProgressBar
+description: 작업의 진행률이나 진행량을 알 수 없는 상태를 표시합니다.
+---
+
+## Usage
+
+`value`에 현재 진행량을 지정합니다. 기본 범위는 0부터 100까지이며, `ProgressBar.Output`에는 범위를 기준으로 계산한 백분율이 표시됩니다.
+
+<ProgressBarExample name="usage" label="60%까지 진행한 ProgressBar" />
+
+## Anatomy
+
+Label과 Output이 윗줄에 놓이고, Track 안에 Fill을 넣습니다. `<x-jds::label>`은 ProgressBar의 접근성 이름으로 자동 연결됩니다.
+
+```blade
+<x-jds::progress-bar value="60">
+    <x-jds::label>파일 업로드</x-jds::label>
+    <x-jds::progress-bar.output />
+    <x-jds::progress-bar.track>
+        <x-jds::progress-bar.fill />
+    </x-jds::progress-bar.track>
+</x-jds::progress-bar>
+```
+
+## Examples
+
+### Sizes
+
+트랙 높이는 `sm` 4px, `md` 8px, `lg` 12px입니다. 기본 크기는 `md`입니다.
+
+<ProgressBarExample name="sizes" label="ProgressBar 크기 세 가지" />
+
+### Colors
+
+`color`는 채워진 부분에 적용됩니다. 기본 색상은 `accent`입니다.
+
+<ProgressBarExample name="colors" label="ProgressBar 색상 다섯 가지" />
+
+### Without Label
+
+화면에 이름을 표시하지 않을 때는 `aria-label`이나 `aria-labelledby`로 이름을 지정합니다.
+
+<ProgressBarExample name="without-label" label="보이는 레이블이 없는 ProgressBar" />
+
+### Indeterminate
+
+진행량을 알 수 없으면 `is-indeterminate`를 지정합니다. 이때 접근성 트리에 현재값을 전달하지 않고, 트랙의 40% 너비를 채운 막대가 1.5초 주기로 이동합니다. RTL에서는 반대 방향으로 이동합니다.
+
+<ProgressBarExample name="indeterminate" label="진행량을 알 수 없는 ProgressBar" />
+
+### Custom Value Scale
+
+`min-value`와 `max-value`로 범위를 설정합니다. 예를 들어 0부터 1000까지의 범위에서 `value="750"`은 75%를 채웁니다.
+
+아래 예제에서는 현재값, 범위, 표시 형식을 바꿔볼 수 있습니다. 브라우저에서 바꾼 값은 막대 너비, 표시 텍스트, 접근성 값에 함께 반영됩니다.
+
+<ProgressBarExample name="custom-value" label="진행률의 값 범위와 표시 형식을 바꾸는 예제" />
+
+서버 렌더링에서 값에 단위를 붙이거나 별도 형식으로 표시할 때는 `value-label="750 MB / 1,000 MB"`처럼 문자열을 지정합니다. Output과 접근성 값 텍스트에 같은 문자열이 사용됩니다.
+
+## Customization
+
+### Custom Styles
+
+`--progress-bar-radius`로 Track과 Fill의 모서리를 함께 조정할 수 있습니다. 이 예제는 끝을 둥글게 만들고, Output에 작은 글자와 보조 색상을 사용합니다.
+
+<ProgressBarExample name="custom-styles" label="끝 모서리와 출력 텍스트를 바꾼 ProgressBar" />
+
+### Global CSS
+
+```css
+@layer jds-theme, jds-base, jds-components, app-components;
+
+@layer app-components {
+    .jds-progress-bar.upload-progress {
+        --progress-bar-fill: var(--success);
+    }
+}
+```
+
+## Styling Reference
+
+### CSS Classes
+
+| 클래스 | 적용 요소 또는 값 |
+| --- | --- |
+| `.jds-progress-bar` | 진행률 본체 |
+| `.jds-progress-bar__track` | 전체 진행 범위를 표시하는 트랙 |
+| `.jds-progress-bar__fill` | 완료된 부분 또는 이동하는 막대 |
+| `.jds-progress-bar__output` | 화면에 표시되는 값 |
+| `.jds-progress-bar--sm`, `.jds-progress-bar--md`, `.jds-progress-bar--lg` | 트랙의 크기 |
+| `.jds-progress-bar--default`, `.jds-progress-bar--accent`, `.jds-progress-bar--success`, `.jds-progress-bar--warning`, `.jds-progress-bar--danger` | Fill 색상 |
+
+진행량이 바뀔 때 너비는 300ms 동안 전환됩니다. 운영체제에서 모션을 줄이거나 상위 영역에 `data-reduce-motion="true"`를 지정하면 이동과 전환이 멈춥니다.
+
+## API Reference
+
+### ProgressBar
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `value` | `float` | `0` | 현재값입니다. 범위를 벗어나면 가장 가까운 경곗값을 사용합니다. |
+| `min-value` | `float` | `0` | 범위의 시작 값입니다. |
+| `max-value` | `float` | `100` | 범위의 끝 값입니다. `min-value` 이상이어야 합니다. |
+| `is-indeterminate` | `bool` | `false` | 진행량을 알 수 없는 상태로 표시합니다. |
+| `size` | `sm \| md \| lg` | `md` | 트랙과 채워진 부분의 높이를 정합니다. |
+| `color` | `default \| accent \| success \| warning \| danger` | `accent` | 채워진 부분의 색상입니다. |
+| `value-label` | `string` | 계산한 백분율 | 표시할 값 텍스트를 지정합니다. |
+| `class` | `string` | — | 본체에 추가할 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | — | Label, Output, Track을 배치합니다. |
+
+### ProgressBar.Output · ProgressBar.Track · ProgressBar.Fill
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `class` | `string` | — | 각 하위 요소에 추가할 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | — | Output은 비워 두면 값 텍스트를 표시합니다. Track에는 Fill을 넣습니다. |
+
+## Related Components
+
+- [Spinner](/docs/components/spinner)
+- [Skeleton](/docs/components/skeleton)
+
+[HeroUI ProgressBar 문서](https://heroui.com/en/docs/react/components/progress-bar) · [원본 스타일](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/progress-bar.css)

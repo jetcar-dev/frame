@@ -6,8 +6,8 @@ export function GET(request: Request) {
     `- [${data.title}](${new URL(url, request.url)}): ${data.description ?? ''}`.trimEnd(),
   );
   return markdownResponse([
-    '# JDS',
-    '> JDS v3 문서',
+    '# JET Design System',
+    '> Laravel Blade를 위한 JET Design System 문서',
     '## 문서',
     ...pages,
     `- [전체 문서](${new URL('/llms-full.txt', request.url)})`,

@@ -3,27 +3,51 @@
 namespace Jetcar\Jds\Components\Button;
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\HtmlString;
 use Illuminate\View\Component;
+use Illuminate\View\ComponentAttributeBag;
 use InvalidArgumentException;
+use Jetcar\Jds\Components\ButtonGroup\ButtonGroup;
 
 final class Button extends Component
 {
-    private const VARIANTS = ['primary', 'secondary', 'tertiary', 'outline', 'ghost', 'danger', 'danger-soft'];
+    public const VARIANTS = ['primary', 'secondary', 'tertiary', 'outline', 'ghost', 'danger', 'danger-soft'];
 
-    private const SIZES = ['sm', 'md', 'lg'];
+    public const SIZES = ['sm', 'md', 'lg'];
 
     private const TYPES = ['button', 'submit', 'reset'];
 
+    public string $variant;
+
+    public string $size;
+
+    public bool $fullWidth;
+
+    public bool $isDisabled;
+
+    private readonly array $allowGroupDefault;
+
     public function __construct(
-        public string $variant = 'primary',
-        public string $size = 'md',
+        ?string $variant = null,
+        ?string $size = null,
         public string $type = 'button',
-        public bool $fullWidth = false,
+        ?bool $fullWidth = null,
         public bool $isIconOnly = false,
-        public bool $isDisabled = false,
+        ?bool $isDisabled = null,
         public bool $isPending = false,
         public ?string $loadingText = null,
     ) {
+        $this->variant = $variant ?? 'primary';
+        $this->size = $size ?? 'md';
+        $this->fullWidth = $fullWidth ?? false;
+        $this->isDisabled = $isDisabled ?? false;
+        $this->allowGroupDefault = [
+            'variant' => $variant === null,
+            'size' => $size === null,
+            'fullWidth' => $fullWidth === null,
+            'isDisabled' => $isDisabled === null,
+        ];
+
         foreach (['variant' => self::VARIANTS, 'size' => self::SIZES, 'type' => self::TYPES] as $prop => $choices) {
             if (! in_array($this->{$prop}, $choices, true)) {
                 throw new InvalidArgumentException("Invalid JDS button {$prop}: {$this->{$prop}}.");
@@ -31,15 +55,54 @@ final class Button extends Component
         }
     }
 
-    public function classes(): array
+    public function classes(?ButtonGroup $group = null): array
     {
+        $size = ($this->allowGroupDefault['size'] ? $group?->size : null) ?? $this->size;
+        $variant = ($this->allowGroupDefault['variant'] ? $group?->variant : null) ?? $this->variant;
+        $fullWidth = ($this->allowGroupDefault['fullWidth'] ? $group?->fullWidth : null) ?? $this->fullWidth;
+
         return [
             'jds-button',
-            "jds-button--{$this->size}",
-            "jds-button--{$this->variant}",
-            'jds-button--full-width' => $this->fullWidth,
+            "jds-button--{$size}",
+            "jds-button--{$variant}",
+            'jds-button--full-width' => $fullWidth,
             'jds-button--icon-only' => $this->isIconOnly,
         ];
+    }
+
+    public function buttonAttributes(ComponentAttributeBag $attributes, ?ButtonGroup $group = null): HtmlString
+    {
+        $local = $this->resolveAttributes($attributes);
+
+        return $group === null
+            ? new HtmlString($local->toHtml())
+            : $group->registerButton($local, $this->resolveAttributes($attributes, $group));
+    }
+
+    private function resolveAttributes(ComponentAttributeBag $attributes, ?ButtonGroup $group = null): ComponentAttributeBag
+    {
+        $isDisabled = ($this->allowGroupDefault['isDisabled'] ? $group?->isDisabled : null) ?? $this->isDisabled;
+        $disabled = $isDisabled || ! in_array($attributes->get('disabled'), [null, false], true);
+        $defaults = [
+            'type' => $this->isPending ? 'button' : $this->type,
+            'disabled' => $disabled,
+            'data-disabled' => $disabled ? 'true' : null,
+            'data-slot' => 'button',
+        ];
+        $attributes = $attributes->except(['type', 'disabled', 'data-disabled']);
+
+        if ($this->isPending) {
+            $attributes = $attributes->except(['aria-disabled', 'aria-busy', 'data-pending', 'data-jds-pending-type']);
+            $defaults += [
+                'is-pending' => true,
+                'data-jds-pending-type' => $this->type,
+                'aria-disabled' => 'true',
+                'aria-busy' => 'true',
+                'data-pending' => 'true',
+            ];
+        }
+
+        return $attributes->class($this->classes($group))->merge($defaults);
     }
 
     public function render(): View

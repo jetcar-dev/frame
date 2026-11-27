@@ -1,0 +1,89 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-button-group {
+  display: inline-flex;
+  height: auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.jds-button-group:where([hidden]) {
+  display: none;
+}
+
+.jds-button-group--horizontal { flex-direction: row; }
+.jds-button-group--vertical { flex-direction: column; }
+.jds-button-group--full-width { width: 100%; }
+
+.jds-button-group > .jds-button {
+  --button-group-radius: var(--radius-3xl, calc(var(--radius) * 3));
+
+  border-radius: 0;
+}
+
+.jds-button-group--horizontal > .jds-button:first-child {
+  border-start-start-radius: var(--button-group-radius);
+  border-end-start-radius: var(--button-group-radius);
+}
+
+.jds-button-group--horizontal > .jds-button:last-child {
+  border-start-end-radius: var(--button-group-radius);
+  border-end-end-radius: var(--button-group-radius);
+}
+
+.jds-button-group--vertical > .jds-button:first-child {
+  border-start-start-radius: var(--button-group-radius);
+  border-start-end-radius: var(--button-group-radius);
+}
+
+.jds-button-group--vertical > .jds-button:last-child {
+  border-end-start-radius: var(--button-group-radius);
+  border-end-end-radius: var(--button-group-radius);
+}
+
+.jds-button-group > .jds-button:is(:active, [data-pressed="true"]) {
+  transform: none;
+}
+
+.jds-button-group > .jds-button:is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
+  z-index: 10;
+}
+
+.jds-button-group__separator {
+  position: absolute;
+  border-radius: calc(var(--radius) * 0.5);
+  background-color: currentColor;
+  opacity: 0.15;
+  pointer-events: none;
+  transition: opacity 150ms var(--ease-smooth);
+}
+
+.jds-button-group--horizontal > .jds-button .jds-button-group__separator {
+  inset-inline-start: -1px;
+  top: 25%;
+  width: 1px;
+  height: 50%;
+}
+
+.jds-button-group--vertical > .jds-button .jds-button-group__separator {
+  inset-inline-start: 25%;
+  top: -1px;
+  width: 50%;
+  height: 1px;
+}
+
+.jds-button-group--horizontal > .jds-button--outline:first-child { border-inline-end-width: 0; }
+.jds-button-group--horizontal > .jds-button--outline:last-child { border-inline-start-width: 0; }
+.jds-button-group--horizontal > .jds-button--outline:not(:first-child, :last-child) { border-inline-width: 0; }
+
+.jds-button-group--vertical > .jds-button--outline:first-child { border-bottom-width: 0; }
+.jds-button-group--vertical > .jds-button--outline:last-child { border-top-width: 0; }
+.jds-button-group--vertical > .jds-button--outline:not(:first-child, :last-child) { border-block-width: 0; }
+
+.jds-button-group__separator:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-button-group__separator { transition: none; }
+}

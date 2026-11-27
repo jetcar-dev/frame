@@ -1,13 +1,14 @@
 'use client';
 
 import {useEffect} from 'react';
-import {previewMediumViewport, previewSmallViewport} from '@/lib/preview-breakpoints';
+import {previewLargeViewport, previewMediumViewport, previewSmallViewport} from '@/lib/preview-breakpoints';
 
 export function BladePreviewSettings() {
   useEffect(() => {
     const root = document.documentElement;
     const smallViewport = matchMedia(previewSmallViewport);
     const mediumViewport = matchMedia(previewMediumViewport);
+    const largeViewport = matchMedia(previewLargeViewport);
 
     function syncPreview(frame: HTMLIFrameElement) {
       frame.contentWindow?.postMessage({
@@ -15,6 +16,7 @@ export function BladePreviewSettings() {
         theme: root.classList.contains('dark') ? 'dark' : 'light',
         smallViewport: smallViewport.matches,
         mediumViewport: mediumViewport.matches,
+        largeViewport: largeViewport.matches,
       }, '*');
     }
 
@@ -32,6 +34,7 @@ export function BladePreviewSettings() {
     observer.observe(root, {attributes: true, attributeFilter: ['class']});
     smallViewport.addEventListener('change', syncPreviews);
     mediumViewport.addEventListener('change', syncPreviews);
+    largeViewport.addEventListener('change', syncPreviews);
     document.addEventListener('load', syncLoadedPreview, true);
     syncPreviews();
 
@@ -39,6 +42,7 @@ export function BladePreviewSettings() {
       observer.disconnect();
       smallViewport.removeEventListener('change', syncPreviews);
       mediumViewport.removeEventListener('change', syncPreviews);
+      largeViewport.removeEventListener('change', syncPreviews);
       document.removeEventListener('load', syncLoadedPreview, true);
     };
   }, []);

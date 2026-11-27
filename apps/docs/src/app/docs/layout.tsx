@@ -7,7 +7,16 @@ export default function Layout({children}: {children: ReactNode}) {
   return (
     <DocsLayout
       tree={source.getPageTree()}
-      nav={{title: 'JDS', url: '/docs', mode: 'top'}}
+      nav={{
+        title: (
+          <>
+            <span className="docs-brand-mark" aria-hidden="true" />
+            <span className="whitespace-nowrap">JET Design System</span>
+          </>
+        ),
+        url: '/docs',
+        mode: 'top',
+      }}
       sidebar={{collapsible: false}}
     >
       <BladePreviewSettings />

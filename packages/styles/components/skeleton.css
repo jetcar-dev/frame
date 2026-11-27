@@ -1,0 +1,68 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-skeleton {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: calc(var(--radius) * 0.5);
+  background-color: color-mix(in oklab, var(--surface-tertiary) 70%, transparent);
+  pointer-events: none;
+}
+
+.jds-skeleton--shimmer {
+  --skeleton-shimmer-direction: 1;
+}
+
+.jds-skeleton--shimmer:dir(rtl) {
+  --skeleton-shimmer-direction: -1;
+}
+
+.jds-skeleton--shimmer::after,
+.jds-skeleton--shimmer:has(.jds-skeleton)::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  translate: calc(var(--skeleton-shimmer-direction) * -100%) 0;
+  animation: jds-skeleton-shimmer 2s linear infinite;
+}
+
+.jds-skeleton--shimmer::after {
+  background-image: linear-gradient(to right in oklab, transparent, var(--surface-tertiary), transparent);
+}
+
+.jds-skeleton--shimmer:has(.jds-skeleton)::after,
+.jds-skeleton--shimmer:has(.jds-skeleton) .jds-skeleton::after {
+  content: none;
+}
+
+.jds-skeleton--shimmer:has(.jds-skeleton)::before {
+  z-index: 10;
+  background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.5), transparent);
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+.jds-skeleton--pulse {
+  animation: jds-skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes jds-skeleton-shimmer {
+  to { transform: translateX(calc(var(--skeleton-shimmer-direction) * 200%)); }
+}
+
+@keyframes jds-skeleton-pulse {
+  50% { opacity: 0.5; }
+}
+
+:is(.jds-skeleton--pulse, .jds-skeleton--shimmer):is([data-reduce-motion="true"], [data-reduce-motion="true"] *),
+.jds-skeleton--shimmer:is([data-reduce-motion="true"], [data-reduce-motion="true"] *)::before,
+.jds-skeleton--shimmer:is([data-reduce-motion="true"], [data-reduce-motion="true"] *)::after {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-skeleton--pulse,
+  .jds-skeleton--shimmer:has(.jds-skeleton)::before,
+  .jds-skeleton--shimmer::after {
+    animation: none;
+  }
+}

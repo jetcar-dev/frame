@@ -1,0 +1,116 @@
+---
+title: Meter
+description: 저장 공간 사용량처럼 정해진 범위 안의 값을 표시합니다.
+---
+
+## Usage
+
+`value`에 현재값을 지정합니다. 기본 범위는 0부터 100까지이며, Output은 현재값이 이 범위에서 차지하는 비율을 표시합니다.
+
+<MeterExample name="usage" label="저장 공간 사용량 60%를 표시하는 Meter" />
+
+## Anatomy
+
+Label과 Output을 윗줄에 배치하고 Track 안에 Fill을 넣습니다. `<x-jds::label>`은 Meter의 접근성 이름으로 자동 연결됩니다.
+
+```blade
+<x-jds::meter value="60">
+    <x-jds::label>Storage</x-jds::label>
+    <x-jds::meter.output />
+    <x-jds::meter.track>
+        <x-jds::meter.fill />
+    </x-jds::meter.track>
+</x-jds::meter>
+```
+
+## Examples
+
+### Sizes
+
+트랙 높이는 `sm` 4px, `md` 8px, `lg` 12px입니다.
+
+<MeterExample name="sizes" label="Meter 크기 세 가지" />
+
+### Colors
+
+`color`는 채워진 부분에 적용됩니다. 기본 색상은 `accent`입니다.
+
+<MeterExample name="colors" label="Meter 색상 다섯 가지" />
+
+### Without Label
+
+화면에 레이블을 표시하지 않을 때는 `aria-label`이나 `aria-labelledby`로 Meter의 이름을 지정합니다.
+
+<MeterExample name="without-label" label="레이블을 화면에 표시하지 않는 Meter" />
+
+### Custom Value Scale
+
+`min-value`와 `max-value`로 범위를 정합니다. 0부터 1,000까지의 범위에서 값이 750이면 트랙의 75%가 채워집니다. 금액이나 용량을 표시하려면 형식화한 문자열을 `value-label`에 전달합니다. Output과 접근성 값에 같은 문자열이 사용됩니다.
+
+<MeterExample name="custom-value" label="매출 750달러를 표시하는 Meter" />
+
+## Customization
+
+### Custom Styles
+
+`--meter-radius`로 Track과 Fill의 모서리를 함께 바꿀 수 있습니다. 이 예제는 양 끝을 둥글게 하고 Output에 보조 글자색을 적용합니다.
+
+<MeterExample name="custom-styles" label="모서리와 값 텍스트 색상을 바꾼 Meter" />
+
+### Global CSS
+
+```css
+@layer jds-theme, jds-base, jds-components, app-components;
+
+@layer app-components {
+    .jds-meter.storage-meter {
+        gap: 0.5rem;
+        --meter-height: 0.75rem;
+        --meter-radius: 9999px;
+    }
+}
+```
+
+## Styling Reference
+
+### CSS Classes
+
+| 클래스 | 적용 요소 또는 값 |
+| --- | --- |
+| `.jds-meter` | Meter 본체 |
+| `.jds-meter__output` | 화면에 표시하는 값 |
+| `.jds-meter__track` | 전체 범위의 트랙 |
+| `.jds-meter__fill` | 현재값이 차지하는 부분 |
+| `.jds-meter--sm`, `.jds-meter--md`, `.jds-meter--lg` | 트랙 높이와 모서리 |
+| `.jds-meter--default`, `.jds-meter--accent`, `.jds-meter--success`, `.jds-meter--warning`, `.jds-meter--danger` | Fill 색상 |
+
+Fill의 너비는 300ms 동안 전환됩니다. 시스템에서 모션을 줄이거나 상위 요소에 `data-reduce-motion="true"`를 지정하면 전환이 생략됩니다.
+
+## API Reference
+
+### Meter
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `value` | `float` | `0` | 현재값입니다. 범위를 벗어나면 가까운 경곗값을 사용합니다. |
+| `min-value` | `float` | `0` | 범위의 시작 값입니다. |
+| `max-value` | `float` | `100` | 범위의 끝 값입니다. `min-value` 이상이어야 합니다. |
+| `size` | `sm \| md \| lg` | `md` | 트랙과 채워진 부분의 크기입니다. |
+| `color` | `default \| accent \| success \| warning \| danger` | `accent` | 채워진 부분의 색상입니다. |
+| `value-label` | `string` | 계산한 백분율 | 출력과 접근성 값에 사용하는 텍스트입니다. |
+| `class` | `string` | — | 본체에 추가할 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | — | Label, Output, Track을 배치합니다. |
+
+### Meter.Output · Meter.Track · Meter.Fill
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `class` | `string` | — | 각 하위 요소에 추가할 클래스입니다. |
+| 기본 슬롯 | `Blade slot` | — | Output을 비우면 기본 값 텍스트가 표시됩니다. Track에는 Fill을 배치합니다. |
+
+## Related Components
+
+- [ProgressBar](/docs/components/progress-bar)
+- [ProgressCircle](/docs/components/progress-circle)
+
+[HeroUI Meter 문서](https://heroui.com/en/docs/react/components/meter) · [원본 스타일](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/meter.css)

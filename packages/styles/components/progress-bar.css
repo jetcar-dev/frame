@@ -1,0 +1,112 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-progress-bar {
+  --progress-bar-fill: var(--accent);
+  --progress-bar-height: 0.5rem;
+  --progress-bar-radius: calc(var(--radius) * 0.5);
+
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  gap: var(--spacing);
+  grid-template-areas: "label output" "track track";
+  grid-template-columns: 1fr auto;
+  font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
+}
+
+.jds-progress-bar:where([hidden]) {
+  display: none;
+}
+
+.jds-progress-bar > [data-slot="label"],
+.jds-progress-bar__output {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: calc(1.25 / 0.875);
+}
+
+.jds-progress-bar > [data-slot="label"] {
+  grid-area: label;
+  width: fit-content;
+}
+
+.jds-progress-bar__output {
+  grid-area: output;
+  font-variant-numeric: tabular-nums;
+}
+
+.jds-progress-bar__track {
+  position: relative;
+  grid-area: track;
+  height: var(--progress-bar-height);
+  overflow: hidden;
+  border-radius: var(--progress-bar-radius);
+  background-color: var(--default);
+}
+
+.jds-progress-bar__fill {
+  --progress-bar-sweep-direction: 1;
+
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: var(--progress-bar-percentage, 0%);
+  height: 100%;
+  border-radius: var(--progress-bar-radius);
+  background-color: var(--progress-bar-fill);
+  transition: width 300ms var(--ease-out);
+}
+
+.jds-progress-bar:not([aria-valuenow]) .jds-progress-bar__fill {
+  width: 40%;
+  animation: jds-progress-bar-indeterminate 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.jds-progress-bar__fill:dir(rtl) {
+  --progress-bar-sweep-direction: -1;
+}
+
+@keyframes jds-progress-bar-indeterminate {
+  from { transform: translateX(calc(var(--progress-bar-sweep-direction) * -100%)); }
+  to { transform: translateX(calc(var(--progress-bar-sweep-direction) * 350%)); }
+}
+
+.jds-progress-bar:is(:disabled, [data-disabled="true"], [aria-disabled="true"]) {
+  opacity: var(--disabled-opacity);
+  cursor: var(--cursor-disabled);
+  pointer-events: none;
+}
+
+.jds-progress-bar:is(:disabled, [data-disabled="true"], [aria-disabled="true"]) > [data-slot="label"] {
+  opacity: 1;
+}
+
+.jds-progress-bar--sm {
+  --progress-bar-height: 0.25rem;
+  --progress-bar-radius: calc(var(--radius) * 0.25);
+}
+
+.jds-progress-bar--lg {
+  --progress-bar-height: 0.75rem;
+  --progress-bar-radius: calc(var(--radius) * 0.75);
+}
+
+.jds-progress-bar--default { --progress-bar-fill: var(--default-foreground); }
+.jds-progress-bar--accent { --progress-bar-fill: var(--accent); }
+.jds-progress-bar--success { --progress-bar-fill: var(--success); }
+.jds-progress-bar--warning { --progress-bar-fill: var(--warning); }
+.jds-progress-bar--danger { --progress-bar-fill: var(--danger); }
+
+.jds-progress-bar .jds-progress-bar__fill:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) {
+  transition: none;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-progress-bar .jds-progress-bar__fill {
+    transition: none;
+  }
+
+  .jds-progress-bar:not([aria-valuenow]) .jds-progress-bar__fill {
+    animation: none;
+  }
+}
