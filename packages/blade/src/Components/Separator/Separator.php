@@ -13,30 +13,35 @@ final class Separator extends Component
     private const ELEMENT_TYPES = ['hr', 'div', 'span'];
 
     public function __construct(
-        public string $orientation = 'horizontal',
+        public ?string $orientation = null,
         public string $variant = 'default',
         public bool $isDecorative = false,
         public ?string $elementType = null,
     ) {
         foreach (['orientation' => self::ORIENTATIONS, 'variant' => self::VARIANTS, 'elementType' => self::ELEMENT_TYPES] as $prop => $choices) {
             if ($this->{$prop} !== null && ! in_array($this->{$prop}, $choices, true)) {
-                throw new InvalidArgumentException("Invalid JDS separator {$prop}: {$this->{$prop}}.");
+                throw new InvalidArgumentException("Invalid JED separator {$prop}: {$this->{$prop}}.");
             }
         }
     }
 
-    public function tag(): string
+    public function resolvedOrientation(?string $toolbarOrientation = null): string
+    {
+        return $this->orientation ?? ($toolbarOrientation === 'horizontal' ? 'vertical' : 'horizontal');
+    }
+
+    public function tag(?string $orientation = null): string
     {
         $tag = $this->elementType ?? ($this->isDecorative ? 'div' : 'hr');
 
-        return $tag === 'hr' && $this->orientation === 'vertical' ? 'div' : $tag;
+        return $tag === 'hr' && ($orientation ?? $this->resolvedOrientation()) === 'vertical' ? 'div' : $tag;
     }
 
-    public function classes(): array
+    public function classes(?string $orientation = null): array
     {
         return [
             'jds-separator',
-            "jds-separator--{$this->orientation}",
+            'jds-separator--'.($orientation ?? $this->resolvedOrientation()),
             "jds-separator--{$this->variant}",
         ];
     }

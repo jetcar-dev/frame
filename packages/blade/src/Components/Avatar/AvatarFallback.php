@@ -13,11 +13,11 @@ final class AvatarFallback extends Component
         public ?int $delayMs = null,
     ) {
         if ($color !== null && ! in_array($color, Avatar::COLORS, true)) {
-            throw new InvalidArgumentException("Invalid JDS avatar fallback color: {$color}.");
+            throw new InvalidArgumentException("Invalid JED avatar fallback color: {$color}.");
         }
 
         if ($delayMs < 0) {
-            throw new InvalidArgumentException('The JDS avatar fallback delay must be zero or greater.');
+            throw new InvalidArgumentException('The JED avatar fallback delay must be zero or greater.');
         }
     }
 

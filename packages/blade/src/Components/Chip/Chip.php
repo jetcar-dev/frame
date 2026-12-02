@@ -21,7 +21,7 @@ final class Chip extends Component
             'size' => ['sm', 'md', 'lg'],
         ] as $prop => $choices) {
             if (! in_array($this->{$prop}, $choices, true)) {
-                throw new InvalidArgumentException("Invalid JDS chip {$prop}: {$this->{$prop}}.");
+                throw new InvalidArgumentException("Invalid JED chip {$prop}: {$this->{$prop}}.");
             }
         }
     }

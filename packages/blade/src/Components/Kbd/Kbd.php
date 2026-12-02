@@ -11,7 +11,7 @@ final class Kbd extends Component
     public function __construct(public string $variant = 'default')
     {
         if (! in_array($this->variant, ['default', 'light'], true)) {
-            throw new InvalidArgumentException("Invalid JDS kbd variant: {$this->variant}.");
+            throw new InvalidArgumentException("Invalid JED kbd variant: {$this->variant}.");
         }
     }
 

@@ -1,0 +1,182 @@
+---
+title: Sheet
+description: 화면 가장자리에서 열고 드래그로 단계별 높이나 너비를 조절하는 패널입니다.
+---
+
+## Usage
+
+<SheetExample name="usage" />
+
+## Anatomy
+
+```blade
+<x-jds::sheet>
+    <x-jds::sheet.trigger>
+        <x-jds::button variant="secondary">Open Sheet</x-jds::button>
+    </x-jds::sheet.trigger>
+    <x-jds::sheet.backdrop>
+        <x-jds::sheet.content>
+            <x-jds::sheet.dialog>
+                <x-jds::sheet.handle />
+                <x-jds::sheet.close-trigger />
+                <x-jds::sheet.header>
+                    <x-jds::sheet.heading>Sheet Title</x-jds::sheet.heading>
+                </x-jds::sheet.header>
+                <x-jds::sheet.body>Sheet content</x-jds::sheet.body>
+                <x-jds::sheet.footer>
+                    <x-jds::sheet.close>
+                        <x-jds::button variant="secondary">Close</x-jds::button>
+                    </x-jds::sheet.close>
+                </x-jds::sheet.footer>
+            </x-jds::sheet.dialog>
+        </x-jds::sheet.content>
+    </x-jds::sheet.backdrop>
+</x-jds::sheet>
+```
+
+## Examples
+
+### Placements
+
+상하좌우 네 가장자리에서 열 수 있습니다.
+
+<SheetExample name="placements" />
+
+### Snap Points
+
+정지 지점을 지정하면 첫 단계에서 열립니다. 끝까지 드래그하면 전체 크기로 펼쳐집니다.
+
+<SheetExample name="snap-points" />
+
+### Snap Points (Sequential)
+
+여러 정지 지점을 지정할 수 있습니다.
+
+<SheetExample name="snap-points-sequential" />
+
+### Snap Points (Custom Fade)
+
+마지막 부분 정지 지점을 지나 전체 크기에 가까워지면서 배경이 점점 어두워집니다.
+
+<SheetExample name="snap-points-custom-fade" />
+
+### Backdrop Variants
+
+배경의 색상과 흐림 효과를 고릅니다.
+
+<SheetExample name="backdrop-variants" />
+
+### Non-Dismissable
+
+`:is-dismissable="false"`를 지정하면 바깥 클릭, Escape 키, 드래그로 닫히지 않습니다. 예제의 Cancel 또는 Confirm 버튼으로 닫습니다.
+
+<SheetExample name="non-dismissable" />
+
+### Scrollable Content
+
+콘텐츠가 패널보다 길면 펼쳐진 Sheet의 본문만 스크롤합니다. Tab 키로 본문에 포커스를 옮긴 뒤 방향키로 스크롤할 수 있습니다. 터치로 스크롤 가장자리에 도달한 뒤 닫히는 방향으로 밀면 Sheet가 움직입니다.
+
+<SheetExample name="scrollable-content" />
+
+### With Form
+
+본문에 폼을 배치하고 하단에 Cancel과 Save Changes 버튼을 둡니다. 이 예제에서는 두 버튼 모두 Sheet를 닫습니다.
+
+<SheetExample name="with-form" />
+
+### Detached
+
+`is-detached`를 사용하면 화면 가장자리에서 8px 떨어집니다.
+
+<SheetExample name="detached" />
+
+### Controlled State
+
+`:is-open="false"`로 제어 모드를 켜고 `sheet.isOpen = true` 또는 `sheet.isOpen = false`로 상태를 바꿉니다. 닫기 버튼이나 Escape 키로 닫기를 요청하면 `openchange` 이벤트가 발생합니다.
+
+<SheetExample name="controlled" />
+
+### Handle Only
+
+핸들만 두고 드래그 또는 Escape로 닫을 수 있습니다.
+
+<SheetExample name="handle-only" />
+
+### Nested Sheets
+
+Sheet 안에 `<x-jds::sheet.nested-root>`를 배치합니다. 닫으면 바로 아래 Sheet로 포커스가 돌아옵니다.
+
+<SheetExample name="nested" />
+
+### Professions Picker
+
+직업을 검색하고 목록에서 항목을 선택합니다. Sheet가 닫히면 버튼 아래에 선택한 직업이 표시됩니다.
+
+<SheetExample name="professions-picker" />
+
+## Styling Reference
+
+| 클래스 또는 상태 | 의미 |
+| --- | --- |
+| `jds-sheet__overlay` · `jds-sheet__backdrop` | 최상위 레이어와 배경 |
+| `jds-sheet__content` · `jds-sheet__dialog` | 움직이는 패널과 대화 영역 |
+| `jds-sheet__handle` · `jds-sheet__handle-bar` | 드래그 핸들과 기본 모양 |
+| `jds-sheet__header` · `jds-sheet__body` · `jds-sheet__footer` | 헤더, 스크롤 영역과 하단 동작 |
+| `data-placement` · `data-detached` | 가장자리 방향과 분리 배치 |
+| `data-expanded` · `data-snap-point` | 펼침 상태와 현재 정지 지점 |
+
+## API Reference
+
+### Sheet · Sheet.NestedRoot
+
+| 속성 | 값 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `default-open` | 불리언 | `false` | 처음 렌더링할 때 엽니다. |
+| `is-open` | 불리언 | — | 제어 모드의 초기 열림 상태입니다. |
+| `placement` | `bottom` · `top` · `left` · `right` | `bottom` | 화면의 물리적 가장자리입니다. |
+| `is-dismissable` | 불리언 | `true` | 바깥 클릭, Escape, 드래그로 닫을 수 있습니다. |
+| `is-detached` | 불리언 | `false` | 패널과 화면 가장자리 사이에 여백을 둡니다. |
+| `snap-points` | 숫자 또는 CSS 길이 배열 | `[]` | 각 단계에서 보이는 패널 크기입니다. 숫자는 px, 퍼센트는 패널 기준입니다. 전체 크기는 자동으로 추가됩니다. |
+| `reduce-motion` | 불리언 | `false` | 열기와 닫기 전환을 생략합니다. |
+
+### Sheet.Backdrop
+
+| 속성 | 값 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `variant` | `opaque` · `blur` · `transparent` | `opaque` | 배경 스타일입니다. |
+
+### Other Parts
+
+| 태그 | 설명 |
+| --- | --- |
+| `<x-jds::sheet.trigger>` · `<x-jds::sheet.close>` | 각각 열기와 닫기를 담당하는 버튼 하나를 감쌉니다. |
+| `<x-jds::sheet.content>` | 위치와 크기를 지정하는 패널입니다. |
+| `<x-jds::sheet.dialog>` | 제목과 내용을 감쌉니다. `role`, `aria-label`, `aria-labelledby`, `aria-describedby`를 전달할 수 있습니다. |
+| `<x-jds::sheet.header>` · `<x-jds::sheet.heading>` | 헤더와 접근성 이름으로 쓰이는 제목입니다. |
+| `<x-jds::sheet.body>` · `<x-jds::sheet.footer>` | 본문과 하단 동작 영역입니다. |
+| `<x-jds::sheet.handle>` | 드래그 핸들입니다. 슬롯을 전달해 기본 모양을 교체합니다. |
+| `<x-jds::sheet.close-trigger>` | 상단 닫기 버튼입니다. `is-disabled`, `aria-label`을 지원합니다. |
+
+### JavaScript
+
+루트와 열기 버튼에 지정한 `id`로 요소를 찾습니다.
+
+```js
+const sheet = document.getElementById('controlled-sheet');
+const openButton = document.getElementById('sheet-open');
+
+openButton.addEventListener('click', () => {
+    sheet.isOpen = true;
+});
+```
+
+저장이나 선택이 끝나면 `sheet.isOpen = false`로 닫습니다.
+
+| 이름 | 설명 |
+| --- | --- |
+| `sheet.isOpen` | 현재 열림 상태를 읽습니다. 불리언을 할당하면 Sheet를 열거나 닫습니다. |
+| `openchange` | 트리거나 닫기 동작이 요청한 열림 상태를 불리언 `detail`로 전달합니다. 제어 모드에서 `sheet.isOpen`에 적용합니다. |
+| `sheet.snapPoint` | 현재 단계의 0부터 시작하는 인덱스입니다. 값을 할당해 해당 단계로 이동할 수 있습니다. |
+| `jds:sheet-snap-change` | 정지 지점 변경 시 `index`, `size`, `expanded`를 전달합니다. |
+
+열리면 패널 내부로 포커스가 이동하고 닫히면 트리거로 돌아옵니다. 숨겨진 정지 지점의 입력이나 버튼으로 포커스를 옮기면 Sheet가 펼쳐집니다.

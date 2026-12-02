@@ -11,7 +11,7 @@ final class FieldError extends Component
     public function __construct(public string $elementType = 'span')
     {
         if (! in_array($this->elementType, ['span', 'p', 'div'], true)) {
-            throw new InvalidArgumentException("Invalid JDS field error element type: {$this->elementType}.");
+            throw new InvalidArgumentException("Invalid JED field error element type: {$this->elementType}.");
         }
     }
 

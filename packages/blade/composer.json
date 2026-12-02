@@ -1,6 +1,6 @@
 {
     "name": "jetcar/jds-blade",
-    "description": "JDS v3 components for Laravel Blade",
+    "description": "Frame v3 components for Laravel Blade",
     "type": "library",
     "license": "proprietary",
     "require": {

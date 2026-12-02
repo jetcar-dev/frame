@@ -36,7 +36,7 @@ final class KbdAbbr extends Component
     public function __construct(public ?string $keyValue = null)
     {
         if ($this->keyValue !== null && ! isset(self::KEYS[$this->keyValue])) {
-            throw new InvalidArgumentException("Invalid JDS kbd key value: {$this->keyValue}.");
+            throw new InvalidArgumentException("Invalid JED kbd key value: {$this->keyValue}.");
         }
     }
 

@@ -1,8 +1,10 @@
+@aware(['jdsToolbar' => null])
 @php
-    $element = $tag();
+    $orientation = $resolvedOrientation($jdsToolbar?->__invoke()->orientation);
+    $element = $tag($orientation);
     $separatorAttributes = $attributes
         ->except($isDecorative ? ['role', 'aria-hidden', 'aria-orientation'] : ['role', 'aria-orientation'])
-        ->class($classes())
+        ->class($classes($orientation))
         ->merge(['data-slot' => 'separator', 'data-orientation' => $orientation]);
 @endphp
 

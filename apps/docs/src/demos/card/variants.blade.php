@@ -1,9 +1,9 @@
 <div>
     @foreach ([
-        'transparent' => ['Transparent', '투명 배경', '다른 카드 안에 들어가는 요약에 사용합니다.'],
-        'default' => ['Default', '기본 표면', '예약 내역처럼 일반적인 정보를 담습니다.'],
-        'secondary' => ['Secondary', '보조 표면', '기본 표면과 구분할 영역에 사용합니다.'],
-        'tertiary' => ['Tertiary', '세 번째 표면', '다른 카드와 시각적으로 구분해 배치합니다.'],
+        'transparent' => ['Transparent', 'Minimal prominence with transparent background', 'Use for less important content or nested cards'],
+        'default' => ['Default', 'Standard card appearance (bg-surface)', 'The default card variant for most use cases'],
+        'secondary' => ['Secondary', 'Medium prominence (bg-surface-secondary)', 'Use to draw moderate attention'],
+        'tertiary' => ['Tertiary', 'Higher prominence (bg-surface-tertiary)', 'Use for primary or featured content'],
     ] as $variant => [$title, $description, $content])
         <x-jds::card :variant="$variant">
             <x-jds::card.header>

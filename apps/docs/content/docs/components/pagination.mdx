@@ -1,0 +1,57 @@
+---
+title: Pagination
+description: 페이지 번호와 이전·다음 버튼으로 결과를 탐색합니다.
+---
+
+## 기본 사용법
+
+<PaginationExample name="usage" label="기본 사용법" />
+
+## 크기
+
+<PaginationExample name="sizes" label="크기" />
+
+## 비활성 상태
+
+<PaginationExample name="disabled" label="비활성 상태" />
+
+## 이전·다음만 표시
+
+<PaginationExample name="simple-prev-next" label="이전·다음만 표시" />
+
+## 상태 제어
+
+<PaginationExample name="controlled" label="상태 제어" />
+
+## 줄임표
+
+<PaginationExample name="with-ellipsis" label="줄임표" />
+
+## 결과 요약
+
+<PaginationExample name="with-summary" label="결과 요약" />
+
+## 사용자 정의 아이콘
+
+<PaginationExample name="custom-icons" label="사용자 정의 아이콘" />
+
+## 사용자 정의 스타일
+
+<PaginationExample name="custom-styles" label="사용자 정의 스타일" />
+
+## Blade API
+
+| 태그 | 속성 또는 슬롯 |
+| --- | --- |
+| `pagination` | `size` (기본 `md`), 클라이언트용 `total-pages`, `page` (기본 1), `controlled`, `windowed` |
+| `pagination.summary`, `pagination.content` | 결과 범위와 항목 목록 |
+| `pagination.item` | `windowed`일 때 `page` 또는 `ellipsis="start"` / `ellipsis="end"` |
+| `pagination.link` | 클라이언트 선택용 `page`, 서버 이동용 `href`, 정적 상태 `is-active`, `is-disabled` |
+| `pagination.previous`, `pagination.next` | `href`, `is-disabled`, 기본 슬롯 |
+| `pagination.previous-icon`, `pagination.next-icon`, `pagination.ellipsis` | 장식 아이콘과 생략 표시 |
+
+`total-pages`를 지정하면 클라이언트에서 이전·다음과 숫자 버튼이 상태를 바꿉니다. `windowed`는 미리 렌더링한 항목의 표시만 제어합니다. 서버에서 페이지를 나눠 제공할 때는 `total-pages` 대신 각 버튼에 `href`를 전달하고 현재 페이지에 `is-active`를 지정하세요.
+
+현재 항목은 `aria-current="page"`로 표시합니다. Tab으로 항목에 이동한 뒤 버튼은 Enter 또는 Space, 링크는 Enter로 실행합니다. `jds:pagination-change`의 `detail`에 `page`와 `previousPage`가 전달됩니다. `controlled`일 때 상태를 반영하려면 루트에 `jds:pagination-set-page` 이벤트를 `{bubbles: true, detail: {page}}`로 전달하세요.
+
+기준은 [HeroUI v3.2.8 Pagination](https://heroui.com/en/docs/react/components/pagination)입니다.

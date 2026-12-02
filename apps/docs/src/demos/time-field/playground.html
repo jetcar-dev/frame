@@ -1,0 +1,74 @@
+<button type="button" class="playground-toggle" aria-label="시간 필드 설정" aria-expanded="false" aria-controls="time-field-playground">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 8h6m5 0h7M3 16h9m5 0h4" />
+        <circle cx="11.5" cy="8" r="2.5" />
+        <circle cx="14.5" cy="16" r="2.5" />
+    </svg>
+</button>
+
+<form id="time-field-playground" data-demo-playground hidden>
+    <button type="reset" class="playground-reset" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 11a8 8 0 1 1 2.3 6M4 5v6h6" />
+        </svg>
+        Reset
+    </button>
+
+    <fieldset class="playground-size">
+        <legend>granularity</legend>
+        <div class="playground-segments">
+            <label><input type="radio" name="granularity" value="hour">hour</label>
+            <label><input type="radio" name="granularity" value="minute" checked>minute</label>
+            <label><input type="radio" name="granularity" value="second">second</label>
+        </div>
+    </fieldset>
+
+    <div class="playground-states">
+        <label>is-disabled <input type="checkbox" role="switch" name="disabled"></label>
+        <label>is-invalid <input type="checkbox" role="switch" name="invalid"></label>
+        <label>is-read-only <input type="checkbox" role="switch" name="readonly"></label>
+        <label>is-required <input type="checkbox" role="switch" name="required"></label>
+    </div>
+</form>
+
+<script>
+    const playground = document.getElementById('time-field-playground');
+    const settings = document.querySelector('[aria-controls="time-field-playground"]');
+    const timeField = document.getElementById('time-usage');
+    const narrowPreview = matchMedia('(width < 36rem)');
+
+    function updatePreviewHeight() {
+        const controlsHeight = narrowPreview.matches && !playground.hidden ? playground.offsetHeight : 0;
+        window.parent.postMessage({type: 'jds:field-preview-height', height: 340 + controlsHeight}, '*');
+    }
+
+    function setPlaygroundOpen(open) {
+        playground.hidden = !open;
+        settings.setAttribute('aria-expanded', String(open));
+        updatePreviewHeight();
+    }
+
+    function updateTimeField() {
+        const values = new FormData(playground);
+        timeField.dataset.granularity = values.get('granularity');
+        timeField.dataset.disabled = String(values.has('disabled'));
+        timeField.dataset.jdsForcedInvalid = String(values.has('invalid'));
+        timeField.dataset.readonly = String(values.has('readonly'));
+        timeField.dataset.required = String(values.has('required'));
+        playground.querySelector('[type="reset"]').disabled = values.get('granularity') === 'minute'
+            && !['disabled', 'invalid', 'readonly', 'required'].some(name => values.has(name));
+    }
+
+    settings.addEventListener('click', () => setPlaygroundOpen(playground.hidden));
+    narrowPreview.addEventListener('change', updatePreviewHeight);
+    playground.addEventListener('change', updateTimeField);
+    playground.addEventListener('reset', () => requestAnimationFrame(() => {
+        timeField.value = null;
+        updateTimeField();
+    }));
+    document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || playground.hidden) return;
+        setPlaygroundOpen(false);
+        settings.focus();
+    });
+</script>

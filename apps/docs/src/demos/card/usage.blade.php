@@ -1,14 +1,21 @@
-<div>
-    <x-jds::card element-type="article" aria-labelledby="driver-guide">
-        <span aria-hidden="true">₩</span>
+<x-jds::card style="width:min(100%, 400px)">
+    <svg aria-label="Dollar sign icon" role="img" width="24" height="24" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 6v12m3-9H11a1.5 1.5 0 1 0 0 3h2a1.5 1.5 0 1 1 0 3H9" />
+    </svg>
 
-        <x-jds::card.header>
-            <x-jds::card.title id="driver-guide">주행 리워드 안내</x-jds::card.title>
-            <x-jds::card.description>주행 기록을 등록하고 리워드를 적립하세요. 적립 내역과 리워드 사용 방법을 확인할 수 있습니다.</x-jds::card.description>
-        </x-jds::card.header>
+    <x-jds::card.header>
+        <x-jds::card.title>Become an Acme Creator!</x-jds::card.title>
+        <x-jds::card.description>
+            Visit the Acme Creator Hub to sign up today and start earning credits from your fans and followers.
+        </x-jds::card.description>
+    </x-jds::card.header>
 
-        <x-jds::card.footer>
-            <a href="/docs">리워드 안내 <span aria-hidden="true">↗</span></a>
-        </x-jds::card.footer>
-    </x-jds::card>
-</div>
+    <x-jds::card.footer>
+        <x-jds::link href="https://heroui.com" target="_blank" rel="noopener noreferrer"
+                     aria-label="Go to Acme Creator Hub (opens in new tab)">
+            Creator Hub <x-jds::link.icon />
+        </x-jds::link>
+    </x-jds::card.footer>
+</x-jds::card>

@@ -1,0 +1,62 @@
+---
+title: Toolbar
+description: 관련 동작을 모아 방향키로 이동할 수 있게 합니다.
+---
+
+## Usage
+
+<ToolbarExample name="usage" label="Toolbar 기본 예제" />
+
+Tab으로 도구 모음에 들어갑니다. 방향키는 활성 컨트롤 사이를 이동하고, Tab을 다시 누르면 도구 모음 밖으로 나갑니다. 다시 들어올 때는 마지막으로 포커스한 컨트롤에서 이어집니다.
+
+## Examples
+
+### Vertical
+
+`orientation="vertical"`을 지정하면 위·아래 방향키로 이동합니다.
+
+<ToolbarExample name="vertical" label="세로 Toolbar" />
+
+### Attached
+
+`is-attached`를 지정하면 표면 배경, 모서리 반경, 그림자와 안쪽 여백이 적용됩니다.
+
+<ToolbarExample name="attached" label="표면이 있는 Toolbar" />
+
+### With ButtonGroup
+
+ButtonGroup과 ToggleButtonGroup을 같은 도구 모음 안에 배치할 수 있습니다. 방향키로 그룹 경계를 넘어 이동합니다.
+
+<ToolbarExample name="with-button-group" label="ButtonGroup을 포함한 Toolbar" />
+
+## Customization
+
+### CSS
+
+도구 모음의 배경과 버튼 간격을 조정하고 선택된 버튼에는 강조 색상을 적용합니다.
+
+<ToolbarExample name="custom-styles" label="Toolbar 스타일 변경" />
+
+## Styling Reference
+
+| 클래스 | 요소 |
+| --- | --- |
+| `.jds-toolbar` | 도구 모음 루트 |
+| `.jds-toolbar--horizontal`, `.jds-toolbar--vertical` | 배치와 방향키 방향 |
+| `.jds-toolbar--attached` | 배경과 그림자가 있는 형태 |
+
+## API Reference
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `orientation` | `horizontal\|vertical` | `horizontal` | 배치와 방향키 이동 방향 |
+| `is-attached` | `bool` | `false` | 배경과 그림자 표시 |
+| `aria-label`, `aria-labelledby` | `string` | — | 도구 모음에 읽어 줄 이름 |
+
+Separator는 기본적으로 Toolbar 방향에 직각으로 배치됩니다. ButtonGroup과 ToggleButtonGroup은 Toolbar 방향을 따릅니다. 각 컴포넌트에 `orientation`을 지정하면 해당 방향이 우선합니다.
+
+## Related Components
+
+- [ButtonGroup](/docs/components/button-group)
+- [ToggleButtonGroup](/docs/components/toggle-button-group)
+- [Separator](/docs/components/separator)

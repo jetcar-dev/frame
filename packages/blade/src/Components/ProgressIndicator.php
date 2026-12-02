@@ -30,16 +30,16 @@ abstract class ProgressIndicator extends Component
         public ?string $valueLabel = null,
     ) {
         if (! in_array($size, ['sm', 'md', 'lg'], true)) {
-            throw new InvalidArgumentException('Invalid JDS '.static::COMPONENT." size: {$size}.");
+            throw new InvalidArgumentException('Invalid JED '.static::COMPONENT." size: {$size}.");
         }
 
         if (! in_array($color, ['default', 'accent', 'success', 'warning', 'danger'], true)) {
-            throw new InvalidArgumentException('Invalid JDS '.static::COMPONENT." color: {$color}.");
+            throw new InvalidArgumentException('Invalid JED '.static::COMPONENT." color: {$color}.");
         }
 
         $range = $maxValue - $minValue;
         if (! is_finite($value) || ! is_finite($range) || $range < 0) {
-            throw new InvalidArgumentException('The JDS '.static::COMPONENT.' requires a finite value and an ordered, finite range.');
+            throw new InvalidArgumentException('The JED '.static::COMPONENT.' requires a finite value and an ordered, finite range.');
         }
 
         $this->currentValue = max($minValue, min($maxValue, $value));

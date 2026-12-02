@@ -1,0 +1,138 @@
+/* Adapted from HeroUI v3.2.8. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-accordion {
+  width: 100%;
+  contain: layout style;
+}
+
+.jds-accordion__heading {
+  display: flex;
+  margin: 0;
+}
+
+.jds-accordion__body,
+.jds-accordion__trigger {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.jds-accordion__body-inner {
+  padding: 0 1rem 1rem;
+  color: var(--muted);
+}
+
+.jds-accordion__indicator {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  color: var(--muted);
+  transition: rotate 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.jds-accordion__indicator > svg { display: block; width: 100%; height: 100%; }
+.jds-accordion__indicator[data-expanded="true"] { rotate: -180deg; }
+
+.jds-accordion__item {
+  position: relative;
+  border: 0;
+}
+
+.jds-accordion__item::after {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 1px;
+  border-radius: calc(var(--radius) * 0.25);
+  background-color: var(--separator);
+  content: "";
+}
+
+.jds-accordion__item:last-child::after { content: none; }
+.jds-accordion__item[data-hide-separator="true"]::after { display: none; }
+
+.jds-accordion__trigger {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-weight: 500;
+  text-align: start;
+  cursor: var(--cursor-interactive);
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .jds-accordion__trigger:hover:not([aria-expanded="true"]) {
+    background-color: color-mix(in oklab, var(--foreground) 3%, transparent 90%);
+  }
+
+  .jds-accordion--surface > .jds-accordion__item > .jds-accordion__heading > .jds-accordion__trigger:hover:not([aria-expanded="true"]) {
+    background-color: var(--default);
+  }
+}
+
+.jds-accordion__trigger:is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
+  outline: none;
+  box-shadow: 0 0 0 var(--ring-offset-width) var(--background),
+    0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus);
+}
+
+.jds-accordion__trigger:is(:disabled, [aria-disabled="true"]) {
+  opacity: var(--disabled-opacity);
+  cursor: var(--cursor-disabled);
+  pointer-events: none;
+}
+
+.jds-accordion__panel {
+  height: var(--disclosure-panel-height, 0px);
+  overflow: clip;
+  opacity: 0;
+  transition: height 200ms var(--ease-out-quad, cubic-bezier(0.25, 0.46, 0.45, 0.94)), opacity 200ms var(--ease-out);
+}
+
+.jds-accordion__panel[hidden]:not([hidden="until-found"]) { display: none; }
+
+.jds-accordion__panel[data-expanded="true"] {
+  height: var(--disclosure-panel-height, auto);
+  opacity: 1;
+  will-change: height, opacity;
+}
+
+.jds-accordion--surface {
+  --accordion-surface-radius: min(32px, var(--radius) * 3);
+
+  border-radius: var(--accordion-surface-radius);
+  background-color: var(--surface);
+}
+
+.jds-accordion--surface > .jds-accordion__item::after {
+  inset-inline-start: 3%;
+  width: 94%;
+  background-color: color-mix(in oklab, var(--surface-foreground) 6%, transparent);
+}
+
+.jds-accordion--surface > .jds-accordion__item:first-child > .jds-accordion__heading > .jds-accordion__trigger {
+  border-start-start-radius: var(--accordion-surface-radius);
+  border-start-end-radius: var(--accordion-surface-radius);
+}
+
+.jds-accordion--surface > .jds-accordion__item:last-child > .jds-accordion__heading > .jds-accordion__trigger:not([aria-expanded="true"]) {
+  border-end-start-radius: var(--accordion-surface-radius);
+  border-end-end-radius: var(--accordion-surface-radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-accordion__trigger, .jds-accordion__panel, .jds-accordion__indicator { transition: none; }
+}
+
+.jds-accordion:where([data-reduce-motion="true"]) :is(.jds-accordion__trigger, .jds-accordion__panel, .jds-accordion__indicator) {
+  transition: none;
+}

@@ -1,0 +1,201 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+:is(.jds-select, .jds-autocomplete) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+  min-width: 0;
+  font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
+}
+
+:is(.jds-select, .jds-autocomplete) [data-slot="label"] { width: fit-content; }
+:is(.jds-select--full-width, .jds-autocomplete--full-width), :is(.jds-select__trigger--full-width, .jds-autocomplete__trigger--full-width) { width: 100%; }
+:is(.jds-select, .jds-autocomplete)[data-invalid="true"] > [data-slot="description"],
+:is(.jds-select, .jds-autocomplete):not([data-invalid="true"]) > [data-slot="field-error"],
+:is(.jds-select, .jds-autocomplete) > [data-slot="field-error"]:empty { display: none; }
+
+[data-jds-select-native] {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+:is(.jds-select__trigger, .jds-autocomplete__trigger) {
+  --select-trigger-bg: var(--field-background);
+  --select-trigger-hover: var(--field-hover);
+  --select-trigger-focus: var(--field-focus);
+  --select-trigger-shadow: var(--field-shadow);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  min-width: 0;
+  min-height: 2.25rem;
+  padding: .5rem .75rem;
+  border: var(--field-border-width, var(--border-width)) solid var(--field-border);
+  border-radius: var(--field-radius);
+  background: var(--select-trigger-bg);
+  box-shadow: var(--select-trigger-shadow);
+  color: var(--field-foreground);
+  font: 400 .875rem/1.25rem var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
+  outline: none;
+  cursor: var(--cursor-interactive);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 150ms var(--ease-smooth), border-color 150ms var(--ease-smooth), box-shadow 150ms var(--ease-out);
+}
+
+:is(.jds-select--secondary, .jds-autocomplete--secondary) :is(.jds-select__trigger, .jds-autocomplete__trigger) {
+  --select-trigger-bg: var(--default);
+  --select-trigger-hover: var(--default-hover);
+  --select-trigger-focus: var(--default);
+  --select-trigger-shadow: none;
+}
+
+:is(.jds-select__trigger, .jds-autocomplete__trigger):has(:is(.jds-select__indicator, .jds-autocomplete__indicator)) { padding-inline-end: 1.75rem; }
+
+@media (hover: hover) {
+  :is(.jds-select__trigger, .jds-autocomplete__trigger):is(:hover, [data-hovered="true"]):not(:has(:is(.jds-select__clear-button, .jds-autocomplete__clear-button):hover)) {
+    background: var(--select-trigger-hover);
+    border-color: var(--field-border-hover);
+  }
+}
+
+:is(.jds-select__trigger, .jds-autocomplete__trigger):is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
+  background: var(--select-trigger-focus);
+  border-color: var(--field-border-focus, var(--field-border));
+  box-shadow: 0 0 0 var(--ring-offset-width) var(--background), 0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus);
+}
+
+:is(.jds-select, .jds-autocomplete)[data-invalid="true"] :is(.jds-select__trigger, .jds-autocomplete__trigger) {
+  background: var(--select-trigger-focus);
+  outline: 1px solid var(--danger);
+}
+
+:is(.jds-select, .jds-autocomplete)[data-invalid="true"] :is(.jds-select__trigger, .jds-autocomplete__trigger):focus {
+  box-shadow: 0 0 0 2px var(--danger);
+}
+
+:is(.jds-select__trigger, .jds-autocomplete__trigger):is(:disabled, [data-disabled="true"], [aria-disabled="true"]) {
+  opacity: var(--disabled-opacity);
+  cursor: var(--cursor-disabled);
+  pointer-events: none;
+}
+
+:is(.jds-select__value, .jds-autocomplete__value) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: start;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+@media (width >= 40rem) {
+  :is(.jds-select__value, .jds-autocomplete__value) { font-size: .875rem; line-height: 1.25rem; }
+}
+
+:is(.jds-select__value, .jds-autocomplete__value)[data-placeholder="true"] { color: var(--field-placeholder, var(--muted)); }
+:is(.jds-select__value, .jds-autocomplete__value) [data-slot="list-box-item-indicator"] { display: none; }
+
+:is(.jds-select__indicator, .jds-autocomplete__indicator) {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: .5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-block: auto;
+  color: var(--field-placeholder, var(--muted));
+  transition: rotate 150ms var(--ease-smooth);
+  pointer-events: none;
+}
+:is(.jds-select__indicator, .jds-autocomplete__indicator):is([data-slot="select-default-indicator"], [data-slot="autocomplete-default-indicator"]) { width: 1rem; height: 1rem; }
+:is(.jds-select__indicator, .jds-autocomplete__indicator)[data-open="true"] { rotate: 180deg; }
+
+:is(.jds-select__clear-button, .jds-autocomplete__clear-button) {
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: .25rem;
+  border-radius: .75rem;
+  color: var(--muted);
+}
+:is(.jds-select__clear-button, .jds-autocomplete__clear-button)::after { content: ""; position: absolute; inset: -.125rem; }
+:is(.jds-select__clear-button, .jds-autocomplete__clear-button):not([data-empty="true"]) { transition: opacity 150ms var(--ease-smooth); }
+:is(.jds-select__clear-button, .jds-autocomplete__clear-button)[data-empty="true"] { opacity: 0; pointer-events: none; }
+:is(.jds-select__clear-button, .jds-autocomplete__clear-button) svg { width: .875rem; height: .875rem; flex: none; }
+@media (hover: hover) {
+  :is(.jds-select__clear-button, .jds-autocomplete__clear-button):is(:hover, [data-hovered="true"]) { background: var(--default-hover); }
+}
+:is(.jds-select__clear-button, .jds-autocomplete__clear-button):is(:active, [data-pressed="true"]) { transform: scale(.93); }
+
+:is(.jds-select__popover, .jds-autocomplete__popover, .jds-combo-box__popover) {
+  position: fixed;
+  z-index: 100000;
+  inset: auto;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: var(--trigger-width);
+  max-width: calc(100vw - 24px);
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: .25rem;
+  border: 0;
+  border-radius: min(32px, calc(var(--radius) * 2.75));
+  outline: none;
+  color: var(--overlay-foreground, var(--foreground));
+  background: var(--overlay);
+  box-shadow: var(--overlay-shadow);
+  transform-origin: var(--trigger-anchor-point, top center);
+  font: 400 .875rem/1.25rem var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
+}
+.jds-select__popover {
+  scrollbar-width: var(--scrollbar-width);
+  scrollbar-color: var(--scrollbar-color);
+  scrollbar-gutter: var(--scrollbar-gutter);
+}
+:is(.jds-select__popover, .jds-autocomplete__popover, .jds-combo-box__popover)[hidden] { display: none; }
+:is(.jds-select__popover, .jds-autocomplete__popover, .jds-combo-box__popover)::backdrop { pointer-events: none; }
+:is(.jds-select__popover, .jds-autocomplete__popover, .jds-combo-box__popover)[data-placement="bottom"] { --select-enter-y: -.25rem; }
+:is(.jds-select__popover, .jds-autocomplete__popover, .jds-combo-box__popover)[data-placement="top"] { --select-enter-y: .25rem; }
+:is(.jds-select__popover, .jds-autocomplete__popover, .jds-combo-box__popover)[data-placement="left"] { --select-enter-x: .25rem; }
+:is(.jds-select__popover, .jds-autocomplete__popover, .jds-combo-box__popover)[data-placement="right"] { --select-enter-x: -.25rem; }
+:is(.jds-select__popover, .jds-autocomplete__popover, .jds-combo-box__popover)[data-entering="true"] { animation: jds-select-enter 150ms var(--ease-smooth) both; }
+:is(.jds-select__popover, .jds-autocomplete__popover, .jds-combo-box__popover)[data-exiting="true"] { animation: jds-select-exit 100ms var(--ease-smooth) both; pointer-events: none; }
+:is(.jds-select__popover, .jds-autocomplete__popover, .jds-combo-box__popover) .jds-list-box { padding: .375rem; }
+:is(.jds-select__popover, .jds-autocomplete__popover, .jds-combo-box__popover) .jds-list-box-item { padding-inline: .625rem; }
+:is(.jds-select__popover, .jds-autocomplete__popover, .jds-combo-box__popover) .jds-list-box-item:has(.jds-list-box-item__indicator) { padding-inline-end: 1.75rem; }
+:is(.jds-select__popover, .jds-autocomplete__popover, .jds-combo-box__popover) .jds-list-box:not([aria-multiselectable="true"]) [data-slot^="list-box-item-indicator"] { transition: none; }
+
+@keyframes jds-select-enter {
+  from {
+    opacity: var(--jds-picker-from-opacity, 0);
+    transform: var(--jds-picker-from-transform, translate3d(var(--select-enter-x, 0px), var(--select-enter-y, 0px), 0) scale(.95));
+  }
+}
+@keyframes jds-select-exit {
+  from {
+    opacity: var(--jds-picker-from-opacity, 1);
+    transform: var(--jds-picker-from-transform, translate3d(0, 0, 0) scale(1));
+  }
+  to { opacity: 0; transform: translate3d(0, 0, 0) scale(.95); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.jds-select__trigger, .jds-autocomplete__trigger), :is(.jds-select__indicator, .jds-autocomplete__indicator), :is(.jds-select__clear-button, .jds-autocomplete__clear-button):not([data-empty="true"]) { transition: none; }
+  :is(.jds-select__popover, .jds-autocomplete__popover, .jds-combo-box__popover):is([data-entering], [data-exiting]) { animation: none; }
+}

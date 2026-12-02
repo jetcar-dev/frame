@@ -1,6 +1,6 @@
 {
     "name": "jetcar/jds-docs-blade",
-    "description": "Laravel renderer for JDS documentation examples",
+    "description": "Laravel renderer for Frame documentation examples",
     "type": "project",
     "license": "proprietary",
     "repositories": [

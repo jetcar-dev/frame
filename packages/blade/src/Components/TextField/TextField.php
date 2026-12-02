@@ -38,7 +38,7 @@ final class TextField extends Component
         public array $validationErrors = [],
     ) {
         if (! in_array($this->variant, ['primary', 'secondary'], true)) {
-            throw new InvalidArgumentException("Invalid JDS text field variant: {$this->variant}.");
+            throw new InvalidArgumentException("Invalid JED text field variant: {$this->variant}.");
         }
 
         $this->generatedId = 'jds-text-field-'.Str::uuid();
@@ -52,7 +52,7 @@ final class TextField extends Component
     public function controlAttributes(ComponentAttributeBag $attributes, bool $textarea = false): ComponentAttributeBag
     {
         if ($this->control !== null) {
-            throw new InvalidArgumentException('A JDS text field accepts one input or textarea, including inside InputGroup.');
+            throw new InvalidArgumentException('A JED text field accepts one input or textarea, including inside InputGroup.');
         }
 
         $defaults = $this->attributes->filter(fn ($value, $name) => $this->belongsToControl($name))->all();

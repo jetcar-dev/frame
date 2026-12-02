@@ -19,7 +19,7 @@ final class InputGroup extends Component
         public bool $isReadOnly = false,
     ) {
         if ($this->variant !== null && ! in_array($this->variant, ['primary', 'secondary'], true)) {
-            throw new InvalidArgumentException("Invalid JDS input group variant: {$this->variant}.");
+            throw new InvalidArgumentException("Invalid JED input group variant: {$this->variant}.");
         }
     }
 

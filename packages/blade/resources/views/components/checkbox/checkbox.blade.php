@@ -1,16 +1,17 @@
+@aware(['jdsCheckboxGroup' => null])
 @php
+    $group = $jdsCheckboxGroup?->__invoke();
     $messageBaseId = isset($description) || isset($error)
         ? ($attributes->get('id') ?: 'jds-checkbox-'.\Illuminate\Support\Str::uuid())
         : null;
     $descriptionId = isset($description) ? $description->attributes->get('id', $messageBaseId.'-description') : null;
     $errorId = isset($error) ? $error->attributes->get('id', $messageBaseId.'-error') : null;
-    $input = $inputAttributes($attributes, $descriptionId, $errorId);
-    $invalid = ! in_array($input->get('aria-invalid'), [null, '', 'false'], true);
-    $state = $stateAttributes($invalid);
+    $input = $inputAttributes($attributes, $descriptionId, $errorId, $group);
+    $state = $stateAttributes($input);
     $contentAttributes = $content->attributes ?? new \Illuminate\View\ComponentAttributeBag;
 @endphp
 
-<div {{ $fieldAttributes($attributes)->merge($state) }}>
+<div {{ $fieldAttributes($attributes, $group)->merge($state) }}>
     <label {{ $contentAttributes->class('jds-checkbox__content')->merge(['data-slot' => 'checkbox-content', ...$state]) }}>
         <input {{ $input }}>
         @isset($content)

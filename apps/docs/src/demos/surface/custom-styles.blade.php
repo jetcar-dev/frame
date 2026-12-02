@@ -1,6 +1,6 @@
 <x-jds::surface class="billing-surface">
     <h3>Billing overview</h3>
-    <p>청구서를 확인하고 등록한 결제 수단을 한 곳에서 관리하세요.</p>
+    <p>View invoices and payment methods in one place.</p>
 </x-jds::surface>
 
 <style>
@@ -8,7 +8,7 @@
         width: min(100%, 24rem);
         padding: 1rem;
         border: 1px solid color-mix(in oklab, var(--accent) 15%, transparent);
-        border-radius: calc(var(--radius) * 1.5);
+        border-radius: 12px;
         background-image: linear-gradient(
             to bottom right in oklab,
             color-mix(in oklab, var(--accent) 8%, transparent),

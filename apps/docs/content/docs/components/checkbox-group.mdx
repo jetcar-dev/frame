@@ -1,0 +1,142 @@
+---
+title: CheckboxGroup
+description: 관련 체크박스를 묶고 여러 항목을 선택합니다.
+---
+
+## Usage
+
+<CheckboxGroupExample name="usage" label="CheckboxGroup 기본 예제" />
+
+## Anatomy
+
+`Label`은 그룹의 이름을, `Description`은 그룹 전체의 설명을 지정합니다. 각 `Checkbox`에 제출할 `value`를 지정하고, 항목별 설명은 `description` 슬롯에 넣습니다.
+
+```blade
+<x-jds::checkbox-group name="interests[]">
+    <x-jds::label>Interests</x-jds::label>
+    <x-jds::description>Choose all that apply</x-jds::description>
+
+    <x-jds::checkbox value="coding">
+        Coding
+        <x-slot:description>Love building software</x-slot:description>
+    </x-jds::checkbox>
+
+    <x-jds::field-error />
+</x-jds::checkbox-group>
+```
+
+## Examples
+
+### In Surface
+
+Surface 위에서 사용할 때 그룹에 `variant="secondary"`를 지정하면 안의 체크박스에도 적용됩니다. 이 예제에서는 Surface에 여백과 모서리 반경을 지정했습니다.
+
+<CheckboxGroupExample name="on-surface" label="Surface 위의 CheckboxGroup" />
+
+### Disabled
+
+`is-disabled`를 지정하면 그룹의 모든 항목을 선택할 수 없고 폼 제출에서도 제외됩니다.
+
+<CheckboxGroupExample name="disabled" label="비활성 CheckboxGroup" />
+
+### Indeterminate
+
+일부만 선택되어 있으면 전체 선택 체크박스의 `indeterminate`를 `true`로 설정합니다. 전체 선택은 그룹의 `value`에 값 배열을 대입합니다.
+
+<CheckboxGroupExample name="indeterminate" label="일부 선택과 전체 선택" />
+
+### Controlled
+
+Blade의 `:value`로 초기 선택을 지정합니다. 브라우저에서는 그룹 요소의 `value`로 현재 선택을 읽거나 바꿉니다. 이 예제는 `input` 이벤트를 받아 사용자 조작과 JavaScript 대입 모두에서 선택 목록을 갱신합니다.
+
+<CheckboxGroupExample name="controlled" label="JavaScript로 선택 상태 읽기와 변경" />
+
+### Validation
+
+`is-required`를 지정하면 한 항목 이상 선택해야 폼을 제출할 수 있습니다. Laravel에서 선택값을 배열로 받으려면 `name="preferences[]"`처럼 이름 끝에 `[]`를 붙입니다. 서버 검증에서도 배열과 허용된 각 값을 검사합니다.
+
+그룹의 필수 검증, 읽기 전용과 JavaScript `value` 제어에는 Frame 브라우저 스크립트가 필요합니다.
+
+이 예제에서는 오류 안내와 제출 결과가 여러 줄로 표시돼도 폼 너비를 유지합니다.
+
+<CheckboxGroupExample name="validation" label="필수 선택과 폼 값 제출" />
+
+### Features and Add-ons
+
+`content` 슬롯에 아이콘, 제목, 설명을 배치해 옵션을 카드 형태로 표시할 수 있습니다.
+
+<CheckboxGroupExample name="features-and-addons" label="알림 설정 카드로 구성한 CheckboxGroup" />
+
+### With Custom Indicator
+
+`<x-jds::checkbox.indicator>`에 아이콘을 넣으면 선택 시 기본 체크 표시 대신 표시됩니다.
+
+<CheckboxGroupExample name="custom-indicator" label="사용자 정의 선택 표시" />
+
+### Custom Attributes
+
+`id`, `class`, `aria-*`, `data-*`를 그룹 태그에 전달할 수 있습니다.
+
+<CheckboxGroupExample name="custom-attributes" label="CheckboxGroup 사용자 정의 속성" />
+
+## Customization
+
+### CSS
+
+그룹 클래스에서 항목 간격을, Checkbox 하위 요소에서 컨트롤과 선택 표시 색상을 지정할 수 있습니다.
+
+<CheckboxGroupExample name="custom-styles" label="선택 표시 색상과 항목 간격 변경" />
+
+## Styling Reference
+
+### CSS Classes
+
+| 클래스 | 적용 요소 |
+| --- | --- |
+| `.jds-checkbox-group` | 그룹 컨테이너 |
+| `.jds-checkbox-group--primary` | 기본 변형 |
+| `.jds-checkbox-group--secondary` | Surface 위에서 사용하는 변형 |
+
+### Data Attributes
+
+| 속성 | 조건 |
+| --- | --- |
+| `data-disabled="true"` | 그룹이 비활성 상태 |
+| `data-required="true"` | 그룹의 선택이 필수 |
+| `data-readonly="true"` | 사용자가 선택을 바꿀 수 없음 |
+| `data-invalid="true"` | 서버 또는 브라우저에서 오류 상태가 표시됨 |
+
+## API Reference
+
+### CheckboxGroup
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `name` | `string` | — | 각 체크박스가 상속하는 폼 필드 이름 |
+| `value` | `string[]` | — | 서버에서 렌더링할 선택값 |
+| `default-value` | `string[]` | — | `value`가 없을 때 사용하는 초기 선택값 |
+| `variant` | `primary \| secondary` | `primary` | 각 Checkbox가 상속하는 변형 |
+| `is-disabled` | `boolean` | `false` | 모든 항목을 비활성화하고 제출에서 제외 |
+| `is-required` | `boolean` | `false` | 폼을 제출하기 전에 한 항목 이상 선택하도록 검증 |
+| `is-read-only` | `boolean` | `false` | 선택 변경을 막고 선택값은 폼에 포함 |
+| `is-invalid` | `boolean` | `false` | 서버에서 오류 상태로 표시 |
+| `validation-errors` | `string[]` | `[]` | 내용이 비어 있는 `FieldError`에 표시할 서버 오류 |
+| `form` | `string` | — | 그룹 외부에 있는 폼의 `id` |
+| 기본 슬롯 | `HTML` | — | Label, Description, Checkbox, FieldError 배치 |
+
+### JavaScript
+
+| 속성·이벤트 | 타입 | 설명 |
+| --- | --- | --- |
+| `group.value` | `string[]` | 선택값을 HTML에 놓인 순서대로 읽고, 배열을 대입해 바꿉니다. |
+| `input` | `Event` | 사용자가 선택을 바꾸거나 `group.value`로 항목의 상태를 변경할 때 해당 Checkbox에서 그룹으로 전달됩니다. |
+| `change` | `Event` | 사용자가 항목의 선택을 바꾸면 Checkbox에서 그룹으로 전달됩니다. |
+
+## Related Components
+
+- [Checkbox](/docs/components/checkbox)
+- [Label](/docs/components/label)
+- [Description](/docs/components/description)
+- [FieldError](/docs/components/field-error)
+
+[HeroUI CheckboxGroup 문서](https://heroui.com/en/docs/react/components/checkbox-group) · [원본 스타일](https://github.com/heroui-inc/heroui/blob/v3.2.8/packages/styles/components/checkbox-group.css)

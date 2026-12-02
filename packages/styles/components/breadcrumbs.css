@@ -1,0 +1,47 @@
+/* Adapted from HeroUI v3.2.8. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1.5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jds-breadcrumbs .jds-breadcrumbs__link {
+  position: relative;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  text-decoration-line: none;
+  opacity: 1;
+}
+
+.jds-breadcrumbs .jds-breadcrumbs__link:is(:hover, [data-hovered="true"]) {
+  text-decoration-line: underline;
+}
+
+.jds-breadcrumbs .jds-breadcrumbs__link[data-current="true"] {
+  color: var(--link, var(--foreground));
+}
+
+.jds-breadcrumbs__item {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing);
+}
+
+.jds-breadcrumbs__separator {
+  display: inline-flex;
+  width: 0.75rem;
+  height: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+
+.jds-breadcrumbs__separator > svg { width: 100%; height: 100%; }
+.jds-breadcrumbs__separator:dir(rtl) { rotate: 180deg; }

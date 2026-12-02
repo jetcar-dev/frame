@@ -1,0 +1,66 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. */
+.jds-popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: max-content;
+  max-width: var(--jds-popover-available-width, calc(100vw - 24px));
+  max-height: var(--jds-popover-available-height, calc(100dvh - 24px));
+  box-sizing: border-box;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: min(32px, calc(var(--radius) * 3));
+  color: var(--overlay-foreground);
+  background: var(--overlay);
+  box-shadow: var(--overlay-shadow);
+  font-family: var(--jds-font-sans, inherit);
+  font-size: .875rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+.jds-popover[data-entering="true"] { animation: jds-popover-enter 150ms var(--ease-smooth); }
+.jds-popover[data-entering="true"][data-placement="top"] { animation-name: jds-popover-enter-top; }
+.jds-popover[data-entering="true"][data-placement="bottom"] { animation-name: jds-popover-enter-bottom; }
+.jds-popover[data-entering="true"][data-placement="left"] { animation-name: jds-popover-enter-left; }
+.jds-popover[data-entering="true"][data-placement="right"] { animation-name: jds-popover-enter-right; }
+.jds-popover[data-exiting="true"],
+.jds-popover[data-exiting="true"][data-placement] { animation: jds-popover-exit 100ms var(--ease-smooth); pointer-events: none; }
+.jds-popover__dialog { box-sizing: border-box; padding: 1rem; max-height: inherit; overflow: auto; outline: none; border-radius: inherit; }
+.jds-popover__heading { margin: 0; font: inherit; font-weight: 500; }
+.jds-popover__trigger {
+  display: inline-block; padding: 0; background: transparent; border: 0; color: inherit; font: inherit;
+  cursor: var(--cursor-interactive);
+  transition: color 150ms var(--ease-smooth), background-color 150ms var(--ease-smooth), box-shadow 150ms var(--ease-out);
+}
+.jds-popover__trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--ring-offset-width) var(--background), 0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus);
+}
+.jds-popover__trigger:is(:disabled, [aria-disabled="true"]) { opacity: var(--disabled-opacity); cursor: var(--cursor-disabled); pointer-events: none; }
+.jds-popover [data-slot="popover-overlay-arrow-group"] { position: absolute; display: flex; pointer-events: none; }
+.jds-popover [data-slot="popover-overlay-arrow-group"] > svg { display: block; fill: var(--overlay); }
+.jds-popover:is([data-placement="top"], [data-placement="bottom"]) [data-slot="popover-overlay-arrow-group"] { transform: translateX(-50%); }
+.jds-popover:is([data-placement="left"], [data-placement="right"]) [data-slot="popover-overlay-arrow-group"] { transform: translateY(-50%); }
+.jds-popover[data-placement="top"] [data-slot="popover-overlay-arrow-group"] { top: 100%; }
+.jds-popover[data-placement="bottom"] [data-slot="popover-overlay-arrow-group"] { bottom: 100%; }
+.jds-popover[data-placement="left"] [data-slot="popover-overlay-arrow-group"] { left: 100%; }
+.jds-popover[data-placement="right"] [data-slot="popover-overlay-arrow-group"] { right: 100%; }
+.jds-popover[data-placement="bottom"] [data-slot="popover-overlay-arrow-group"] > svg { rotate: 180deg; }
+.jds-popover[data-placement="left"] [data-slot="popover-overlay-arrow-group"] > svg { rotate: -90deg; }
+.jds-popover[data-placement="right"] [data-slot="popover-overlay-arrow-group"] > svg { rotate: 90deg; }
+@keyframes jds-popover-enter { from { opacity: 0; transform: translate3d(0, 0, 0) scale(.9); } }
+@keyframes jds-popover-enter-top { from { opacity: 0; transform: translate3d(0, 4px, 0) scale(.9); } }
+@keyframes jds-popover-enter-bottom { from { opacity: 0; transform: translate3d(0, -4px, 0) scale(.9); } }
+@keyframes jds-popover-enter-left { from { opacity: 0; transform: translate3d(4px, 0, 0) scale(.9); } }
+@keyframes jds-popover-enter-right { from { opacity: 0; transform: translate3d(-4px, 0, 0) scale(.9); } }
+@keyframes jds-popover-exit {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(0, 0, 0) scale(.95); }
+}
+[data-reduce-motion="true"] .jds-popover:is([data-entering], [data-exiting]) { animation: none; }
+[data-reduce-motion="true"] .jds-popover__trigger { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .jds-popover:is([data-entering], [data-exiting]) { animation: none; }
+  .jds-popover__trigger { transition: none; }
+}

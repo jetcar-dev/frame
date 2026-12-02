@@ -1,8 +1,15 @@
 const selector = 'button:is(.jds-button, .jds-close-button)';
+const dateButtonSelector = 'button:is(.jds-date-picker__trigger, .jds-date-range-picker__trigger, .jds-calendar__nav-button, .jds-calendar__cell, '
+  + '.jds-range-calendar__nav-button, .jds-range-calendar__cell, '
+  + '.jds-calendar-year-picker__trigger, .jds-calendar-year-picker__year-cell)';
+const pressOnReleaseSelector = dateButtonSelector + ', button.jds-pagination__link, button.jds-tabs__tab';
+const feedbackSelector = selector + ', ' + pressOnReleaseSelector;
 const blocked = ':disabled, [aria-disabled="true"], [data-pending="true"]';
 const pointerPresses = new Map();
+const enterPresses = new WeakSet();
 const pendingStates = new WeakMap();
 const pendingAttributes = ['data-pending', 'aria-disabled', 'aria-busy'];
+let dateFocusModality;
 
 function syncPending(button) {
   const previous = pendingStates.get(button);
@@ -69,52 +76,77 @@ new MutationObserver(records => {
   }
 }).observe(document.documentElement, {subtree: true, childList: true, attributeFilter: ['is-pending']});
 
-function findButton(target) {
-  return target instanceof Element ? target.closest(selector) : null;
+function findButton(target, query = selector) {
+  return target instanceof Element ? target.closest(query) : null;
 }
 
 function setState(button, state, enabled) {
   const attribute = `data-${state}`;
+  if (!enabled && state === 'pressed' && button.matches(':is(.jds-date-picker__trigger, .jds-date-range-picker__trigger)[data-open="true"]')) return;
   if (enabled) button.setAttribute(attribute, 'true');
   else button.removeAttribute(attribute);
 }
 
-function updateFocus(button) {
-  const focused = document.activeElement === button;
-  setState(button, 'focused', focused);
-  setState(button, 'focus-visible', focused && button.matches(':focus-visible'));
+function canPress(button) {
+  return !button.matches(blocked)
+    && !(button.matches('.jds-calendar__cell, .jds-range-calendar__cell')
+      && button.closest(':is(.jds-calendar__grid, .jds-range-calendar__grid)[aria-readonly="true"]'));
 }
 
+function updateFocus(button) {
+  const focused = document.activeElement === button;
+  const visible = button.matches(dateButtonSelector) && dateFocusModality
+    ? dateFocusModality === 'keyboard' : button.matches(':focus-visible');
+  setState(button, 'focused', focused);
+  setState(button, 'focus-visible', focused && visible);
+}
+
+function updateDateFocusModality(modality) {
+  dateFocusModality = modality;
+  const button = findButton(document.activeElement, dateButtonSelector);
+  if (button) updateFocus(button);
+}
+
+// Pointer input can leave a button focused without dispatching another focusin.
+document.addEventListener('pointerdown', () => updateDateFocusModality('pointer'), true);
+document.addEventListener('keydown', event => {
+  if (!event.altKey && !event.ctrlKey && !event.metaKey && !event.isComposing
+    && !['Alt', 'Control', 'Meta', 'Shift'].includes(event.key)) {
+    updateDateFocusModality('keyboard');
+  }
+}, true);
+
 document.addEventListener('focusin', (event) => {
-  const button = findButton(event.target);
+  const button = findButton(event.target, feedbackSelector);
   if (button) updateFocus(button);
 });
 
 document.addEventListener('focusout', (event) => {
-  const button = findButton(event.target);
+  const button = findButton(event.target, feedbackSelector);
   if (!button) return;
+  enterPresses.delete(button);
   setState(button, 'focused', false);
   setState(button, 'focus-visible', false);
   setState(button, 'pressed', false);
 });
 
 document.addEventListener('pointerover', (event) => {
-  const button = findButton(event.target);
-  if (!button || button.matches(blocked)) return;
+  const button = findButton(event.target, feedbackSelector);
+  if (!button || !canPress(button)) return;
   if (event.pointerType !== 'touch') setState(button, 'hovered', true);
   if (pointerPresses.get(event.pointerId) === button) setState(button, 'pressed', true);
 });
 
 document.addEventListener('pointerout', (event) => {
-  const button = findButton(event.target);
-  if (!button || findButton(event.relatedTarget) === button) return;
+  const button = findButton(event.target, feedbackSelector);
+  if (!button || findButton(event.relatedTarget, feedbackSelector) === button) return;
   setState(button, 'hovered', false);
-  setState(button, 'pressed', false);
+  if (!enterPresses.has(button)) setState(button, 'pressed', false);
 });
 
 document.addEventListener('pointerdown', (event) => {
-  const button = findButton(event.target);
-  if (!button || event.button !== 0 || button.matches(blocked)) return;
+  const button = findButton(event.target, feedbackSelector);
+  if (!button || event.button !== 0 || !canPress(button)) return;
   pointerPresses.set(event.pointerId, button);
   setState(button, 'pressed', true);
 });
@@ -123,7 +155,7 @@ function endPointerPress(event) {
   const button = pointerPresses.get(event.pointerId);
   if (!button) return;
   pointerPresses.delete(event.pointerId);
-  setState(button, 'pressed', false);
+  if (!enterPresses.has(button)) setState(button, 'pressed', false);
 }
 
 document.addEventListener('pointerup', endPointerPress);
@@ -131,23 +163,37 @@ document.addEventListener('pointercancel', endPointerPress);
 window.addEventListener('blur', () => {
   for (const button of pointerPresses.values()) setState(button, 'pressed', false);
   pointerPresses.clear();
-  const focusedButton = findButton(document.activeElement);
-  if (focusedButton) setState(focusedButton, 'pressed', false);
+  const focusedButton = findButton(document.activeElement, feedbackSelector);
+  if (focusedButton) {
+    enterPresses.delete(focusedButton);
+    setState(focusedButton, 'pressed', false);
+  }
 });
 
 document.addEventListener('keydown', (event) => {
-  const button = findButton(event.target);
+  const button = findButton(event.target, feedbackSelector);
   if (!button) return;
   requestAnimationFrame(() => updateFocus(button));
-  if ((event.key === ' ' || event.key === 'Enter') && !button.matches(blocked)) {
+  if (event.key === 'Enter' && button.matches(pressOnReleaseSelector)) {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    if (!event.repeat && canPress(button)) {
+      enterPresses.add(button);
+      setState(button, 'pressed', true);
+    }
+  } else if ((event.key === ' ' || event.key === 'Enter') && canPress(button)) {
     setState(button, 'pressed', true);
   }
 });
 
 document.addEventListener('keyup', (event) => {
-  const button = findButton(event.target);
+  const button = findButton(event.target, feedbackSelector);
   if (button && (event.key === ' ' || event.key === 'Enter')) {
     setState(button, 'pressed', false);
+    if (event.key === 'Enter' && enterPresses.delete(button) && !event.defaultPrevented && canPress(button)) {
+      event.preventDefault();
+      button.click();
+    }
   }
 });
 

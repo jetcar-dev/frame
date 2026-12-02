@@ -1,0 +1,207 @@
+/* Adapted from HeroUI v3.2.8. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-slider {
+  display: grid;
+  width: 100%;
+  gap: var(--spacing);
+  grid-template: "label output" "track track" / 1fr auto;
+  font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
+}
+
+.jds-slider[hidden] { display: none; }
+
+.jds-slider > [data-slot="label"],
+.jds-slider__output {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.jds-slider > [data-slot="label"] { grid-area: label; width: fit-content; }
+.jds-slider__output { grid-area: output; font-variant-numeric: tabular-nums; }
+
+.jds-slider__track {
+  position: relative;
+  box-sizing: border-box;
+  grid-area: track;
+  border-radius: calc(var(--radius) * 1.5);
+  background-color: var(--default);
+}
+
+.jds-slider__fill {
+  position: absolute;
+  background-color: var(--accent);
+  pointer-events: none;
+}
+
+.jds-slider__steps {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.jds-slider__step {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: color-mix(in oklab, var(--muted) 25%, transparent);
+}
+
+.jds-slider__step[data-filled="true"] {
+  background-color: color-mix(in oklab, var(--accent-foreground) 25%, transparent);
+}
+
+.jds-slider__marks {
+  display: grid;
+  grid-area: marks;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.jds-slider__mark {
+  position: relative;
+  width: max-content;
+  grid-area: 1 / 1;
+  justify-self: start;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-variant-numeric: tabular-nums;
+  transition: color 200ms var(--ease-smooth);
+}
+
+.jds-slider__mark[data-filled="true"] { color: var(--foreground); }
+
+.jds-slider__thumb {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(var(--radius) * 1.5);
+  background-color: var(--accent);
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 250ms var(--ease-smooth), transform 250ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+
+.jds-slider__thumb::after {
+  position: relative;
+  z-index: 10;
+  border-radius: var(--radius);
+  background-color: var(--accent-foreground);
+  color: black;
+  box-shadow: var(--field-shadow);
+  content: "";
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.jds-slider__thumb[data-dragging="true"] { cursor: grabbing; }
+.jds-slider__thumb[data-dragging="true"]::after { scale: 0.9; }
+.jds-slider__thumb[data-disabled="true"] { cursor: default; }
+
+.jds-slider__thumb[data-focus-visible="true"] {
+  z-index: 10;
+  box-shadow: 0 0 0 var(--ring-offset-width) var(--background),
+    0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus);
+}
+
+.jds-slider__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.jds-slider:is([data-disabled="true"], [aria-disabled="true"]) {
+  opacity: var(--disabled-opacity);
+  cursor: var(--cursor-disabled);
+  pointer-events: none;
+}
+
+.jds-slider:is([data-disabled="true"], [aria-disabled="true"]) > [data-slot="label"] { opacity: 1; }
+
+.jds-slider[data-orientation="horizontal"] {
+  --jds-slider-direction: -1;
+
+  &:dir(rtl) { --jds-slider-direction: 1; }
+  &:has(> .jds-slider__marks) { grid-template-areas: "label output" "track track" "marks marks"; }
+
+  .jds-slider__track {
+    width: 100%;
+    height: 1.25rem;
+    border-inline: 0.75rem solid transparent;
+    touch-action: pan-y;
+  }
+
+  .jds-slider__track[data-fill-start="true"] { border-inline-start-color: var(--accent); }
+  .jds-slider__track[data-fill-end="true"] { border-inline-end-color: var(--accent); }
+  .jds-slider__fill, .jds-slider__thumb { height: 100%; }
+  .jds-slider__fill { inset-inline-start: var(--jds-slider-start); width: var(--jds-slider-length); }
+
+  .jds-slider__thumb {
+    top: 50%;
+    inset-inline-start: var(--jds-slider-position);
+    width: 1.75rem;
+    translate: calc(var(--jds-slider-direction) * 50%) -50%;
+  }
+
+  .jds-slider__thumb::after { width: 1.5rem; height: 1rem; }
+  .jds-slider__marks { margin-inline: 0.75rem; }
+
+  .jds-slider__step, .jds-slider__mark {
+    inset-inline-start: var(--jds-slider-position);
+    translate: calc(var(--jds-slider-direction) * 50%);
+  }
+
+  .jds-slider__step { top: 50%; translate: calc(var(--jds-slider-direction) * 50%) -50%; }
+}
+
+.jds-slider[data-orientation="vertical"] {
+  height: 100%;
+  gap: calc(var(--spacing) * 2);
+  grid-template: "output" auto "track" 1fr "label" auto / 1fr;
+
+  &:has(> .jds-slider__marks) {
+    grid-template-areas: "output output" "track marks" "label label";
+    grid-template-columns: auto auto;
+    justify-content: center;
+  }
+
+  > [data-slot="label"], .jds-slider__output { text-align: center; }
+  .jds-slider__track {
+    width: 1.25rem;
+    height: 100%;
+    justify-self: center;
+    border-block: 0.75rem solid transparent;
+    touch-action: pan-x;
+  }
+
+  .jds-slider__track[data-fill-start="true"] { border-bottom-color: var(--accent); }
+  .jds-slider__track[data-fill-end="true"] { border-top-color: var(--accent); }
+  .jds-slider__fill, .jds-slider__thumb { width: 100%; }
+  .jds-slider__fill { bottom: var(--jds-slider-start); height: var(--jds-slider-length); }
+  .jds-slider__thumb {
+    bottom: var(--jds-slider-position);
+    left: 50%;
+    height: 1.75rem;
+    translate: -50% 50%;
+  }
+
+  .jds-slider__thumb::after { width: 1rem; height: 1.5rem; }
+  .jds-slider__step { bottom: var(--jds-slider-position); left: 50%; translate: -50% 50%; }
+  .jds-slider__marks { margin-block: 0.75rem; grid-template: minmax(0, 1fr) / max-content; }
+  .jds-slider__mark { bottom: var(--jds-slider-position); align-self: end; translate: 0 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-slider__mark,
+  .jds-slider__thumb,
+  .jds-slider__thumb::after { transition: none; }
+  .jds-slider__thumb[data-dragging="true"]::after { scale: 1; }
+}

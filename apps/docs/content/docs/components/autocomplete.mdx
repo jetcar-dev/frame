@@ -1,0 +1,246 @@
+---
+title: Autocomplete
+description: 검색으로 옵션을 찾고 단일 또는 복수 값을 선택합니다.
+---
+
+## Usage
+
+<AutocompleteExample name="usage" label="Autocomplete 기본 예제" />
+
+## Anatomy
+
+```blade
+<x-jds::autocomplete>
+    <x-jds::label />
+    <x-jds::autocomplete.trigger>
+        <x-jds::autocomplete.value />
+        <x-jds::autocomplete.indicator />
+        <x-slot:clear>
+            <x-jds::autocomplete.clear-button />
+        </x-slot:clear>
+    </x-jds::autocomplete.trigger>
+    <x-jds::description />
+    <x-jds::autocomplete.popover>
+        <x-jds::autocomplete.filter>
+            <x-jds::search-field>
+                <x-jds::search-field.group>
+                    <x-jds::search-field.search-icon />
+                    <x-jds::search-field.input />
+                    <x-jds::search-field.clear-button />
+                </x-jds::search-field.group>
+            </x-jds::search-field>
+            <x-jds::list-box>
+                <x-jds::list-box.item value="seoul">
+                    <x-jds::label>Seoul</x-jds::label>
+                    <x-jds::list-box.item-indicator />
+                </x-jds::list-box.item>
+            </x-jds::list-box>
+            <x-jds::autocomplete.empty-state>No results found</x-jds::autocomplete.empty-state>
+        </x-jds::autocomplete.filter>
+    </x-jds::autocomplete.popover>
+</x-jds::autocomplete>
+```
+
+## Examples
+
+### Variants
+
+`primary`는 필드 배경과 그림자를 쓰고, `secondary`는 그림자 없이 표시합니다.
+
+<AutocompleteExample name="variants" label="Autocomplete Variants" />
+
+### Full Width
+
+`full-width`를 지정하면 트리거가 부모 너비를 채웁니다. 팝오버 너비는 트리거에 맞춰집니다.
+
+<AutocompleteExample name="full-width" label="Autocomplete Full Width" />
+
+### With Description
+
+`<x-jds::description>`으로 선택에 필요한 안내를 연결합니다.
+
+<AutocompleteExample name="with-description" label="Autocomplete With Description" />
+
+### Required
+
+`is-required`를 지정하면 값을 선택해야 폼을 제출할 수 있습니다.
+
+<AutocompleteExample name="required" label="Autocomplete Required" />
+
+### Disabled
+
+`is-disabled`로 필드 전체를 비활성화합니다.
+
+<AutocompleteExample name="disabled" label="Autocomplete Disabled" />
+
+### With Disabled Options
+
+`disabled-keys` 또는 각 항목의 `is-disabled`로 개별 옵션을 비활성화합니다.
+
+<AutocompleteExample name="with-disabled-options" label="Autocomplete With Disabled Options" />
+
+### Allows Empty Collection
+
+`allows-empty-collection`을 지정해 시작할 때 옵션이 없어도 팝오버를 열 수 있습니다.
+
+<AutocompleteExample name="allows-empty-collection" label="Autocomplete Allows Empty Collection" />
+
+### With Sections
+
+`ListBox.Section`으로 옵션을 묶습니다. 검색 결과가 없는 그룹은 자동으로 숨겨집니다.
+
+<AutocompleteExample name="with-sections" label="Autocomplete With Sections" />
+
+### Multiple Select
+
+`selection-mode="multiple"`로 값을 여러 개 선택합니다. 트리거에 `clear` 슬롯을 추가하면 선택값 전체를 지울 수 있습니다.
+
+<AutocompleteExample name="multiple-select" label="Autocomplete Multiple Select" />
+
+### Controlled
+
+`id`로 Autocomplete를 찾고 `value`에 옵션의 값을 지정합니다. `''`를 대입하면 선택이 해제됩니다.
+
+<AutocompleteExample name="controlled" label="Autocomplete Controlled" />
+
+### Controlled Multiple
+
+복수 선택에서는 `value`에 문자열 배열을 대입합니다.
+
+<AutocompleteExample name="controlled-multiple" label="Autocomplete Controlled Multiple" />
+
+### Controlled Open State
+
+`isOpen`에 `true` 또는 `false`를 대입해 팝오버를 제어합니다.
+
+<AutocompleteExample name="controlled-open-state" label="Autocomplete Controlled Open State" />
+
+### Asynchronous Filtering
+
+`data-manual-filter`로 기본 필터링을 끄고, `filterchange` 이벤트에서 검색어를 받아 결과 목록을 갱신합니다. 검색 결과가 바뀌어도 기존 선택과 폼에 제출되는 값은 유지됩니다. 이 예제는 지연된 응답을 재현합니다.
+
+<AutocompleteExample name="asynchronous-filtering" label="Autocomplete Asynchronous Filtering" />
+
+### Custom Indicator
+
+`indicator` 슬롯에 아이콘을 넣어 드롭다운 표시를 바꿉니다.
+
+<AutocompleteExample name="custom-indicator" label="Autocomplete Custom Indicator" />
+
+### Custom Value
+
+`value` 슬롯의 `data-select-text`에 선택한 옵션의 이름을 표시합니다. `data-select-key`를 사용하면 옵션의 값을 표시할 수 있습니다.
+
+<AutocompleteExample name="custom-value" label="Autocomplete Custom Value" />
+
+### In Surface
+
+Surface 위에서는 `variant="secondary"`를 사용할 수 있습니다.
+
+<AutocompleteExample name="on-surface" label="Autocomplete In Surface" />
+
+### Scrolling
+
+긴 목록은 최대 320px까지 표시되며 옵션 영역만 스크롤됩니다. ListBox의 `data-scrollbar`를 `default`로 지정하면 브라우저 기본 스크롤바가 표시되고, `none`으로 지정하면 스크롤바가 숨겨집니다.
+
+<AutocompleteExample name="scrolling" label="Autocomplete Scrolling" />
+
+### User Selection
+
+아바타와 이메일이 표시된 목록에서 사용자를 한 명 선택합니다.
+
+<AutocompleteExample name="user-selection" label="Autocomplete User Selection" />
+
+### User Selection Multiple
+
+여러 사용자를 선택하면 트리거에서 이름과 아바타를 확인할 수 있습니다.
+
+<AutocompleteExample name="user-selection-multiple" label="Autocomplete User Selection Multiple" />
+
+### Location Search
+
+도시 이름을 검색하고 목록에서 해당 국가를 확인합니다.
+
+<AutocompleteExample name="location-search" label="Autocomplete Location Search" />
+
+## Customization
+
+스타일은 각 하위 요소의 `class` 또는 Frame의 CSS 변수로 조정합니다. 옵션 목록의 높이는 `list-box`에 `max-height`를 지정해 바꿀 수 있습니다.
+
+## Styling Reference
+
+| CSS 클래스 | 적용 요소 |
+| --- | --- |
+| `.jds-autocomplete` | 루트 |
+| `.jds-autocomplete--primary`, `.jds-autocomplete--secondary` | 변형 |
+| `.jds-autocomplete--full-width` | 너비 확장 |
+| `.jds-autocomplete__trigger`, `.jds-autocomplete__value` | 열기 버튼과 표시 값 |
+| `.jds-autocomplete__indicator`, `.jds-autocomplete__clear-button` | 표시 아이콘과 선택 해제 버튼 |
+| `.jds-autocomplete__popover`, `.jds-autocomplete__filter` | 팝오버와 검색·옵션 영역 |
+
+`data-open`, `data-placeholder`, `data-selected`, `data-disabled`, `data-invalid`로 각 요소의 상태를 확인할 수 있습니다.
+
+## API Reference
+
+### Autocomplete
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `placeholder` | `string` | `Select an item` | 선택값이 없을 때 표시하는 텍스트입니다. |
+| `selection-mode` | `single`, `multiple` | `single` | 단일 선택과 복수 선택을 지정합니다. |
+| `value`, `default-value` | `string`, `string[]`, `null` | `null` | 처음 렌더링할 때의 선택값입니다. |
+| `allows-empty-collection` | `boolean` | `false` | 초기 옵션이 비어 있어도 팝오버를 열 수 있습니다. |
+| `default-open`, `is-open` | `boolean` | `false` | 처음 렌더링할 때의 열림 상태입니다. |
+| `disabled-keys` | `string[]` | `[]` | 선택할 수 없는 옵션 값입니다. |
+| `is-disabled` | `boolean` | `false` | 전체 필드를 비활성화합니다. |
+| `is-required`, `is-invalid` | `boolean` | `false` | 필수 선택과 오류 상태를 지정합니다. |
+| `validation-behavior` | `native`, `aria` | `native` | 필수 값 누락 시 폼 제출을 막거나 ARIA 상태만 표시합니다. |
+| `validation-errors` | `string[]` | `[]` | 서버에서 오류 상태를 표시할 때 전달하는 오류 목록입니다. |
+| `name`, `form` | `string` | — | 폼 필드 이름과 연결할 외부 폼 ID입니다. 복수 값은 `name[]`로 제출됩니다. |
+| `variant` | `primary`, `secondary` | `primary` | 트리거의 배경과 그림자를 지정합니다. |
+| `full-width` | `boolean` | `false` | 부모 너비를 채웁니다. |
+| `auto-focus` | `boolean` | `false` | 처음에 필드에 포커스를 둡니다. |
+
+### Composition Components
+
+| 태그 | 속성 및 역할 |
+| --- | --- |
+| `autocomplete.trigger` | 팝오버를 여는 버튼입니다. `clear` 슬롯에 선택 해제 버튼을 둘 수 있습니다. |
+| `autocomplete.value` | 선택값 또는 안내 문구를 표시합니다. 슬롯으로 선택값의 표시를 꾸밉니다. |
+| `autocomplete.indicator` | 열림 상태를 표시합니다. 슬롯으로 아이콘을 교체합니다. |
+| `autocomplete.clear-button` | 현재 선택을 지웁니다. 슬롯으로 아이콘을 교체합니다. |
+| `autocomplete.popover` | 검색과 옵션 목록을 담습니다. `placement`와 `offset`을 지정할 수 있습니다. |
+| `autocomplete.filter` | 검색 입력과 옵션 목록을 묶습니다. `data-manual-filter`로 직접 결과를 갱신합니다. |
+| `autocomplete.empty-state` | 일치하는 옵션이 없을 때 표시됩니다. |
+| `search-field`, `search-field.group` | 검색 필드를 구성합니다. 루트에서 `primary` 또는 `secondary`를 지정합니다. |
+| `search-field.input`, `search-field.search-icon`, `search-field.clear-button` | 검색어를 입력하고 지우는 요소입니다. 접근성 이름은 입력의 `aria-label`로 지정합니다. |
+| `list-box.item` | `value`는 제출값이고, `text-value`는 표시와 검색에 쓰는 텍스트입니다. |
+
+### JavaScript
+
+Select와 같이 `value`와 `onchange`를 사용합니다. 검색어가 필요할 때는 `filterchange`를 사용합니다.
+
+```javascript
+const autocomplete = document.getElementById('controlled-single');
+
+autocomplete.onchange = () => console.log(autocomplete.value);
+autocomplete.value = 'california';
+```
+
+| 속성 또는 이벤트 | 설명 |
+| --- | --- |
+| `value` | 단일 선택은 문자열 또는 `null`, 복수 선택은 문자열 배열을 반환합니다. 문자열을 대입하면 그 옵션 하나를 선택하고, `''`를 대입하면 선택을 비웁니다. |
+| `selectedOptions` | 선택된 HTML `option` 목록입니다. `option.text`로 표시 이름을 읽습니다. |
+| `isOpen` | 현재 열림 상태를 읽거나 변경합니다. |
+| `change` | 사용자 조작이나 `value` 대입으로 선택이 달라지면 발생합니다. `onchange` 또는 `addEventListener('change', …)`로 받을 수 있습니다. |
+| `openchange` | 팝오버 열림 상태가 바뀔 때 발생합니다. `event.detail`은 불리언입니다. |
+| `filterchange` | 검색어를 입력하거나 지울 때 발생합니다. `data-manual-filter`를 쓰는 팝오버를 닫아 검색어가 초기화될 때도 발생합니다. `event.detail`은 검색어입니다. |
+| `clear` | 선택 해제 버튼으로 값을 지울 때 발생합니다. |
+
+검색 입력에서 위·아래 방향키로 옵션을 이동하고 Enter로 선택합니다. Escape를 누르면 팝오버가 닫히고 열기 버튼으로 포커스가 돌아갑니다.
+
+## Related Components
+
+- [Select](/docs/components/select)
+- [InputGroup](/docs/components/input-group)
+- [HeroUI Autocomplete](https://heroui.com/en/docs/react/components/autocomplete)

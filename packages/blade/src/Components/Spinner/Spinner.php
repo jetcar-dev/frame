@@ -22,10 +22,10 @@ final class Spinner extends Component
         public string $color = 'accent',
     ) {
         if (! in_array($this->size, self::SIZES, true)) {
-            throw new InvalidArgumentException("Invalid JDS spinner size: {$this->size}.");
+            throw new InvalidArgumentException("Invalid JED spinner size: {$this->size}.");
         }
         if (! in_array($this->color, self::COLORS, true)) {
-            throw new InvalidArgumentException("Invalid JDS spinner color: {$this->color}.");
+            throw new InvalidArgumentException("Invalid JED spinner color: {$this->color}.");
         }
 
         $this->gradientId = 'jds-spinner-'.Str::uuid();

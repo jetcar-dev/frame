@@ -1,0 +1,89 @@
+---
+title: Tabs
+description: 관련 콘텐츠를 같은 화면의 여러 패널로 나눕니다.
+---
+
+## 기본 사용법
+
+개요·분석·보고서 탭을 전환합니다.
+
+<TabsExample name="usage" label="기본 사용법" />
+
+## 세로 탭
+
+위·아래 방향키로 이동합니다.
+
+<TabsExample name="vertical" label="세로 탭" />
+
+## 스크롤되는 탭
+
+탭이 컨테이너보다 길면 양 끝의 화살표로 스크롤할 수 있습니다.
+
+<TabsExample name="overflow" label="스크롤되는 탭" />
+
+## 비활성 탭
+
+비활성 탭은 클릭과 키보드 이동에서 제외됩니다.
+
+<TabsExample name="disabled" label="비활성 탭" />
+
+## 구분선
+
+선택된 탭 양옆의 구분선은 숨겨집니다.
+
+<TabsExample name="with-separator" label="구분선" />
+
+## 보조 스타일
+
+`variant="secondary"`는 선으로 선택 항목을 표시합니다.
+
+<TabsExample name="secondary" label="보조 스타일" />
+
+## 세로 보조 스타일
+
+세로 레이아웃에서는 선택 표시가 왼쪽 가장자리를 따라 이동합니다.
+
+<TabsExample name="secondary-vertical" label="세로 보조 스타일" />
+
+## 정렬
+
+`align="start"`는 탭 내용을 시작 쪽에 정렬합니다. 기본값은 `center`이며 `end`도 지원합니다.
+
+<TabsExample name="vertical-alignment" label="정렬" />
+
+## 렌더링 속성
+
+Blade에서는 React 렌더 함수 대신 HTML 속성을 각 요소에 직접 전달합니다.
+
+<TabsExample name="render-function" label="렌더링 속성" />
+
+## 사용자 정의 스타일
+
+결제 주기 탭에 Accent 배경과 선택 표시를 적용합니다.
+
+<TabsExample name="custom-styles" label="사용자 정의 스타일" />
+
+## 외부 상태 제어
+
+`selected-key`와 이벤트를 써서 탭 선택을 앱에서 관리합니다.
+
+<TabsExample name="controlled" label="외부 상태 제어" />
+
+## Blade API
+
+| 태그 | 속성 또는 슬롯 |
+| --- | --- |
+| `tabs` | `variant` (기본 `primary`), `orientation` (기본 `horizontal`), `align`, `default-selected-key`, `selected-key`, `is-disabled`, `disabled-keys`, `keyboard-activation` |
+| `tabs.list-container` | 배경과 오버플로 스크롤을 포함하는 목록 컨테이너 |
+| `tabs.list` | 탭 목록. `aria-label` 또는 `aria-labelledby`로 이름을 지정합니다. |
+| `tabs.tab` | `tab-key` (필수), `is-disabled`, 기본 슬롯 |
+| `tabs.panel` | 해당 탭과 같은 `tab-key`, 기본 슬롯 |
+| `tabs.indicator`, `tabs.separator` | 탭 안에서 사용하는 선택 표시와 장식용 구분선 |
+
+탭과 패널은 `tab-key`를 기준으로 연결합니다. `id`를 지정하면 실제 DOM ID로 사용합니다. 선택된 탭은 `aria-selected="true"`를 가지며 선택되지 않은 패널은 숨깁니다.
+
+Tab으로 탭 목록에 진입하고 방향키나 Home·End로 이동합니다. 기본 `keyboard-activation="automatic"`은 포커스된 탭을 바로 선택하고, `manual`은 Enter·Space를 눌러야 선택합니다. 방향키 이동은 비활성 탭을 건너뜁니다.
+
+`jds:tabs-change`의 `detail`에는 `key`와 `previousKey`가 들어갑니다. `selected-key`를 지정했다면 이 이벤트는 변경 요청만 전달하므로, 루트에 `jds:tabs-set-selected`를 `{bubbles: true, detail: {key}}`로 보내 상태를 반영하세요.
+
+[HeroUI v3.2.8 Tabs](https://heroui.com/en/docs/react/components/tabs)를 기준으로 합니다.

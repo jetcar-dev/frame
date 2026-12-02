@@ -1,0 +1,14 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-checkbox-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.jds-checkbox-group [data-slot="checkbox"] {
+  margin-top: calc(var(--spacing) * 4);
+}
+
+.jds-checkbox-group:not([data-invalid="true"]) > [data-slot="field-error"],
+.jds-checkbox-group > [data-slot="field-error"]:empty {
+  display: none;
+}

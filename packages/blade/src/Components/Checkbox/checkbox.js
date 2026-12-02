@@ -15,7 +15,7 @@
         selected: input.checked,
         indeterminate: input.indeterminate,
         disabled: input.disabled,
-        required: input.required,
+        required: input.required && !input.hasAttribute('data-jds-group-required'),
         readonly: input.getAttribute('aria-readonly') === 'true',
         invalid,
       })) {
@@ -54,7 +54,7 @@
 
   document.addEventListener('invalid', event => {
     const input = event.target;
-    if (!input.matches?.(selector)) return;
+    if (!input.matches?.(selector) || input.hasAttribute('data-jds-checkbox-group-item')) return;
     if (!input.hasAttribute('aria-invalid')) {
       nativeErrors.add(input);
       input.setAttribute('aria-invalid', 'true');
@@ -102,6 +102,6 @@
     childList: true,
     subtree: true,
     attributes: true,
-    attributeFilter: ['data-jds-indeterminate', 'aria-invalid', 'disabled', 'required', 'aria-readonly'],
+    attributeFilter: ['data-jds-indeterminate', 'aria-invalid', 'checked', 'disabled', 'required', 'aria-readonly'],
   });
 })();

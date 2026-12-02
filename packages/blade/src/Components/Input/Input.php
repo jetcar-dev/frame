@@ -27,14 +27,14 @@ final class Input extends Component
         $this->usesDefaultVariant = $variant === null;
 
         if (! in_array($this->variant, self::VARIANTS, true)) {
-            throw new InvalidArgumentException("Invalid JDS input variant: {$this->variant}.");
+            throw new InvalidArgumentException("Invalid JED input variant: {$this->variant}.");
         }
 
         if ($this->mask !== null && $this->mask !== 'comma') {
             $tokens = $this->unescapedMask();
 
             if (! preg_match('/[9ak]/', $tokens) || str_contains($tokens, '\\') || preg_match('/[\x00-\x1F]/', $this->mask)) {
-                throw new InvalidArgumentException('A JDS input mask must be comma or a pattern using 9, a or k.');
+                throw new InvalidArgumentException('A JED input mask must be comma or a pattern using 9, a or k.');
             }
         }
     }
@@ -47,7 +47,7 @@ final class Input extends Component
             $type = strtolower(trim($normalized['type'] ?? 'text'));
 
             if (! in_array($type, self::MASKABLE_TYPES, true)) {
-                throw new InvalidArgumentException('A JDS input mask requires type text, tel, search, url or password.');
+                throw new InvalidArgumentException('A JED input mask requires type text, tel, search, url or password.');
             }
 
             if ($this->mask === 'comma' || ! preg_match('/[ak]/', $this->unescapedMask())) {

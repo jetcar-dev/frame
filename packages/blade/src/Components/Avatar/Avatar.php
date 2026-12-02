@@ -23,7 +23,7 @@ final class Avatar extends Component
             'variant' => [$variant, ['default', 'soft']],
         ] as $property => [$value, $choices]) {
             if (! in_array($value, $choices, true)) {
-                throw new InvalidArgumentException("Invalid JDS avatar {$property}: {$value}.");
+                throw new InvalidArgumentException("Invalid JED avatar {$property}: {$value}.");
             }
         }
 

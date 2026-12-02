@@ -1,10 +1,10 @@
 # AGENTS.md
 
-JDS v3 저장소에서 작업하는 에이전트를 위한 지침입니다.
+Frame v3 저장소에서 작업하는 에이전트를 위한 지침입니다.
 
 ## 저장소 개요
 
-JDS v3는 HeroUI v3의 디자인 구조를 따르는 Laravel Blade 컴포넌트 라이브러리입니다. 워크스페이스에 한국어 문서 앱과 Blade·스타일 패키지가 있습니다.
+Frame v3는 HeroUI v3의 디자인 구조를 따르는 Laravel Blade 컴포넌트 라이브러리입니다. 워크스페이스에 한국어 문서 앱과 Blade·스타일 패키지가 있습니다.
 
 ### 기술 스택
 
@@ -13,7 +13,7 @@ JDS v3는 HeroUI v3의 디자인 구조를 따르는 Laravel Blade 컴포넌트 
 | 워크스페이스 | Node.js 22 이상, npm, Turborepo |
 | 문서 앱 | Next.js, Fumadocs, MDX, TypeScript, Tailwind CSS v4 |
 | Blade 예제 렌더러 | PHP 8.3 이상, Composer, Laravel |
-| JDS 컴포넌트 | Laravel Blade, 일반 CSS, 필요한 브라우저 JavaScript |
+| Frame 컴포넌트 | Laravel Blade, 일반 CSS, 필요한 브라우저 JavaScript |
 
 의존성의 정확한 버전은 각 `package.json`과 `package-lock.json`을 확인합니다.
 
@@ -83,17 +83,17 @@ turbo.json           공통 작업 설정
 
 ## 컴포넌트 아키텍처
 
-아래 기준은 JDS Blade 컴포넌트 구현을 요청받은 작업에 적용합니다. 문서 틀, 컴포넌트 패키지, 미리보기 앱은 각각 요청된 범위에서 작업합니다.
+아래 기준은 Frame Blade 컴포넌트 구현을 요청받은 작업에 적용합니다. 문서 틀, 컴포넌트 패키지, 미리보기 앱은 각각 요청된 범위에서 작업합니다.
 
-JDS는 대상 HeroUI v3 배포본의 시각적 결과와 상호작용을 Blade, 일반 CSS, 필요한 브라우저 JavaScript로 재현합니다. 구현 기술을 바꿀 때도 기본 스타일, 상태별 동작, 키보드 조작, 접근성 결과를 동일하게 유지합니다. 차이가 필요한 경우 작업 전에 사용자와 범위를 정합니다.
+Frame은 대상 HeroUI v3 배포본의 시각적 결과와 상호작용을 Blade, 일반 CSS, 필요한 브라우저 JavaScript로 재현합니다. 구현 기술을 바꿀 때도 기본 스타일, 상태별 동작, 키보드 조작, 접근성 결과를 동일하게 유지합니다. 차이가 필요한 경우 작업 전에 사용자와 범위를 정합니다.
 
-JDS Blade 컴포넌트를 설계하거나 수정·검수할 때는 [디자인 원칙](apps/docs/content/docs/getting-started/design-principles.mdx)의 구현·검수 기준에서 변경에 해당하는 행을 적용합니다. 기존 컴포넌트를 수정할 때는 그 컴포넌트의 공개 속성, 슬롯, 렌더링 결과를 먼저 확인합니다.
+Frame Blade 컴포넌트를 설계하거나 수정·검수할 때는 [디자인 원칙](apps/docs/content/docs/getting-started/design-principles.mdx)의 구현·검수 기준에서 변경에 해당하는 행을 적용합니다. 기존 컴포넌트를 수정할 때는 그 컴포넌트의 공개 속성, 슬롯, 렌더링 결과를 먼저 확인합니다.
 
-화면의 시각 및 상호작용 결정에는 [DESIGN.md 원본](apps/docs/content/docs/design.mdx)을 적용합니다. 색상과 파생 토큰, 간격·반경·그림자, 동작의 시각적 표현을 판단할 때 참조합니다. Blade 작업 절차와 공식 소스 조회 방법은 [JDS Blade 스킬](skills/jds-blade/SKILL.md)에서 확인합니다.
+화면의 시각 및 상호작용 결정에는 [DESIGN.md 원본](apps/docs/content/docs/design.mdx)을 적용합니다. 색상과 파생 토큰, 간격·반경·그림자, 동작의 시각적 표현을 판단할 때 참조합니다. Blade 작업 절차와 공식 소스 조회 방법은 [Frame Blade 스킬](skills/jds-blade/SKILL.md)에서 확인합니다.
 
 ### 파일 구성과 새 컴포넌트
 
-HeroUI 원본에서 컴포넌트의 공개 API, 슬롯, 마크업, CSS, 상태를 먼저 확인합니다. JDS에서는 Blade 마크업, 스타일, 브라우저 동작을 역할별로 구분합니다. 패키지 경로와 등록 방식은 구현 시 확정한 구조를 따릅니다.
+HeroUI 원본에서 컴포넌트의 공개 API, 슬롯, 마크업, CSS, 상태를 먼저 확인합니다. Frame에서는 Blade 마크업, 스타일, 브라우저 동작을 역할별로 구분합니다. 패키지 경로와 등록 방식은 구현 시 확정한 구조를 따릅니다.
 
 1. 참고할 HeroUI v3 버전과 컴포넌트의 문서, 구현, 스타일 매핑, CSS 및 동작 테스트를 확인합니다.
 2. 기본 variant와 크기, 슬롯 순서, 네이티브 HTML 및 ARIA 의미를 정리합니다. 기본 크기는 블록 클래스에 두고 크기 modifier에는 필요한 차이만 둡니다.
@@ -111,9 +111,9 @@ HeroUI의 루트와 하위 요소를 Blade로 조합할 수 있게 표현합니�
 
 - 테마의 의미 기반 토큰과 컴포넌트의 variant 매핑을 구분합니다. 예를 들어 `accent`는 색상 토큰이고 `primary`는 버튼 variant입니다.
 - 라이트·다크 모드는 동일한 토큰 이름을 사용합니다. 모드별 색상 값은 테마에서 해석합니다.
-- 대상 HeroUI 배포본의 BEM 구조를 유지하고 JDS 공개 CSS 클래스에는 `jds-`를 붙입니다. 예를 들어 블록은 `jds-button`, 하위 요소는 `jds-accordion__trigger`, 변형은 `jds-button--primary`입니다.
+- 대상 HeroUI 배포본의 BEM 구조를 유지하고 Frame 공개 CSS 클래스에는 `jds-`를 붙입니다. 예를 들어 블록은 `jds-button`, 하위 요소는 `jds-accordion__trigger`, 변형은 `jds-button--primary`입니다.
 - 패키지가 제공하는 Blade 컴포넌트는 `jds` 네임스페이스에 등록합니다. 문서와 앱에서는 `<x-jds::button>`처럼 호출합니다.
-- 배포하는 JDS Blade 컴포넌트의 마크업과 스타일은 공개 BEM 클래스, 일반 CSS, CSS 변수로 작성합니다. 컴포넌트 동작이나 스타일을 위해 소비자에게 Tailwind 설치 또는 빌드를 요구하지 않습니다. 문서 앱에서는 Tailwind를 사용할 수 있습니다.
+- 배포하는 Frame Blade 컴포넌트의 마크업과 스타일은 공개 BEM 클래스, 일반 CSS, CSS 변수로 작성합니다. 컴포넌트 동작이나 스타일을 위해 소비자에게 Tailwind 설치 또는 빌드를 요구하지 않습니다. 문서 앱에서는 Tailwind를 사용할 수 있습니다.
 - 문서 앱에서 Tailwind 유틸리티를 조건에 따라 선택할 때는 유틸리티 이름 전체를 소스에 적습니다.
 
 ### 상호작용과 애니메이션
@@ -131,27 +131,46 @@ HeroUI의 루트와 하위 요소를 Blade로 조합할 수 있게 표현합니�
 - App Router 코드를 수정할 때는 설치된 Next.js 버전의 가이드를 확인합니다. 공개 예제에는 문서화된 설치 방식으로 호출할 수 있는 Blade 태그와 자산을 사용합니다.
 - 컴포넌트를 문서화할 때는 실제로 제공하는 속성, 슬롯, 접근성 동작을 기준으로 설명합니다. 미리보기를 추가할 때는 Blade 파일 하나를 렌더링과 복사 코드에 함께 사용합니다.
 - 기본 사용법과 변형·상태 예제에는 패키지의 색상과 상태 스타일을 적용합니다. 미리보기 배치에 지정한 여백과 모서리 반경이 패키지 기본값과 다르면 문서에 명시합니다. 사용자 정의를 보여주는 예제에는 해당 CSS를 복사 코드에 포함합니다.
-- HeroUI는 문서 구성과 예제의 참고로 사용합니다. 설명은 JDS Blade에서 독자가 실제로 할 일을 먼저 보여주고, API 이름은 코드와 동일하게 적습니다.
+- HeroUI는 문서 구성과 예제의 참고로 사용합니다. 설명은 Frame Blade에서 독자가 실제로 할 일을 먼저 보여주고, API 이름은 코드와 동일하게 적습니다.
+- 기존 컴포넌트의 예제를 옮길 때는 해당 버전의 공식 문서에 연결된 데모 소스를 기준으로 예제 순서, 제목, 항목, 기본 선택값, 배치와 상호작용을 검수합니다. Blade API 때문에 같은 예제를 제공하기 어려우면 해당 차이를 문서에 적습니다.
 - 문서의 본문은 Pretendard, 코드는 JetBrains Mono를 사용합니다. 기존 자간과 행간을 유지하고, 제목과 본문 크기, 라이트·다크 모드의 글자 대비, 모바일 표와 API 이름의 줄바꿈을 브라우저에서 확인합니다.
-- JDS의 기본 동작을 설명하는 예제는 컴포넌트와 같은 값을 사용합니다. HeroUI 가이드의 예제와 배포본의 기본값이 다를 때는 배포본을 기준으로 기본 동작을 설명합니다. 가이드의 값이 필요한 경우 사용자 정의 예제로 표시합니다.
+- Frame의 기본 동작을 설명하는 예제는 컴포넌트와 같은 값을 사용합니다. HeroUI 가이드의 예제와 배포본의 기본값이 다를 때는 배포본을 기준으로 기본 동작을 설명합니다. 가이드의 값이 필요한 경우 사용자 정의 예제로 표시합니다.
 
-참고 원본은 [HeroUI v3 디자인 기준](https://heroui.com/react/DESIGN.md), [공식 컴포넌트 문서](https://heroui.com/react/llms-full.txt), [HeroUI v3 저장소](https://github.com/heroui-inc/heroui/tree/v3)입니다. `heroui-react` MCP 연결을 사용할 수 있으면 공개 API와 예제를 조회합니다. 로컬 체크아웃이나 공식 문서에서도 확인할 수 있습니다. 세부 동작이나 스타일이 문서와 다르면 JDS가 대상으로 삼는 버전의 배포본을 기준으로 판단합니다.
+참고 원본은 [HeroUI v3 디자인 기준](https://heroui.com/react/DESIGN.md), [공식 컴포넌트 문서](https://heroui.com/react/llms-full.txt), [HeroUI v3 저장소](https://github.com/heroui-inc/heroui/tree/v3)입니다. `heroui-react` MCP 연결을 사용할 수 있으면 공개 API와 예제를 조회합니다. 로컬 체크아웃이나 공식 문서에서도 확인할 수 있습니다. 세부 동작이나 스타일이 문서와 다르면 Frame이 대상으로 삼는 버전의 배포본을 기준으로 판단합니다.
 
 ## 현재 컴포넌트
 
+- Drawer — `<x-jds::drawer>`. 네 방향 배치와 닫기 동작은 [Drawer 레퍼런스](apps/docs/content/docs/components/drawer.mdx)에서 확인합니다.
+- AlertDialog — `<x-jds::alert-dialog>`. 확인 작업, 상태 아이콘과 닫기 동작은 [AlertDialog 레퍼런스](apps/docs/content/docs/components/alert-dialog.mdx)에서 확인합니다.
+- Popover — `<x-jds::popover>`. 트리거 위치, 화살표와 포커스는 [Popover 레퍼런스](apps/docs/content/docs/components/popover.mdx)에서 확인합니다.
+- Sheet — `<x-jds::sheet>`. 네 방향 배치, 드래그와 정지 지점은 [Sheet 레퍼런스](apps/docs/content/docs/components/sheet.mdx)에서 확인합니다.
+- Modal — `<x-jds::modal>`. 크기, 위치, 내부·외부 스크롤은 [Modal 레퍼런스](apps/docs/content/docs/components/modal.mdx)에서 확인합니다.
+
+- Accordion — `<x-jds::accordion>`. 항목의 단일·복수 펼침과 패널 구성은 [Accordion 레퍼런스](apps/docs/content/docs/components/accordion.mdx)에서 확인합니다.
+- Breadcrumbs — `<x-jds::breadcrumbs>`. 탐색 경로, 현재 페이지와 구분선은 [Breadcrumbs 레퍼런스](apps/docs/content/docs/components/breadcrumbs.mdx)에서 확인합니다.
+- Disclosure — `<x-jds::disclosure>`. 단일 패널의 펼침 및 버튼 조합은 [Disclosure 레퍼런스](apps/docs/content/docs/components/disclosure.mdx)에서 확인합니다.
+- DisclosureGroup — `<x-jds::disclosure-group>`. 단일·복수 펼침과 상태 제어는 [DisclosureGroup 레퍼런스](apps/docs/content/docs/components/disclosure-group.mdx)에서 확인합니다.
+- Pagination — `<x-jds::pagination>`. 페이지 번호, 이전·다음과 결과 요약은 [Pagination 레퍼런스](apps/docs/content/docs/components/pagination.mdx)에서 확인합니다.
+- Tabs — `<x-jds::tabs>`. 방향과 키보드 선택, 스크롤 동작은 [Tabs 레퍼런스](apps/docs/content/docs/components/tabs.mdx)에서 확인합니다.
+
 - Alert — `<x-jds::alert>`. 상태 아이콘과 콘텐츠 구성은 [Alert 레퍼런스](apps/docs/content/docs/components/alert.mdx)에서 확인합니다.
+- Autocomplete — `<x-jds::autocomplete>`. 검색과 단일·복수 선택은 [Autocomplete 레퍼런스](apps/docs/content/docs/components/autocomplete.mdx)에서 확인합니다.
 - Avatar — `<x-jds::avatar>`. 이미지와 대체 콘텐츠 구성은 [Avatar 레퍼런스](apps/docs/content/docs/components/avatar.mdx)에서 확인합니다.
 - Badge — `<x-jds::badge>`. 앵커, 배치와 상태 표시는 [Badge 레퍼런스](apps/docs/content/docs/components/badge.mdx)에서 확인합니다.
 - Button — `<x-jds::button>`. 지원 속성과 예제는 [Button 레퍼런스](apps/docs/content/docs/components/button.mdx)에서 확인합니다.
 - ButtonGroup — `<x-jds::button-group>`. 방향, 구분선과 버튼 속성 상속은 [ButtonGroup 레퍼런스](apps/docs/content/docs/components/button-group.mdx)에서 확인합니다.
 - Card — `<x-jds::card>`. 지원 속성과 예제는 [Card 레퍼런스](apps/docs/content/docs/components/card.mdx)에서 확인합니다.
 - Checkbox — `<x-jds::checkbox>`. 지원 속성과 예제는 [Checkbox 레퍼런스](apps/docs/content/docs/components/checkbox.mdx)에서 확인합니다.
+- CheckboxGroup — `<x-jds::checkbox-group>`. 복수 선택과 폼 검증은 [CheckboxGroup 레퍼런스](apps/docs/content/docs/components/checkbox-group.mdx)에서 확인합니다.
 - Chip — `<x-jds::chip>`. 상태, 분류와 아이콘 조합은 [Chip 레퍼런스](apps/docs/content/docs/components/chip.mdx)에서 확인합니다.
 - CloseButton — `<x-jds::close-button>`. 지원 속성과 예제는 [CloseButton 레퍼런스](apps/docs/content/docs/components/close-button.mdx)에서 확인합니다.
+- ComboBox — `<x-jds::combo-box>`. 입력, 검색과 폼 제출은 [ComboBox 레퍼런스](apps/docs/content/docs/components/combo-box.mdx)에서 확인합니다.
 - Description — `<x-jds::description>`. 지원 속성과 예제는 [Description 레퍼런스](apps/docs/content/docs/components/description.mdx)에서 확인합니다.
+- Dropdown — `<x-jds::dropdown>`. 동작 메뉴, 단일·복수 선택과 하위 메뉴는 [Dropdown 레퍼런스](apps/docs/content/docs/components/dropdown.mdx)에서 확인합니다.
 - FieldError — `<x-jds::field-error>`. 지원 속성과 예제는 [FieldError 레퍼런스](apps/docs/content/docs/components/field-error.mdx)에서 확인합니다.
 - Separator — `<x-jds::separator>`. 지원 속성과 예제는 [Separator 레퍼런스](apps/docs/content/docs/components/separator.mdx)에서 확인합니다.
 - Skeleton — `<x-jds::skeleton>`. 자리 표시자의 형태와 애니메이션은 [Skeleton 레퍼런스](apps/docs/content/docs/components/skeleton.mdx)에서 확인합니다.
+- Slider — `<x-jds::slider>`. 단일·범위 선택과 눈금 구성은 [Slider 레퍼런스](apps/docs/content/docs/components/slider.mdx)에서 확인합니다.
 - Spinner — `<x-jds::spinner>`. 크기, 색상, 상태 이름은 [Spinner 레퍼런스](apps/docs/content/docs/components/spinner.mdx)에서 확인합니다.
 - Surface — `<x-jds::surface>`. 지원 속성과 기본 스타일은 [Surface 레퍼런스](apps/docs/content/docs/components/surface.mdx)에서 확인합니다.
 - Switch — `<x-jds::switch>`. 상태, 슬롯과 폼 동작은 [Switch 레퍼런스](apps/docs/content/docs/components/switch.mdx)에서 확인합니다.
@@ -160,15 +179,28 @@ HeroUI의 루트와 하위 요소를 Blade로 조합할 수 있게 표현합니�
 - Kbd — `<x-jds::kbd>`. 키 기호와 단축키 조합은 [Kbd 레퍼런스](apps/docs/content/docs/components/kbd.mdx)에서 확인합니다.
 - Label — `<x-jds::label>`. 지원 속성과 예제는 [Label 레퍼런스](apps/docs/content/docs/components/label.mdx)에서 확인합니다.
 - Link — `<x-jds::link>`. 링크 이동과 아이콘 구성은 [Link 레퍼런스](apps/docs/content/docs/components/link.mdx)에서 확인합니다.
+- ListBox — `<x-jds::list-box>`. 단일·복수 선택, 옵션 그룹과 목록 동작은 [ListBox 레퍼런스](apps/docs/content/docs/components/list-box.mdx)에서 확인합니다.
+- TagGroup — `<x-jds::tag-group>`. 태그 선택과 제거는 [TagGroup 레퍼런스](apps/docs/content/docs/components/tag-group.mdx)에서 확인합니다.
 - Meter — `<x-jds::meter>`. 값 범위와 표시 형식은 [Meter 레퍼런스](apps/docs/content/docs/components/meter.mdx)에서 확인합니다.
+- NumberField — `<x-jds::number-field>`. 증감 버튼, 숫자 서식과 폼 제출은 [NumberField 레퍼런스](apps/docs/content/docs/components/number-field.mdx)에서 확인합니다.
 - ProgressBar — `<x-jds::progress-bar>`. 값 범위와 진행률을 알 수 없는 상태는 [ProgressBar 레퍼런스](apps/docs/content/docs/components/progress-bar.mdx)에서 확인합니다.
 - ProgressCircle — `<x-jds::progress-circle>`. 원형 진행률, 회전 동작, SVG 구성은 [ProgressCircle 레퍼런스](apps/docs/content/docs/components/progress-circle.mdx)에서 확인합니다.
 - RadioGroup — `<x-jds::radio-group>`. Radio의 구성과 선택 동작은 [RadioGroup 레퍼런스](apps/docs/content/docs/components/radio-group.mdx)에서 확인합니다.
+- Select — `<x-jds::select>`. 단일·복수 선택, 옵션 목록과 폼 제출은 [Select 레퍼런스](apps/docs/content/docs/components/select.mdx)에서 확인합니다.
 - TextArea — `<x-jds::textarea>`. 지원 속성과 예제는 [TextArea 레퍼런스](apps/docs/content/docs/components/text-area.mdx)에서 확인합니다.
 - TextField — `<x-jds::text-field>`. 지원 속성과 조합 예제는 [TextField 레퍼런스](apps/docs/content/docs/components/text-field.mdx)에서 확인합니다.
+- Calendar — `<x-jds::calendar>`. 날짜 선택, 월·주·일 보기와 연도 선택은 [Calendar 레퍼런스](apps/docs/content/docs/components/calendar.mdx)에서 확인합니다.
+- DateField — `<x-jds::date-field>`. 날짜 구간 입력, 지역별 날짜 형식과 폼 제출은 [DateField 레퍼런스](apps/docs/content/docs/components/date-field.mdx)에서 확인합니다.
+- DatePicker — `<x-jds::date-picker>`. 날짜 입력과 달력 선택을 조합하는 방법은 [DatePicker 레퍼런스](apps/docs/content/docs/components/date-picker.mdx)에서 확인합니다.
+- DateRangePicker — `<x-jds::date-range-picker>`. 시작·종료 날짜 입력, 달력 선택과 폼 제출은 [DateRangePicker 레퍼런스](apps/docs/content/docs/components/date-range-picker.mdx)에서 확인합니다.
+- RangeCalendar — `<x-jds::range-calendar>`. 범위 선택, 예약 불가 날짜와 폼 제출은 [RangeCalendar 레퍼런스](apps/docs/content/docs/components/range-calendar.mdx)에서 확인합니다.
+- TimeField — `<x-jds::time-field>`. 시간 구간 입력, 표시 형식, 폼 제출은 [TimeField 레퍼런스](apps/docs/content/docs/components/time-field.mdx)에서 확인합니다.
+- ToggleButton — `<x-jds::toggle-button>`. 선택 상태와 제어 방식은 [ToggleButton 레퍼런스](apps/docs/content/docs/components/toggle-button.mdx)에서 확인합니다.
+- ToggleButtonGroup — `<x-jds::toggle-button-group>`. 단일·복수 선택과 방향키 이동은 [ToggleButtonGroup 레퍼런스](apps/docs/content/docs/components/toggle-button-group.mdx)에서 확인합니다.
+- Toolbar — `<x-jds::toolbar>`. 방향키 탐색과 버튼 그룹 조합은 [Toolbar 레퍼런스](apps/docs/content/docs/components/toolbar.mdx)에서 확인합니다.
 
 ## 놓치기 쉬운 점
 
 1. `npm run build`는 문서 앱을 빌드하고 Blade 예제를 렌더링합니다. 먼저 문서의 Composer 의존성을 설치합니다.
 2. `@generated/`가 가리키는 `.source/`는 Fumadocs가 생성합니다. 컬렉션 경로를 바꿀 때는 `source.config.ts`와 문서 출력에서 읽는 경로를 함께 확인합니다.
-3. 문서 앱이 React를 사용하더라도 JDS 컴포넌트의 공개 API와 검증 대상은 Blade입니다.
+3. 문서 앱이 React를 사용하더라도 Frame 컴포넌트의 공개 API와 검증 대상은 Blade입니다.

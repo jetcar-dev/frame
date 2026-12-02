@@ -16,11 +16,11 @@ final class Surface extends Component
         public string $elementType = 'div',
     ) {
         if (! in_array($this->variant, self::VARIANTS, true)) {
-            throw new InvalidArgumentException("Invalid JDS surface variant: {$this->variant}.");
+            throw new InvalidArgumentException("Invalid JED surface variant: {$this->variant}.");
         }
 
         if (! in_array($this->elementType, self::ELEMENT_TYPES, true)) {
-            throw new InvalidArgumentException("Invalid JDS surface element type: {$this->elementType}.");
+            throw new InvalidArgumentException("Invalid JED surface element type: {$this->elementType}.");
         }
     }
 

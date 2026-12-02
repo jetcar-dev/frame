@@ -13,7 +13,7 @@ final class Alert extends Component
     public function __construct(public string $status = 'default')
     {
         if (! in_array($this->status, self::STATUSES, true)) {
-            throw new InvalidArgumentException("Invalid JDS alert status: {$this->status}.");
+            throw new InvalidArgumentException("Invalid JED alert status: {$this->status}.");
         }
     }
 

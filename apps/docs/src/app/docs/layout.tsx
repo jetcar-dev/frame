@@ -11,7 +11,7 @@ export default function Layout({children}: {children: ReactNode}) {
         title: (
           <>
             <span className="docs-brand-mark" aria-hidden="true" />
-            <span className="whitespace-nowrap">JET Design System</span>
+            <span className="whitespace-nowrap font-bold text-2xl">Frame</span>
           </>
         ),
         url: '/docs',

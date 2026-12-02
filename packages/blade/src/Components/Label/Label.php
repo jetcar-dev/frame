@@ -15,7 +15,7 @@ final class Label extends Component
         public string $elementType = 'label',
     ) {
         if (! in_array($this->elementType, ['label', 'span'], true)) {
-            throw new InvalidArgumentException("Invalid JDS label element type: {$this->elementType}.");
+            throw new InvalidArgumentException("Invalid JED label element type: {$this->elementType}.");
         }
     }
 

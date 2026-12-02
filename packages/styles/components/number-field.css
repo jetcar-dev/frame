@@ -1,0 +1,172 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-number-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+  font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
+}
+
+.jds-number-field [data-slot="label"] { width: fit-content; }
+.jds-number-field:not([data-invalid="true"]) > [data-slot="field-error"],
+.jds-number-field > [data-slot="field-error"]:empty,
+.jds-number-field:is([data-invalid="true"], [aria-invalid="true"]) [data-slot="description"] { display: none; }
+
+.jds-number-field__group {
+  --jds-number-field-fill: var(--field-background, var(--default));
+  --jds-number-field-fill-hover: var(--field-hover);
+  --jds-number-field-fill-focus: var(--field-focus);
+  --jds-number-field-background: var(--jds-number-field-fill);
+  --jds-number-field-shadow: var(--field-shadow);
+  --jds-number-field-ring: 0 0 0 0 transparent;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  box-sizing: border-box;
+  height: calc(var(--spacing) * 9);
+  overflow: hidden;
+  border: var(--field-border-width, var(--border-width)) solid var(--field-border);
+  border-radius: var(--field-radius);
+  background-color: var(--jds-number-field-background);
+  color: var(--field-foreground, var(--foreground));
+  font-size: .875rem;
+  line-height: calc(1.25 / .875);
+  box-shadow: var(--jds-number-field-ring), var(--jds-number-field-shadow);
+  outline: none;
+  transition: background-color 150ms var(--ease-smooth), border-color 150ms var(--ease-smooth), box-shadow 150ms var(--ease-out);
+}
+
+.jds-number-field__group:has([slot="decrement"]) { grid-template-columns: 40px minmax(0, 1fr); }
+.jds-number-field__group:has([slot="increment"]) { grid-template-columns: minmax(0, 1fr) 40px; }
+.jds-number-field__group:has([slot="decrement"]):has([slot="increment"]) { grid-template-columns: 40px minmax(0, 1fr) 40px; }
+
+.jds-number-field--secondary .jds-number-field__group {
+  --jds-number-field-fill: var(--default);
+  --jds-number-field-fill-hover: var(--default-hover);
+  --jds-number-field-fill-focus: var(--default);
+  --jds-number-field-shadow: 0 0 0 0 transparent;
+}
+
+@media (hover: hover) {
+  .jds-number-field__group:is(:hover:not(:focus-within), [data-hovered="true"]:not([data-focus-within="true"])) {
+    --jds-number-field-background: var(--jds-number-field-fill-hover);
+    border-color: var(--field-border-hover);
+  }
+}
+
+.jds-number-field__group:is(:focus-within, [data-focus-within="true"]) {
+  --jds-number-field-background: var(--jds-number-field-fill-focus);
+  --jds-number-field-ring: 0 0 0 2px var(--focus);
+  border-color: var(--field-border-focus);
+}
+
+.jds-number-field[data-invalid="true"] .jds-number-field__group,
+.jds-number-field__group[data-invalid="true"] {
+  --jds-number-field-background: var(--jds-number-field-fill-focus);
+  border-color: var(--field-border-invalid, currentColor);
+  outline: 1px solid var(--danger);
+}
+
+.jds-number-field[data-invalid="true"] .jds-number-field__group:is(:focus-within, [data-focus-within="true"]),
+.jds-number-field__group[data-invalid="true"]:is(:focus-within, [data-focus-within="true"]) {
+  --jds-number-field-ring: 0 0 0 2px var(--danger);
+}
+
+.jds-number-field__input {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+@media (width >= 40rem) {
+  .jds-number-field__input { font-size: .875rem; line-height: calc(1.25 / .875); }
+}
+
+.jds-number-field__input:is(:-webkit-autofill, :autofill) {
+  box-shadow: 0 0 0 1000px var(--jds-number-field-background) inset;
+  -webkit-text-fill-color: var(--field-foreground);
+  caret-color: var(--field-foreground);
+  transition: background-color 9999s ease-in-out;
+}
+
+:is(.jds-number-field__increment-button, .jds-number-field__decrement-button) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: calc(var(--spacing) * 10);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: var(--field-border-width, var(--border-width)) solid var(--field-border);
+  border-radius: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  cursor: var(--cursor-interactive);
+  transition: background-color 150ms var(--ease-smooth), border-color 150ms var(--ease-smooth);
+}
+
+.jds-number-field__increment-button {
+  border-inline-start: 1px solid color-mix(in oklab, var(--field-placeholder) 15%, transparent);
+  border-start-end-radius: var(--field-radius);
+  border-end-end-radius: var(--field-radius);
+}
+
+.jds-number-field__decrement-button {
+  border-inline-end: 1px solid color-mix(in oklab, var(--field-placeholder) 15%, transparent);
+  border-start-start-radius: var(--field-radius);
+  border-end-start-radius: var(--field-radius);
+}
+
+:is(.jds-number-field__increment-button, .jds-number-field__decrement-button):is(:active, [data-pressed="true"]) {
+  background-color: color-mix(in oklab, var(--field-foreground) 10%, transparent);
+  transform: scale(.97);
+}
+
+:is(.jds-number-field__increment-button, .jds-number-field__decrement-button) :is(
+  [data-slot="number-field-increment-button-icon"],
+  [data-slot="number-field-decrement-button-icon"]
+) {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+
+.jds-number-field[data-disabled="true"] .jds-number-field__group,
+.jds-number-field__group:is([data-disabled="true"], [aria-disabled="true"]),
+:is(.jds-number-field__increment-button, .jds-number-field__decrement-button):is(:disabled, [data-disabled="true"], [aria-disabled="true"]) {
+  opacity: var(--disabled-opacity);
+  cursor: var(--cursor-disabled);
+  pointer-events: none;
+}
+
+.jds-number-field--full-width,
+.jds-number-field__group--full-width { width: 100%; }
+
+.jds-number-field__announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.jds-number-field__group, .jds-number-field__increment-button, .jds-number-field__decrement-button) {
+    transition-property: none;
+  }
+}

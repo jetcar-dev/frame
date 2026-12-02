@@ -17,11 +17,11 @@ final class CloseButton extends Component
         public bool $isPending = false,
     ) {
         if ($this->variant !== 'default') {
-            throw new InvalidArgumentException("Invalid JDS close button variant: {$this->variant}.");
+            throw new InvalidArgumentException("Invalid JED close button variant: {$this->variant}.");
         }
 
         if (! in_array($this->type, ['button', 'submit', 'reset'], true)) {
-            throw new InvalidArgumentException("Invalid JDS close button type: {$this->type}.");
+            throw new InvalidArgumentException("Invalid JED close button type: {$this->type}.");
         }
     }
 

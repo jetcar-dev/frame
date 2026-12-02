@@ -11,7 +11,7 @@ final class Skeleton extends Component
     public function __construct(public ?string $animationType = null)
     {
         if ($animationType !== null && ! in_array($animationType, ['shimmer', 'pulse', 'none'], true)) {
-            throw new InvalidArgumentException("Invalid JDS skeleton animation type: {$animationType}.");
+            throw new InvalidArgumentException("Invalid JED skeleton animation type: {$animationType}.");
         }
     }
 

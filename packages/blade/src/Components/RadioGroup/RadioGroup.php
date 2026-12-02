@@ -33,10 +33,10 @@ final class RadioGroup extends Component
         public ?string $form = null,
     ) {
         if (! in_array($this->variant, ['primary', 'secondary'], true)) {
-            throw new InvalidArgumentException("Invalid JDS radio group variant: {$this->variant}.");
+            throw new InvalidArgumentException("Invalid JED radio group variant: {$this->variant}.");
         }
         if (! in_array($this->orientation, ['vertical', 'horizontal'], true)) {
-            throw new InvalidArgumentException("Invalid JDS radio group orientation: {$this->orientation}.");
+            throw new InvalidArgumentException("Invalid JED radio group orientation: {$this->orientation}.");
         }
 
         $this->generatedId = 'jds-radio-group-'.Str::uuid();

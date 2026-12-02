@@ -23,7 +23,7 @@ final class TextArea extends Component
         $this->usesDefaultVariant = $variant === null;
 
         if (! in_array($this->variant, ['primary', 'secondary'], true)) {
-            throw new InvalidArgumentException("Invalid JDS textarea variant: {$this->variant}.");
+            throw new InvalidArgumentException("Invalid JED textarea variant: {$this->variant}.");
         }
     }
 

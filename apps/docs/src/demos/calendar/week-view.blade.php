@@ -1,0 +1,58 @@
+<style>
+    .calendar-duration {
+        display: block;
+        box-sizing: border-box;
+        width: 10rem;
+        appearance: none;
+        height: 2.25rem;
+        margin-top: .25rem;
+        padding-inline: .75rem 1.75rem;
+        border: var(--border-width-field) solid var(--field-border);
+        border-radius: var(--field-radius);
+        background: var(--field-background);
+        color: var(--field-foreground);
+        font: inherit;
+        font-size: .875rem;
+        box-shadow: var(--field-shadow);
+    }
+</style>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 1.5rem; max-width: 100%;">
+    <div style="position: relative;">
+        <x-jds::label for="calendar-visible-weeks">Visible weeks</x-jds::label>
+        <select class="calendar-duration" id="calendar-visible-weeks">
+            <option value="1" selected>1 week</option>
+            <option value="2">2 weeks</option>
+            <option value="3">3 weeks</option>
+            <option value="4">4 weeks</option>
+            <option value="5">5 weeks</option>
+            <option value="6">6 weeks</option>
+            <option value="8">8 weeks</option>
+        </select>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="position: absolute; inset: auto 8px 10px auto; color: var(--muted); pointer-events: none;">
+            <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </div>
+    <x-jds::calendar locale="en-US" aria-label="Week view" id="calendar-week-view" :visible-duration="['weeks' => 1]">
+        <x-jds::calendar.header>
+            <x-jds::calendar.heading />
+            <x-jds::calendar.nav-button slot="previous" />
+            <x-jds::calendar.nav-button slot="next" />
+        </x-jds::calendar.header>
+        <x-jds::calendar.grid>
+            <x-jds::calendar.grid-header>
+                <x-jds::calendar.header-cell />
+            </x-jds::calendar.grid-header>
+            <x-jds::calendar.grid-body>
+                <x-jds::calendar.cell />
+            </x-jds::calendar.grid-body>
+        </x-jds::calendar.grid>
+    </x-jds::calendar>
+</div>
+
+<script>
+    const calendar = document.getElementById('calendar-week-view');
+    document.getElementById('calendar-visible-weeks').onchange = event => {
+        calendar.visibleDuration = {weeks: Number(event.target.value)};
+    };
+</script>

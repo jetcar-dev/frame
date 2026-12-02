@@ -16,11 +16,11 @@ final class Card extends Component
         public string $elementType = 'div',
     ) {
         if (! in_array($this->variant, self::VARIANTS, true)) {
-            throw new InvalidArgumentException("Invalid JDS card variant: {$this->variant}.");
+            throw new InvalidArgumentException("Invalid JED card variant: {$this->variant}.");
         }
 
         if (! in_array($this->elementType, self::ELEMENT_TYPES, true)) {
-            throw new InvalidArgumentException("Invalid JDS card element type: {$this->elementType}.");
+            throw new InvalidArgumentException("Invalid JED card element type: {$this->elementType}.");
         }
     }
 

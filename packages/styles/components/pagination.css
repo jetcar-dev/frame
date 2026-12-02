@@ -1,0 +1,147 @@
+/* Adapted from HeroUI v3.2.8. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-pagination {
+  --jds-pagination-control-size: 2.25rem;
+  --jds-pagination-font-size: .875rem;
+  --jds-pagination-line-height: 1.25rem;
+  --jds-pagination-nav-padding: .625rem;
+  --jds-pagination-pressed-scale: .97;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.jds-pagination__summary,
+.jds-pagination__content {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+}
+
+.jds-pagination__summary {
+  gap: .5rem;
+  color: var(--muted);
+}
+
+.jds-pagination__content {
+  gap: .25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.jds-pagination__item { display: inline-flex; }
+.jds-pagination__item[hidden] { display: none; }
+
+.jds-pagination__summary,
+.jds-pagination__ellipsis,
+.jds-pagination__link {
+  font-size: var(--jds-pagination-font-size);
+  line-height: var(--jds-pagination-line-height);
+}
+
+.jds-pagination__ellipsis,
+.jds-pagination__link {
+  box-sizing: border-box;
+  display: inline-flex;
+  width: var(--jds-pagination-control-size);
+  height: var(--jds-pagination-control-size);
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.jds-pagination__ellipsis { color: var(--muted); }
+
+.jds-pagination__link {
+  --pagination-link-bg: transparent;
+  --pagination-link-bg-hover: var(--default-hover);
+  --pagination-link-bg-pressed: var(--default-hover);
+  --pagination-link-fg: var(--default-foreground);
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--radius) * 3);
+  outline: none;
+  font-family: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: var(--cursor-interactive);
+  background-color: var(--pagination-link-bg);
+  color: var(--pagination-link-fg);
+  transform: translateZ(0);
+  transition: transform 250ms var(--ease-smooth), background-color 100ms var(--ease-out), box-shadow 100ms var(--ease-out);
+}
+
+.jds-pagination__link:is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
+  box-shadow: 0 0 0 var(--ring-offset-width) var(--background),
+    0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus);
+}
+
+.jds-pagination__link:is(:disabled, [aria-disabled="true"]) {
+  opacity: var(--disabled-opacity);
+  cursor: var(--cursor-disabled);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .jds-pagination__link:is(:hover, [data-hovered="true"]):not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--pagination-link-bg-hover);
+  }
+}
+
+.jds-pagination__link:is(:active, [data-pressed="true"]):not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--pagination-link-bg-pressed);
+  transform: scale(var(--jds-pagination-pressed-scale));
+}
+
+.jds-pagination__link:is([data-active="true"], [aria-current="page"]) { --pagination-link-bg: var(--default); }
+
+.jds-pagination__link--nav {
+  width: auto;
+  gap: .375rem;
+  padding-inline: var(--jds-pagination-nav-padding);
+}
+
+.jds-pagination__link--nav :is([data-slot="pagination-previous-icon"], [data-slot="pagination-next-icon"]) { display: inline-block; }
+.jds-pagination__link--nav :is([data-slot="pagination-previous-icon"], [data-slot="pagination-next-icon"]):dir(rtl) { rotate: 180deg; }
+.jds-pagination__link--nav svg { display: block; }
+
+.jds-pagination--sm {
+  --jds-pagination-control-size: 2rem;
+  --jds-pagination-font-size: .75rem;
+  --jds-pagination-line-height: 1rem;
+  --jds-pagination-nav-padding: .5rem;
+  --jds-pagination-pressed-scale: .98;
+}
+
+.jds-pagination--lg {
+  --jds-pagination-control-size: 2.5rem;
+  --jds-pagination-font-size: 1rem;
+  --jds-pagination-line-height: 1.5rem;
+  --jds-pagination-nav-padding: .75rem;
+  --jds-pagination-pressed-scale: .96;
+}
+
+@media (width >= 40rem) {
+  .jds-pagination { flex-direction: row; }
+  .jds-pagination__summary, .jds-pagination__content { align-self: center; }
+}
+
+@media (width >= 48rem) {
+  .jds-pagination { --jds-pagination-control-size: 2rem; }
+  .jds-pagination--sm { --jds-pagination-control-size: 1.75rem; }
+  .jds-pagination--lg { --jds-pagination-control-size: 2.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-pagination__link { transition: none; }
+}
+
+.jds-pagination[data-reduce-motion="true"] .jds-pagination__link { transition: none; }

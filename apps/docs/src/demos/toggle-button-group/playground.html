@@ -1,0 +1,97 @@
+<button type="button" class="playground-toggle" aria-label="토글 버튼 그룹 설정" aria-expanded="false" aria-controls="toggle-button-playground">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 8h6m5 0h7M3 16h9m5 0h4" />
+        <circle cx="11.5" cy="8" r="2.5" />
+        <circle cx="14.5" cy="16" r="2.5" />
+    </svg>
+</button>
+
+<form id="toggle-button-playground" data-demo-playground hidden>
+    <button type="reset" class="playground-reset" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 11a8 8 0 1 1 2.3 6M4 5v6h6" />
+        </svg>
+        Reset
+    </button>
+
+
+    <fieldset class="playground-size">
+        <legend>size</legend>
+        <div class="playground-segments">
+            <label><input type="radio" name="size" value="sm">sm</label>
+            <label><input type="radio" name="size" value="md" checked>md</label>
+            <label><input type="radio" name="size" value="lg">lg</label>
+        </div>
+    </fieldset>
+
+    <fieldset class="playground-size">
+        <legend>orientation</legend>
+        <div class="playground-segments" data-field-variants>
+            <label><input type="radio" name="orientation" value="horizontal" checked>horizontal</label>
+            <label><input type="radio" name="orientation" value="vertical">vertical</label>
+        </div>
+    </fieldset>
+
+    <div class="playground-states">
+        <label>is-detached <input type="checkbox" role="switch" name="detached"></label>
+        <label>is-disabled <input type="checkbox" role="switch" name="disabled"></label>
+    </div>
+</form>
+
+<script>
+    const playground = document.getElementById('toggle-button-playground');
+    const settings = document.querySelector('[aria-controls="toggle-button-playground"]');
+    const group = document.querySelector('[data-slot="toggle-button-group"]');
+    const buttons = group.querySelectorAll(':scope > button');
+    const controls = playground.elements;
+    const groupPreviewRoot = document.documentElement;
+
+    function updatePreviewHeight() {
+        const controlsHeight = !groupPreviewRoot.hasAttribute('data-preview-md') && !playground.hidden
+            ? playground.offsetHeight
+            : 0;
+        window.parent.postMessage({type: 'jds:field-preview-height', height: 340 + controlsHeight}, '*');
+    }
+
+    function setPlaygroundOpen(open) {
+        playground.hidden = !open;
+        settings.setAttribute('aria-expanded', String(open));
+        updatePreviewHeight();
+    }
+
+    function updateDemo() {
+        const size = controls.namedItem('size');
+        const orientation = controls.namedItem('orientation');
+        const detached = controls.namedItem('detached').checked;
+        const disabled = controls.namedItem('disabled').checked;
+
+        for (const button of buttons) {
+            for (const option of size) {
+                button.classList.toggle('jds-toggle-button--' + option.value, option.checked);
+            }
+            button.disabled = disabled;
+        }
+        for (const option of orientation) {
+            group.classList.toggle('jds-toggle-button-group--' + option.value, option.checked);
+        }
+        group.setAttribute('aria-orientation', orientation.value);
+        group.classList.toggle('jds-toggle-button-group--detached', detached);
+        if (disabled) group.dataset.disabled = 'true';
+        else delete group.dataset.disabled;
+        playground.querySelector('[type="reset"]').disabled =
+            orientation.value === 'horizontal' && size.value === 'md' && !detached && !disabled;
+    }
+
+    settings.addEventListener('click', () => setPlaygroundOpen(playground.hidden));
+    new MutationObserver(updatePreviewHeight).observe(groupPreviewRoot, {attributeFilter: ['data-preview-md']});
+    window.addEventListener('message', (event) => {
+        if (event.source === window.parent && event.data?.type === 'jds:field-preview-measure') updatePreviewHeight();
+    });
+    playground.addEventListener('change', updateDemo);
+    playground.addEventListener('reset', () => requestAnimationFrame(updateDemo));
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || playground.hidden) return;
+        setPlaygroundOpen(false);
+        settings.focus();
+    });
+</script>

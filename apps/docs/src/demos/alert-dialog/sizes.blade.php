@@ -1,0 +1,34 @@
+{{-- Rocket icon from Gravity UI Icons 2.23.1. See NOTICE. --}}
+@php($sizes = ['xs', 'sm', 'md', 'lg', 'cover'])
+
+<div style="display:flex; flex-wrap:wrap; gap:16px">
+    @foreach ($sizes as $size)
+        <x-jds::alert-dialog>
+            <x-jds::button variant="secondary">{{ ucfirst($size) }}</x-jds::button>
+            <x-jds::alert-dialog.backdrop>
+                <x-jds::alert-dialog.container :size="$size">
+                    <x-jds::alert-dialog.dialog>
+                        <x-jds::alert-dialog.close-trigger />
+                        <x-jds::alert-dialog.header>
+                            <x-jds::alert-dialog.icon status="default">
+                                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="m6.993 5.628-.787-.157-1.118-.224a1.13 1.13 0 0 0-1.024.31L2.837 6.785a1.15 1.15 0 0 0-.285.474l1.02.185a6.19 6.19 0 0 1 4.985 4.985l.185 1.02c.178-.055.34-.152.474-.285l1.227-1.227c.268-.268.384-.652.31-1.024l-.224-1.118-.157-.787.567-.568 1.243-1.242A4.5 4.5 0 0 0 13.5 4.015V2.5h-1.515a4.5 4.5 0 0 0-3.182 1.318L7.561 5.061zM12 9.5l1.243-1.243A6 6 0 0 0 15 4.015V2.5A1.5 1.5 0 0 0 13.5 1h-1.515a6 6 0 0 0-4.242 1.757L6.5 4l-1.118-.224a2.63 2.63 0 0 0-2.379.72L1.777 5.724A2.65 2.65 0 0 0 1 7.598c0 .522.373.97.887 1.063l1.417.258a4.69 4.69 0 0 1 3.777 3.777l.258 1.417c.093.514.54.887 1.063.887.703 0 1.377-.28 1.875-.777l1.226-1.226a2.63 2.63 0 0 0 .72-2.38zm-8.06 2.571c-.311-.31-.76-.28-1.005-.036-.233.233-.423.658-.527 1.247a5 5 0 0 0-.05.366q.184-.019.377-.053c.596-.106 1.017-.296 1.24-.52.245-.244.275-.693-.036-1.004M5 11.011c-.873-.874-2.273-.89-3.126-.036C.777 12.07.802 14.094.837 14.712c.007.12.06.23.145.315a.5.5 0 0 0 .32.145c.622.032 2.652.046 3.734-1.035.853-.854.837-2.253-.036-3.126m6.78-5.73a.75.75 0 0 0-1.06-1.061l-1.5 1.5a.75.75 0 0 0 1.06 1.06z" /></svg>
+                            </x-jds::alert-dialog.icon>
+                            <x-jds::alert-dialog.heading>Size: {{ ucfirst($size) }}</x-jds::alert-dialog.heading>
+                        </x-jds::alert-dialog.header>
+                        <x-jds::alert-dialog.body>
+                            @if ($size === 'cover')
+                                <p>The <code>cover</code> size fills the viewport with 16px margins on small screens and 40px margins on larger screens. The panel keeps its rounded corners and standard padding.</p>
+                            @else
+                                <p>The <code>{{ $size }}</code> size is nearly full width on small screens. Each size sets a different maximum width on larger screens.</p>
+                            @endif
+                        </x-jds::alert-dialog.body>
+                        <x-jds::alert-dialog.footer>
+                            <x-jds::button slot="close" variant="tertiary">Cancel</x-jds::button>
+                            <x-jds::button slot="close">Confirm</x-jds::button>
+                        </x-jds::alert-dialog.footer>
+                    </x-jds::alert-dialog.dialog>
+                </x-jds::alert-dialog.container>
+            </x-jds::alert-dialog.backdrop>
+        </x-jds::alert-dialog>
+    @endforeach
+</div>

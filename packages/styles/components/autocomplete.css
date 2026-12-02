@@ -1,0 +1,62 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-autocomplete__trigger-group { position: relative; display: flex; }
+.jds-autocomplete__trigger-group .jds-autocomplete__trigger { flex: 1; padding-inline-end: 3rem; }
+.jds-autocomplete__trigger-group .jds-autocomplete__clear-button {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 1.75rem;
+  margin-block: auto;
+  background: transparent;
+  border: 0;
+  cursor: var(--cursor-interactive);
+}
+.jds-autocomplete__trigger-group .jds-autocomplete__clear-button:hover { background: var(--default-hover); }
+
+.jds-autocomplete__popover {
+  display: flex;
+  flex-direction: column;
+  width: var(--trigger-width);
+  max-width: var(--trigger-width);
+  border-radius: min(32px, calc(var(--radius) * 2 + var(--spacing) * 1.5));
+  padding-block-start: calc(var(--spacing) * 2);
+  overflow: hidden;
+  scrollbar-width: auto;
+}
+.jds-autocomplete__popover[data-entering="true"] {
+  animation-duration: 250ms;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+.jds-autocomplete__popover[data-exiting="true"] {
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.jds-autocomplete__filter {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.jds-autocomplete__popover .jds-list-box {
+  max-height: 320px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: var(--scrollbar-width);
+  scrollbar-color: var(--scrollbar-color);
+  scrollbar-gutter: var(--scrollbar-gutter);
+}
+.jds-autocomplete__popover [hidden] { display: none; }
+.jds-autocomplete__popover .jds-list-box > :not([hidden]) { margin-block-start: 0; }
+.jds-autocomplete__popover .jds-list-box > :not([hidden]) ~ :not([hidden]) { margin-block-start: var(--spacing); }
+.jds-autocomplete__popover [data-slot="empty-state"] {
+  margin: 0;
+  padding: .375rem .75rem .625rem;
+  color: color-mix(in oklab, var(--overlay-foreground) 60%, transparent);
+  text-align: center;
+}
+.jds-autocomplete__popover .jds-search-field {
+  flex: none;
+  padding: .25rem .75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-autocomplete__popover:is([data-entering], [data-exiting]) { animation: none; }
+}

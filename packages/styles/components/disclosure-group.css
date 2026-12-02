@@ -1,0 +1,5 @@
+/* Adapted from HeroUI v3.2.8. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-disclosure-group {
+  width: 100%;
+  contain: layout style;
+}

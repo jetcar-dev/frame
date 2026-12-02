@@ -1,3 +1,5 @@
+@aware(['jdsToolbar' => null])
+@php($orientation = $orientation ?? $jdsToolbar?->__invoke()->orientation ?? 'horizontal')
 <div {{ $attributes->class([
     'jds-button-group',
     "jds-button-group--{$orientation}",

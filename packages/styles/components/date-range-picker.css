@@ -1,0 +1,17 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+
+.jds-date-range-picker__range-separator {
+  flex: none;
+  padding-inline: var(--spacing);
+  color: var(--field-placeholder);
+  user-select: none;
+}
+
+.jds-date-input-group:has(.jds-date-range-picker__range-separator) .jds-date-input-group__input[slot="start"] {
+  flex: none;
+  padding-inline-end: 0;
+}
+
+.jds-date-input-group:has(.jds-date-range-picker__range-separator) .jds-date-input-group__input[slot="end"] {
+  padding-inline-start: 0;
+}

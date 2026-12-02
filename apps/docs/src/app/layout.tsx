@@ -4,8 +4,8 @@ import type {ReactNode} from 'react';
 import './global.css';
 
 export const metadata: Metadata = {
-  title: {default: 'JET Design System', template: '%s | JET Design System'},
-  applicationName: 'JET Design System',
+  title: {default: 'Frame', template: '%s | Frame'},
+  applicationName: 'Frame',
   icons: {icon: {url: '/jet-logo.svg', type: 'image/svg+xml', sizes: 'any'}},
 };
 

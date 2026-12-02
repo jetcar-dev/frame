@@ -1,0 +1,57 @@
+---
+title: Disclosure
+description: 버튼으로 한 영역의 보충 정보를 접고 펼칩니다.
+---
+
+## 기본 사용법
+
+Heading에 Trigger와 선택적인 Indicator를 넣고, Content 안에 Body를 배치합니다. Frame Button에 `slot="trigger"`를 지정하면 Button의 스타일을 그대로 사용하면서 펼침을 제어할 수 있습니다.
+
+<DisclosureExample name="usage" label="HeroUI Native 미리보기" />
+
+## 렌더링 속성 지정
+
+HeroUI의 Render Function 예제와 같은 구성을 사용합니다. Blade에서는 렌더 함수 대신 `data-custom`처럼 필요한 HTML 속성을 루트나 Content에 직접 전달합니다.
+
+<DisclosureExample name="custom-attributes" label="렌더링 속성을 지정한 HeroUI Native 미리보기" />
+
+## 사용자 정의 스타일
+
+Ghost Button으로 트리거를 구성하고, 배송 안내에 배경 그라디언트와 별도 본문 스타일을 적용합니다.
+
+<DisclosureExample name="custom-styles" label="사용자 지정 스타일이 적용된 배송 안내" />
+
+## Blade 추가 예제
+
+### 기본 트리거
+
+`<x-jds::disclosure.trigger>`는 일반 버튼을 렌더링합니다. 처음에는 닫혀 있으며 `default-expanded`로 초기 상태를 열 수 있습니다.
+
+<DisclosureExample name="plain-trigger" label="기본 트리거" />
+
+### 비활성 상태
+
+`is-disabled`는 트리거의 클릭과 키보드 활성화를 막습니다.
+
+<DisclosureExample name="disabled" label="비활성화된 Disclosure" />
+
+### 상태 제어
+
+`is-expanded`를 바인딩하면 앱에서 펼침을 제어합니다. `jds:disclosure-change` 이벤트의 `detail.expanded`로 요청을 받고, `jds:disclosure-set-expanded` 이벤트로 반영합니다.
+
+<DisclosureExample name="controlled" label="펼침 상태 제어" />
+
+## API와 접근성
+
+| 태그 | 속성 또는 슬롯 | 동작 |
+| --- | --- | --- |
+| `<x-jds::disclosure>` | `default-expanded`, `is-expanded`, `is-disabled` | 초깃값, 앱에서 제어하는 펼침 상태, 비활성 상태를 지정합니다. |
+| `<x-jds::disclosure.heading>` | `level` | 제목 단계입니다. 기본값은 3입니다. |
+| `<x-jds::disclosure.trigger>` | `is-disabled` | 트리거만 비활성화합니다. |
+| `<x-jds::disclosure.content>` | 기본 슬롯 | 트리거가 제어하는 영역입니다. |
+| `<x-jds::disclosure.body>` | 기본 슬롯과 `class` | 본문을 넣습니다. `class`는 안쪽 본문 요소에 적용됩니다. |
+| `<x-jds::disclosure.indicator>` | 기본 슬롯 | 화살표를 SVG로 바꿀 수 있습니다. 펼침 상태에서 회전합니다. |
+
+Tab으로 트리거에 이동하고 Enter 또는 Space를 누르는 순간 활성화합니다. 트리거에는 `aria-expanded`와 `aria-controls`가 적용되며, 닫힌 영역의 요소는 탭 순서에서 제외됩니다. 브라우저가 지원하면 페이지 내 검색 결과로 닫힌 패널을 열 수도 있습니다. 패널 안에 포커스가 있을 때 앱이 닫으면 포커스가 트리거로 돌아옵니다. 시스템의 모션 감소 설정 또는 루트의 `data-reduce-motion="true"`가 적용되면 패널과 화살표가 즉시 전환됩니다.
+
+기준은 [HeroUI v3.2.8 Disclosure](https://heroui.com/en/docs/react/components/disclosure)와 [배포 스타일](https://github.com/heroui-inc/heroui/blob/v3.2.8/packages/styles/components/disclosure.css)입니다.

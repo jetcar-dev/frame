@@ -49,12 +49,65 @@
     }
 }
 
-body:is([data-component="checkbox"], [data-component="input"], [data-component="textarea"], [data-component="radio-group"], [data-component="spinner"])[data-playground],
-body:is([data-component="checkbox"], [data-component="input"], [data-component="textarea"], [data-component="radio-group"], [data-component="spinner"])[data-playground] .demo-actions {
+body[data-component="calendar"] .playground-toggle {
+    color: var(--muted);
+}
+
+body[data-component="calendar"] .playground-toggle:is(:hover, [aria-expanded="true"]) {
+    color: color-mix(in oklab, var(--foreground) 90%, transparent);
+}
+
+#calendar-playground {
+    width: min(240px, 100%);
+    gap: 20px;
+    padding-bottom: 24px;
+    background: var(--background);
+}
+
+#calendar-playground :is(.playground-field, .playground-states) {
+    color: var(--muted);
+    font: 12px/16px "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+#calendar-playground .playground-states { margin-block-start: 0; }
+#calendar-playground .playground-reset { color: var(--muted); font-size: .75rem; }
+#calendar-playground .playground-reset svg { width: 14px; height: 14px; }
+#calendar-playground .playground-field { position: relative; }
+#calendar-playground .playground-field select {
+    appearance: none;
+    padding-inline-end: 1.75rem;
+    font-family: "Pretendard Variable", "Pretendard", system-ui, sans-serif;
+    font-size: .8125rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+}
+
+#calendar-playground .playground-field > svg {
+    position: absolute;
+    inset: auto 8px 10px auto;
+    pointer-events: none;
+}
+
+@media (width >= 36rem) {
+    body[data-component="calendar"] .demo-actions {
+        transition: padding-inline-end 300ms cubic-bezier(.23, 1, .32, 1);
+    }
+    body[data-component="calendar"]:has(#calendar-playground:not([hidden])) .demo-actions {
+        margin-inline-end: 0;
+        padding-inline-end: 240px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-component="calendar"] .demo-actions { transition: none; }
+}
+
+body:is([data-component="checkbox"], [data-component="date-field"], [data-component="input"], [data-component="textarea"], [data-component="radio-group"], [data-component="spinner"])[data-playground],
+body:is([data-component="checkbox"], [data-component="date-field"], [data-component="input"], [data-component="textarea"], [data-component="radio-group"], [data-component="spinner"])[data-playground] .demo-actions {
     min-height: 340px;
 }
 
-body:is([data-component="checkbox"], [data-component="input"], [data-component="textarea"], [data-component="radio-group"], [data-component="spinner"]) [data-demo-playground] {
+body:is([data-component="checkbox"], [data-component="date-field"], [data-component="input"], [data-component="textarea"], [data-component="radio-group"], [data-component="spinner"], [data-component="toggle-button"], [data-component="toggle-button-group"]) [data-demo-playground] {
     --preview-background: var(--background);
 }
 
@@ -68,10 +121,98 @@ body:is([data-component="radio-group"], [data-component="spinner"]) [data-demo-p
     body:is([data-component="radio-group"], [data-component="spinner"]):has([data-demo-playground]:not([hidden])) .demo-actions { margin-inline-end: 240px; }
 }
 
-@media (width < 36rem) {
-    body:is([data-component="checkbox"], [data-component="input"], [data-component="textarea"], [data-component="radio-group"], [data-component="spinner"]) .demo-actions { padding: 16px; }
+body:is([data-component="toggle-button"], [data-component="toggle-button-group"]) .playground-toggle {
+    color: color-mix(in oklab, var(--muted) 82%, var(--background));
+}
 
-    body:is([data-component="checkbox"], [data-component="input"], [data-component="textarea"], [data-component="radio-group"], [data-component="spinner"]) [data-demo-playground] {
+body:is([data-component="toggle-button"], [data-component="toggle-button-group"]) .playground-toggle:is(:hover, [aria-expanded="true"]) {
+    color: color-mix(in oklab, var(--foreground) 90%, var(--background));
+}
+
+body[data-component="toggle-button-group"] .playground-toggle:focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow:
+        0 0 0 var(--ring-offset-width) var(--background),
+        0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus);
+}
+
+#toggle-button-playground {
+    width: min(240px, 100%);
+    gap: 20px;
+    padding-block-end: 24px;
+    font-size: .75rem;
+    line-height: 1rem;
+}
+
+#toggle-button-playground .playground-reset {
+    gap: 6px;
+    color: var(--muted);
+}
+
+#toggle-button-playground .playground-reset svg { width: 14px; height: 14px; }
+
+#toggle-button-playground :is(legend, .playground-states label) {
+    color: var(--muted);
+    font-family: ui-monospace, monospace;
+}
+
+#toggle-button-playground .playground-states { margin-block-start: 0; }
+#toggle-button-playground .playground-states label { min-height: 24px; }
+#toggle-button-playground .playground-segments label { color: var(--muted); font-weight: 500; }
+
+#toggle-button-playground .playground-segments label:has(:checked) {
+    background: var(--surface);
+    color: var(--foreground);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
+}
+
+[data-theme="dark"] #toggle-button-playground .playground-segments label:has(:checked) {
+    background: color-mix(in oklab, var(--default) 88%, var(--foreground));
+}
+
+@media (width >= 36rem) {
+    body[data-component="toggle-button"]:has([data-demo-playground]:not([hidden])) .demo-actions { margin-inline-end: 240px; }
+}
+
+body[data-component="toggle-button-group"][data-playground] .demo-actions { min-height: 340px; }
+
+:root[data-preview-md] body[data-component="toggle-button-group"]:has([data-demo-playground]:not([hidden])) .demo-actions {
+    margin-inline-end: 240px;
+}
+
+:root:not([data-preview-md]) body[data-component="toggle-button-group"][data-playground] .demo-actions {
+    margin-inline-end: 0;
+}
+
+:root:not([data-preview-md]) body[data-component="toggle-button-group"] #toggle-button-playground {
+    position: static;
+    width: 100%;
+}
+
+@media (width >= 36rem) and (prefers-reduced-motion: no-preference) {
+    body[data-component="toggle-button"] .demo-actions { transition: margin-inline-end 300ms cubic-bezier(.23, 1, .32, 1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root[data-preview-md] body[data-component="toggle-button-group"] .demo-actions {
+        transition: margin-inline-end 300ms cubic-bezier(.23, 1, .32, 1);
+    }
+}
+
+@media (width < 36rem) {
+    body[data-component="calendar"][data-playground] .demo-actions { padding: 16px; }
+    body[data-component="calendar"] #calendar-playground { position: static; width: 100%; }
+
+    body[data-component="toggle-button"][data-playground] .demo-actions { min-height: 340px; }
+    body[data-component="toggle-button"] #toggle-button-playground {
+        position: static;
+        width: 100%;
+    }
+
+    body:is([data-component="checkbox"], [data-component="date-field"], [data-component="input"], [data-component="textarea"], [data-component="radio-group"], [data-component="spinner"], [data-component="time-field"]) .demo-actions { padding: 16px; }
+
+    body:is([data-component="checkbox"], [data-component="date-field"], [data-component="input"], [data-component="textarea"], [data-component="radio-group"], [data-component="spinner"], [data-component="time-field"]) [data-demo-playground] {
         position: static;
         width: 100%;
         padding: 16px;

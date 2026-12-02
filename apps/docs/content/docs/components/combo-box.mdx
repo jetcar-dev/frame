@@ -1,0 +1,237 @@
+---
+title: ComboBox
+description: 입력창에서 옵션을 검색하고 선택합니다.
+---
+
+## Usage
+
+<ComboBoxExample name="usage" label="ComboBox 기본 예제" />
+
+## Anatomy
+
+```blade
+<x-jds::combo-box>
+    <x-jds::label>Animal</x-jds::label>
+    <x-jds::combo-box.input-group>
+        <x-jds::input placeholder="Search animals..." />
+        <x-jds::combo-box.trigger />
+    </x-jds::combo-box.input-group>
+    <x-jds::combo-box.value />
+    <x-jds::description />
+    <x-jds::combo-box.popover>
+        <x-jds::list-box>
+            <x-jds::list-box.item value="cat">
+                Cat
+                <x-jds::list-box.item-indicator />
+            </x-jds::list-box.item>
+        </x-jds::list-box>
+    </x-jds::combo-box.popover>
+</x-jds::combo-box>
+```
+
+## Examples
+
+### Full Width
+
+`full-width`를 지정하면 입력창이 부모의 너비를 채웁니다.
+
+<ComboBoxExample name="full-width" label="ComboBox Full Width" />
+
+### With Description
+
+`<x-jds::description>`으로 선택에 필요한 안내를 연결합니다.
+
+<ComboBoxExample name="with-description" label="ComboBox With Description" />
+
+### Required
+
+`is-required`를 지정하면 값이 없는 상태에서 폼을 제출할 수 없습니다.
+
+<ComboBoxExample name="required" label="ComboBox Required" />
+
+### Disabled
+
+`is-disabled`로 입력과 목록 열기를 비활성화합니다.
+
+<ComboBoxExample name="disabled" label="ComboBox Disabled" />
+
+### With Disabled Options
+
+`disabled-keys`로 선택할 수 없는 옵션을 지정합니다.
+
+<ComboBoxExample name="with-disabled-options" label="ComboBox With Disabled Options" />
+
+### With Sections
+
+`list-box.section`과 `list-box.section-header`로 옵션을 묶습니다.
+
+<ComboBoxExample name="with-sections" label="ComboBox With Sections" />
+
+### Controlled
+
+`id`로 찾은 뒤 `value`를 읽거나 바꾸고 `onchange`에서 선택 변경을 받습니다.
+
+<ComboBoxExample name="controlled" label="ComboBox Controlled" />
+
+### Controlled Input Value
+
+`inputValue`는 입력창의 텍스트입니다. `oninput`에서 검색어를 읽을 수 있습니다.
+
+<ComboBoxExample name="controlled-input-value" label="ComboBox Controlled Input Value" />
+
+### Asynchronous Loading
+
+`data-manual-filter`를 지정한 뒤 `filterchange`에서 받은 검색어로 옵션을 채웁니다. 이 예제는 로컬의 Star Wars 캐릭터 목록으로 지연된 응답을 재현합니다.
+
+<ComboBoxExample name="asynchronous-loading" label="ComboBox Asynchronous Loading" />
+
+### Default Selected Key
+
+`default-selected-key`로 초기 옵션을 지정합니다. 입력창에는 해당 옵션의 텍스트가 표시됩니다.
+
+<ComboBoxExample name="default-selected-key" label="ComboBox Default Selected Key" />
+
+### Allows Custom Value
+
+`allows-custom-value`를 지정하면 목록에 없는 텍스트도 입력해 제출할 수 있습니다.
+
+<ComboBoxExample name="allows-custom-value" label="ComboBox Allows Custom Value" />
+
+### Custom Indicator
+
+`combo-box.trigger`의 슬롯에 아이콘을 넣습니다.
+
+<ComboBoxExample name="custom-indicator" label="ComboBox Custom Indicator" />
+
+### Custom Value
+
+목록에서 아바타와 이메일을 함께 보여줍니다. 사용자를 선택하면 `text-value`에 지정한 이름이 입력창에 표시됩니다.
+
+<ComboBoxExample name="custom-value" label="ComboBox Custom Value" />
+
+### Custom Filtering
+
+이 예제는 대소문자 구분 없이 입력한 문자열을 포함하는 옵션을 표시합니다.
+
+<ComboBoxExample name="custom-filtering" label="ComboBox Custom Filtering" />
+
+### Menu Trigger
+
+`focus`는 입력창에 포커스를 두면 열립니다. `input`은 입력할 때 열리고, `manual`은 트리거 또는 방향키로 열립니다.
+
+<ComboBoxExample name="menu-trigger" label="ComboBox Menu Trigger" />
+
+### Form Value
+
+기본값인 `key`는 옵션의 값, `text`는 입력창의 텍스트를 제출합니다.
+
+<ComboBoxExample name="form-value" label="ComboBox Form Value" />
+
+### Validation Behavior
+
+`validation-behavior="native"`는 필수값을 비워 두면 제출을 막습니다. `aria`는 오류를 표시하고 제출 여부는 폼의 코드에서 결정할 수 있게 합니다.
+
+<ComboBoxExample name="validation-behavior" label="ComboBox Validation Behavior" />
+
+### Custom Validation
+
+제출할 때 선택값을 검사해 빈 값과 Snake에 각각 다른 오류를 표시합니다.
+
+<ComboBoxExample name="custom-validation" label="ComboBox Custom Validation" />
+
+### Read Only
+
+`is-read-only`를 지정하면 현재 텍스트를 읽거나 복사할 수 있습니다.
+
+<ComboBoxExample name="read-only" label="ComboBox Read Only" />
+
+### Multiple Selection
+
+`selection-mode="multiple"`로 여러 옵션을 선택하고 `combo-box.value`로 선택값을 표시합니다.
+
+<ComboBoxExample name="multiple-selection" label="ComboBox Multiple Selection" />
+
+### In Surface
+
+Surface 안에서는 `variant="secondary"`로 그림자가 없는 필드를 사용할 수 있습니다.
+
+<ComboBoxExample name="on-surface" label="ComboBox In Surface" />
+
+## Customization
+
+### CSS
+
+입력창의 테두리와 포커스 링, 옵션의 포커스와 선택 스타일을 조정합니다.
+
+<ComboBoxExample name="custom-styles" label="ComboBox Custom Styles" />
+
+## Styling Reference
+
+| 클래스 | 적용 요소 |
+| --- | --- |
+| `.jds-combo-box`, `.jds-combo-box--full-width` | 루트와 전체 너비 |
+| `.jds-combo-box__input-group`, `.jds-combo-box__trigger` | 입력창 영역과 목록 열기 버튼 |
+| `.jds-combo-box__value` | 선택값 표시 |
+| `.jds-combo-box__popover` | 옵션 팝오버 |
+
+목록의 스크롤바는 라이트·다크 테마 색상을 사용합니다. `list-box`에 `data-scrollbar="default"` 또는 `data-scrollbar="none"`을 지정해 표시를 바꿀 수 있습니다.
+
+## API Reference
+
+### ComboBox
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `value`, `default-value` | `string`, `string[]`, `null` | `null` | 초기 선택값을 지정합니다. |
+| `selected-key`, `default-selected-key` | `string` | — | 단일 선택의 옵션 키를 지정합니다. |
+| `input-value`, `default-input-value` | `string` | — | 초기 입력 텍스트를 지정합니다. |
+| `selection-mode` | `single`, `multiple` | `single` | 선택할 수 있는 옵션의 수를 지정합니다. |
+| `menu-trigger` | `focus`, `input`, `manual` | `focus` | 목록이 열리는 시점을 지정합니다. |
+| `allows-custom-value` | `boolean` | `false` | 목록에 없는 텍스트를 허용합니다. 단일 선택의 제출값은 텍스트입니다. |
+| `allows-empty-collection` | `boolean` | `false` | 초기 옵션이 없어도 목록을 열 수 있습니다. |
+| `form-value` | `key`, `text` | `key` | 옵션 키 또는 입력 텍스트를 제출합니다. |
+| `disabled-keys` | `string[]` | `[]` | 비활성화할 옵션의 키입니다. |
+| `is-required`, `is-disabled`, `is-read-only`, `is-invalid` | `boolean` | `false` | 필수, 비활성, 읽기 전용, 오류 상태를 지정합니다. |
+| `validation-behavior` | `native`, `aria` | `native` | 필수값의 폼 검증 방식을 지정합니다. |
+| `validation-errors` | `string[]` | `[]` | 서버 검증 오류를 전달합니다. |
+| `variant` | `primary`, `secondary` | `primary` | 입력창의 배경과 그림자를 지정합니다. |
+| `full-width` | `boolean` | `false` | 부모의 너비를 채웁니다. |
+| `default-open`, `is-open`, `auto-focus` | `boolean` | `false` | 초기 열림과 포커스 상태를 지정합니다. |
+| `name`, `form`, `autocomplete` | `string` | — | 제출 필드 이름, 외부 폼, 브라우저 자동 완성을 지정합니다. |
+
+### Composition Components
+
+| 태그 | 역할 |
+| --- | --- |
+| `combo-box.input-group` | `input`과 `combo-box.trigger`를 묶습니다. |
+| `combo-box.trigger` | 옵션 목록을 엽니다. 슬롯으로 기본 아이콘을 바꿀 수 있습니다. |
+| `combo-box.value` | 선택값을 표시합니다. 주로 복수 선택에 사용하며, `placeholder`로 빈 상태의 텍스트를 지정할 수 있습니다. |
+| `combo-box.popover` | ListBox를 담습니다. `placement`와 `offset`을 지정할 수 있습니다. |
+| `combo-box.empty-state` | 일치하는 옵션이 없을 때 안내를 표시합니다. |
+
+### JavaScript
+
+```javascript
+const combo = document.getElementById('favorite-animal');
+
+combo.onchange = () => console.log(combo.value);
+combo.oninput = () => console.log(combo.inputValue);
+combo.value = 'dog';
+```
+
+| 속성 또는 이벤트 | 설명 |
+| --- | --- |
+| `value` | 옵션 키를 읽거나 변경합니다. 복수 선택에서는 배열을 반환합니다. |
+| `inputValue` | 입력창의 텍스트를 읽거나 변경합니다. |
+| `selectedOptions` | 선택한 옵션의 `value`와 `text`를 읽을 수 있습니다. |
+| `isOpen` | 목록의 열림 상태를 읽거나 변경합니다. |
+| `change`, `input`, `openchange` | 선택이 바뀌거나, 사용자가 입력하거나 `inputValue`를 지정하거나, 열림 상태가 바뀔 때 각각 발생합니다. |
+
+## Accessibility
+
+위·아래 방향키로 옵션을 이동하고 Enter로 선택합니다. Escape로 목록을 닫으면 입력창에 포커스가 남습니다.
+
+## Related Components
+
+- [Autocomplete](/docs/components/autocomplete)
+- [Select](/docs/components/select)

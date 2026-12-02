@@ -1,0 +1,94 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+:is(.jds-calendar, .jds-range-calendar):has(.jds-calendar-year-picker__year-grid) { position: relative; }
+
+:is(.jds-calendar, .jds-range-calendar):has(.jds-calendar-year-picker__year-grid) :is(.jds-calendar__grid, .jds-range-calendar__grid) {
+  will-change: opacity;
+  transition: opacity 150ms var(--ease-out), visibility 0ms linear;
+}
+
+:is(.jds-calendar, .jds-range-calendar):has(.jds-calendar-year-picker__year-grid[data-open="true"]) :is(.jds-calendar__grid, .jds-range-calendar__grid) {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms var(--ease-out), visibility 0ms linear 150ms;
+}
+
+:is(.jds-calendar__header, .jds-range-calendar__header):has(.jds-calendar-year-picker__trigger[data-open="true"]) :is(.jds-calendar__nav-button, .jds-range-calendar__nav-button) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+:is(.jds-calendar, .jds-range-calendar) .jds-calendar-year-picker__trigger {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--spacing);
+  border-radius: var(--radius);
+  touch-action: manipulation;
+}
+.jds-calendar-year-picker__trigger-heading {
+  font-size: .875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  transition: color 150ms var(--ease-out);
+}
+.jds-calendar-year-picker__trigger-indicator {
+  display: inline-flex;
+  color: var(--accent-soft-foreground);
+  font-size: .75rem;
+  transition: transform 150ms var(--ease-out);
+}
+.jds-calendar-year-picker__trigger-indicator:dir(rtl) { transform: rotate(180deg); }
+.jds-calendar-year-picker__trigger[data-open="true"] .jds-calendar-year-picker__trigger-indicator { transform: rotate(90deg); }
+.jds-calendar-year-picker__trigger[data-open="true"] .jds-calendar-year-picker__trigger-heading { color: var(--accent-soft-foreground); }
+
+.jds-calendar-year-picker__year-grid {
+  position: absolute;
+  inset-inline: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: var(--spacing);
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: var(--spacing);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+  scrollbar-width: var(--scrollbar-width);
+  scrollbar-color: var(--scrollbar-color);
+  scrollbar-gutter: var(--scrollbar-gutter);
+}
+.jds-calendar-year-picker__year-grid[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 200ms var(--ease-out) 50ms;
+}
+
+:is(.jds-calendar, .jds-range-calendar) .jds-calendar-year-picker__year-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  padding-inline: .625rem;
+  border-radius: calc(var(--radius) * 3);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  touch-action: manipulation;
+  user-select: none;
+  transform: translateZ(0);
+  transition: color 100ms var(--ease-smooth), scale 100ms var(--ease-smooth), opacity 100ms var(--ease-smooth),
+    background-color 100ms var(--ease-smooth), box-shadow 100ms var(--ease-out);
+}
+:is(.jds-calendar, .jds-range-calendar) .jds-calendar-year-picker__year-cell:is([data-selected="true"], [aria-selected="true"]) { background: var(--accent); color: var(--accent-foreground); }
+@media (hover: hover) and (pointer: fine) {
+  :is(.jds-calendar, .jds-range-calendar) .jds-calendar-year-picker__year-cell:is(:hover, [data-hovered="true"]) { background: var(--default); color: var(--default-foreground); }
+  :is(.jds-calendar, .jds-range-calendar) .jds-calendar-year-picker__year-cell:is([data-selected="true"], [aria-selected="true"]):is(:hover, [data-hovered="true"]) { background: var(--accent-hover); color: var(--accent-foreground); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.jds-calendar, .jds-range-calendar):has(.jds-calendar-year-picker__year-grid) :is(:is(.jds-calendar__grid, .jds-range-calendar__grid), [data-slot^="calendar-year-picker-"]) { transition: none; }
+  :is(.jds-calendar, .jds-range-calendar):has(.jds-calendar-year-picker__year-grid[data-open="true"]) :is(.jds-calendar__grid, .jds-range-calendar__grid) { transition: none; }
+}

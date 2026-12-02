@@ -1,0 +1,197 @@
+---
+title: Dropdown
+description: 트리거를 누르면 동작과 선택 항목을 담은 메뉴가 열립니다.
+---
+
+## Usage
+
+<DropdownExample name="usage" label="Dropdown 기본 사용법" />
+
+방향키, Home, End와 글자 입력으로 메뉴 항목을 찾을 수 있습니다. 메뉴가 열려 있는 동안 Tab은 메뉴 안에 머뭅니다. Esc로 닫으면 트리거로 포커스가 돌아옵니다.
+
+## Anatomy
+
+```blade
+<x-jds::dropdown>
+    <x-jds::button variant="secondary">Actions</x-jds::button>
+    <x-jds::dropdown.popover>
+        <x-jds::dropdown.menu>
+            <x-jds::dropdown.section>
+                <x-jds::dropdown.section-header>File</x-jds::dropdown.section-header>
+                <x-jds::dropdown.item id="rename">
+                    <x-jds::label>Rename</x-jds::label>
+                </x-jds::dropdown.item>
+            </x-jds::dropdown.section>
+        </x-jds::dropdown.menu>
+    </x-jds::dropdown.popover>
+</x-jds::dropdown>
+```
+
+## Examples
+
+### With Icons
+
+<DropdownExample name="with-icons" label="Dropdown With Icons" />
+
+### With Descriptions
+
+<DropdownExample name="with-descriptions" label="Dropdown With Descriptions" />
+
+### With Disabled Items
+
+<DropdownExample name="with-disabled-items" label="Dropdown With Disabled Items" />
+
+### With Sections
+
+<DropdownExample name="with-sections" label="Dropdown With Sections" />
+
+### Multiple Selection
+
+<DropdownExample name="with-multiple-selection" label="Dropdown Multiple Selection" />
+
+### Controlled
+
+`selected-keys`를 지정한 메뉴는 `selectionchange`에서 받은 값을 `menu.selectedKeys`에 넣어 선택을 반영합니다. 같은 값으로 메뉴 위의 선택 요약을 갱신합니다.
+
+<DropdownExample name="controlled" label="Dropdown Controlled" />
+
+### Controlled Open State
+
+`dropdown.isOpen`에 `true` 또는 `false`를 지정해 열고 닫습니다. `is-open`을 전달한 경우 `openchange`에서 사용자가 요청한 값을 반영합니다.
+
+<DropdownExample name="controlled-open-state" label="Dropdown Controlled Open State" />
+
+### Single Selection
+
+<DropdownExample name="with-single-selection" label="Dropdown Single Selection" />
+
+### Single Selection with Custom Indicator
+
+<DropdownExample name="single-with-custom-indicator" label="Dropdown Single Selection with Custom Indicator" />
+
+### Section-Level Selection
+
+섹션마다 선택 모드와 선택 값을 지정할 수 있습니다. 이 예제에서는 텍스트 스타일을 복수 선택하고 정렬은 단일 선택합니다.
+
+<DropdownExample name="with-section-level-selection" label="Dropdown Section-Level Selection" />
+
+### With Keyboard Shortcuts
+
+`Kbd`로 각 동작의 단축키를 안내합니다. 단축키로 동작을 실행하려면 앱에서 해당 키를 연결하세요.
+
+<DropdownExample name="with-keyboard-shortcuts" label="Dropdown With Keyboard Shortcuts" />
+
+### With Submenus
+
+하위 메뉴는 마우스를 올리거나 항목을 누르면 열립니다. 키보드에서는 →로 열고 ← 또는 Esc로 상위 메뉴에 돌아옵니다. RTL에서는 방향키가 반대로 동작합니다.
+
+<DropdownExample name="with-submenus" label="Dropdown With Submenus" />
+
+### Custom Submenu Indicator
+
+<DropdownExample name="with-custom-submenu-indicator" label="Dropdown Custom Submenu Indicator" />
+
+### Custom Trigger
+
+아바타를 트리거로 사용하고 메뉴 위에 프로필 정보를 배치합니다.
+
+<DropdownExample name="custom-trigger" label="Dropdown Custom Trigger" />
+
+### Long Press Trigger
+
+트리거를 500ms 동안 누릅니다. 키보드에서는 Alt+Enter, Alt+Space 또는 Alt+방향키(↑·↓)로 열 수 있습니다.
+
+<DropdownExample name="long-press-trigger" label="Dropdown Long Press Trigger" />
+
+### Custom Styles
+
+<DropdownExample name="custom-styles" label="Dropdown Custom Styles" />
+
+## Styling
+
+| 부분 | CSS 클래스 |
+| --- | --- |
+| Dropdown | `.jds-dropdown` |
+| 사용자 정의 트리거 | `.jds-dropdown__trigger` |
+| 오버레이 | `.jds-dropdown__popover` |
+| 메뉴 | `.jds-dropdown__menu` |
+| 섹션 | `.jds-menu-section` |
+| 섹션 제목 | `.jds-dropdown__section-header` |
+| 항목 | `.jds-menu-item`, `.jds-menu-item--danger` |
+| 선택 표시 | `.jds-menu-item__indicator` |
+| 하위 메뉴 표시 | `.jds-menu-item__indicator--submenu` |
+
+## API Reference
+
+### Dropdown
+
+`<x-jds::dropdown>`
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `default-open` | `bool` | `false` | 첫 렌더링의 열림 상태 |
+| `is-open` | `bool` | — | 외부에서 제어하는 열림 상태 |
+| `trigger` | `press \| long-press` | `press` | 누르거나 길게 눌러 메뉴 열기 |
+
+### Dropdown.Trigger
+
+`<x-jds::dropdown.trigger>`는 사용자 정의 콘텐츠를 담는 버튼입니다. 일반 트리거로는 `<x-jds::button>`을 사용합니다.
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `is-disabled` | `bool` | `false` | 메뉴 열기 비활성화 |
+
+### Dropdown.Popover
+
+`<x-jds::dropdown.popover>`
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `placement` | `string` | `bottom start` | 트리거 기준 위치와 정렬. 하위 메뉴는 읽기 방향의 끝쪽으로 열립니다 |
+| `offset` | `number` | `8` | 트리거와 오버레이 사이 거리(px) |
+
+### Dropdown.Menu
+
+`<x-jds::dropdown.menu>`
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `selection-mode` | `none \| single \| multiple` | `none` | 항목 선택 방식 |
+| `default-selected-keys` | `array` | `[]` | 처음 선택한 항목 ID |
+| `selected-keys` | `array` | — | 외부에서 제어하는 선택 항목 ID |
+| `disabled-keys` | `array` | `[]` | 비활성 항목 ID |
+| `disallow-empty-selection` | `bool` | `false` | 마지막 선택 해제 제한 |
+| `should-close-on-select` | `bool` | — | 항목 실행 후 닫기. 기본 동작과 관계없이 닫힐지 지정 |
+
+### Dropdown.Item
+
+`<x-jds::dropdown.item>`
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `id` | `string` | — | 선택과 이벤트에서 사용하는 항목 ID |
+| `variant` | `default \| danger` | `default` | 항목의 색상 변형 |
+| `is-disabled` | `bool` | `false` | 선택과 실행 비활성화 |
+| `text-value` | `string` | Label 텍스트 | 키보드 검색에 사용하는 텍스트 |
+| `href` | `string` | — | 항목을 선택했을 때 이동할 주소 |
+
+### Dropdown.Section
+
+`<x-jds::dropdown.section>`에 `selection-mode`를 지정하면 섹션의 선택을 따로 관리합니다. 이때 `selected-keys`, `default-selected-keys`, `disallow-empty-selection`을 섹션에 지정할 수 있습니다. `disabled-keys`로 섹션의 항목을 비활성화할 수 있습니다.
+
+| 태그 | 역할 |
+| --- | --- |
+| `x-jds::dropdown.section-header` | 섹션의 제목과 접근성 이름 |
+| `x-jds::dropdown.item-indicator` | 선택 표시. `type="checkmark"`가 기본값이며 `type="dot"`과 사용자 정의 슬롯을 지원 |
+| `x-jds::dropdown.submenu-trigger` | 상위 항목과 하위 Popover 연결 |
+| `x-jds::dropdown.submenu-indicator` | 하위 메뉴 화살표. 슬롯으로 교체 가능 |
+
+### 브라우저 속성과 이벤트
+
+| 이름 | 대상 | 값 |
+| --- | --- | --- |
+| `isOpen` | Dropdown | 열림 상태를 읽고 쓰는 `boolean` |
+| `selectedKeys` | Menu 또는 독립 선택 Section | 선택한 항목 ID 배열 |
+| `openchange` | Dropdown | `event.detail.isOpen` |
+| `selectionchange` | Menu 또는 독립 선택 Section | `event.detail.selectedKeys` |
+| `action` | Item | `event.detail.key`. Menu에서도 이벤트를 받을 수 있습니다 |

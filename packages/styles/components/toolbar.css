@@ -1,0 +1,34 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-toolbar {
+  display: grid;
+  width: fit-content;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+}
+
+.jds-toolbar .jds-separator--vertical {
+  height: 50%;
+  align-self: center;
+}
+
+.jds-toolbar .jds-separator--horizontal {
+  width: 50%;
+  justify-content: center;
+  justify-self: center;
+}
+
+.jds-toolbar--vertical {
+  grid-auto-flow: row;
+  align-items: start;
+  justify-content: start;
+}
+
+.jds-toolbar--vertical .jds-button-group { justify-content: start; }
+
+.jds-toolbar--attached {
+  padding: var(--spacing);
+  border-radius: calc(var(--radius) * 3);
+  background-color: var(--surface);
+  box-shadow: var(--overlay-shadow);
+}

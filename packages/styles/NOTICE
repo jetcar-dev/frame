@@ -1,0 +1,8 @@
+Frame includes AlertDialog, Drawer, Modal, Popover, Sheet, and TagGroup styles adapted from HeroUI v3.2.8.
+
+HeroUI
+Copyright 2025 NextUI Inc.
+https://github.com/heroui-inc/heroui/tree/4d13b2bef0ade086e17bc699cf36f39f73d99520/packages/styles
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+Frame translates the source styles and motion into scoped CSS for Blade and native dialog elements.

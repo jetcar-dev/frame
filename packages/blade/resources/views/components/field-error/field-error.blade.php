@@ -1,6 +1,6 @@
-@aware(['jdsTextField' => null, 'jdsRadioGroup' => null, 'jdsRadio' => null])
+@aware(['jdsSelect' => null, 'jdsSegmentedField' => null, 'jdsNumberField' => null, 'jdsTextField' => null, 'jdsRadioGroup' => null, 'jdsRadio' => null, 'jdsCheckboxGroup' => null, 'jdsCheckbox' => null])
 @php
-    $field = ($jdsRadio ?? $jdsRadioGroup ?? $jdsTextField)?->__invoke();
+    $field = ($jdsSelect ?? $jdsSegmentedField ?? $jdsNumberField ?? ($jdsCheckboxGroup ? ($jdsCheckbox ? null : $jdsCheckboxGroup) : ($jdsRadio ?? $jdsRadioGroup ?? $jdsTextField)))?->__invoke();
     $errors = $field->validationErrors ?? [];
     $nativeMessage = $field && !$jdsRadio && $slot->isEmpty() && $errors === [];
     $attributes = $field?->messageAttributes($attributes, error: true, hasContent: ! $nativeMessage) ?? $attributes;

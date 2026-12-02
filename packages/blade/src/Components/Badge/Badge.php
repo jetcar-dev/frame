@@ -25,7 +25,7 @@ final class Badge extends Component
             'placement' => ['top-right', 'top-left', 'bottom-right', 'bottom-left'],
         ] as $prop => $choices) {
             if (! in_array($this->{$prop}, $choices, true)) {
-                throw new InvalidArgumentException("Invalid JDS badge {$prop}: {$this->{$prop}}.");
+                throw new InvalidArgumentException("Invalid JED badge {$prop}: {$this->{$prop}}.");
             }
         }
     }

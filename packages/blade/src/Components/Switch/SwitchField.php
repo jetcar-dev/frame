@@ -19,7 +19,7 @@ final class SwitchField extends Component
         public bool $isReadOnly = false,
     ) {
         if (! in_array($size, ['sm', 'md', 'lg'], true)) {
-            throw new InvalidArgumentException("Invalid JDS switch size: {$size}.");
+            throw new InvalidArgumentException("Invalid JED switch size: {$size}.");
         }
     }
 

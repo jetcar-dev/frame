@@ -1,0 +1,221 @@
+---
+title: Calendar
+description: 달력에서 날짜를 선택합니다. 월·주·일 보기와 연도 이동, 단일·복수 선택을 지원합니다.
+---
+
+## Usage
+
+<CalendarExample name="usage" label="Calendar 기본 예제" />
+
+## Anatomy
+
+```blade
+<x-jds::calendar aria-label="Event date">
+    <x-jds::calendar.header>
+        <x-jds::calendar.heading />
+        <x-jds::calendar.nav-button slot="previous" />
+        <x-jds::calendar.nav-button slot="next" />
+    </x-jds::calendar.header>
+    <x-jds::calendar.grid>
+        <x-jds::calendar.grid-header>
+            <x-jds::calendar.header-cell />
+        </x-jds::calendar.grid-header>
+        <x-jds::calendar.grid-body>
+            <x-jds::calendar.cell />
+        </x-jds::calendar.grid-body>
+    </x-jds::calendar.grid>
+</x-jds::calendar>
+```
+
+방향키로 날짜를 이동하고 Enter 또는 Space로 선택합니다. Page Up과 Page Down으로 달력에서 이전·다음 단위로 이동합니다. 월 보기에서 Shift를 함께 누르면 전년·다음 해로 이동합니다.
+
+## Examples
+
+### Disabled
+
+<CalendarExample name="disabled" label="비활성 Calendar" />
+
+### Read Only
+
+읽기 전용에서는 기간을 이동하고 날짜를 탐색할 수 있습니다. 날짜를 선택해도 값은 유지됩니다.
+
+<CalendarExample name="read-only" label="읽기 전용 Calendar" />
+
+### Default Value
+
+`default-value`에 `YYYY-MM-DD` 형식으로 초기 날짜를 지정합니다.
+
+<CalendarExample name="default-value" label="초기 선택값이 있는 Calendar" />
+
+### Year Picker
+
+헤더에 `YearPickerTrigger`를 배치하고 그리드 뒤에 `YearPickerGrid`를 추가합니다. 연도에서 방향키로 이동하고 Escape로 닫을 수 있습니다.
+
+연도 목록에는 테마에 맞는 얇은 스크롤바가 표시됩니다. `year-picker-grid`의 `data-scrollbar`를 `default`로 지정하면 브라우저 기본 스크롤바를 사용하고, `none`으로 지정하면 스크롤바를 숨깁니다.
+
+<CalendarExample name="year-picker" label="연도 선택기가 있는 Calendar" />
+
+### Controlled
+
+`id`로 Calendar를 찾은 뒤 `value`를 읽거나 바꿉니다. 단일 선택은 날짜 문자열이나 `null`을 받습니다.
+
+<CalendarExample name="controlled" label="선택값을 읽고 바꾸는 Calendar" />
+
+### Min and Max Dates
+
+`min-value`와 `max-value`로 선택할 수 있는 범위를 지정합니다. 범위 밖 날짜는 비활성화됩니다.
+
+<CalendarExample name="min-max-dates" label="선택 기간을 제한한 Calendar" />
+
+### Unavailable Dates
+
+`unavailable-dates`로 날짜를, `unavailable-weekdays`로 반복되는 요일을 제한합니다. 예약 가능 여부를 브라우저에서 계산하려면 `isDateUnavailable`에 함수를 대입하세요.
+
+<CalendarExample name="unavailable-dates" label="주말을 선택할 수 없는 Calendar" />
+
+### Weeks in Month
+
+`weeks-in-month="6"`으로 달마다 같은 높이의 그리드를 표시할 수 있습니다.
+
+<CalendarExample name="weeks-in-month" label="6주로 고정된 Calendar" />
+
+### Week View
+
+`:visible-duration="['weeks' => 1]"`로 주 단위로 표시합니다. 한 번에 한 주씩 이동하려면 `page-behavior="single"`을 지정하세요.
+
+<CalendarExample name="week-view" label="표시할 주 개수를 바꾸는 Calendar" />
+
+### Day View
+
+`:visible-duration="['days' => 5]"`로 연속하는 날짜를 표시합니다.
+
+<CalendarExample name="day-view" label="표시할 일 개수를 바꾸는 Calendar" />
+
+### Multiple Selection
+
+`selection-mode="multiple"`에서는 여러 날짜를 선택할 수 있습니다. 이미 선택한 날짜를 다시 누르면 해제됩니다.
+
+<CalendarExample name="multiple-selection" label="여러 날짜를 선택하는 Calendar" />
+
+### Focused Value
+
+`focusedValue`로 달력의 탐색 위치를 바꿀 수 있습니다. 날짜 선택 상태와 독립적으로 동작합니다.
+
+<CalendarExample name="focused-value" label="선택값을 유지하면서 다른 날짜로 이동하는 Calendar" />
+
+### Cell Indicators
+
+`indicators`에 날짜와 설명을 연결하면 날짜 셀에 점을 표시하고 접근성 이름에 설명을 붙입니다. 셀을 직접 구성할 때는 `Calendar.CellIndicator`를 사용할 수 있습니다.
+
+<CalendarExample name="with-indicators" label="일정이 있는 날짜에 점을 표시한 Calendar" />
+
+### Custom Navigation Icons
+
+이전·다음 버튼에 자식 요소를 전달해 기본 화살표를 바꿀 수 있습니다.
+
+<CalendarExample name="custom-icons" label="이전·다음 버튼의 아이콘을 바꾼 Calendar" />
+
+### Multiple Months
+
+`:visible-duration="['months' => 2]"`로 범위를 넓히고 추가 `Heading`과 `Grid`에 `:offset="1"`을 지정합니다.
+
+<CalendarExample name="multiple-months" label="두 달을 나란히 표시한 Calendar" />
+
+### Real-World Example
+
+예약일은 오늘 이후의 가능한 날짜로 제한합니다. 예약 가능한 날짜를 고르면 해당 날짜의 버튼이 나타납니다.
+
+<CalendarExample name="booking-calendar" label="예약 가능 날짜를 고르는 Calendar" />
+
+### 지역별 달력 표시
+
+`locale`에 따라 월 제목, 요일 이름과 한 주의 첫 요일이 달라집니다. 한국, 미국, 독일 달력에서 같은 날짜인 2026년 11월 30일을 선택했습니다.
+
+<CalendarExample name="locales" label="한국, 미국, 독일의 달력 비교" />
+
+### International Calendars
+
+브라우저가 지원하는 달력 체계는 로케일에 지정할 수 있습니다. `hi-IN-u-ca-indian`은 인도 국정력으로 표시합니다. JavaScript 값과 폼 제출값은 그레고리력 `YYYY-MM-DD` 형식입니다.
+
+<CalendarExample name="international-calendar" label="인도 국정력으로 표시한 Calendar" />
+
+## Customization
+
+### CSS
+
+달력에 테두리와 배경을 더하거나 제목의 굵기를 조정할 수 있습니다. 이 예제의 여백과 모서리 반경은 사용자 정의 CSS로 적용합니다.
+
+<CalendarExample name="custom-styles" label="달력에 테두리와 배경을 추가한 Calendar" />
+
+## Styling Reference
+
+| 클래스 | 적용 대상 |
+| --- | --- |
+| `.jds-calendar` | 루트. 기본 너비 15.75rem |
+| `.jds-calendar--week-view`, `.jds-calendar--day-view` | 주·일 단위 보기 |
+| `.jds-calendar__header`, `.jds-calendar__heading` | 헤더와 기간 제목 |
+| `.jds-calendar__nav-button`, `.jds-calendar__nav-button-icon` | 이전·다음 이동 버튼과 아이콘 |
+| `.jds-calendar__grid`, `.jds-calendar__grid-header`, `.jds-calendar__grid-body` | 그리드와 요일·날짜 영역 |
+| `.jds-calendar__header-cell`, `.jds-calendar__cell`, `.jds-calendar__cell-indicator` | 요일, 날짜와 일정 표시 |
+| `.jds-calendar-year-picker__trigger`, `.jds-calendar-year-picker__trigger-heading`, `.jds-calendar-year-picker__trigger-indicator` | 연도 선택 버튼과 내부 요소 |
+| `.jds-calendar-year-picker__year-grid`, `.jds-calendar-year-picker__year-cell` | 연도 목록과 연도 항목 |
+
+날짜 셀의 상태는 `data-selected`, `data-today`, `data-outside-month`, `data-unavailable`, `data-disabled`로 확인할 수 있습니다.
+
+## API Reference
+
+### Calendar
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `selection-mode` | `single \| multiple` | `single` | 날짜를 한 개 또는 여러 개 선택합니다. |
+| `value`, `default-value` | `string \| string[] \| null` | — | 지정값과 초기값입니다. 복수 선택에서는 배열을 사용합니다. |
+| `focused-value`, `default-focused-value` | `string` | 선택 날짜 또는 오늘 | 초점을 둘 날짜를 지정합니다. |
+| `min-value`, `max-value` | `string` | `1900-01-01`, `2099-12-31` | 선택할 수 있는 가장 이른 날짜와 가장 늦은 날짜입니다. |
+| `visible-duration` | `array` | `['months' => 1]` | `months`, `weeks`, `days` 중 하나와 개수를 지정합니다. |
+| `first-day-of-week` | `sun \| mon \| tue \| wed \| thu \| fri \| sat` | 지역 기본값 | 그리드의 첫 요일을 지정합니다. |
+| `weeks-in-month` | `int` | — | 월 보기에서 최소 주 행 수를 1~6 범위로 지정합니다. |
+| `page-behavior` | `visible \| single` | `visible` | 보이는 기간만큼 또는 한 단위씩 이동합니다. |
+| `selection-alignment` | `start \| center \| end` | `center` | 처음 표시하는 범위에서 기준 날짜의 위치를 지정합니다. |
+| `locale` | `string` | 문서 언어 | 요일, 날짜와 달력 체계의 로케일을 지정합니다. |
+| `unavailable-dates`, `unavailable-weekdays` | `string[]` | `[]` | 선택을 제한할 날짜와 요일을 지정합니다. |
+| `indicators` | `array<string, string>` | `[]` | 날짜에 표시할 일정 설명입니다. |
+| `is-disabled` | `boolean` | `false` | 이동과 선택을 비활성화합니다. |
+| `is-read-only` | `boolean` | `false` | 탐색할 수 있고 선택은 유지합니다. |
+| `is-invalid` | `boolean` | `false` | 선택된 날짜에 오류 상태를 표시합니다. |
+| `is-year-picker-open`, `default-year-picker-open` | `boolean` | `false` | 연도 선택기의 초기 열림 상태입니다. |
+| `autofocus` | `boolean` | `false` | 초기 기준 날짜에 초점을 맞춥니다. |
+| `name`, `form` | `string` | — | 폼 제출에 사용할 필드 이름과 외부 폼 ID입니다. 복수 선택은 `name[]`로 제출합니다. |
+| `aria-label`, `aria-labelledby` | `string` | — | 달력의 접근성 이름을 지정합니다. |
+
+### Composition Components
+
+아래 태그는 모두 `<x-jds::calendar.…>`로 사용합니다.
+
+| 하위 태그 | 역할과 속성 |
+| --- | --- |
+| `header` | 제목, 연도 선택 버튼, 이동 버튼을 배치합니다. |
+| `heading` | 기간 제목입니다. `:offset`과 Intl 날짜 형식용 `:format`을 지원합니다. |
+| `nav-button` | `slot="previous"` 또는 `slot="next"`를 지정해 기간을 이동합니다. |
+| `grid` | 날짜 그리드입니다. 여러 달을 배치할 때 `:offset`을 지정합니다. |
+| `grid-header`, `header-cell` | 요일 헤더와 반복되는 요일 셀입니다. `weekday-style`은 `narrow`, `short`, `long`을 지원합니다. |
+| `grid-body`, `cell`, `cell-indicator` | 날짜 행, 선택 가능한 날짜 버튼과 보조 표시입니다. |
+| `year-picker-trigger` | 연도 선택기를 여는 버튼입니다. |
+| `year-picker-trigger-heading`, `year-picker-trigger-indicator` | 버튼의 제목과 방향 아이콘입니다. |
+| `year-picker-grid`, `year-picker-grid-body`, `year-picker-cell` | 연도 옵션 목록과 템플릿입니다. |
+
+### JavaScript
+
+| 속성·이벤트 | 설명 |
+| --- | --- |
+| `calendar.value`, `change` | 날짜 문자열, 날짜 배열 또는 `null`로 선택을 제어합니다. 변경값은 `event.detail`에서도 읽을 수 있습니다. |
+| `calendar.focusedValue`, `focuschange` | 초점 기준 날짜를 읽거나 지정합니다. |
+| `calendar.isYearPickerOpen`, `yearpickeropenchange` | 연도 선택기 열림 상태를 제어하고 변경 이벤트를 받습니다. |
+| `calendar.visibleDuration` | `{months: 1}`, `{weeks: 2}`, `{days: 5}`처럼 보기 범위를 바꿉니다. |
+| `calendar.firstDayOfWeek` | 한 주의 첫 요일을 바꿉니다. `null`을 대입하면 지역 기본값으로 돌아갑니다. |
+| `calendar.isDateUnavailable` | ISO 날짜를 받아 선택 불가 여부를 반환하는 함수를 지정합니다. |
+
+## Related Components
+
+- [DateField](/docs/components/date-field)에서 날짜를 연·월·일 단위로 직접 입력합니다.
+- [TimeField](/docs/components/time-field)에서 시간을 입력합니다.

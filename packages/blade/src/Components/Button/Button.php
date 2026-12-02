@@ -8,6 +8,8 @@ use Illuminate\View\Component;
 use Illuminate\View\ComponentAttributeBag;
 use InvalidArgumentException;
 use Jetcar\Jds\Components\ButtonGroup\ButtonGroup;
+use Jetcar\Jds\Components\Disclosure\Disclosure;
+use Jetcar\Jds\Components\Disclosure\DisclosureGroup;
 
 final class Button extends Component
 {
@@ -50,7 +52,7 @@ final class Button extends Component
 
         foreach (['variant' => self::VARIANTS, 'size' => self::SIZES, 'type' => self::TYPES] as $prop => $choices) {
             if (! in_array($this->{$prop}, $choices, true)) {
-                throw new InvalidArgumentException("Invalid JDS button {$prop}: {$this->{$prop}}.");
+                throw new InvalidArgumentException("Invalid JED button {$prop}: {$this->{$prop}}.");
             }
         }
     }
@@ -70,13 +72,21 @@ final class Button extends Component
         ];
     }
 
-    public function buttonAttributes(ComponentAttributeBag $attributes, ?ButtonGroup $group = null): HtmlString
+    public function buttonAttributes(ComponentAttributeBag $attributes, ?ButtonGroup $group = null, ?Disclosure $disclosure = null, ?DisclosureGroup $disclosureGroup = null): HtmlString
     {
         $local = $this->resolveAttributes($attributes);
+        if ($disclosure !== null) {
+            $local = $disclosure->triggerAttributes($local, $disclosure->expanded($disclosureGroup), $disclosureGroup?->isDisabled ?? false, styled: true);
+        }
+        if ($group === null) {
+            return new HtmlString($local->toHtml());
+        }
+        $grouped = $this->resolveAttributes($attributes, $group);
+        if ($disclosure !== null) {
+            $grouped = $disclosure->triggerAttributes($grouped, $disclosure->expanded($disclosureGroup), $disclosureGroup?->isDisabled ?? false, styled: true);
+        }
 
-        return $group === null
-            ? new HtmlString($local->toHtml())
-            : $group->registerButton($local, $this->resolveAttributes($attributes, $group));
+        return $group->registerButton($local, $grouped);
     }
 
     private function resolveAttributes(ComponentAttributeBag $attributes, ?ButtonGroup $group = null): ComponentAttributeBag
