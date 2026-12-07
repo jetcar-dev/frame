@@ -1,4 +1,4 @@
-Frame includes AlertDialog, Drawer, Modal, Popover, Sheet, and TagGroup styles adapted from HeroUI v3.2.8.
+Frame includes AlertDialog, AvatarGroup, Drawer, ErrorMessage, InputOTP, Modal, Popover, ScrollShadow, SearchField, Sheet, Table, TagGroup, Toast, and Tooltip styles adapted from HeroUI v3.2.8.
 
 HeroUI
 Copyright 2025 NextUI Inc.

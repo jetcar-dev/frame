@@ -114,7 +114,7 @@
                                 <x-jds::search-field.group>
                                     <x-jds::search-field.search-icon />
                                     <x-jds::search-field.input id="occupation-search" aria-label="Search occupations" placeholder="Search" />
-                                    <x-jds::search-field.clear-button id="occupation-clear" />
+                                    <x-jds::search-field.clear-button id="occupation-clear" tabindex="0" />
                                 </x-jds::search-field.group>
                             </x-jds::search-field>
                         </div>
@@ -141,10 +141,13 @@
     </p>
 </div>
 
+<style>
+    #occupation-list [role="option"][hidden] { display: none; }
+</style>
+
 <script>
     const sheet = document.getElementById('occupation-sheet');
     const search = document.getElementById('occupation-search');
-    const clear = document.getElementById('occupation-clear');
     const list = document.getElementById('occupation-list');
     const empty = document.getElementById('occupation-empty');
     const selected = document.getElementById('occupation-selected');
@@ -159,19 +162,10 @@
         }
         list.hidden = !hasMatch;
         empty.hidden = hasMatch;
-        clear.disabled = !search.value;
-        clear.tabIndex = search.value ? 0 : -1;
-        if (search.value) clear.removeAttribute('aria-hidden');
-        else clear.setAttribute('aria-hidden', 'true');
         list.scrollTop = 0;
     }
 
     search.addEventListener('input', filterOccupations);
-    clear.addEventListener('click', () => {
-        search.value = '';
-        filterOccupations();
-        search.focus();
-    });
     list.addEventListener('action', event => {
         selected.textContent = items.get(event.detail).textContent.trim();
         sheet.isOpen = false;
@@ -179,7 +173,7 @@
     sheet.addEventListener('jds:sheet-settled', event => {
         if (!event.detail.open && search.value) {
             search.value = '';
-            filterOccupations();
+            search.dispatchEvent(new Event('input', {bubbles: true}));
         }
     });
 </script>

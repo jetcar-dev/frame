@@ -8,7 +8,7 @@
         <x-jds::tag id="breakfast">Breakfast</x-jds::tag>
     </x-jds::tag-group.list>
     <x-jds::description id="amenities-description">Select at least one category</x-jds::description>
-    <x-jds::field-error id="amenities-error">Please select at least one category</x-jds::field-error>
+    <x-jds::error-message id="amenities-error">Please select at least one category</x-jds::error-message>
 </x-jds::tag-group>
 
 <script>

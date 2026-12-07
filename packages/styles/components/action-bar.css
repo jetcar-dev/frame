@@ -1,0 +1,97 @@
+.jds-action-bar {
+  --action-bar-inset: 1rem;
+  position: fixed;
+  z-index: var(--z-index-action-bar, 50);
+  inset-inline: max(var(--action-bar-inset), env(safe-area-inset-left)) max(var(--action-bar-inset), env(safe-area-inset-right));
+  inset-block-end: max(var(--action-bar-inset), env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  color: var(--overlay-foreground, var(--foreground));
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(.5rem);
+  pointer-events: none;
+  transition: opacity 140ms var(--ease-out), transform 180ms var(--ease-out), visibility 0s linear 180ms;
+}
+
+.jds-action-bar:dir(rtl) {
+  inset-inline: max(var(--action-bar-inset), env(safe-area-inset-right)) max(var(--action-bar-inset), env(safe-area-inset-left));
+}
+
+.jds-action-bar[is-open] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+.jds-action-bar .jds-action-bar__wrapper {
+  display: flex;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  max-inline-size: 100%;
+  align-items: center;
+  gap: .5rem;
+  font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+
+.jds-action-bar[is-open]:not([inert]) .jds-action-bar__wrapper { pointer-events: auto; }
+
+.jds-action-bar .jds-action-bar__wrapper--attached {
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: calc(var(--radius) * 1.5);
+  padding: .5rem .625rem;
+  background: var(--overlay, var(--surface));
+  box-shadow: var(--overlay-shadow);
+}
+
+.jds-action-bar .jds-action-bar__wrapper.jds-toolbar--vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.jds-action-bar__prefix,
+.jds-action-bar__content,
+.jds-action-bar__suffix {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .375rem;
+  min-inline-size: 0;
+}
+
+.jds-action-bar__wrapper.jds-toolbar--vertical .jds-action-bar__content {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.jds-action-bar .jds-separator--vertical {
+  height: 1.25rem;
+  align-self: center;
+  flex: none;
+}
+
+.jds-action-bar .jds-separator--horizontal { inline-size: 100%; }
+
+@media (width < 40rem) {
+  .jds-action-bar { --action-bar-inset: .625rem; }
+
+  .jds-action-bar__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-action-bar { transition: none; transform: none; }
+}
+
+.jds-action-bar[data-reduce-motion="true"],
+[data-reduce-motion="true"] .jds-action-bar { transition: none; transform: none; }

@@ -114,6 +114,7 @@
         searchClear.disabled = empty;
         searchClear.tabIndex = empty ? -1 : 0;
         flag(searchClear, 'aria-hidden', empty);
+        flag(searchClear, 'data-disabled', empty);
       }
       if (active?.hidden) setActive(null, false);
     }

@@ -21,7 +21,7 @@ composer install --working-dir=apps/docs/blade
 npm run dev
 ```
 
-문서는 `http://localhost:3403/docs`에서 열립니다. 프로덕션 빌드는 `npm run build`로 실행합니다.
+문서는 `http://localhost:3803/docs`에서 열립니다. 프로덕션 빌드는 `npm run build`로 실행합니다.
 
 ## Laravel 앱에서 사용하기
 

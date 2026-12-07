@@ -1,0 +1,68 @@
+---
+title: Code Block
+description: 코드와 언어 이름을 표시하고 원문을 클립보드로 복사합니다.
+---
+
+## 사용법
+
+태그 사이에 코드를 쓰면 헤더와 복사 버튼이 자동으로 붙습니다. `language`를 생략하면 일반 텍스트로 표시합니다.
+
+```blade
+<x-jds::code-block language="bash">npm run build</x-jds::code-block>
+```
+
+<CodeBlockExample name="usage" label="TypeScript 코드와 복사 버튼" />
+
+이미 변수에 담긴 코드는 본문에 `{{ $code }}`로 넣으세요. Blade 구문 자체를 보여주려면 `@verbatim`으로 해당 부분을 감싸거나, 코드를 변수에 담아 출력하세요. 예제처럼 첫 줄과 다음 줄의 들여쓰기는 코드 자체를 기준으로 작성합니다.
+
+## 직접 구성하기
+
+복사 버튼을 다른 위치에 배치하거나 헤더에 내용을 더 넣을 때는 하위 태그를 조합하세요. 이 구조는 [HeroUI Pro](https://heroui.pro/docs/react/components/code-block)의 공개 예제와 같습니다.
+
+```blade
+<x-jds::code-block>
+    <x-jds::code-block.header>
+        <span class="jds-code-block__language">TypeScript</span>
+        <x-jds::code-block.copy-button />
+    </x-jds::code-block.header>
+    <x-jds::code-block.code :code="$code" language="typescript" />
+</x-jds::code-block>
+```
+
+복사 버튼은 같은 블록에 있는 코드 원문을 사용합니다. 별도로 복사할 값을 지정하려면 `<x-jds::code-block.copy-button :code="$rawCode" />`를 사용합니다.
+
+## 구문 강조
+
+Frame을 Composer로 설치하면 [highlight.php](https://packagist.org/packages/scrivo/highlight.php)도 함께 설치됩니다. `language="typescript"`처럼 언어를 지정하면 서버에서 구문을 강조합니다. 별도 설치 명령이나 브라우저용 구문 강조 JavaScript는 필요 없습니다.
+
+지원하지 않는 언어를 지정하거나 코드가 64KiB를 넘으면 일반 텍스트로 표시합니다. 복사 버튼은 Frame의 기본 JavaScript를 사용합니다.
+
+### Frame 추가 예제: 헤더 없는 코드
+
+`hide-header`를 넣으면 헤더와 복사 버튼이 함께 숨겨집니다.
+
+<CodeBlockExample name="plain" label="헤더 없는 명령 블록" />
+
+### Frame 추가 예제: 테마 고정
+
+기본 `auto`는 Frame의 라이트·다크 테마를 따릅니다. 코드 영역만 별도로 표시하려면 `github-light`, `github-dark`를 선택하세요.
+
+<CodeBlockExample name="themes" label="라이트와 다크 강조 테마" />
+
+## API Reference
+
+| 태그 | 속성 | 기본값·동작 |
+| --- | --- | --- |
+| `x-jds::code-block` | 기본 슬롯 | 코드 원문 또는 직접 조합한 하위 태그를 넣습니다. |
+| `x-jds::code-block` | `language` | `plaintext`. 구문 강조와 기본 헤더 이름에 사용합니다. |
+| `x-jds::code-block` | `label` | 기본은 언어 이름(일반 텍스트는 `코드`). 헤더와 코드 영역의 접근 가능한 이름을 바꿉니다. |
+| `x-jds::code-block` | `theme` | `auto`. `github-light`, `github-dark`도 지원합니다. |
+| `x-jds::code-block` | `hide-header` | 기본은 꺼짐. 지정하면 자동 헤더와 복사 버튼을 숨깁니다. |
+| `x-jds::code-block.header` | 기본 슬롯 | 선택 사항입니다. 언어 이름과 복사 버튼을 배치합니다. |
+| `x-jds::code-block.code` | `code` | 표시할 원문입니다. 필수 속성입니다. |
+| `x-jds::code-block.code` | `language` | `plaintext`. 지원하는 언어 ID를 지정하면 강조합니다. |
+| `x-jds::code-block.code` | `theme` | `auto`. `github-light`, `github-dark`도 지원합니다. |
+| `x-jds::code-block.copy-button` | `code` | 생략하면 같은 블록의 코드 원문을 복사합니다. |
+| `x-jds::code-block.copy-button` | `aria-label` | `코드 복사`. 버튼의 접근 가능한 이름을 지정합니다. |
+
+`.jds-code-block`, `.jds-code-block__header`, `.jds-code-block__code`, `.jds-code-block__copy-button`으로 스타일을 조절할 수 있습니다. 긴 줄은 코드 영역 안에서 가로로 스크롤됩니다. 코드 영역과 버튼은 키보드로 접근할 수 있고, 복사 성공 또는 실패는 상태 영역으로 안내합니다. 버튼은 완료 후 `jds:code-block-copy` 이벤트와 `detail.copied` 값을 전달합니다.

@@ -1,0 +1,131 @@
+/* Frame implementation based on HeroUI Pro's public Code Block preview. */
+.jds-code-block {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+  overflow: clip;
+  border-radius: calc(var(--radius, 8px) * 2);
+  color: var(--surface-secondary-foreground, var(--foreground));
+  background: var(--surface-secondary);
+}
+.jds-code-block__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 24px;
+  padding: 8px 12px 0;
+}
+.jds-code-block__language {
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1rem;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.jds-code-block__code {
+  --code-foreground: #24292e;
+  --code-keyword: #d73a49;
+  --code-string: #032f62;
+  --code-call: #6f42c1;
+  --code-constant: #005cc5;
+  --code-comment: #586069;
+  min-width: 0;
+  overflow: auto;
+  font-family: var(--jds-font-mono, var(--font-mono, "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace));
+  font-size: .8125rem;
+  line-height: 1.625;
+  color: var(--code-foreground);
+}
+.jds-code-block__code[data-code-theme="github-dark"],
+:is(.dark, [data-theme="dark"]) .jds-code-block__code[data-code-theme="auto"] {
+  --code-foreground: #e1e4e8;
+  --code-keyword: #f97583;
+  --code-string: #9ecbff;
+  --code-call: #b392f0;
+  --code-constant: #79b8ff;
+  --code-comment: #959da5;
+}
+.jds-code-block__code[data-code-theme="github-light"] { background: #f6f8fa; }
+.jds-code-block__code[data-code-theme="github-dark"] { background: #24292e; }
+.jds-code-block__code > pre {
+  min-width: max-content;
+  margin: 0;
+  padding: 8px 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: pre;
+  tab-size: 4;
+}
+.jds-code-block__code > pre > code { color: inherit; font: inherit; }
+.jds-code-block__code :is(.hljs-keyword, .hljs-selector-tag, .hljs-doctag) { color: var(--code-keyword); }
+.jds-code-block__code :is(.hljs-string, .hljs-regexp, .hljs-attr) { color: var(--code-string); }
+.jds-code-block__code :is(.hljs-title, .hljs-section, .hljs-name) { color: var(--code-call); }
+.jds-code-block__code :is(.hljs-number, .hljs-literal, .hljs-built_in, .hljs-type, .hljs-variable) { color: var(--code-constant); }
+.jds-code-block__code :is(.hljs-comment, .hljs-quote) { color: var(--code-comment); }
+
+.jds-code-block__copy-button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  color: var(--muted);
+  cursor: var(--cursor-interactive, pointer);
+  transform: translateZ(0);
+  transition: transform 250ms ease, background-color 100ms var(--ease-out), box-shadow 100ms var(--ease-out);
+}
+@media (hover: hover) {
+  .jds-code-block__copy-button:enabled:not([aria-disabled="true"]):hover {
+    background: var(--default);
+    color: var(--default-foreground);
+  }
+}
+.jds-code-block__copy-button:enabled:not([aria-disabled="true"]):active {
+  background: var(--default);
+  color: var(--default-foreground);
+  transform: scale(.98);
+}
+.jds-code-block__copy-button:disabled,
+.jds-code-block__copy-button[aria-disabled="true"] { opacity: var(--disabled-opacity); cursor: not-allowed; }
+.jds-code-block__copy-button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.jds-code-block__code:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.jds-code-block__copy-icon { display: grid; place-items: center; }
+.jds-code-block__copy-icon > svg {
+  grid-area: 1 / 1;
+  pointer-events: none;
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+  transition: opacity 300ms cubic-bezier(.25, .65, .3, 1), filter 300ms cubic-bezier(.25, .65, .3, 1), transform 300ms cubic-bezier(.25, .65, .3, 1);
+}
+.jds-code-block__copy-icon > [data-check-icon],
+.jds-code-block__copy-button[data-copy-state="copied"] [data-copy-icon] {
+  opacity: 0;
+  filter: blur(4px);
+  transform: scale(.5);
+}
+.jds-code-block__copy-button[data-copy-state="copied"] [data-check-icon] {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+}
+.jds-code-block__status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jds-code-block__copy-button, .jds-code-block__copy-icon > svg { transition: none; }
+}

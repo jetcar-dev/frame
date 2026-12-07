@@ -1,6 +1,14 @@
 /* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
 .jds-search-field { display: flex; flex-direction: column; gap: var(--spacing); }
+.jds-search-field :where([data-slot="label"]) { width: fit-content; }
+.jds-search-field--full-width,
+.jds-search-field__group--full-width { width: 100%; }
 .jds-search-field__group {
+  --search-field-group-bg: var(--field-background);
+  --search-field-group-bg-hover: var(--field-hover);
+  --search-field-group-bg-focus: var(--field-focus, var(--field-background));
+  --search-field-group-shadow: var(--field-shadow);
+  position: relative;
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
@@ -9,17 +17,49 @@
   overflow: hidden;
   border: var(--field-border-width) solid var(--field-border);
   border-radius: var(--field-radius);
-  background: var(--field-background);
+  background: var(--search-field-group-bg);
   color: var(--field-foreground);
-  box-shadow: var(--field-shadow);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  box-shadow: var(--search-field-group-shadow);
   transition: background-color 150ms var(--ease-smooth), border-color 150ms var(--ease-smooth), box-shadow 150ms var(--ease-out);
 }
-.jds-search-field--secondary .jds-search-field__group { background: var(--default); box-shadow: none; }
-@media (hover: hover) {
-  .jds-search-field__group:hover:not(:focus-within) { background: var(--field-hover); border-color: var(--field-border-hover); }
-  .jds-search-field--secondary .jds-search-field__group:hover:not(:focus-within) { background: var(--default-hover); }
+.jds-search-field--secondary .jds-search-field__group {
+  --search-field-group-bg: var(--default);
+  --search-field-group-bg-hover: var(--default-hover);
+  --search-field-group-bg-focus: var(--default);
+  --search-field-group-shadow: 0 0 0 0 transparent;
+  box-shadow: none;
 }
-.jds-search-field__group:focus-within { box-shadow: 0 0 0 2px var(--focus); }
+@media (hover: hover) {
+  .jds-search-field__group:hover:not(:focus-within),
+  .jds-search-field__group[data-hovered="true"]:not([data-focus-within="true"]) {
+    --search-field-group-bg: var(--search-field-group-bg-hover);
+    border-color: var(--field-border-hover);
+  }
+}
+.jds-search-field .jds-search-field__group:is(:focus-within, [data-focus-within="true"]) {
+  --search-field-group-bg: var(--search-field-group-bg-focus);
+  box-shadow: 0 0 0 2px var(--focus), var(--search-field-group-shadow);
+}
+.jds-search-field[data-invalid="true"] > [data-slot="description"],
+.jds-search-field:not([data-invalid="true"]) > [data-slot="field-error"] { display: none; }
+.jds-search-field[data-invalid="true"] .jds-search-field__group,
+.jds-search-field__group[data-invalid="true"] {
+  --search-field-group-bg: var(--search-field-group-bg-focus);
+  border-color: var(--field-border-invalid, currentColor);
+  outline: 1px solid var(--danger);
+}
+.jds-search-field .jds-search-field__group[data-invalid="true"]:is(:focus-within, [data-focus-within="true"]) {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--danger), var(--search-field-group-shadow);
+}
+.jds-search-field[data-disabled="true"] .jds-search-field__group,
+.jds-search-field__group:is([data-disabled="true"], [aria-disabled="true"]) {
+  opacity: var(--disabled-opacity);
+  cursor: var(--cursor-disabled);
+  pointer-events: none;
+}
 .jds-search-field__input {
   flex: 1;
   min-width: 0;
@@ -37,24 +77,24 @@
 }
 .jds-search-field__input::-webkit-search-cancel-button,
 .jds-search-field__input::-webkit-search-decoration { appearance: none; }
+.jds-search-field__input:is(:autofill, :-webkit-autofill) {
+  box-shadow: 0 0 0 1000px var(--search-field-group-bg) inset;
+  -webkit-text-fill-color: var(--field-foreground);
+  caret-color: var(--field-foreground);
+  transition: background-color 9999s ease-in-out;
+}
 .jds-search-field__input::placeholder { color: var(--field-placeholder); opacity: 1; }
 .jds-search-field__search-icon { flex: none; width: 1rem; height: 1rem; margin-inline-start: .75rem; color: var(--field-placeholder); pointer-events: none; }
+.jds-search-field__search-icon > svg { display: block; width: 100%; height: 100%; }
 .jds-search-field__group:has(.jds-search-field__search-icon) .jds-search-field__input { padding-inline-start: .5rem; }
-.jds-search-field__clear-button {
-  display: grid;
-  place-items: center;
-  flex: none;
+.jds-search-field__group:has([slot="clear"]) .jds-search-field__input { padding-inline-end: .5rem; }
+.jds-search-field__clear-button.jds-close-button {
   width: 1.25rem;
   height: 1.25rem;
   margin-inline-end: .5rem;
-  padding: 0;
-  border: 0;
-  border-radius: .5rem;
-  background: transparent;
-  color: var(--muted);
-  cursor: var(--cursor-interactive);
 }
-.jds-search-field__clear-button:hover { background: var(--default-hover); }
+.jds-search-field__clear-button [data-slot="close-button-icon"] { width: .75rem; height: .75rem; }
+.jds-search-field[data-empty="true"] .jds-search-field__clear-button,
 .jds-search-field__clear-button[aria-hidden="true"] { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .jds-search-field__group { transition: none; }

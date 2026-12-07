@@ -1,0 +1,81 @@
+---
+title: Loader
+description: 일반 로딩과 파일 읽기·추론 같은 작업을 서로 다른 움직임으로 표시합니다.
+---
+
+## 사용법
+
+진행률을 알 수 없는 작업에 사용합니다. 아래 14가지 모양은 [HeroUI Pro 공개 미리보기](https://heroui.pro/docs/react/components/loader)에 나온 형태와 모션을 참고해 Blade와 CSS로 새로 구현했습니다. 원본 구현이나 자산을 사용하지 않았으므로 세부 궤적과 타이밍은 다를 수 있습니다.
+
+<LoaderExample name="usage" label="Loader 변형 14가지" />
+
+## 구조
+
+기본값은 `ring` / `md` / `accent`입니다. 짧은 문구는 `label` 속성으로 전달하고, 마크업이 필요할 때는 하위 태그를 조합합니다.
+
+```blade
+<x-jds::loader variant="scan" label="파일을 읽는 중" />
+
+<x-jds::loader variant="sparkle">
+    <x-jds::loader.indicator />
+    <x-jds::loader.label>생각 중</x-jds::loader.label>
+</x-jds::loader>
+```
+
+## 라벨
+
+작업명이나 현재 단계를 알려주세요. 라벨을 표시하면 숨김 상태 문구를 대신합니다.
+
+<LoaderExample name="labels" label="작업 상태를 표시하는 Loader" />
+
+## 크기
+
+`sm`은 16px, `md`는 20px, `lg`는 24px입니다. `infinity`는 같은 높이에서 너비만 1.5배입니다.
+
+<LoaderExample name="sizes" label="Loader 크기" />
+
+## 색상
+
+색상은 인디케이터에 적용되고, 라벨에는 테마의 `--muted`를 사용합니다. `current`는 부모의 글자색을 상속합니다.
+아래 미리보기는 Frame에서 색상 5가지를 한 번에 비교할 수 있도록 추가한 예제입니다.
+
+<LoaderExample name="colors" label="Loader 색상" />
+
+## 조합
+
+`x-jds::loader.indicator`에 SVG 요소를 넣으면 기본 그림을 대체합니다. 사용자 SVG에는 기본 회전이나 깜빡임을 강제로 적용하지 않습니다. 라벨에는 텍스트 외에 사용자 마크업도 넣을 수 있습니다.
+
+<LoaderExample name="composition" label="반짝이는 라벨과 사용자 정의 SVG" />
+
+## API Reference
+
+### Loader
+
+| 속성 | 기본값 | 설명 |
+| --- | --- | --- |
+| `variant` | `ring` | `ring`, `classic`, `dots`, `pulse`, `scan`, `grid`, `shuffle`, `wave`, `sparkle`, `atom`, `morph`, `helix`, `twist`, `infinity` |
+| `size` | `md` | `sm`, `md`, `lg` |
+| `color` | `accent` | `accent`, `current`, `success`, `warning`, `danger` |
+| `label` | — | 기본 그림 옆에 표시할 문구. 하위 태그를 직접 조합하면 이 속성은 사용하지 않습니다. |
+| `aria-label` | — | 상태 영역에 이름을 지정합니다. 라벨이 없을 경우 숨김 상태 문구에도 사용합니다. |
+| 기본 슬롯 | — | 인디케이터와 라벨을 직접 배치합니다. |
+
+루트의 `id`, `class`, `aria-*`, `data-*`는 상태를 표시하는 실제 `span`에 전달됩니다.
+
+### Loader.Indicator
+
+`<x-jds::loader.indicator>`는 루트의 `variant`를 따릅니다. 슬롯을 비워 두면 기본 그림을, SVG 요소를 넣으면 전달한 그림을 렌더링합니다. `viewBox`를 포함한 SVG 속성을 지정할 수 있으며, 장식 그림이므로 기본적으로 접근성 트리에서 제외됩니다.
+
+### Loader.Label
+
+`<x-jds::loader.label>`은 텍스트와 마크업을 받는 `span`입니다. 이 슬롯이 표시되면 숨김 상태 문구를 대체합니다. `id`와 `class` 등 HTML 속성을 전달할 수 있습니다.
+
+### 스타일과 모션
+
+루트의 `data-size`, `data-variant`와 `--loader-size`, `--loader-radius`를 사용해 스타일을 조절할 수 있습니다. `--loader-radius`는 `scan`, `grid`, `shuffle`에 적용됩니다.
+
+기본 인디케이터는 `prefers-reduced-motion: reduce` 또는 상위 요소의 `data-reduce-motion="true"`에서 정지합니다.
+
+## 접근성
+
+Loader는 `role="status"`이며, 표시할 라벨이 없으면 “로딩 중”을 상태 문구로 제공합니다. 장식 SVG는 화면 읽기 도구에서 제외합니다. 새 작업을 알릴 때는 Loader를 제거하고 다시 넣기보다, 이미 표시된 라벨의 내용을 갱신하세요. 모션 감소 환경에서도 그림과 라벨은 표시됩니다. 부모가 같은 상태를 이미 알리면 Loader에 `aria-hidden="true"`를 지정하세요.

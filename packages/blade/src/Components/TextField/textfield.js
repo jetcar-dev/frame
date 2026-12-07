@@ -1,8 +1,8 @@
 (() => {
-  const fieldSelector = '.jds-textfield[data-slot="textfield"]';
+  const fieldSelector = '.jds-textfield[data-slot="textfield"], [data-jds-standalone-search]';
   const controlSelector = ':is(input.jds-input, textarea.jds-textarea)';
-  const groupSelector = '.jds-input-group[data-slot="input-group"]';
-  const groupedControlSelector = ':is(input, textarea).jds-input-group__input';
+  const groupSelector = ':is(.jds-input-group[data-slot="input-group"], .jds-search-field__group)';
+  const groupedControlSelector = ':is(input, textarea):is(.jds-input-group__input, .jds-search-field__input)';
   const nativeErrors = new WeakMap();
   const activeDescriptions = new WeakMap();
 

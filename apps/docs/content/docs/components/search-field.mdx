@@ -1,0 +1,165 @@
+---
+title: SearchField
+description: 검색 아이콘과 지우기 버튼을 조합해 검색어를 입력합니다.
+---
+
+## Usage
+
+<SearchFieldExample name="usage" label="검색어 입력과 지우기 버튼" />
+
+## Anatomy
+
+```blade
+<x-jds::search-field id="product-search" name="q">
+    <x-jds::label>Search</x-jds::label>
+    <x-jds::search-field.group>
+        <x-jds::search-field.search-icon />
+        <x-jds::search-field.input placeholder="Search..." />
+        <x-jds::search-field.clear-button />
+    </x-jds::search-field.group>
+    <x-jds::description>Enter a search term</x-jds::description>
+    <x-jds::field-error>Enter a valid search term</x-jds::field-error>
+</x-jds::search-field>
+```
+
+Label을 생략할 때는 `aria-label` 또는 `aria-labelledby`로 검색 입력의 이름을 지정합니다. 일반 폼에서는 Enter로 검색어를 제출하고, 값이 있으면 Escape나 ClearButton으로 지웁니다.
+
+## Examples
+
+### Variants
+
+<SearchFieldExample name="variants" label="기본과 보조 SearchField 변형" />
+
+### In Surface
+
+Surface 위에는 배경과 자연스럽게 이어지는 `secondary`를 사용할 수 있습니다.
+
+<SearchFieldExample name="on-surface" label="Surface 안의 검색과 고급 검색" />
+
+### With Description
+
+<SearchFieldExample name="with-description" label="검색 대상과 입력 방법 안내" />
+
+### Required Field
+
+<SearchFieldExample name="required" label="필수 검색어 입력" />
+
+### Disabled State
+
+<SearchFieldExample name="disabled" label="값이 있는 비활성 필드와 빈 비활성 필드" />
+
+### Full Width
+
+`full-width`를 지정하면 검색 영역이 컨테이너 너비를 채웁니다.
+
+<SearchFieldExample name="full-width" label="컨테이너 너비를 채운 검색 필드" />
+
+### Validation
+
+<SearchFieldExample name="validation" label="최소 길이 오류와 허용하지 않는 문자 오류" />
+
+### Controlled
+
+입력에 지정한 `id`로 요소를 찾아 `input.value`를 읽습니다. 코드에서 값을 바꿀 때도 같은 속성에 대입하고 `input` 이벤트를 한 번 보내면 지우기 버튼과 예제의 값 표시가 함께 갱신됩니다.
+
+<SearchFieldExample name="controlled" label="버튼으로 검색어 설정과 지우기" />
+
+### Form Example
+
+검색어는 폼의 `submit` 이벤트에서 `new FormData(form).get('search')`로 읽습니다. 버튼에 `loading-text`를 지정하면 `button.isPending = true`일 때 스피너와 진행 문구가 표시됩니다. 완료 후에는 `form.reset()`으로 검색어를 기본값으로 되돌립니다.
+
+<SearchFieldExample name="form-example" label="검색 폼의 검증과 제출 중 상태" />
+
+### With Validation
+
+<SearchFieldExample name="with-validation" label="입력하면서 갱신되는 최소 길이 오류" />
+
+### Custom Icons
+
+<SearchFieldExample name="custom-icons" label="검색과 지우기 아이콘 변경" />
+
+### With Keyboard Shortcut
+
+<SearchFieldExample name="with-keyboard-shortcut" label="Shift+S로 검색 입력에 포커스 이동" />
+
+### Custom Attributes
+
+루트에 `data-custom`처럼 필요한 HTML 속성을 전달할 수 있습니다.
+
+<SearchFieldExample name="custom-attributes" label="사용자 정의 속성을 전달한 SearchField" />
+
+## Customization
+
+### Custom Styles
+
+<SearchFieldExample name="custom-styles" label="모서리와 아이콘 색상을 조정한 문서 검색" />
+
+### Global CSS
+
+```css
+@layer app-components {
+    .jds-search-field__group { border-radius: 0.75rem; }
+    .jds-search-field__search-icon { color: var(--muted); }
+}
+```
+
+## Styling Reference
+
+| 클래스 | 역할 |
+| --- | --- |
+| `.jds-search-field` | 검색 필드 루트입니다. |
+| `.jds-search-field--primary`, `.jds-search-field--secondary` | 배경색과 그림자 강도를 선택합니다. |
+| `.jds-search-field--full-width`, `.jds-search-field__group--full-width` | 컨테이너 너비를 채웁니다. |
+| `.jds-search-field__group` | 입력과 아이콘, 지우기 버튼을 감쌉니다. |
+| `.jds-search-field__input` | 실제 검색 입력입니다. |
+| `.jds-search-field__search-icon`, `.jds-search-field__clear-button` | 검색 아이콘과 지우기 버튼입니다. |
+
+루트의 `data-empty`는 입력이 비었을 때 표시됩니다. `data-focus-within`, `data-focus-visible`, `data-disabled`, `data-invalid`, `data-readonly`, `data-required`로 현재 상태를 확인할 수 있습니다.
+
+## API Reference
+
+### SearchField
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `variant` | `primary \| secondary` | `primary` | 검색 필드의 배경과 그림자입니다. |
+| `full-width` | `bool` | `false` | 컨테이너 너비를 채웁니다. |
+| `value`, `default-value` | `string` | — | 렌더링할 값과 기본값입니다. `value`가 우선합니다. |
+| `is-required` | `bool` | `false` | 검색어 입력을 필수로 지정합니다. |
+| `is-disabled` | `bool` | `false` | 검색 입력을 비활성화합니다. |
+| `is-read-only` | `bool` | `false` | 값을 읽을 수 있고 편집을 막습니다. |
+| `is-invalid` | `bool` | — | 검증 오류 상태를 지정합니다. |
+| `:validation-errors` | `string[]` | `[]` | FieldError에 전달할 서버 검증 문구입니다. |
+| `id`, `name`, `form`, `autofocus`, `aria-*` | HTML 속성 | — | 실제 검색 입력에 전달합니다. |
+| `class` | `string` | — | 루트에 추가할 클래스입니다. |
+| 기본 슬롯 | Blade slot | — | Label, Group, Description, FieldError를 배치합니다. |
+
+### SearchField.Group
+
+기본 슬롯에 SearchIcon, Input, ClearButton을 배치합니다. `class`와 HTML 속성은 그룹에 적용됩니다.
+
+### SearchField.Input
+
+`<input type="search">`를 렌더링합니다. `placeholder`, `minlength`, `pattern` 같은 네이티브 속성을 전달할 수 있습니다. 그룹과 Input에 같은 속성을 적으면 Input 값이 우선합니다.
+
+### SearchField.SearchIcon
+
+기본 슬롯에 사용자 정의 SVG를 넣을 수 있습니다. 기본 아이콘과 사용자 정의 아이콘은 보조 기술에서 장식으로 처리됩니다.
+
+### SearchField.ClearButton
+
+기본 슬롯을 사용해 버튼의 아이콘을 바꿀 수 있습니다. 검색어가 비어 있을 때 투명해지고 입력 공간의 폭은 유지합니다. 키보드에서는 Escape로 지울 수 있습니다.
+
+### Events
+
+| 이벤트 | 대상 | 설명 |
+| --- | --- | --- |
+| `input` | 입력 | 편집하거나 지웠을 때 발생합니다. |
+| `searchsubmit` | 루트 | Enter를 눌렀을 때 `event.detail.value`에 검색어를 전달합니다. 이벤트를 취소하면 폼 제출을 막습니다. |
+| `searchclear` | 루트 | 지우기 버튼이나 Escape로 검색어를 지운 뒤 발생합니다. |
+
+## Related Components
+
+- [Autocomplete](/docs/components/autocomplete)
+- [InputGroup](/docs/components/input-group)
+- [FieldError](/docs/components/field-error)

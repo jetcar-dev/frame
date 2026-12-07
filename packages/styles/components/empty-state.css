@@ -1,0 +1,86 @@
+.jds-empty-state {
+  --jds-empty-state-icon-size: 3rem;
+  --jds-empty-state-glyph-size: 1.25rem;
+  --jds-empty-state-title-size: 1rem;
+  --jds-empty-state-title-leading: 1.5rem;
+  --jds-empty-state-description-size: .875rem;
+  --jds-empty-state-description-leading: 1.25rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  min-inline-size: 0;
+  padding: 2rem 1.5rem;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+.jds-empty-state--sm {
+  --jds-empty-state-icon-size: 2.5rem;
+  --jds-empty-state-glyph-size: 1rem;
+  --jds-empty-state-title-size: .875rem;
+  --jds-empty-state-title-leading: 1.25rem;
+  --jds-empty-state-description-size: .75rem;
+  --jds-empty-state-description-leading: 1rem;
+  gap: .75rem;
+  padding: 1.5rem 1rem;
+}
+
+.jds-empty-state--lg {
+  --jds-empty-state-icon-size: 3.5rem;
+  --jds-empty-state-glyph-size: 1.5rem;
+  --jds-empty-state-title-size: 1.125rem;
+  --jds-empty-state-title-leading: 1.75rem;
+  gap: 1.25rem;
+  padding: 3rem 2rem;
+}
+
+.jds-empty-state__header,
+.jds-empty-state__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.jds-empty-state__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.jds-empty-state__media[data-variant="icon"] {
+  box-sizing: border-box;
+  inline-size: var(--jds-empty-state-icon-size);
+  block-size: var(--jds-empty-state-icon-size);
+  border-radius: 50%;
+  background-color: var(--default);
+  color: var(--foreground);
+}
+
+.jds-empty-state__media[data-variant="icon"] > svg {
+  inline-size: var(--jds-empty-state-glyph-size);
+  block-size: var(--jds-empty-state-glyph-size);
+}
+
+.jds-empty-state__title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: var(--jds-empty-state-title-size);
+  font-weight: 600;
+  line-height: var(--jds-empty-state-title-leading);
+  overflow-wrap: anywhere;
+}
+
+.jds-empty-state__description {
+  margin: 0;
+  font-size: var(--jds-empty-state-description-size);
+  line-height: var(--jds-empty-state-description-leading);
+  overflow-wrap: anywhere;
+}

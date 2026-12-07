@@ -8,6 +8,7 @@ use Jetcar\Jds\Components\Accordion\AccordionItem;
 use Jetcar\Jds\Components\Alert\Alert;
 use Jetcar\Jds\Components\Avatar\Avatar;
 use Jetcar\Jds\Components\Avatar\AvatarFallback;
+use Jetcar\Jds\Components\AvatarGroup\AvatarGroup;
 use Jetcar\Jds\Components\Badge\Badge;
 use Jetcar\Jds\Components\Breadcrumbs\Breadcrumbs;
 use Jetcar\Jds\Components\Button\Button;
@@ -34,6 +35,7 @@ use Jetcar\Jds\Components\Overlay\Sheet;
 use Jetcar\Jds\Components\FieldError\FieldError;
 use Jetcar\Jds\Components\Input\Input;
 use Jetcar\Jds\Components\InputGroup\InputGroup;
+use Jetcar\Jds\Components\InputOtp\InputOtp;
 use Jetcar\Jds\Components\Kbd\Kbd;
 use Jetcar\Jds\Components\Kbd\KbdAbbr;
 use Jetcar\Jds\Components\Label\Label;
@@ -44,6 +46,8 @@ use Jetcar\Jds\Components\ProgressBar\ProgressBar;
 use Jetcar\Jds\Components\ProgressCircle\ProgressCircle;
 use Jetcar\Jds\Components\RadioGroup\Radio;
 use Jetcar\Jds\Components\RadioGroup\RadioGroup;
+use Jetcar\Jds\Components\ScrollShadow\ScrollShadow;
+use Jetcar\Jds\Components\SearchField\SearchField;
 use Jetcar\Jds\Components\Separator\Separator;
 use Jetcar\Jds\Components\Select\ListBoxItem;
 use Jetcar\Jds\Components\ListBox\ListBox;
@@ -62,6 +66,8 @@ use Jetcar\Jds\Components\ToggleButton\ToggleButton;
 use Jetcar\Jds\Components\ToggleButtonGroup\ToggleButtonGroup;
 use Jetcar\Jds\Components\Toolbar\Toolbar;
 use Jetcar\Jds\Components\TagGroup\TagGroup;
+use Jetcar\Jds\Components\Table\TableContent;
+use Jetcar\Jds\Components\Table\TableRow;
 
 final class JdsServiceProvider extends ServiceProvider
 {
@@ -78,6 +84,8 @@ final class JdsServiceProvider extends ServiceProvider
             Avatar::class => 'jds::avatar',
             AvatarFallback::class => 'jds::avatar.fallback',
             'jds::components.avatar.image' => 'jds::avatar.image',
+            AvatarGroup::class => 'jds::avatar-group',
+            'jds::components.avatar-group.count' => 'jds::avatar-group.count',
             Badge::class => 'jds::badge',
             'jds::components.badge.anchor' => 'jds::badge.anchor',
             'jds::components.badge.label' => 'jds::badge.label',
@@ -100,6 +108,7 @@ final class JdsServiceProvider extends ServiceProvider
             'jds::components.chip.label' => 'jds::chip.label',
             CloseButton::class => 'jds::close-button',
             Description::class => 'jds::description',
+            'jds::components.error-message.error-message' => 'jds::error-message',
             FieldError::class => 'jds::field-error',
             Input::class => 'jds::input',
             InputGroup::class => 'jds::input-group',
@@ -107,6 +116,10 @@ final class JdsServiceProvider extends ServiceProvider
             'jds::components.input-group.textarea' => 'jds::input-group.textarea',
             'jds::components.input-group.prefix' => 'jds::input-group.prefix',
             'jds::components.input-group.suffix' => 'jds::input-group.suffix',
+            InputOtp::class => 'jds::input-otp',
+            'jds::components.input-otp.group' => 'jds::input-otp.group',
+            'jds::components.input-otp.slot' => 'jds::input-otp.slot',
+            'jds::components.input-otp.separator' => 'jds::input-otp.separator',
             Kbd::class => 'jds::kbd',
             KbdAbbr::class => 'jds::kbd.abbr',
             'jds::components.kbd.content' => 'jds::kbd.content',
@@ -160,6 +173,19 @@ final class JdsServiceProvider extends ServiceProvider
             Breadcrumbs::class => 'jds::breadcrumbs',
             'jds::components.breadcrumbs.item' => 'jds::breadcrumbs.item',
             Spinner::class => 'jds::spinner',
+            'jds::components.loader.loader' => 'jds::loader',
+            'jds::components.loader.indicator' => 'jds::loader.indicator',
+            'jds::components.loader.label' => 'jds::loader.label',
+            'jds::components.code-block.code-block' => 'jds::code-block',
+            'jds::components.code-block.header' => 'jds::code-block.header',
+            'jds::components.code-block.code' => 'jds::code-block.code',
+            'jds::components.code-block.copy-button' => 'jds::code-block.copy-button',
+            'jds::components.empty-state.empty-state' => 'jds::empty-state',
+            'jds::components.empty-state.header' => 'jds::empty-state.header',
+            'jds::components.empty-state.media' => 'jds::empty-state.media',
+            'jds::components.empty-state.title' => 'jds::empty-state.title',
+            'jds::components.empty-state.description' => 'jds::empty-state.description',
+            'jds::components.empty-state.content' => 'jds::empty-state.content',
             Surface::class => 'jds::surface',
             SwitchField::class => 'jds::switch',
             'jds::components.switch.control' => 'jds::switch.control',
@@ -181,12 +207,33 @@ final class JdsServiceProvider extends ServiceProvider
             'jds::components.toggle-button-group.separator' => 'jds::toggle-button-group.separator',
         ]);
 
+        $compiler->component('jds::components.action-bar.action-bar', 'jds::action-bar');
+        foreach (['prefix', 'content', 'suffix', 'close-button'] as $part) {
+            $compiler->component('jds::components.action-bar.'.$part, 'jds::action-bar.'.$part);
+        }
+
+        $compiler->component('jds::components.table.table', 'jds::table');
+        $compiler->component(TableContent::class, 'jds::table.content');
+        $compiler->component(TableRow::class, 'jds::table.row');
+        foreach (['scroll-container', 'header', 'column', 'body', 'cell', 'footer', 'sortable-column-header',
+            'resizable-container', 'column-resizer', 'load-more', 'load-more-content'] as $part) {
+            $compiler->component('jds::components.table.'.$part, 'jds::table.'.$part);
+        }
+
         foreach (['heading', 'trigger', 'indicator', 'panel', 'body'] as $part) {
             $compiler->component('jds::components.accordion.'.$part, 'jds::accordion.'.$part);
         }
 
         foreach (['trigger', 'content', 'arrow', 'dialog', 'heading'] as $part) {
             $compiler->component('jds::components.popover.'.$part, 'jds::popover.'.$part);
+        }
+        $compiler->component('jds::components.toast.toast', 'jds::toast');
+        $compiler->component('jds::components.tooltip.tooltip', 'jds::tooltip');
+        foreach (['trigger', 'content', 'arrow'] as $part) {
+            $compiler->component('jds::components.tooltip.'.$part, 'jds::tooltip.'.$part);
+        }
+        foreach (['provider', 'content', 'indicator', 'title', 'description', 'action-button', 'close-button'] as $part) {
+            $compiler->component('jds::components.toast.'.$part, 'jds::toast.'.$part);
         }
         $compiler->component(Sheet::class, 'jds::sheet.nested-root');
         foreach (['trigger', 'close', 'backdrop', 'content', 'dialog', 'header', 'heading', 'body', 'footer', 'handle', 'close-trigger'] as $part) {
@@ -253,7 +300,8 @@ final class JdsServiceProvider extends ServiceProvider
         foreach (['trigger', 'clear-button', 'filter', 'empty-state'] as $part) {
             $compiler->component('jds::components.autocomplete.'.$part, 'jds::autocomplete.'.$part);
         }
-        $compiler->component('jds::components.search-field.search-field', 'jds::search-field');
+        $compiler->component(SearchField::class, 'jds::search-field');
+        $compiler->component(ScrollShadow::class, 'jds::scroll-shadow');
         foreach (['group', 'input', 'search-icon', 'clear-button'] as $part) {
             $compiler->component('jds::components.search-field.'.$part, 'jds::search-field.'.$part);
         }

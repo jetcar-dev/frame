@@ -30,6 +30,7 @@
     const removable = group.dataset.allowsRemoving === 'true';
     let selected = [];
     let active;
+    let errorDescriptionId;
 
     const tags = () => [...list.querySelectorAll(tagSelector)].filter(tag => tag.closest(listSelector) === list);
     const enabled = () => tags().filter(tag => !tag.matches(disabledSelector) && !tag.closest('[inert], [hidden]'));
@@ -226,6 +227,22 @@
         part.id ||= 'jds-tag-group-help-' + ++nextId;
         list.setAttribute(attribute, part.id);
       }
+      const error = [...group.querySelectorAll('[data-slot="error-message"]')]
+        .find(part => part.closest(groupSelector) === group && !list.contains(part));
+      const current = list.getAttribute('aria-describedby');
+      const references = new Set(current?.split(/\s+/).filter(Boolean));
+      if (errorDescriptionId) references.delete(errorDescriptionId);
+      errorDescriptionId = undefined;
+      if (error && !error.hidden && error.textContent.trim()) {
+        error.id ||= 'jds-tag-group-help-' + ++nextId;
+        errorDescriptionId = error.id;
+        references.add(errorDescriptionId);
+      }
+      const describedBy = references.size ? [...references].join(' ') : null;
+      if (describedBy !== current) {
+        if (describedBy) list.setAttribute('aria-describedby', describedBy);
+        else list.removeAttribute('aria-describedby');
+      }
       setSelected(selected);
     };
     groups.set(group, sync);
@@ -247,5 +264,5 @@
       const group = target.closest?.(groupSelector);
       if (group) (groups.get(group) ?? connect(group))?.();
     }
-  }).observe(document.documentElement, {childList: true, subtree: true});
+  }).observe(document.documentElement, {childList: true, subtree: true, attributes: true, attributeFilter: ['hidden']});
 })();

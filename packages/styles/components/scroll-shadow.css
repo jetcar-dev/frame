@@ -1,0 +1,137 @@
+/* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
+.jds-scroll-shadow {
+  position: relative;
+  scrollbar-width: var(--scrollbar-width);
+  scrollbar-color: var(--scrollbar-color);
+  scrollbar-gutter: var(--scrollbar-gutter);
+  --scroll-shadow-size: 40px;
+  --scroll-shadow-offset: 0px;
+  --scroll-shadow-scrollbar-size: 10px;
+  --scroll-linear-gradient: initial;
+}
+
+.jds-scroll-shadow--vertical {
+  overflow-y: auto;
+  --scroll-shadow-gutter-position: right top;
+  --scroll-shadow-gutter-size: var(--scroll-shadow-scrollbar-size) 100%;
+}
+
+.jds-scroll-shadow--horizontal {
+  overflow-x: auto;
+  --scroll-shadow-gutter-position: left bottom;
+  --scroll-shadow-gutter-size: 100% var(--scroll-shadow-scrollbar-size);
+}
+
+.jds-scroll-shadow--hide-scrollbar {
+  scrollbar-width: none;
+  scrollbar-color: auto;
+  scrollbar-gutter: auto;
+  -ms-overflow-style: none;
+  --scroll-shadow-scrollbar-size: 0px;
+}
+
+/* The full gradient and opaque scrollbar lane overlap to avoid a seam at fractional pixel ratios. */
+.jds-scroll-shadow--fade.jds-scroll-shadow--vertical:where(
+  [data-top-scroll="true"], [data-bottom-scroll="true"], [data-top-bottom-scroll="true"], [data-scroll-shadow-mode="auto"]
+),
+.jds-scroll-shadow--fade.jds-scroll-shadow--horizontal:where(
+  [data-left-scroll="true"], [data-right-scroll="true"], [data-left-right-scroll="true"], [data-scroll-shadow-mode="auto"]
+) {
+  mask-image: linear-gradient(var(--scroll-linear-gradient)), linear-gradient(#000, #000);
+  mask-position: left top, var(--scroll-shadow-gutter-position);
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%, var(--scroll-shadow-gutter-size);
+  -webkit-mask-image: linear-gradient(var(--scroll-linear-gradient)), linear-gradient(#000, #000);
+  -webkit-mask-position: left top, var(--scroll-shadow-gutter-position);
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%, var(--scroll-shadow-gutter-size);
+}
+
+.jds-scroll-shadow--fade.jds-scroll-shadow--vertical[data-top-scroll="true"] {
+  --scroll-linear-gradient: 0deg, #000 calc(100% - var(--scroll-shadow-size)), transparent;
+}
+
+.jds-scroll-shadow--fade.jds-scroll-shadow--vertical[data-bottom-scroll="true"] {
+  --scroll-linear-gradient: 180deg, #000 calc(100% - var(--scroll-shadow-size)), transparent;
+}
+
+.jds-scroll-shadow--fade.jds-scroll-shadow--vertical[data-top-bottom-scroll="true"] {
+  --scroll-linear-gradient:
+    #000, #000, transparent 0, #000 var(--scroll-shadow-size),
+    #000 calc(100% - var(--scroll-shadow-size)), transparent;
+}
+
+/* Horizontal attributes describe logical start and end, including in RTL. */
+.jds-scroll-shadow--fade.jds-scroll-shadow--horizontal[data-left-scroll="true"],
+.jds-scroll-shadow--fade.jds-scroll-shadow--horizontal[data-right-scroll="true"]:dir(rtl) {
+  --scroll-linear-gradient: 270deg, #000 calc(100% - var(--scroll-shadow-size)), transparent;
+}
+
+.jds-scroll-shadow--fade.jds-scroll-shadow--horizontal[data-right-scroll="true"],
+.jds-scroll-shadow--fade.jds-scroll-shadow--horizontal[data-left-scroll="true"]:dir(rtl) {
+  --scroll-linear-gradient: 90deg, #000 calc(100% - var(--scroll-shadow-size)), transparent;
+}
+
+.jds-scroll-shadow--fade.jds-scroll-shadow--horizontal[data-left-right-scroll="true"] {
+  --scroll-linear-gradient:
+    to right, #000, #000, transparent 0, #000 var(--scroll-shadow-size),
+    #000 calc(100% - var(--scroll-shadow-size)), transparent;
+}
+
+@property --scroll-shadow-start-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-shadow-end-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes jds-scroll-shadow-start-fade {
+  from { --scroll-shadow-start-fade: 0px; }
+  to { --scroll-shadow-start-fade: var(--scroll-shadow-size); }
+}
+
+@keyframes jds-scroll-shadow-end-fade {
+  from { --scroll-shadow-end-fade: var(--scroll-shadow-size); }
+  to { --scroll-shadow-end-fade: 0px; }
+}
+
+@supports (animation-timeline: scroll(self)) {
+  .jds-scroll-shadow.jds-scroll-shadow--fade[data-scroll-shadow-mode="auto"] {
+    animation: jds-scroll-shadow-start-fade linear both, jds-scroll-shadow-end-fade linear both;
+    animation-range:
+      var(--scroll-shadow-offset) calc(var(--scroll-shadow-offset) + var(--scroll-shadow-size)),
+      calc(100% - var(--scroll-shadow-size) - var(--scroll-shadow-offset))
+        calc(100% - var(--scroll-shadow-offset));
+  }
+
+  .jds-scroll-shadow.jds-scroll-shadow--fade.jds-scroll-shadow--vertical[data-scroll-shadow-mode="auto"] {
+    animation-timeline: scroll(self block), scroll(self block);
+    --scroll-linear-gradient:
+      180deg, transparent 0, #000 var(--scroll-shadow-start-fade),
+      #000 calc(100% - var(--scroll-shadow-end-fade)), transparent 100%;
+  }
+
+  .jds-scroll-shadow.jds-scroll-shadow--fade.jds-scroll-shadow--horizontal[data-scroll-shadow-mode="auto"] {
+    animation-timeline: scroll(self inline), scroll(self inline);
+    --scroll-linear-gradient:
+      90deg, transparent 0, #000 var(--scroll-shadow-start-fade),
+      #000 calc(100% - var(--scroll-shadow-end-fade)), transparent 100%;
+  }
+
+  .jds-scroll-shadow.jds-scroll-shadow--fade.jds-scroll-shadow--horizontal[data-scroll-shadow-mode="auto"]:dir(rtl) {
+    --scroll-linear-gradient:
+      270deg, transparent 0, #000 var(--scroll-shadow-start-fade),
+      #000 calc(100% - var(--scroll-shadow-end-fade)), transparent 100%;
+  }
+
+  /* An inactive timeline may retain its last fade when previously overflowing content shrinks. */
+  .jds-scroll-shadow.jds-scroll-shadow--fade.jds-scroll-shadow--vertical[data-scroll-shadow-mode="auto"][data-top-scroll="false"][data-bottom-scroll="false"],
+  .jds-scroll-shadow.jds-scroll-shadow--fade.jds-scroll-shadow--horizontal[data-scroll-shadow-mode="auto"][data-left-scroll="false"][data-right-scroll="false"] {
+    animation: none;
+  }
+}

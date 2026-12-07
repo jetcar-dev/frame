@@ -18,6 +18,16 @@ type ExampleProps<Component extends BladeExampleComponent> = {
   label: string;
 };
 
+const scrollShadowPreviewHeights: Record<string, number> = {
+  usage: 280,
+  orientation: 490,
+  size: 280,
+  'with-card': 500,
+  'hide-scroll-bar': 280,
+  'visibility-change': 550,
+  'custom-styles': 232,
+};
+
 function applyPreviewBreakpoints(styles: string) {
   return styles
     .replaceAll(`@media ${previewSmallViewport} {`, ':where(:root[data-preview-sm]) {')
@@ -44,7 +54,8 @@ async function BladeExample<Component extends BladeExampleComponent>({
     || (component === 'alert-dialog' && (name === 'controlled' || name === 'close-methods' || name === 'dismiss-behavior' || name === 'custom-portal'))
     || component === 'checkbox-group' || component === 'number-field' || component === 'list-box' || hasPickerPopover || (component === 'textarea' && name === 'rows')
     || ((component === 'calendar' || component === 'date-field' || component === 'radio-group' || component === 'time-field') && !hasPlayground)
-    || (component === 'switch' && name === 'form') || component === 'slider' || component === 'range-calendar' || component === 'tag-group';
+    || (component === 'switch' && name === 'form') || component === 'slider' || component === 'range-calendar'
+    || component === 'tag-group' || component === 'search-field';
   const hasForm = (hasOverlay && name === 'with-form') || (component === 'card' && name === 'with-form') || (component === 'input' && name === 'action-types')
     || (hasPickerPopover && (name === 'required' || name === 'on-surface'))
     || (component === 'combo-box' && (name === 'allows-custom-value' || name === 'form-value' || name === 'validation-behavior' || name === 'custom-validation'))
@@ -52,7 +63,9 @@ async function BladeExample<Component extends BladeExampleComponent>({
     || ((component === 'checkbox' || component === 'switch') && name === 'form')
     || ((component === 'checkbox-group' || component === 'radio-group') && name === 'validation')
     || ((component === 'date-field' || component === 'number-field' || component === 'time-field' || hasDatePicker)
-      && (name === 'form-example' || name === 'with-validation'));
+      && (name === 'form-example' || name === 'with-validation'))
+    || (component === 'search-field' && name === 'form-example')
+    || (component === 'input-otp' && ['on-complete', 'form-example', 'with-validation'].includes(name));
   const PreviewFrame = hasFieldPlayground || hasTogglePlayground || hasResizablePreview ? FieldPreviewFrame : 'iframe';
   const [blade, html, {font, theme, base, styles, script, previewStyles}, playground, overlayPreview] = await Promise.all([
     readBladeExample(component, name),
@@ -97,7 +110,7 @@ async function BladeExample<Component extends BladeExampleComponent>({
       });
     </script>`;
   // Fragment links in srcdoc otherwise resolve against the parent document's URL.
-  const localFragments = component === 'link' || component === 'breadcrumbs' || component === 'card' ? `<script>
+  const localFragments = component === 'link' || component === 'breadcrumbs' || component === 'card' || component === 'input-otp' ? `<script>
       for (const link of document.querySelectorAll('a[href^="#"]')) {
         link.setAttribute('href', new URL(link.getAttribute('href'), document.URL).href);
       }
@@ -222,7 +235,12 @@ async function BladeExample<Component extends BladeExampleComponent>({
         if (!hasPageViewport) syncViewport(...previewSizes.map(size => size.matches));
       };
       window.addEventListener('message', (event) => {
-        if (event.source !== window.parent || event.data?.type !== 'jds:blade-preview-settings') return;
+        if (event.source !== window.parent) return;
+        ${component === 'popover' ? `if (event.data?.type === 'jds:popover-preview-viewport') {
+          document.dispatchEvent(new CustomEvent('jds:popover-viewport-change', {detail: event.data.bounds}));
+          return;
+        }` : ''}
+        if (event.data?.type !== 'jds:blade-preview-settings') return;
         const {theme, smallViewport, mediumViewport, largeViewport} = event.data;
         if (theme !== 'dark' && theme !== 'light') return;
         previewTheme = theme;
@@ -250,6 +268,12 @@ async function BladeExample<Component extends BladeExampleComponent>({
     srcDoc,
     style: datePickerPreviewHeight ? {height: datePickerPreviewHeight}
       : component === 'popover' ? {minHeight: name === 'interactive' ? 400 : 340}
+      : component === 'action-bar' ? {minHeight: name === 'vertical' ? 300 : 380}
+      : component === 'table' ? {minHeight: ({usage: 320, 'secondary-variant': 320, 'empty-state': 300,
+          'expandable-rows': 420, pagination: 400, 'column-resizing': 420, 'tanstack-table': 420, 'custom-cells': 420} as Record<string, number>)[name] ?? 380}
+      : component === 'scroll-shadow' ? {height: scrollShadowPreviewHeights[name]}
+      : component === 'input-otp' && name === 'form-example' ? {minHeight: 280}
+      : component === 'avatar-group' && (name === 'sizes' || name === 'overlap') ? {minHeight: 320}
       : hasPickerPopover || hasDropdown ? {minHeight: previewMinHeight} : undefined,
     title: label,
   } as const;
@@ -299,6 +323,14 @@ export function SheetExample(props: ExampleProps<'sheet'>) {
   return <BladeExample component="sheet" {...props} />;
 }
 
+export function ToastExample(props: ExampleProps<'toast'>) {
+  return <BladeExample component="toast" {...props} />;
+}
+
+export function TooltipExample(props: ExampleProps<'tooltip'>) {
+  return <BladeExample component="tooltip" {...props} />;
+}
+
 export function TagGroupExample(props: ExampleProps<'tag-group'>) {
   return <BladeExample component="tag-group" {...props} />;
 }
@@ -327,12 +359,24 @@ export function AccordionExample(props: ExampleProps<'accordion'>) {
   return <BladeExample component="accordion" {...props} />;
 }
 
+export function ActionBarExample(props: ExampleProps<'action-bar'>) {
+  return <BladeExample component="action-bar" {...props} />;
+}
+
+export function TableExample(props: ExampleProps<'table'>) {
+  return <BladeExample component="table" {...props} />;
+}
+
 export function AlertExample(props: ExampleProps<'alert'>) {
   return <BladeExample component="alert" {...props} />;
 }
 
 export function AvatarExample(props: ExampleProps<'avatar'>) {
   return <BladeExample component="avatar" {...props} />;
+}
+
+export function AvatarGroupExample(props: ExampleProps<'avatar-group'>) {
+  return <BladeExample component="avatar-group" {...props} />;
 }
 
 export function BadgeExample(props: ExampleProps<'badge'>) {
@@ -391,6 +435,22 @@ export function FieldErrorExample(props: ExampleProps<'field-error'>) {
   return <BladeExample component="field-error" {...props} />;
 }
 
+export function ErrorMessageExample(props: ExampleProps<'error-message'>) {
+  return <BladeExample component="error-message" {...props} />;
+}
+
+export function InputOtpExample(props: ExampleProps<'input-otp'>) {
+  return <BladeExample component="input-otp" {...props} />;
+}
+
+export function ScrollShadowExample(props: ExampleProps<'scroll-shadow'>) {
+  return <BladeExample component="scroll-shadow" {...props} />;
+}
+
+export function SearchFieldExample(props: ExampleProps<'search-field'>) {
+  return <BladeExample component="search-field" {...props} />;
+}
+
 export function InputExample(props: ExampleProps<'input'>) {
   return <BladeExample component="input" {...props} />;
 }
@@ -445,6 +505,18 @@ export function SliderExample(props: ExampleProps<'slider'>) {
 
 export function SpinnerExample(props: ExampleProps<'spinner'>) {
   return <BladeExample component="spinner" {...props} />;
+}
+
+export function LoaderExample(props: ExampleProps<'loader'>) {
+  return <BladeExample component="loader" {...props} />;
+}
+
+export function CodeBlockExample(props: ExampleProps<'code-block'>) {
+  return <BladeExample component="code-block" {...props} />;
+}
+
+export function EmptyStateExample(props: ExampleProps<'empty-state'>) {
+  return <BladeExample component="empty-state" {...props} />;
 }
 
 export function SurfaceExample(props: ExampleProps<'surface'>) {

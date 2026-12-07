@@ -8,6 +8,26 @@ const exec = promisify(execFile);
 const root = resolve(process.cwd(), '..', '..');
 
 export const bladeExamples = {
+  'empty-state': {
+    tag: 'EmptyStateExample',
+    names: ['usage', 'outline', 'sizes', 'minimal', 'with-avatar', 'with-avatar-group', 'with-background', 'full-height'],
+  },
+  'code-block': {
+    tag: 'CodeBlockExample',
+    names: ['usage', 'plain', 'themes'],
+  },
+  loader: {
+    tag: 'LoaderExample',
+    names: ['usage', 'labels', 'sizes', 'colors', 'composition'],
+  },
+  tooltip: {
+    tag: 'TooltipExample',
+    names: ['usage', 'placement', 'with-arrow', 'custom-trigger', 'render-function', 'custom-styles'],
+  },
+  toast: {
+    tag: 'ToastExample',
+    names: ['usage', 'variants', 'placements', 'expanded', 'simple', 'custom-indicator', 'custom-toast', 'promise', 'callbacks', 'custom-queue'],
+  },
   popover: {
     tag: 'PopoverExample',
     names: ['usage', 'with-arrow', 'interactive', 'placement', 'custom-trigger', 'custom-styles', 'controlled'],
@@ -67,6 +87,19 @@ export const bladeExamples = {
   avatar: {
     tag: 'AvatarExample',
     names: ['usage', 'sizes', 'colors', 'variants', 'fallback', 'responsive-image', 'custom-styles'],
+  },
+  'action-bar': {
+    tag: 'ActionBarExample',
+    names: ['usage', 'with-table', 'vertical'],
+  },
+  table: {
+    tag: 'TableExample',
+    names: ['usage', 'secondary-variant', 'async-loading', 'sorting', 'selection', 'expandable-rows', 'pagination',
+      'column-resizing', 'empty-state', 'virtualization', 'tanstack-table', 'custom-cells', 'custom-styles'],
+  },
+  'avatar-group': {
+    tag: 'AvatarGroupExample',
+    names: ['usage', 'max', 'count', 'sizes', 'grid', 'overlap', 'custom-styles'],
   },
   badge: {
     tag: 'BadgeExample',
@@ -138,6 +171,25 @@ export const bladeExamples = {
   'field-error': {
     tag: 'FieldErrorExample',
     names: ['usage', 'dynamic-messages', 'multiple-messages', 'with-checkbox', 'custom-styles'],
+  },
+  'error-message': {
+    tag: 'ErrorMessageExample',
+    names: ['usage', 'custom-styles'],
+  },
+  'input-otp': {
+    tag: 'InputOtpExample',
+    names: ['usage', 'variants', 'on-surface', 'disabled', 'four-digits', 'controlled', 'on-complete',
+      'form-example', 'with-pattern', 'with-validation', 'custom-styles'],
+  },
+  'scroll-shadow': {
+    tag: 'ScrollShadowExample',
+    names: ['usage', 'orientation', 'size', 'with-card', 'hide-scroll-bar', 'visibility-change', 'custom-styles'],
+  },
+  'search-field': {
+    tag: 'SearchFieldExample',
+    names: ['usage', 'variants', 'on-surface', 'with-description', 'required', 'disabled', 'full-width',
+      'validation', 'controlled', 'form-example', 'with-validation', 'custom-icons',
+      'with-keyboard-shortcut', 'custom-attributes', 'custom-styles'],
   },
   input: {
     tag: 'InputExample',
@@ -336,8 +388,16 @@ const readCommonStyles = cache(() => Promise.all([
 export const readPreviewAssets = cache(async (component: BladeExampleComponent) => {
   const components = {
     popover: ['popover', 'button', 'avatar'],
+    table: ['table', 'avatar', 'button', 'checkbox', 'chip', 'link', 'pagination', 'spinner', 'dropdown', 'label', 'description', 'separator'],
+    'action-bar': ['toolbar', 'action-bar', 'table', 'card', 'button', 'checkbox', 'separator', 'close-button'],
     sheet: ['overlay', 'sheet', 'button', 'close-button', 'field', 'textfield', 'label', 'input', 'search-field', 'list-box'],
-    'tag-group': ['label', 'description', 'field-error', 'close-button', 'tag-group', 'avatar'],
+    toast: ['button', 'close-button', 'spinner', 'toast'],
+    tooltip: ['button', 'avatar', 'chip', 'tooltip'],
+    'tag-group': ['label', 'description', 'field-error', 'error-message', 'close-button', 'tag-group', 'avatar'],
+    'error-message': ['label', 'description', 'error-message', 'tag-group'],
+    'input-otp': ['input-otp', 'label', 'description', 'field-error', 'button', 'spinner', 'link', 'surface'],
+    'scroll-shadow': ['scroll-shadow', 'card', 'button'],
+    'search-field': ['search-field', 'label', 'description', 'field-error', 'close-button', 'button', 'surface', 'spinner', 'kbd'],
     'alert-dialog': ['overlay', 'button', 'close-button'],
     drawer: ['overlay', 'button', 'close-button', 'field', 'textfield', 'label', 'input', 'separator'],
     modal: ['overlay', 'button', 'close-button', 'field', 'textfield', 'label', 'input', 'list-box', 'select', 'separator', 'description', 'field-error', 'surface', 'radio', 'radio-group'],
@@ -349,6 +409,7 @@ export const readPreviewAssets = cache(async (component: BladeExampleComponent) 
     tabs: ['tabs'],
     alert: ['alert', 'button', 'close-button', 'spinner'],
     avatar: ['avatar', 'separator'],
+    'avatar-group': ['avatar', 'avatar-group'],
     badge: ['badge', 'separator'],
     button: ['button'],
     'button-group': ['button', 'button-group', 'chip'],
@@ -377,13 +438,16 @@ export const readPreviewAssets = cache(async (component: BladeExampleComponent) 
     'progress-bar': ['progress-bar', 'label', 'input-group', 'separator', 'switch'],
     'progress-circle': ['progress-circle', 'label', 'switch'],
     'radio-group': ['radio', 'radio-group', 'label', 'description', 'field-error', 'surface', 'button'],
-    autocomplete: ['list-box', 'select', 'autocomplete', 'search-field', 'label', 'description', 'field-error', 'button', 'surface', 'avatar', 'tag-group'],
+    autocomplete: ['list-box', 'select', 'autocomplete', 'search-field', 'label', 'description', 'field-error', 'button', 'close-button', 'surface', 'avatar', 'tag-group'],
     'combo-box': ['list-box', 'select', 'combo-box', 'field', 'input', 'label', 'description', 'field-error', 'button', 'surface', 'avatar', 'separator'],
     select: ['list-box', 'select', 'label', 'description', 'field-error', 'button', 'surface', 'separator', 'avatar', 'spinner'],
     separator: ['separator', 'surface'],
     skeleton: ['skeleton'],
     slider: ['slider', 'label'],
     spinner: ['spinner'],
+    loader: ['loader'],
+    'code-block': ['code-block'],
+    'empty-state': ['empty-state', 'button', 'avatar', 'avatar-group'],
     surface: ['surface', 'field', 'input', 'textarea'],
     switch: ['switch', 'label', 'description', 'field-error', 'button'],
     textarea: ['field', 'textarea', 'label', 'description', 'surface', 'textfield'],
@@ -394,9 +458,16 @@ export const readPreviewAssets = cache(async (component: BladeExampleComponent) 
     toolbar: ['toolbar', 'button', 'button-group', 'separator', 'toggle-button', 'toggle-button-group'],
   }[component];
   const behavior = [
+    {components: ['code-block'], file: 'CodeBlock/code-block.js'},
     {components: ['popover'], file: 'Overlay/popover.js'},
     {components: ['sheet'], file: 'Overlay/sheet.js'},
+    {components: ['toast'], file: 'Toast/toast.js'},
+    {components: ['tooltip'], file: 'Tooltip/tooltip.js'},
     {components: ['tag-group'], file: 'TagGroup/tag-group.js'},
+    {components: ['table'], file: 'Table/table.js'},
+    {components: ['input-otp'], file: 'InputOtp/input-otp.js'},
+    {components: ['scroll-shadow'], file: 'ScrollShadow/scroll-shadow.js'},
+    {components: ['search-field'], file: 'SearchField/search-field.js'},
     {components: ['overlay'], file: 'Overlay/overlay.js'},
     ...(component === 'drawer' ? [{components: ['overlay'], file: 'Drawer/drawer-drag.js'}] : []),
     {components: ['accordion', 'disclosure', 'disclosure-group'], file: 'Disclosure/disclosure.js'},
@@ -416,12 +487,13 @@ export const readPreviewAssets = cache(async (component: BladeExampleComponent) 
     {components: ['skeleton'], file: 'Skeleton/skeleton.js'},
     {components: ['slider'], file: 'Slider/slider.js'},
     {components: ['switch'], file: 'Switch/switch.js'},
-    {components: ['textfield'], file: 'TextField/textfield.js'},
+    {components: ['textfield', 'search-field'], file: 'TextField/textfield.js'},
     {components: ['date-input-group'], file: 'DateInputGroup/date-input-group.js'},
     {components: ['date-picker'], file: 'DatePicker/date-picker.js'},
     {components: ['toggle-button'], file: 'ToggleButton/toggle-button.js'},
     {components: ['toggle-button-group'], file: 'ToggleButtonGroup/toggle-button-group.js'},
     {components: ['toolbar'], file: 'Toolbar/toolbar.js'},
+    {components: ['action-bar'], file: 'ActionBar/action-bar.js'},
     {components: ['dropdown'], file: 'Dropdown/dropdown.js'},
   ];
   const [[font, theme, base, scrollbar], styles, scripts, previewStyles] = await Promise.all([

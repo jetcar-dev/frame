@@ -11,8 +11,10 @@ use Illuminate\View\ComponentSlot;
 use InvalidArgumentException;
 use Jetcar\Jds\Support\FieldAttributes;
 
-final class TextField extends Component
+class TextField extends Component
 {
+    protected const SLOT = 'textfield';
+
     private const CONTROL_ATTRIBUTES = [
         'id', 'name', 'type', 'value', 'form', 'required', 'disabled', 'readonly', 'autofocus',
         'autocomplete', 'inputmode', 'enterkeyhint', 'placeholder', 'pattern', 'minlength', 'maxlength',
@@ -102,9 +104,11 @@ final class TextField extends Component
 
     public function fieldAttributes(): ComponentAttributeBag
     {
+        $class = 'jds-'.static::SLOT;
+
         return $this->attributes->filter(fn ($value, $name) => ! $this->belongsToControl($name))
-            ->class(['jds-textfield', 'jds-textfield--full-width' => $this->fullWidth])
-            ->merge(['data-slot' => 'textfield'] + $this->stateAttributes());
+            ->class([$class, $class.'--full-width' => $this->fullWidth])
+            ->merge(['data-slot' => static::SLOT] + $this->stateAttributes());
     }
 
     public function stateAttributes(): array

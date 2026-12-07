@@ -50,7 +50,7 @@ turbo.json           공통 작업 설정
 | 프로덕션 빌드 | `npm run build` |
 | 빌드 결과 실행 | `npm start` |
 
-문서 기본 주소는 `http://localhost:3403/docs`입니다.
+문서 기본 주소는 `http://localhost:3803/docs`입니다.
 
 ## 동작 검증
 
@@ -140,10 +140,14 @@ HeroUI의 루트와 하위 요소를 Blade로 조합할 수 있게 표현합니�
 
 ## 현재 컴포넌트
 
+- Empty State — `<x-jds::empty-state>`. 제목, 미디어와 다음 작업은 [Empty State 레퍼런스](apps/docs/content/docs/components/empty-state.mdx)에서 확인합니다.
+
 - Drawer — `<x-jds::drawer>`. 네 방향 배치와 닫기 동작은 [Drawer 레퍼런스](apps/docs/content/docs/components/drawer.mdx)에서 확인합니다.
 - AlertDialog — `<x-jds::alert-dialog>`. 확인 작업, 상태 아이콘과 닫기 동작은 [AlertDialog 레퍼런스](apps/docs/content/docs/components/alert-dialog.mdx)에서 확인합니다.
 - Popover — `<x-jds::popover>`. 트리거 위치, 화살표와 포커스는 [Popover 레퍼런스](apps/docs/content/docs/components/popover.mdx)에서 확인합니다.
 - Sheet — `<x-jds::sheet>`. 네 방향 배치, 드래그와 정지 지점은 [Sheet 레퍼런스](apps/docs/content/docs/components/sheet.mdx)에서 확인합니다.
+- Toast — `<x-jds::toast.provider>`. 작업 알림, 스택, 자동 종료와 비동기 상태는 [Toast 레퍼런스](apps/docs/content/docs/components/toast.mdx)에서 확인합니다.
+- Tooltip — `<x-jds::tooltip>`. 호버와 키보드 포커스, 화살표와 배치는 [Tooltip 레퍼런스](apps/docs/content/docs/components/tooltip.mdx)에서 확인합니다.
 - Modal — `<x-jds::modal>`. 크기, 위치, 내부·외부 스크롤은 [Modal 레퍼런스](apps/docs/content/docs/components/modal.mdx)에서 확인합니다.
 
 - Accordion — `<x-jds::accordion>`. 항목의 단일·복수 펼침과 패널 구성은 [Accordion 레퍼런스](apps/docs/content/docs/components/accordion.mdx)에서 확인합니다.
@@ -156,6 +160,7 @@ HeroUI의 루트와 하위 요소를 Blade로 조합할 수 있게 표현합니�
 - Alert — `<x-jds::alert>`. 상태 아이콘과 콘텐츠 구성은 [Alert 레퍼런스](apps/docs/content/docs/components/alert.mdx)에서 확인합니다.
 - Autocomplete — `<x-jds::autocomplete>`. 검색과 단일·복수 선택은 [Autocomplete 레퍼런스](apps/docs/content/docs/components/autocomplete.mdx)에서 확인합니다.
 - Avatar — `<x-jds::avatar>`. 이미지와 대체 콘텐츠 구성은 [Avatar 레퍼런스](apps/docs/content/docs/components/avatar.mdx)에서 확인합니다.
+- AvatarGroup — `<x-jds::avatar-group>`. 아바타의 겹침과 Grid 배치, 초과 개수는 [AvatarGroup 레퍼런스](apps/docs/content/docs/components/avatar-group.mdx)에서 확인합니다.
 - Badge — `<x-jds::badge>`. 앵커, 배치와 상태 표시는 [Badge 레퍼런스](apps/docs/content/docs/components/badge.mdx)에서 확인합니다.
 - Button — `<x-jds::button>`. 지원 속성과 예제는 [Button 레퍼런스](apps/docs/content/docs/components/button.mdx)에서 확인합니다.
 - ButtonGroup — `<x-jds::button-group>`. 방향, 구분선과 버튼 속성 상속은 [ButtonGroup 레퍼런스](apps/docs/content/docs/components/button-group.mdx)에서 확인합니다.
@@ -168,25 +173,32 @@ HeroUI의 루트와 하위 요소를 Blade로 조합할 수 있게 표현합니�
 - Description — `<x-jds::description>`. 지원 속성과 예제는 [Description 레퍼런스](apps/docs/content/docs/components/description.mdx)에서 확인합니다.
 - Dropdown — `<x-jds::dropdown>`. 동작 메뉴, 단일·복수 선택과 하위 메뉴는 [Dropdown 레퍼런스](apps/docs/content/docs/components/dropdown.mdx)에서 확인합니다.
 - FieldError — `<x-jds::field-error>`. 지원 속성과 예제는 [FieldError 레퍼런스](apps/docs/content/docs/components/field-error.mdx)에서 확인합니다.
+- ErrorMessage — `<x-jds::error-message>`. 선택 상태와 연동한 오류 문구는 [ErrorMessage 레퍼런스](apps/docs/content/docs/components/error-message.mdx)에서 확인합니다.
 - Separator — `<x-jds::separator>`. 지원 속성과 예제는 [Separator 레퍼런스](apps/docs/content/docs/components/separator.mdx)에서 확인합니다.
 - Skeleton — `<x-jds::skeleton>`. 자리 표시자의 형태와 애니메이션은 [Skeleton 레퍼런스](apps/docs/content/docs/components/skeleton.mdx)에서 확인합니다.
 - Slider — `<x-jds::slider>`. 단일·범위 선택과 눈금 구성은 [Slider 레퍼런스](apps/docs/content/docs/components/slider.mdx)에서 확인합니다.
 - Spinner — `<x-jds::spinner>`. 크기, 색상, 상태 이름은 [Spinner 레퍼런스](apps/docs/content/docs/components/spinner.mdx)에서 확인합니다.
+- Loader — `<x-jds::loader>`. 로딩·AI 작업을 위한 인디케이터와 상태 라벨은 [Loader 레퍼런스](apps/docs/content/docs/components/loader.mdx)에서 확인합니다.
+- Code Block — `<x-jds::code-block>`. 코드 표시, 선택적 구문 강조와 복사는 [Code Block 레퍼런스](apps/docs/content/docs/components/code-block.mdx)에서 확인합니다.
 - Surface — `<x-jds::surface>`. 지원 속성과 기본 스타일은 [Surface 레퍼런스](apps/docs/content/docs/components/surface.mdx)에서 확인합니다.
 - Switch — `<x-jds::switch>`. 상태, 슬롯과 폼 동작은 [Switch 레퍼런스](apps/docs/content/docs/components/switch.mdx)에서 확인합니다.
 - Input — `<x-jds::input>`. 지원 속성과 예제는 [Input 레퍼런스](apps/docs/content/docs/components/input.mdx)에서 확인합니다.
 - InputGroup — `<x-jds::input-group>`. 조합과 입력 상태는 [InputGroup 레퍼런스](apps/docs/content/docs/components/input-group.mdx)에서 확인합니다.
+- InputOTP — `<x-jds::input-otp>`. 인증 코드 입력, 붙여넣기와 폼 제출은 [InputOTP 레퍼런스](apps/docs/content/docs/components/input-otp.mdx)에서 확인합니다.
 - Kbd — `<x-jds::kbd>`. 키 기호와 단축키 조합은 [Kbd 레퍼런스](apps/docs/content/docs/components/kbd.mdx)에서 확인합니다.
 - Label — `<x-jds::label>`. 지원 속성과 예제는 [Label 레퍼런스](apps/docs/content/docs/components/label.mdx)에서 확인합니다.
 - Link — `<x-jds::link>`. 링크 이동과 아이콘 구성은 [Link 레퍼런스](apps/docs/content/docs/components/link.mdx)에서 확인합니다.
 - ListBox — `<x-jds::list-box>`. 단일·복수 선택, 옵션 그룹과 목록 동작은 [ListBox 레퍼런스](apps/docs/content/docs/components/list-box.mdx)에서 확인합니다.
 - TagGroup — `<x-jds::tag-group>`. 태그 선택과 제거는 [TagGroup 레퍼런스](apps/docs/content/docs/components/tag-group.mdx)에서 확인합니다.
+- Table — `<x-jds::table>`. 데이터 정렬, 선택, 열 너비 조절은 [Table 레퍼런스](apps/docs/content/docs/components/table.mdx)에서 확인합니다.
 - Meter — `<x-jds::meter>`. 값 범위와 표시 형식은 [Meter 레퍼런스](apps/docs/content/docs/components/meter.mdx)에서 확인합니다.
 - NumberField — `<x-jds::number-field>`. 증감 버튼, 숫자 서식과 폼 제출은 [NumberField 레퍼런스](apps/docs/content/docs/components/number-field.mdx)에서 확인합니다.
 - ProgressBar — `<x-jds::progress-bar>`. 값 범위와 진행률을 알 수 없는 상태는 [ProgressBar 레퍼런스](apps/docs/content/docs/components/progress-bar.mdx)에서 확인합니다.
 - ProgressCircle — `<x-jds::progress-circle>`. 원형 진행률, 회전 동작, SVG 구성은 [ProgressCircle 레퍼런스](apps/docs/content/docs/components/progress-circle.mdx)에서 확인합니다.
 - RadioGroup — `<x-jds::radio-group>`. Radio의 구성과 선택 동작은 [RadioGroup 레퍼런스](apps/docs/content/docs/components/radio-group.mdx)에서 확인합니다.
 - Select — `<x-jds::select>`. 단일·복수 선택, 옵션 목록과 폼 제출은 [Select 레퍼런스](apps/docs/content/docs/components/select.mdx)에서 확인합니다.
+- SearchField — `<x-jds::search-field>`. 검색, 지우기와 입력 검증은 [SearchField 레퍼런스](apps/docs/content/docs/components/search-field.mdx)에서 확인합니다.
+- ScrollShadow — `<x-jds::scroll-shadow>`. 스크롤 방향과 가려진 콘텐츠 표시는 [ScrollShadow 레퍼런스](apps/docs/content/docs/components/scroll-shadow.mdx)에서 확인합니다.
 - TextArea — `<x-jds::textarea>`. 지원 속성과 예제는 [TextArea 레퍼런스](apps/docs/content/docs/components/text-area.mdx)에서 확인합니다.
 - TextField — `<x-jds::text-field>`. 지원 속성과 조합 예제는 [TextField 레퍼런스](apps/docs/content/docs/components/text-field.mdx)에서 확인합니다.
 - Calendar — `<x-jds::calendar>`. 날짜 선택, 월·주·일 보기와 연도 선택은 [Calendar 레퍼런스](apps/docs/content/docs/components/calendar.mdx)에서 확인합니다.
@@ -198,6 +210,7 @@ HeroUI의 루트와 하위 요소를 Blade로 조합할 수 있게 표현합니�
 - ToggleButton — `<x-jds::toggle-button>`. 선택 상태와 제어 방식은 [ToggleButton 레퍼런스](apps/docs/content/docs/components/toggle-button.mdx)에서 확인합니다.
 - ToggleButtonGroup — `<x-jds::toggle-button-group>`. 단일·복수 선택과 방향키 이동은 [ToggleButtonGroup 레퍼런스](apps/docs/content/docs/components/toggle-button-group.mdx)에서 확인합니다.
 - Toolbar — `<x-jds::toolbar>`. 방향키 탐색과 버튼 그룹 조합은 [Toolbar 레퍼런스](apps/docs/content/docs/components/toolbar.mdx)에서 확인합니다.
+- Action Bar — `<x-jds::action-bar>`. 선택 상태에 따라 여는 작업 모음은 [Action Bar 레퍼런스](apps/docs/content/docs/components/action-bar.mdx)에서 확인합니다.
 
 ## 놓치기 쉬운 점
 

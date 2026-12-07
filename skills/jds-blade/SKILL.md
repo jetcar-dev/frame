@@ -66,7 +66,7 @@ Frame 문서 서버에서 `/llms.txt`로 문서 목록을 보고, 여러 가이�
 
 ## 개발 환경
 
-Frame 저장소의 문서 앱은 루트에서 실행한다. 문서 서버 기본 주소는 `http://localhost:3403/docs`다.
+Frame 저장소의 문서 앱은 루트에서 실행한다. 문서 서버 기본 주소는 `http://localhost:3803/docs`다.
 
 ```bash
 npm ci

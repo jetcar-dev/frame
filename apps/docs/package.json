@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev --port 3403",
+    "dev": "next dev --port 3803",
     "build": "next build",
-    "start": "next start --port 3403"
+    "start": "next start --port 3803"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "5.3.0",

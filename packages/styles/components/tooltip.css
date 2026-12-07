@@ -1,0 +1,67 @@
+/* Adapted from HeroUI v3.2.8. Copyright 2025 NextUI Inc. Apache-2.0. */
+[data-slot="tooltip-root"] { display: contents; }
+
+.jds-tooltip {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(20rem, var(--jds-tooltip-available-width, 100vw));
+  margin: 0;
+  padding: 0.5rem;
+  overflow: visible;
+  border: 0;
+  border-radius: min(32px, calc(var(--radius) * 1.5));
+  background: var(--overlay);
+  color: var(--overlay-foreground);
+  box-shadow: var(--overlay-shadow);
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  word-break: break-all;
+}
+.jds-tooltip :where(p) { margin: 0; }
+.jds-tooltip[data-entering="true"] {
+  animation: jds-tooltip-enter 150ms var(--ease-smooth);
+}
+.jds-tooltip[data-entering="true"][data-placement="top"] { animation-name: jds-tooltip-enter-top; }
+.jds-tooltip[data-entering="true"][data-placement="bottom"] { animation-name: jds-tooltip-enter-bottom; }
+.jds-tooltip[data-entering="true"][data-placement="left"] { animation-name: jds-tooltip-enter-left; }
+.jds-tooltip[data-entering="true"][data-placement="right"] { animation-name: jds-tooltip-enter-right; }
+.jds-tooltip[data-exiting="true"] {
+  animation: jds-tooltip-exit 100ms var(--ease-smooth);
+  pointer-events: none;
+}
+@keyframes jds-tooltip-enter { from { opacity: 0; transform: translate3d(0, 0, 0) scale(.9); } }
+@keyframes jds-tooltip-enter-top { from { opacity: 0; transform: translate3d(0, .25rem, 0) scale(.9); } }
+@keyframes jds-tooltip-enter-bottom { from { opacity: 0; transform: translate3d(0, -.25rem, 0) scale(.9); } }
+@keyframes jds-tooltip-enter-left { from { opacity: 0; transform: translate3d(.25rem, 0, 0) scale(.9); } }
+@keyframes jds-tooltip-enter-right { from { opacity: 0; transform: translate3d(-.25rem, 0, 0) scale(.9); } }
+@keyframes jds-tooltip-exit {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(0, 0, 0) scale(.95); }
+}
+
+.jds-tooltip__arrow { position: absolute; display: flex; pointer-events: none; }
+.jds-tooltip__arrow > svg { display: block; fill: var(--overlay); stroke: color-mix(in oklab, var(--border) 40%, transparent); }
+.jds-tooltip[data-placement="top"] .jds-tooltip__arrow { top: 100%; translate: -50% 0; }
+.jds-tooltip[data-placement="bottom"] .jds-tooltip__arrow { bottom: 100%; translate: -50% 0; }
+.jds-tooltip[data-placement="left"] .jds-tooltip__arrow { left: 100%; translate: 0 -50%; }
+.jds-tooltip[data-placement="right"] .jds-tooltip__arrow { right: 100%; translate: 0 -50%; }
+.jds-tooltip[data-placement="bottom"] .jds-tooltip__arrow > svg { rotate: 180deg; }
+.jds-tooltip[data-placement="left"] .jds-tooltip__arrow > svg { rotate: -90deg; }
+.jds-tooltip[data-placement="right"] .jds-tooltip__arrow > svg { rotate: 90deg; }
+
+.jds-tooltip__trigger {
+  display: inline-block;
+  transition: color 150ms var(--ease-smooth), background-color 150ms var(--ease-smooth), box-shadow 150ms var(--ease-out);
+}
+.jds-tooltip__trigger:focus-visible:not([data-focused]),
+.jds-tooltip__trigger[data-focus-visible="true"] {
+  outline: 2px solid var(--focus);
+  outline-offset: var(--ring-offset-width, 2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .jds-tooltip:is([data-entering="true"], [data-exiting="true"])[data-placement] { animation: none; }
+  .jds-tooltip__trigger { transition: none; }
+}

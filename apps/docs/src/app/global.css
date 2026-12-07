@@ -20,7 +20,8 @@
   --color-fd-background: oklch(0.97 0 0);
   --color-fd-muted-foreground: #545b66;
   --docs-body-color: #3d4653;
-  --docs-inline-code-background: #e9edf2;
+  --docs-inline-code-color: #2a2a2c;
+  --docs-inline-code-background: color-mix(in oklab, var(--color-fd-foreground) 5%, transparent);
 
   background-color: var(--color-fd-background);
 }
@@ -29,7 +30,8 @@
   --color-fd-background: oklch(0.12 0.005 286);
   --color-fd-muted-foreground: #aab2bf;
   --docs-body-color: #c3cad4;
-  --docs-inline-code-background: #20232a;
+  --docs-inline-code-color: #dedede;
+  --docs-inline-code-background: color-mix(in oklab, var(--color-fd-foreground) 9%, transparent);
 }
 
 #nd-subnav::before {
@@ -48,12 +50,22 @@
   border-bottom: 0;
 }
 
+.docs-brand-mark,
+.docs-brand-wordmark {
+  flex: none;
+  background-color: currentColor;
+}
+
 .docs-brand-mark {
   width: 1.5rem;
   height: 1.5rem;
-  flex: none;
-  background-color: currentColor;
   mask: url("/jet-logo.svg") center / contain no-repeat;
+}
+
+.docs-brand-wordmark {
+  height: 1.125rem;
+  aspect-ratio: 301 / 74;
+  mask: url("/frame-wordmark.svg") center / contain no-repeat;
 }
 
 #nd-subnav [data-search-full] {
@@ -115,15 +127,17 @@
 }
 
 #nd-page .prose :where(:not(pre) > code):not(:where(.not-prose, .not-prose *)) {
+  padding: 0.125em 0.3em;
+  border: 0;
+  border-radius: 0.35em;
+  color: var(--docs-inline-code-color);
   background-color: var(--docs-inline-code-background);
+  font-size: 0.796875rem;
+  line-height: 1.75;
 }
 
-#nd-page .prose :where(p, li, td) > code:not(:where(.not-prose, .not-prose *)) {
-  font-size: 0.875rem;
-}
-
-#nd-page .prose td:first-child > code:only-child {
-  white-space: nowrap;
+#nd-page .prose :where(th, td) > code:not(:where(.not-prose, .not-prose *)) {
+  line-height: 1.5;
 }
 
 :lang(ko) #nd-page .prose :where(p, li, th, td) {
@@ -488,18 +502,13 @@
   }
 
   #nd-page .prose td > code:not(:where(.not-prose, .not-prose *)) {
-    padding-inline: 0.125rem;
-    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
   }
 
   #nd-page .prose #api-reference + h3 + div > table th:first-child {
     min-inline-size: 5rem;
   }
 
-  #nd-page .prose #api-reference + h3 + div > table td > code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
 }
 
 @media (width < 23rem) {

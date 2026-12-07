@@ -20,6 +20,8 @@
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
   --ease-out-fluid: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --tooltip-delay: 1500ms;
+  --tooltip-close-delay: 500ms;
   --accent: oklch(0.6204 0.195 253.83);
   --accent-foreground: var(--snow);
   --success: oklch(0.7329 0.1935 150.81);

@@ -13,7 +13,7 @@
   gap: 6px;
 }
 
-.jds-tag-group :is([data-slot="description"], [data-slot="field-error"]) { padding: 4px; }
+.jds-tag-group :is([data-slot="description"], [data-slot="field-error"], [data-slot="error-message"]) { padding: 4px; }
 
 .jds-tag {
   --optical-offset: .031em;

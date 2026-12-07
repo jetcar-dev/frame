@@ -1,0 +1,77 @@
+---
+title: ErrorMessage
+description: TagGroup처럼 선택 상태를 가진 컴포넌트에서 오류 문구를 표시합니다.
+---
+
+## Usage
+
+태그가 하나도 선택되지 않았을 때 오류를 표시합니다. 선택하면 오류가 사라지고, 마지막 태그를 해제하면 다시 표시됩니다.
+
+<ErrorMessageExample name="usage" label="태그 선택 상태에 따라 표시되는 오류" />
+
+## Anatomy
+
+```blade
+<x-jds::tag-group selection-mode="multiple" is-invalid>
+    <x-jds::label>Categories</x-jds::label>
+    <x-jds::tag-group.list>
+        <x-jds::tag id="news">News</x-jds::tag>
+    </x-jds::tag-group.list>
+    <x-jds::description>Select at least one category</x-jds::description>
+    <x-jds::error-message id="category-error">Please select a category</x-jds::error-message>
+</x-jds::tag-group>
+```
+
+## When to Use
+
+TagGroup과 같이 폼 입력 바깥에서 생긴 오류는 ErrorMessage로 표시합니다. TextField, NumberField, Select의 폼 검증 메시지는 [FieldError](/docs/components/field-error)로 연결합니다.
+
+## ErrorMessage vs FieldError
+
+| 컴포넌트 | 역할 |
+| --- | --- |
+| ErrorMessage | 선택 상태나 작업 결과에 따라 호출자가 제공한 오류 문구를 표시합니다. |
+| FieldError | 입력의 검증 상태에 따라 표시하고 네이티브 검증 또는 서버 오류를 연결합니다. |
+
+## Customization
+
+### Custom Styles
+
+<ErrorMessageExample name="custom-styles" label="오류 글자 굵기를 조정한 태그 선택 예제" />
+
+### Global CSS
+
+```css
+@layer app-components {
+    .jds-error-message {
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+}
+```
+
+## Styling Reference
+
+| 클래스 또는 슬롯 | 역할 |
+| --- | --- |
+| `.jds-error-message` | 오류 색상, 글자 크기, 줄바꿈과 전환을 적용합니다. |
+| `data-slot="error-message"` | 오류 문구 요소를 식별합니다. |
+| `slot="errorMessage"` | 오류 메시지 슬롯을 표시합니다. |
+
+## API Reference
+
+### ErrorMessage
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `id` | `string` | — | 다른 요소에서 오류 문구를 참조할 때 사용합니다. |
+| `class` | `string` | — | 오류 요소에 추가할 클래스입니다. |
+| `hidden` | HTML 속성 | — | 오류 문구를 숨깁니다. |
+| 기본 슬롯 | Blade slot | — | 화면에 표시할 오류 문구입니다. |
+
+TagGroup은 표시 중인 ErrorMessage의 ID를 목록의 `aria-describedby`에 연결합니다. 다른 요소에서 오류를 설명으로 사용하려면 해당 요소의 `aria-describedby`에 오류 ID를 전달합니다.
+
+## Related Components
+
+- [FieldError](/docs/components/field-error)
+- [TagGroup](/docs/components/tag-group)

@@ -6,25 +6,30 @@
   const stack = [];
   const opposite = {top: 'bottom', bottom: 'top', left: 'right', right: 'left'};
   const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+  let embeddedBoundary;
+  let anchorFrame = 0;
   const visibleActions = dialog => [...dialog.querySelectorAll(actions)]
     .filter(element => element.tabIndex >= 0 && !element.matches(':disabled, [aria-disabled="true"]')
       && element.checkVisibility({checkVisibilityCSS: true}));
 
-  function position({trigger, content}) {
+  function position(state, anchor = state.trigger.getBoundingClientRect()) {
+    const {trigger, content} = state;
     if (!trigger.isConnected) return;
-    const anchor = trigger.getBoundingClientRect();
+    state.anchor = anchor;
     const viewport = window.visualViewport;
     const inset = Math.max(0, Number(content.dataset.containerPadding));
-    const left = (viewport?.offsetLeft ?? 0) + inset;
-    const top = (viewport?.offsetTop ?? 0) + inset;
-    const right = left + (viewport?.width ?? innerWidth) - inset * 2;
-    const bottom = top + (viewport?.height ?? innerHeight) - inset * 2;
+    const viewportLeft = viewport?.offsetLeft ?? 0;
+    const viewportTop = viewport?.offsetTop ?? 0;
+    const left = Math.max(viewportLeft, embeddedBoundary?.left ?? 0) + inset;
+    const top = Math.max(viewportTop, embeddedBoundary?.top ?? 0) + inset;
+    const right = Math.min(viewportLeft + (viewport?.width ?? innerWidth), embeddedBoundary?.right ?? Infinity) - inset;
+    const bottom = Math.min(viewportTop + (viewport?.height ?? innerHeight), embeddedBoundary?.bottom ?? Infinity) - inset;
     const [preferred, alignment] = content.dataset.preferredPlacement.split(' ');
     const rtl = getComputedStyle(trigger).direction === 'rtl';
     let side = preferred === 'start' ? (rtl ? 'right' : 'left') : preferred === 'end' ? (rtl ? 'left' : 'right') : preferred;
     const vertical = side === 'top' || side === 'bottom';
     const arrow = content.querySelector('[data-slot="popover-overlay-arrow-group"]');
-    const arrowSize = arrow?.offsetWidth ?? 0;
+    const arrowSize = (vertical ? arrow?.offsetWidth : arrow?.offsetHeight) ?? 0;
     const offset = Number(content.dataset.offset);
     const crossOffset = Number(content.dataset.crossOffset);
     content.style.setProperty('--jds-popover-available-width', Math.max(0, right - left) + 'px');
@@ -42,8 +47,10 @@
     const middleY = anchor.top + anchor.height / 2;
     const alignedX = align === 'left' ? anchor.left : align === 'right' ? anchor.right - width : middleX - width / 2;
     const alignedY = align === 'top' ? anchor.top : align === 'bottom' ? anchor.bottom - height : middleY - height / 2;
-    const x = clamp(vertical ? alignedX + crossOffset : side === 'left' ? anchor.left - width - offset : anchor.right + offset, left, right - width);
-    const y = clamp(vertical ? side === 'top' ? anchor.top - height - offset : anchor.bottom + offset : alignedY + crossOffset, top, bottom - height);
+    const crossX = clamp(alignedX + crossOffset, anchor.left - width + arrowSize, anchor.right - arrowSize);
+    const crossY = clamp(alignedY + crossOffset, anchor.top - height + arrowSize, anchor.bottom - arrowSize);
+    const x = clamp(vertical ? crossX : side === 'left' ? anchor.left - width - offset : anchor.right + offset, left, right - width);
+    const y = clamp(vertical ? side === 'top' ? anchor.top - height - offset : anchor.bottom + offset : crossY, top, bottom - height);
     const positionOnAxis = vertical ? x : y;
     const start = (vertical ? anchor.left : anchor.top) - positionOnAxis;
     const end = (vertical ? anchor.right : anchor.bottom) - positionOnAxis;
@@ -59,6 +66,17 @@
     if (arrow) {
       arrow.style.left = vertical ? axis + 'px' : '';
       arrow.style.top = vertical ? '' : axis + 'px';
+    }
+  }
+
+  function followAnchors() {
+    anchorFrame = 0;
+    for (const state of stack) {
+      if (state.phase === 'closing' || !state.trigger.isConnected) continue;
+      const anchor = state.trigger.getBoundingClientRect();
+      if (anchor.x !== state.anchor.x || anchor.y !== state.anchor.y
+        || anchor.width !== state.anchor.width || anchor.height !== state.anchor.height) position(state, anchor);
+      anchorFrame ||= requestAnimationFrame(followAnchors);
     }
   }
 
@@ -82,6 +100,7 @@
       root.dataset.popoverOpen = 'true';
       trigger.setAttribute('aria-expanded', 'true');
       position(state);
+      anchorFrame ||= requestAnimationFrame(followAnchors);
       (dialog.querySelector('[autofocus]') ?? dialog).focus({preventScroll: true});
       state.resize.observe(trigger);
       state.resize.observe(dialog);
@@ -214,6 +233,12 @@
   function reposition() {
     for (const state of stack) if (state.phase !== 'closing') position(state);
   }
+  document.addEventListener('jds:popover-viewport-change', event => {
+    const {left, top, right, bottom} = event.detail ?? {};
+    if (![left, top, right, bottom].every(Number.isFinite) || right < left || bottom < top) return;
+    embeddedBoundary = {left, top, right, bottom};
+    reposition();
+  });
   window.addEventListener('resize', reposition);
   window.visualViewport?.addEventListener('resize', reposition);
   window.visualViewport?.addEventListener('scroll', reposition);
