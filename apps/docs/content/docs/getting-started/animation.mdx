@@ -8,7 +8,7 @@ Blade는 컴포넌트의 초기 상태를 HTML로 출력합니다. CSS는 상태
 
 ## 기본 애니메이션
 
-HeroUI 가이드의 팝오버 예제는 등장에 200ms, 퇴장에 150ms를 사용합니다. 등장 시 불투명도는 0에서 1로, 배율은 0.9에서 1로 바뀝니다. 퇴장 시에는 불투명도가 1에서 0으로, 배율이 1에서 0.95로 바뀝니다.
+아래 팝오버 애니메이션 예제는 등장에 200ms, 퇴장에 150ms를 사용합니다. 등장 시 불투명도는 0에서 1로, 배율은 0.9에서 1로 바뀝니다. 퇴장 시에는 불투명도가 1에서 0으로, 배율이 1에서 0.95로 바뀝니다.
 
 ```css
 .jds-popover[data-entering="true"] {
@@ -72,7 +72,7 @@ HeroUI 가이드의 팝오버 예제는 등장에 200ms, 퇴장에 150ms를 사�
 
 팝오버를 닫을 때 컨트롤러가 퇴장 상태를 적용하고, 애니메이션이 끝나면 요소를 숨깁니다. 모션을 줄이는 경우에는 즉시 숨깁니다. 아코디언 예제는 열릴 때 컨트롤러가 측정한 패널 높이를 `--disclosure-panel-height`에 지정하고 닫힐 때 `0px`로 되돌리는 구성을 전제로 합니다.
 
-> 실제 v3 팝오버의 기본값은 등장 150ms, 퇴장 100ms입니다. 등장 시에는 배치 방향에 따라 0.25rem 이동합니다. [HeroUI v3 팝오버 스타일](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/popover.css)
+> Frame Popover의 기본값은 등장 150ms, 퇴장 100ms입니다. 등장 시에는 배치 방향에 따라 0.25rem 이동합니다.
 
 | 상태 | 선택자 |
 | --- | --- |
@@ -87,7 +87,7 @@ HeroUI 가이드의 팝오버 예제는 등장에 200ms, 퇴장에 150ms를 사�
 
 **Hover, 등장, 순차 재생**
 
-Hover pulse는 HeroUI 예제가 사용하는 2초 반복 불투명도 효과를 적용합니다. 순차 재생의 지연은 100ms, 200ms 순으로 적용합니다. 페이드는 원본 예제에 시간이 명시돼 있지 않아 HeroUI가 사용하는 `tw-animate-css` 등장 유틸리티의 기본값인 150ms `ease`를 사용합니다.
+Hover pulse는 2초마다 불투명도를 반복해서 바꿉니다. 순차 재생은 100ms와 200ms 간격으로 시작하고, 페이드는 150ms 동안 `ease`로 전환합니다.
 
 ```blade
 <button type="button" class="jds-button pulse-on-hover">자세히 보기</button>
@@ -144,7 +144,7 @@ Hover pulse는 HeroUI 예제가 사용하는 2초 반복 불투명도 효과를 
 
 **Hover와 누름**
 
-HeroUI의 Motion 예제와 같이 hover는 1.05배, 누름은 0.95배를 사용합니다. 아래의 Motion 스크립트로 생성한 스프링 곡선을 CSS 전환에 적용합니다.
+이 Motion 예제에서 hover는 1.05배, 누름은 0.95배를 사용합니다. 아래의 Motion 스크립트로 생성한 스프링 곡선을 CSS 전환에 적용합니다.
 
 ```css
 .motion-button {
@@ -220,7 +220,7 @@ function animateNotice(notice) {
 }
 ```
 
-HeroUI의 선택 표시 예제는 `bounce: 0.2` 스프링을 사용합니다. 같은 설정을 적용하려면 Motion으로 CSS 전환값을 만들 수 있습니다. 아래 스크립트는 앱에 Motion이 있고 필터 마크업을 렌더링한 뒤 실행하는 예입니다. [Motion의 CSS 스프링 생성](https://motion.dev/docs/css)
+아래 선택 표시 예제는 `bounce: 0.2` 스프링을 사용합니다. 같은 설정을 적용하려면 Motion으로 CSS 전환값을 만들 수 있습니다. 아래 스크립트는 앱에 Motion이 있고 필터 마크업을 렌더링한 뒤 실행하는 예입니다. [Motion의 CSS 스프링 생성](https://motion.dev/docs/css)
 
 ```js
 import { spring } from 'motion';

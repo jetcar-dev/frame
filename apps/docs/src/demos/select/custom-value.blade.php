@@ -11,15 +11,15 @@
     <x-jds::select.popover>
         <x-jds::list-box>
             @foreach ([
-                ['1', 'Bob', 'bob@heroui.com', 'blue.jpg'],
-                ['2', 'Fred', 'fred@heroui.com', 'green.jpg'],
-                ['3', 'Martha', 'martha@heroui.com', 'purple.jpg'],
-                ['4', 'John', 'john@heroui.com', 'red.jpg'],
-                ['5', 'Jane', 'jane@heroui.com', 'orange.jpg'],
+                ['1', 'Bob', 'bob@example.com', 'portrait-1.webp'],
+                ['2', 'Fred', 'fred@example.com', 'portrait-2.webp'],
+                ['3', 'Martha', 'martha@example.com', 'portrait-3.webp'],
+                ['4', 'John', 'john@example.com', 'portrait-5.webp'],
+                ['5', 'Jane', 'jane@example.com', 'portrait-4.webp'],
             ] as [$key, $name, $email, $image])
                 <x-jds::list-box.item :value="$key" :text-value="$name">
                     <x-jds::avatar size="sm" aria-hidden="true">
-                        <x-jds::avatar.image :src="'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/'.$image" alt="" />
+                        <x-jds::avatar.image :src="'/images/avatar/'.$image" alt="" />
                         <x-jds::avatar.fallback>{{ $name[0] }}</x-jds::avatar.fallback>
                     </x-jds::avatar>
                     <div style="display: flex; flex-direction: column;">

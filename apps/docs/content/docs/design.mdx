@@ -4,7 +4,7 @@ description: 색상, 테마, 스타일링, 애니메이션과 구성 가이드
 icon: LayoutGrid
 ---
 
-Frame의 기본 테마와 상호작용 기준입니다. 기본값은 HeroUI v3의 기본 테마 CSS를 기준으로 하며, 컴포넌트의 세부 스타일과 동작은 대상 버전의 구현을 따릅니다. Blade 컴포넌트를 설계하거나 검수할 때는 [디자인 원칙과 구현·검수 기준](/docs/getting-started/design-principles)도 적용합니다.
+Frame의 기본 테마와 상호작용 기준입니다. 컴포넌트의 세부 값과 동작은 Frame의 스타일과 컴포넌트 레퍼런스에서 확인할 수 있습니다. Blade 컴포넌트를 설계하거나 검수할 때는 [디자인 원칙과 구현·검수 기준](/docs/getting-started/design-principles)도 적용합니다.
 
 ## 테마 적용
 
@@ -71,7 +71,7 @@ Hover·Soft·반전 배경·보조 테두리에는 `--accent-hover`, `--accent-s
 
 ## 타이포그래피
 
-컴포넌트는 앱의 글꼴을 상속하고 대상 HeroUI 컴포넌트의 크기와 굵기를 유지합니다. 제목과 컨트롤 레이블은 짧고 구체적으로 씁니다. 본문에는 `--foreground`, 보조 정보에는 `--muted`를 사용합니다. 긴 본문은 읽기 편한 폭으로 제한하고, 가격·카운터·표의 숫자를 정렬할 때는 `font-variant-numeric: tabular-nums`를 사용합니다.
+컴포넌트는 앱의 글꼴을 상속하고 각 컴포넌트에 정의된 크기와 굵기를 사용합니다. 제목과 컨트롤 레이블은 짧고 구체적으로 씁니다. 본문에는 `--foreground`, 보조 정보에는 `--muted`를 사용합니다. 긴 본문은 읽기 편한 폭으로 제한하고, 가격·카운터·표의 숫자를 정렬할 때는 `font-variant-numeric: tabular-nums`를 사용합니다.
 
 ## 레이아웃
 
@@ -92,7 +92,7 @@ Hover·Soft·반전 배경·보조 테두리에는 `--accent-hover`, `--accent-s
 | 3xl | 3 | 24px |
 | 4xl | 4 | 32px |
 
-원본의 반경 단계를 적용합니다. 카드 안의 이미지나 중첩 표면은 부모 반경과 어울리는 작은 반경을 사용합니다.
+카드 안의 이미지나 중첩 표면은 부모 반경과 어울리는 작은 반경을 사용합니다.
 
 ## 그림자와 깊이
 
@@ -100,7 +100,7 @@ Hover·Soft·반전 배경·보조 테두리에는 `--accent-hover`, `--accent-s
 | --- | --- | --- |
 | `--surface-shadow` | 카드와 기본 표면 | 투명 |
 | `--overlay-shadow` | 대화상자, 팝오버, 메뉴 | 얇은 안쪽 테두리 |
-| `--field-shadow` | 원본에서 그림자를 사용하는 필드 | 투명 |
+| `--field-shadow` | 그림자를 사용하는 필드 | 투명 |
 
 컴포넌트에 이미 적용된 깊이 표현을 유지합니다. 카드 사이의 구분에는 표면 단계와 간격을 우선 사용합니다.
 
@@ -119,11 +119,11 @@ Hover·Soft·반전 배경·보조 테두리에는 `--accent-hover`, `--accent-s
 
 ## 상호작용
 
-- 원본 컴포넌트가 사용하는 `data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`, `data-invalid` 등의 상태를 적용합니다. 선택·로딩·오류·비활성 상태가 화면과 접근성 트리에 함께 반영되는지 확인합니다.
-- 키보드 포커스는 눈에 보이게 표시합니다. 공통 포커스 색상은 `--focus: var(--accent)`, 기본 링 간격은 `--ring-offset-width: 2px`입니다. 필드와 개별 컴포넌트의 포커스 스타일은 해당 원본을 따릅니다.
+- 컴포넌트가 지원하는 `data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`, `data-invalid` 등의 상태를 적용합니다. 선택·로딩·오류·비활성 상태가 화면과 접근성 트리에 함께 반영되는지 확인합니다.
+- 키보드 포커스는 눈에 보이게 표시합니다. 공통 포커스 색상은 `--focus: var(--accent)`, 기본 링 간격은 `--ring-offset-width: 2px`입니다. 필드별 차이는 각 컴포넌트 레퍼런스를 참고합니다.
 - 비활성화 시 공통 토큰은 `--disabled-opacity: 0.5`와 `--cursor-disabled: not-allowed`입니다. 실제 조작 가능 여부, 키보드 포커스, 보조 기술에는 컴포넌트 계약에 맞는 HTML과 ARIA 상태를 적용합니다.
 - 아이콘 전용 버튼에 접근성 이름을 제공하고 터치 대상의 크기를 확인합니다. 정적 콘텐츠는 기본 상태로 표시합니다.
-- 모션으로 요소의 등장·퇴장과 상태 전환을 전달합니다. 대상 배포본의 시간과 효과를 사용하며 시스템 모션 감소 설정을 반영합니다. [애니메이션 가이드](/docs/getting-started/animation)에서 상태별 적용 기준을 확인합니다.
+- 모션으로 요소의 등장·퇴장과 상태 전환을 전달하고 시스템 모션 감소 설정을 반영합니다. [애니메이션 가이드](/docs/getting-started/animation)에서 상태별 적용 기준을 확인합니다.
 
 ## 화면 검수
 
@@ -131,11 +131,6 @@ Hover·Soft·반전 배경·보조 테두리에는 `--accent-hover`, `--accent-s
 - 같은 화면에서 간격, 반경, 표면과 그림자 단계가 일관되는지 확인합니다. 구분선, 배지, 아이콘과 Accent는 정보를 전달할 때 사용합니다.
 - 기본 상태부터 눌림·선택·로딩·오류·비활성까지 확인합니다. 키보드로 오버레이를 사용하고 닫은 뒤 포커스가 돌아오는지 확인합니다.
 
-## 기준 원본
+## 사용자 정의 테마
 
-- [HeroUI DESIGN.md](https://heroui.com/react/DESIGN.md)
-- [HeroUI 기본 테마 변수](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/themes/default/variables.css)
-- [HeroUI 토큰 매핑과 반경 단계](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/themes/shared/theme.css)
-- [HeroUI 컴포넌트 문서](https://heroui.com/en/docs/react/components)
-
-세부 값과 동작은 구현 대상 HeroUI v3 버전의 스타일과 컴포넌트 소스를 기준으로 확인합니다. 제품 테마를 별도로 정의했다면 프로젝트의 디자인 기준과 실제 CSS를 함께 갱신합니다.
+제품 테마를 별도로 정의했다면 프로젝트의 디자인 기준과 실제 CSS를 함께 갱신합니다.

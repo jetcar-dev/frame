@@ -1,0 +1,192 @@
+.jds-item-card {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: .75rem 1rem;
+  border: 0;
+  border-radius: calc(var(--radius) * 2);
+  background-color: transparent;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+
+.jds-item-card--default {
+  background-color: var(--surface);
+  box-shadow: var(--surface-shadow);
+}
+
+.jds-item-card--secondary { background-color: var(--surface-secondary); }
+.jds-item-card--tertiary { background-color: var(--surface-tertiary); }
+.jds-item-card--outline { border: 1px solid var(--border); }
+
+.jds-item-card__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: var(--radius);
+  background-color: var(--default);
+}
+
+.jds-item-card__content {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .125rem;
+  min-inline-size: 0;
+}
+
+.jds-item-card__title,
+.jds-item-card__description {
+  display: block;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jds-item-card__title {
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.jds-item-card__description {
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1rem;
+}
+
+.jds-item-card__action {
+  flex: none;
+  max-inline-size: 65%;
+  padding-inline-start: .5rem;
+}
+
+.jds-item-card__action > [data-item-card-glyph] {
+  display: block;
+  color: var(--muted);
+}
+
+.jds-item-card [data-item-card-glyph$="chevron-right"]:dir(rtl) {
+  scale: -1 1;
+}
+
+.jds-item-card__inline-select {
+  max-inline-size: 100%;
+}
+
+.jds-item-card__inline-select .jds-select__trigger {
+  --select-trigger-bg: transparent;
+  --select-trigger-hover: color-mix(in oklab, var(--default) 30%, transparent);
+  --select-trigger-focus: var(--select-trigger-hover);
+  --select-trigger-shadow: none;
+  gap: .5rem;
+  min-block-size: 1.5rem;
+  padding: .125rem .25rem;
+  border: 0;
+  border-radius: calc(var(--radius) * .75);
+  color: var(--muted);
+}
+
+.jds-item-card__inline-select .jds-select__trigger:has(.jds-select__indicator) {
+  padding-inline-end: .25rem;
+}
+
+.jds-item-card__inline-select .jds-select__trigger:is(:hover, [aria-expanded="true"]) {
+  color: var(--foreground);
+}
+
+.jds-item-card__inline-select .jds-select__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+
+.jds-item-card__inline-select .jds-select__indicator {
+  position: static;
+  flex: none;
+  color: inherit;
+  rotate: none;
+}
+
+.jds-item-card__inline-select .jds-select__popover {
+  min-inline-size: min(7.125rem, calc(100vw - 1.5rem));
+}
+
+.jds-item-card__inline-select:has([aria-multiselectable="true"]) .jds-select__popover {
+  min-inline-size: min(10.1875rem, calc(100vw - 1.5rem));
+}
+
+:is(.jds-item-card--secondary, .jds-item-card--tertiary) .jds-item-card__icon {
+  background-color: color-mix(in oklab, var(--surface) 50%, transparent);
+}
+
+.jds-item-card--pressable {
+  position: relative;
+  inline-size: 100%;
+  overflow: hidden;
+  appearance: none;
+  cursor: var(--cursor-interactive);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.jds-item-card--pressable:focus-visible:not([data-focused]),
+.jds-item-card--pressable[data-focus-visible="true"] {
+  outline: 2px solid var(--focus);
+  outline-offset: var(--ring-offset-width);
+}
+
+.jds-item-card--pressable:disabled {
+  opacity: var(--disabled-opacity);
+  cursor: var(--cursor-disabled);
+}
+
+.jds-item-card--pressable:is([data-item-card-feedback="highlight"], [data-item-card-feedback="ripple"])::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  content: "";
+  transition: opacity 150ms ease;
+}
+
+@media (hover: hover) {
+  .jds-item-card--pressable:is([data-item-card-feedback="highlight"], [data-item-card-feedback="ripple"]):not(:disabled):hover::after {
+    opacity: .08;
+  }
+}
+
+.jds-item-card--pressable[data-item-card-feedback="highlight"]:not(:disabled):active::after {
+  opacity: .12;
+}
+
+.jds-item-card__ripple {
+  position: absolute;
+  border-radius: 50%;
+  background-color: currentColor;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-item-card--pressable::after {
+    transition: none;
+  }
+}
+
+.jds-item-card--pressable[data-reduce-motion]::after,
+[data-reduce-motion] .jds-item-card--pressable::after {
+  transition: none;
+}

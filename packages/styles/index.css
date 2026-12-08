@@ -42,6 +42,7 @@
 @import url("./components/input-group.css") layer(jds-components);
 @import url("./components/list-box.css") layer(jds-components);
 @import url("./components/select.css") layer(jds-components);
+@import url("./components/cell-select.css") layer(jds-components);
 @import url("./components/autocomplete.css") layer(jds-components);
 @import url("./components/combo-box.css") layer(jds-components);
 @import url("./components/search-field.css") layer(jds-components);
@@ -62,8 +63,12 @@
 @import url("./components/loader.css") layer(jds-components);
 @import url("./components/code-block.css") layer(jds-components);
 @import url("./components/empty-state.css") layer(jds-components);
+@import url("./components/timeline.css") layer(jds-components);
+@import url("./components/widget.css") layer(jds-components);
+@import url("./components/item-card.css") layer(jds-components);
 @import url("./components/surface.css") layer(jds-components);
 @import url("./components/switch.css") layer(jds-components);
+@import url("./components/cell-switch.css") layer(jds-components);
 @import url("./components/toggle-button.css") layer(jds-components);
 @import url("./components/toggle-button-group.css") layer(jds-components);
 @import url("./components/tag-group.css") layer(jds-components);

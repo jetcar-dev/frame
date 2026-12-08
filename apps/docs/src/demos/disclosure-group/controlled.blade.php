@@ -2,7 +2,6 @@
     .native-preview { box-sizing: border-box; width: 100%; max-width: 28rem; text-align: center; }
     .native-preview p { margin: 0; }
     .native-preview-details { display: flex; flex-direction: column; align-items: center; padding: 1rem; color: var(--muted); font-size: .875rem; line-height: 1.25rem; }
-    .native-preview-qr { display: block; width: 100%; max-width: 13.5rem; height: auto; aspect-ratio: 1; object-fit: cover; }
     .native-preview-action { margin-top: 1rem; text-decoration: none; }
     .native-preview { margin-inline: auto; padding: 1rem; }
     .native-preview-details { gap: .5rem; margin-inline: .5rem; }
@@ -23,7 +22,7 @@
 
 <div class="native-preview">
     <header>
-        <h3>HeroUI Native</h3>
+        <h3>Frame</h3>
         <div>
             <x-jds::button id="native-prev" size="sm" variant="secondary" is-icon-only is-disabled aria-label="이전 항목">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 10 4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -33,10 +32,10 @@
             </x-jds::button>
         </div>
     </header>
-    <x-jds::disclosure-group id="native-topics" :expanded-keys="['preview']" role="group" aria-label="HeroUI Native 안내">
+    <x-jds::disclosure-group id="native-topics" :expanded-keys="['preview']" role="group" aria-label="Frame 문서 안내">
         @foreach ([
-            'preview' => ['HeroUI Native 미리보기', '카메라로 QR 코드를 스캔하면 HeroUI Native 컴포넌트를 미리 볼 수 있습니다.', '기기에 Expo Go가 설치되어 있어야 합니다.'],
-            'download' => ['앱 다운로드', 'HeroUI Native 컴포넌트를 모바일 기기에서 확인하려면 Expo Go를 먼저 설치하세요.', 'iOS와 Android에서 사용할 수 있습니다.'],
+            'preview' => ['Frame 문서 둘러보기', '문서에서 Frame 컴포넌트 예제와 사용법을 살펴볼 수 있습니다.', '별도 앱 없이 브라우저에서 열 수 있습니다.'],
+            'download' => ['디자인 원칙', '컴포넌트 구성과 상호작용의 기본 기준을 확인하세요.', 'Blade 컴포넌트를 설계하거나 검수할 때 참고할 수 있습니다.'],
         ] as $key => [$title, $description, $note])
             @unless ($loop->first)
                 <x-jds::separator />
@@ -58,9 +57,8 @@
                 <x-jds::disclosure.content>
                     <x-jds::disclosure.body class="native-preview-details">
                         <p>{{ $description }}</p>
-                        <img class="native-preview-qr" src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/images/qr-code-native.png" width="216" height="216" alt="Expo Go에서 HeroUI Native를 미리 보는 QR 코드" />
                         <p>{{ $note }}</p>
-                        <a class="jds-button jds-button--md jds-button--primary native-preview-action" href="https://expo.dev/go" target="_blank" rel="noopener noreferrer">Expo Go 열기</a>
+                        <a class="jds-button jds-button--md jds-button--primary native-preview-action" href="{{ $key === 'preview' ? '/docs/components' : '/docs/getting-started/design-principles' }}" target="_blank" rel="noopener noreferrer">문서 열기</a>
                     </x-jds::disclosure.body>
                 </x-jds::disclosure.content>
             </x-jds::disclosure>

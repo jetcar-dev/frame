@@ -2,9 +2,9 @@
     <x-jds::empty-state.header>
         <x-jds::empty-state.media>
             <x-jds::avatar-group overlap="ring" aria-hidden="true">
-                @foreach ([['John Doe', 'blue', 'JD'], ['Kate Wilson', 'green', 'KW'], ['Emily Chen', 'purple', 'EC']] as [$name, $image, $initials])
+                @foreach ([['John Doe', 'portrait-1.webp', 'JD'], ['Kate Wilson', 'portrait-2.webp', 'KW'], ['Emily Chen', 'portrait-3.webp', 'EC']] as [$name, $image, $initials])
                     <x-jds::avatar>
-                        <x-jds::avatar.image :src="'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/'.$image.'.jpg'" :alt="$name" />
+                        <x-jds::avatar.image :src="'/images/avatar/'.$image" :alt="$name" />
                         <x-jds::avatar.fallback style="--avatar-fallback-foreground:var(--foreground)">{{ $initials }}</x-jds::avatar.fallback>
                     </x-jds::avatar>
                 @endforeach

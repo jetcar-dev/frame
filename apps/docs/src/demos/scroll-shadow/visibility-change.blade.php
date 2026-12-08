@@ -1,8 +1,7 @@
 @php
     $images = [
-        ['robot1.jpeg', 'A robot'],
-        ['avocado.jpeg', 'An avocado'],
-        ['oranges.jpeg', 'Oranges'],
+        ['mountain-road.jpg', 'Mountain road'],
+        ['ioniq-5.jpg', 'Electric car'],
     ];
 @endphp
 
@@ -30,7 +29,7 @@
                         @for ($i = 0; $i < 10; $i++)
                             @php([$image, $alt] = $images[$i % count($images)])
                             <x-jds::card variant="transparent" style="min-width:200px;flex-direction:row;gap:.75rem;padding:.25rem">
-                                <img class="scroll-shadow-demo-image" src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/{{ $image }}"
+                                <img class="scroll-shadow-demo-image" src="/images/card/{{ $image }}"
                                     alt="{{ $alt }}" loading="lazy">
                                 <div style="display:flex;flex:1;flex-direction:column;justify-content:center;gap:.25rem">
                                     <x-jds::card.title style="font-size:.875rem;line-height:1.25rem">Bridging the Future</x-jds::card.title>

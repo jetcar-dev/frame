@@ -158,8 +158,14 @@
   background-color: color-mix(in oklab, var(--default-foreground) 20%, transparent);
 }
 
-.jds-switch:is(:hover, :has(> [data-hovered="true"])) .jds-switch__control {
-  background-color: var(--switch-control-bg-hover);
+@media (hover: hover) {
+  .jds-switch:is(:hover, :has(> [data-hovered="true"])) .jds-switch__control {
+    background-color: var(--switch-control-bg-hover);
+  }
+
+  .jds-switch:is(:hover, :has(> [data-hovered="true"])) .jds-switch__content:has(> .jds-switch__input:checked) .jds-switch__control {
+    background-color: var(--switch-control-bg-checked-hover);
+  }
 }
 
 .jds-switch:is(:active, :has(> [data-pressed="true"])) .jds-switch__control {
@@ -181,7 +187,7 @@
   opacity: 0.4;
 }
 
-.jds-switch:is(:hover, :active, :has(> :is([data-hovered="true"], [data-pressed="true"]))) .jds-switch__content:has(> .jds-switch__input:checked) .jds-switch__control {
+.jds-switch:is(:active, :has(> [data-pressed="true"])) .jds-switch__content:has(> .jds-switch__input:checked) .jds-switch__control {
   background-color: var(--switch-control-bg-checked-hover);
 }
 

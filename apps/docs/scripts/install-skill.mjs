@@ -36,15 +36,10 @@ async function install() {
     throw error;
   }
 
-  const scripts = join(destination, 'scripts');
   try {
-    await mkdir(scripts);
     await writeFile(join(destination, 'SKILL.md'), skillFiles.markdown, {flag: 'wx'});
-    await writeFile(join(scripts, 'inspect-heroui.mjs'), skillFiles.inspector, {flag: 'wx'});
   } catch (error) {
-    await unlink(join(scripts, 'inspect-heroui.mjs')).catch(() => {});
     await unlink(join(destination, 'SKILL.md')).catch(() => {});
-    await rmdir(scripts).catch(() => {});
     await rmdir(destination).catch(() => {});
     throw error;
   }

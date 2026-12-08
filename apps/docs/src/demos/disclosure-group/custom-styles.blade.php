@@ -17,7 +17,7 @@
 <x-jds::disclosure-group class="help-disclosures" role="group" aria-label="고객 지원">
     @foreach ([
         'billing' => ['청구', '청구서는 매월 1일에 발행됩니다.'],
-        'support' => ['지원', 'help@heroui.com으로 문의해 주세요. 보통 영업일 기준 하루 안에 답변합니다.'],
+        'support' => ['지원', 'help@example.com으로 문의해 주세요. 보통 영업일 기준 하루 안에 답변합니다.'],
     ] as $key => [$title, $body])
         @unless ($loop->first)
             <x-jds::separator />

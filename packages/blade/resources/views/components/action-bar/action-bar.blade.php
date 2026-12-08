@@ -3,6 +3,7 @@
     'isAttached' => true,
     'orientation' => 'horizontal',
     'focusReturn' => null,
+    'for' => null,
 ])
 
 @php
@@ -17,11 +18,12 @@
 <div {{ $root->class('jds-action-bar')->merge([
     'data-slot' => 'action-bar',
     'data-focus-return' => $focusReturn,
+    'data-selection-for' => $for,
     'is-open' => $isOpen,
     'inert' => ! $isOpen,
     'aria-hidden' => $isOpen ? null : 'true',
 ]) }}>
-    <x-jds::toolbar :orientation="$orientation" :attributes="$surface">
+    <x-jds::toolbar :orientation="$orientation" :is-attached="$isAttached" :attributes="$surface">
         {{ $slot }}
     </x-jds::toolbar>
 </div>

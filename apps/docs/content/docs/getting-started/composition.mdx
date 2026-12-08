@@ -4,7 +4,7 @@ description: Blade와 BEM으로 기본 요소, 복합 컴포넌트, 슬롯을 �
 icon: Layers
 ---
 
-컴포넌트는 루트와 하위 요소에 스타일과 동작을 연결해 구성합니다. JET는 HeroUI v3의 BEM 구조와 상태 규칙을 따르고 공개 클래스에는 `jds-`를 붙입니다. 이 페이지의 앱 컴포넌트와 PHP 클래스는 사용 예제입니다.
+컴포넌트는 루트와 하위 요소에 스타일과 동작을 연결해 구성합니다. Frame은 BEM으로 구조와 상태를 표현하고, 공개 클래스에는 `jds-`를 붙입니다. 이 페이지의 앱 컴포넌트와 PHP 클래스는 사용 예제입니다.
 
 ## 프레임워크에 독립적인 스타일
 
@@ -49,7 +49,7 @@ icon: Layers
 
 ## BEM 클래스 직접 적용하기
 
-하나의 스타일을 적용할 때는 필요한 클래스를 마크업에 직접 지정합니다. Button 클래스는 HeroUI v3의 변형, 크기, 옵션 이름에 `jds-`를 붙여 사용합니다.
+하나의 스타일을 적용할 때는 필요한 클래스를 마크업에 직접 지정합니다. Button은 `.jds-button`에 변형, 크기와 상태에 맞는 modifier를 조합합니다.
 
 ```blade
 <a href="{{ url('/') }}" class="jds-button jds-button--tertiary jds-button--md">
@@ -70,7 +70,7 @@ icon: Layers
 
 ## 변형 값으로 클래스 선택하기
 
-변형과 크기를 여러 Blade 화면에서 전달받는다면 공개 BEM 이름으로 매핑하는 로직을 공유합니다. 아래는 앱에서 만드는 PHP 헬퍼 예제입니다. 기본 변형과 크기는 HeroUI v3 Button의 기본값을 따릅니다.
+변형과 크기를 여러 Blade 화면에서 전달받는다면 공개 BEM 이름으로 매핑하는 로직을 공유합니다. 아래는 앱에서 만드는 PHP 헬퍼 예제입니다. 기본 변형과 크기는 Frame Button의 기본값을 따릅니다.
 
 ```php
 <?php
@@ -113,7 +113,7 @@ Link의 슬롯은 별도 변형 값 없이 루트의 `.jds-link`와 아이콘의
 
 ## 복합 컴포넌트
 
-HeroUI v3 Alert는 Root, Indicator, Content, Title, Description으로 구성됩니다. Title의 기본 HTML 요소는 `p`이고 Description은 `span`입니다. 앱에서는 이 구조를 익명 Blade 컴포넌트에 담고, 이름 있는 슬롯으로 일부를 교체할 수 있습니다.
+Frame Alert는 Root, Indicator, Content, Title, Description으로 구성됩니다. Title의 기본 HTML 요소는 `p`이고 Description은 `span`입니다. 앱에서는 이 구조를 익명 Blade 컴포넌트에 담고, 이름 있는 슬롯으로 일부를 교체할 수 있습니다.
 
 ```blade
 {{-- resources/views/components/order-alert.blade.php --}}
@@ -186,7 +186,7 @@ HeroUI v3 Alert는 Root, Indicator, Content, Title, Description으로 구성됩�
 
 **툴팁이 있는 아이콘 버튼**
 
-버튼의 접근성 이름은 `aria-label`로 제공합니다. 브라우저 컨트롤러가 hover와 키보드 포커스에 반응해 툴팁을 표시하고, 표시 중에는 트리거의 `aria-describedby`를 툴팁 ID에 연결합니다. Escape나 포커스 이동으로 닫히는 동작도 연결합니다. HeroUI v3 기본 테마의 포인터 지연은 `--tooltip-delay: 1500ms`와 `--tooltip-close-delay: 500ms`입니다.
+버튼의 접근성 이름은 `aria-label`로 제공합니다. 브라우저 컨트롤러가 hover와 키보드 포커스에 반응해 툴팁을 표시하고, 표시 중에는 트리거의 `aria-describedby`를 툴팁 ID에 연결합니다. Escape나 포커스 이동으로 닫히는 동작도 연결합니다. Frame 기본 테마의 포인터 지연은 `--tooltip-delay: 1500ms`와 `--tooltip-close-delay: 500ms`입니다.
 
 ```blade
 <button type="button" aria-label="설정"

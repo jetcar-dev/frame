@@ -1,0 +1,87 @@
+---
+title: Widget
+description: 차트, 표, 지표를 제목과 범례가 있는 패널에 담습니다.
+---
+
+## 사용법
+
+`title`과 필요하면 `description`을 지정하고, 표시할 내용은 태그 사이에 넣으세요. 헤더와 콘텐츠 영역이 자동으로 생깁니다.
+
+<WidgetExample name="simple" label="한 태그로 만든 방문자 수 위젯" />
+
+## 직접 구성하기
+
+범례, 패딩이 없는 테이블 등 배치를 직접 지정하려면 `title` 속성 대신 `header`와 `content` 하위 태그를 조합하세요. 간단한 방식에서도 `legend`, `footer` 이름 슬롯으로 내용을 덧붙일 수 있습니다. Widget은 배치와 표면을 제공하며 데이터를 가져오지 않습니다.
+
+<WidgetExample name="usage" label="입력·출력 토큰 추이" />
+
+## 구조
+
+```blade
+<x-jds::widget as="section" aria-labelledby="traffic-title">
+    <x-jds::widget.header>
+        <x-jds::widget.title id="traffic-title">방문자 수</x-jds::widget.title>
+        <x-jds::widget.description>최근 30일</x-jds::widget.description>
+    </x-jds::widget.header>
+    <x-jds::widget.content>24,810명</x-jds::widget.content>
+    <x-jds::widget.footer>오늘 오전 9시 갱신</x-jds::widget.footer>
+</x-jds::widget>
+```
+
+## 대시보드 그리드
+
+바깥 컨테이너에 CSS Grid를 적용해 넓은 화면에서 여러 위젯을 나란히 놓습니다. 좁은 화면에서는 한 열로 표시합니다.
+
+<WidgetExample name="dashboard-grid" label="지표와 차트가 있는 대시보드" />
+
+## 주요 지표
+
+값, 증감 표시, 작은 추이 그래프를 하나의 Widget에 함께 넣을 수 있습니다.
+
+<WidgetExample name="with-kpis" label="매출·이탈률·활성 사용자" />
+
+## 선 차트
+
+헤더 범례의 색상과 차트의 선 색상을 맞춥니다.
+
+<WidgetExample name="with-line-chart" label="유입 경로 선 차트" />
+
+## 막대 차트
+
+<WidgetExample name="with-bar-chart" label="요청 수 막대 차트" />
+
+## 원형 차트
+
+범례는 헤더가 아닌 콘텐츠 안에도 배치할 수 있습니다.
+
+<WidgetExample name="with-pie-chart" label="브라우저별 사용 비율" />
+
+차트와 지표 예제는 Blade와 SVG로 작성한 표시 예제입니다. 별도 차트 라이브러리를 설치하지 않아도 볼 수 있습니다.
+
+## 테이블
+
+테이블을 콘텐츠 가장자리까지 배치하려면 `widget.content`의 패딩을 제거하고 Table에 `variant="secondary"`를 지정하세요.
+
+<WidgetExample name="with-table" label="팀 구성원 표" />
+
+## 사용량 요약
+
+Frame Table과 ProgressCircle을 함께 사용한 예제입니다.
+
+<WidgetExample name="usage-summary" label="API·토큰 사용량 요약" />
+
+## API Reference
+
+| 태그 | 요소 | 속성 및 역할 |
+| --- | --- | --- |
+| `x-jds::widget` | `div` | `as`: `div`(기본), `article`, `section`, `aside` |
+| `x-jds::widget` | `div` | `title`, `description`: 간단한 방식의 제목과 보조 문구. 본문은 기본 슬롯에 작성합니다. |
+| `x-jds::widget.header` | `div` | 제목과 설명, 범례 또는 동작을 놓습니다. |
+| `x-jds::widget.title` | `span` | 콘텐츠를 설명하는 제목입니다. |
+| `x-jds::widget.description` | `span` | 기간 등의 보조 정보를 표시합니다. |
+| `x-jds::widget.content` | `div` | 기본 16px 패딩이 있는 콘텐츠 영역입니다. |
+| `x-jds::widget.footer` | `div` | 동작이나 갱신 시각 등을 놓는 선택 영역입니다. |
+| `x-jds::widget.legend` | `div` | 범례 항목을 가로로 배치합니다. |
+| `x-jds::widget.legend-item` | `div` | `color`: 색상 점의 CSS 색상 값입니다. 이름은 슬롯에 작성합니다. |
+
+각 영역은 필요한 것만 추가할 수 있습니다. Widget은 포커스를 가로채지 않으므로 키보드 동작은 내부의 링크, 버튼, 표 등이 담당합니다.

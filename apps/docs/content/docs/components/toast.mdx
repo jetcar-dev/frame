@@ -81,7 +81,7 @@ Provider 안에 `data-toast-icon` 템플릿을 등록한 뒤 이름을 `indicato
 
 ### 사용자 정의 렌더링
 
-HeroUI의 React 렌더 함수는 Frame에서 Blade `<template>`과 `template` 옵션으로 바뀝니다. 제목과 설명을 전달하면 해당 슬롯의 텍스트를 채웁니다.
+사용자 정의 토스트는 Blade `<template>`에 작성하고 `template` 옵션으로 연결합니다. 제목과 설명을 전달하면 해당 슬롯의 텍스트를 채웁니다.
 
 <ToastExample name="custom-toast" label="Blade 템플릿으로 구성한 토스트" />
 
@@ -99,7 +99,7 @@ HeroUI의 React 렌더 함수는 Frame에서 Blade `<template>`과 `template` �
 
 ### 독립 큐
 
-Provider마다 큐가 독립적입니다. HeroUI의 `ToastQueue` 객체 대신 `provider`에 Blade Provider의 ID를 전달합니다. 생략하면 첫 번째 Provider를 사용합니다.
+Provider마다 큐가 독립적입니다. `provider`에는 대상 Blade Provider의 ID를 전달합니다. 생략하면 첫 번째 Provider를 사용합니다.
 
 <ToastExample name="custom-queue" label="독립된 알림 큐" />
 

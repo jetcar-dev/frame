@@ -13,10 +13,10 @@
 </style>
 
 <x-jds::list-box aria-label="Assignee" class="assignee-list" selection-mode="single">
-    @foreach ([['1', 'Bob', 'bob@heroui.com', 'blue.jpg'], ['2', 'Fred', 'fred@heroui.com', 'green.jpg']] as [$key, $name, $email, $image])
+    @foreach ([['1', 'Bob', 'bob@example.com', 'portrait-1.webp'], ['2', 'Fred', 'fred@example.com', 'portrait-2.webp']] as [$key, $name, $email, $image])
         <x-jds::list-box.item :value="$key" :text-value="$name">
             <x-jds::avatar size="sm">
-                <x-jds::avatar.image :src="'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/'.$image" :alt="$name" />
+                <x-jds::avatar.image :src="'/images/avatar/'.$image" :alt="$name" />
                 <x-jds::avatar.fallback>{{ $name[0] }}</x-jds::avatar.fallback>
             </x-jds::avatar>
             <div style="display: flex; flex-direction: column;">

@@ -192,7 +192,14 @@
             return [...(index ? [document.createTextNode(', ')] : []), content];
           });
           valueContent.replaceChildren(...fragments);
-        } else valueContent.textContent = picked.length ? labels.join(', ') : value.dataset.placeholderText ?? root.dataset.placeholder;
+        } else if (picked.length) {
+          const locale = value.closest('[lang]')?.lang || undefined;
+          valueContent.textContent = value.dataset.jdsSelectListFormat === 'true' && typeof Intl.ListFormat === 'function'
+            ? new Intl.ListFormat(locale).format(labels)
+            : labels.join(', ');
+        } else {
+          valueContent.textContent = value.dataset.placeholderText ?? root.dataset.placeholder;
+        }
         flag(value, 'data-placeholder', !picked.length);
       }
       if (!combo && originalName && trigger.hasAttribute('aria-label')) {
@@ -626,6 +633,8 @@
 
     const earlyValue = root.value;
     const earlyOpen = root.isOpen;
+    const earlyDisabled = root.disabled;
+    const earlyRequired = root.required;
     const earlyInputValue = root.inputValue;
     Object.defineProperties(root, {
       value: {
@@ -636,6 +645,22 @@
         },
       },
       selectedOptions: {configurable: true, get: () => native.selectedOptions},
+      disabled: {
+        configurable: true,
+        get: () => native.disabled,
+        set: value => {
+          flag(root, 'data-disabled', Boolean(value));
+          controller.sync();
+        },
+      },
+      required: {
+        configurable: true,
+        get: () => root.dataset.required === 'true',
+        set: value => {
+          flag(root, 'data-required', Boolean(value));
+          controller.sync();
+        },
+      },
       isOpen: {configurable: true, get: () => open, set: value => setOpen(Boolean(value), {restore: !value && root.contains(document.activeElement)})},
     });
     if (combo) Object.defineProperty(root, 'inputValue', {
@@ -687,6 +712,8 @@
     };
     instances.set(root, controller);
     controller.sync();
+    if (earlyDisabled !== undefined) root.disabled = earlyDisabled;
+    if (earlyRequired !== undefined) root.required = earlyRequired;
     if (earlyValue !== undefined) root.value = earlyValue;
     if (combo && earlyInputValue !== undefined) root.inputValue = earlyInputValue;
     if (earlyOpen ?? root.dataset.defaultOpen === 'true') setOpen(true, {move: root.dataset.autofocus === 'true'});

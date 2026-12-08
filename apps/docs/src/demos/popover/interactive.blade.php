@@ -1,7 +1,7 @@
 <x-jds::popover>
     <x-jds::popover.trigger aria-label="User profile" style="display:flex; align-items:center; gap:8px; text-align:start">
         <x-jds::avatar size="sm">
-            <x-jds::avatar.image src="https://img.heroui.chat/image/avatar?w=400&h=400&u=1" alt="Sarah Johnson" />
+            <x-jds::avatar.image src="/images/avatar/portrait-2.webp" alt="Sarah Johnson" />
             <x-jds::avatar.fallback>SJ</x-jds::avatar.fallback>
         </x-jds::avatar>
         <span style="display:flex; flex-direction:column">
@@ -14,7 +14,7 @@
             <div style="display:flex; align-items:center; justify-content:space-between">
                 <div style="display:flex; align-items:center; gap:12px">
                     <x-jds::avatar size="md">
-                        <x-jds::avatar.image src="https://img.heroui.chat/image/avatar?w=400&h=400&u=1" alt="Sarah Johnson" />
+                        <x-jds::avatar.image src="/images/avatar/portrait-2.webp" alt="Sarah Johnson" />
                         <x-jds::avatar.fallback>SJ</x-jds::avatar.fallback>
                     </x-jds::avatar>
                     <div>

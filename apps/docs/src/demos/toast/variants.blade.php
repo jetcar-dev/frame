@@ -1,8 +1,8 @@
 @php
     $variants = [
-        ['default', 'tertiary', '기본 토스트', '팀에 초대받았습니다', 'Bob 님이 HeroUI 팀에 초대했습니다.', '닫기', 'tertiary'],
+        ['default', 'tertiary', '기본 토스트', '팀에 초대받았습니다', 'Bob 님이 Frame 팀에 초대했습니다.', '닫기', 'tertiary'],
         ['accent', 'secondary', '강조 토스트', '크레딧이 2개 남았습니다', '크레딧을 더 받으려면 유료 요금제를 이용하세요.', '업그레이드', 'primary'],
-        ['success', 'tertiary', '성공 토스트', '요금제가 업그레이드되었습니다', 'HeroUI Chat을 계속 사용할 수 있습니다.', '결제 관리', 'primary'],
+        ['success', 'tertiary', '성공 토스트', '요금제가 업그레이드되었습니다', '팀 채팅을 계속 사용할 수 있습니다.', '결제 관리', 'primary'],
         ['warning', 'tertiary', '주의 토스트', '남은 크레딧이 없습니다', '계속하려면 유료 요금제로 업그레이드하세요.', '업그레이드', 'primary'],
         ['danger', 'danger-soft', '오류 토스트', '저장 공간이 가득 찼습니다', '파일을 삭제해 공간을 확보하세요. 긴 설명의 줄바꿈도 확인할 수 있습니다.', '삭제', 'danger'],
     ];

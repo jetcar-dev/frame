@@ -25,10 +25,10 @@
     <x-jds::tag-group selection-mode="single">
         <x-jds::label>With Avatars</x-jds::label>
         <x-jds::tag-group.list>
-            @foreach (['Fred' => 'blue', 'Michael' => 'green', 'Jane' => 'purple'] as $name => $color)
+            @foreach (['Fred' => 'portrait-1.webp', 'Michael' => 'portrait-2.webp', 'Jane' => 'portrait-3.webp'] as $name => $color)
                 <x-jds::tag id="{{ strtolower($name) }}" text-value="{{ $name }}">
                     <x-jds::avatar style="width:16px; height:16px" aria-hidden="true">
-                        <x-jds::avatar.image src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/{{ $color }}.jpg" alt="" />
+                        <x-jds::avatar.image src="/images/avatar/{{ $color }}" alt="" />
                         <x-jds::avatar.fallback>{{ $name[0] }}</x-jds::avatar.fallback>
                     </x-jds::avatar>
                     {{ $name }}

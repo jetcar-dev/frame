@@ -13,7 +13,7 @@
     </x-jds::card.header>
 
     <x-jds::card.footer>
-        <x-jds::link href="https://heroui.com" target="_blank" rel="noopener noreferrer"
+        <x-jds::link href="/docs" target="_blank" rel="noopener noreferrer"
                      aria-label="Go to Acme Creator Hub (opens in new tab)">
             Creator Hub <x-jds::link.icon />
         </x-jds::link>

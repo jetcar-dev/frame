@@ -1,0 +1,143 @@
+.jds-timeline {
+  --timeline-spacing: var(--spacing, .25rem);
+  --timeline-marker-size: calc(var(--timeline-spacing) * 7);
+  --timeline-rail-width: var(--timeline-marker-size);
+  --timeline-gap: calc(var(--timeline-spacing) * 3.5);
+  --timeline-item-gap: calc(var(--timeline-spacing) * 4);
+  --timeline-marker-border: var(--border);
+  --timeline-marker-fg: var(--muted);
+  --timeline-current-color: var(--accent);
+  --timeline-connector-size: calc(var(--timeline-spacing) * .5);
+  --timeline-connector-color: var(--separator);
+  --timeline-columns: var(--timeline-rail-width) minmax(0, 1fr);
+  --timeline-rail-column: 1;
+  --timeline-content-column: 2;
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.jds-timeline--sm {
+  --timeline-marker-size: calc(var(--timeline-spacing) * 5.5);
+  --timeline-gap: calc(var(--timeline-spacing) * 2.5);
+}
+
+.jds-timeline--lg {
+  --timeline-marker-size: calc(var(--timeline-spacing) * 9);
+  --timeline-gap: calc(var(--timeline-spacing) * 4.5);
+}
+
+.jds-timeline--compact { --timeline-item-gap: calc(var(--timeline-spacing) * 3); }
+
+.jds-timeline--axis-center {
+  --timeline-columns: minmax(0, 1fr) var(--timeline-rail-width) minmax(0, 1fr);
+  --timeline-rail-column: 2;
+  --timeline-content-column: 3;
+}
+
+.jds-timeline__item {
+  display: grid;
+  grid-template-columns: var(--timeline-columns);
+  column-gap: var(--timeline-gap);
+  min-inline-size: 0;
+  padding-block-end: var(--timeline-item-gap);
+}
+
+.jds-timeline__item:last-child { padding-block-end: 0; }
+
+.jds-timeline__rail {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  grid-column: var(--timeline-rail-column);
+  grid-row: 1;
+  min-block-size: var(--timeline-marker-size);
+}
+
+.jds-timeline__marker {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--timeline-marker-size);
+  block-size: var(--timeline-marker-size);
+  border: 1px solid var(--timeline-marker-stroke, var(--timeline-marker-border));
+  border-radius: 9999px;
+  color: var(--timeline-marker-color, var(--timeline-marker-fg));
+  background-color: var(--timeline-marker-fill, transparent);
+  font-size: .75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+.jds-timeline__marker--sm { font-size: .625rem; line-height: .9375rem; }
+.jds-timeline__marker--lg { border-width: 2px; font-size: .875rem; line-height: 1.25rem; }
+
+.jds-timeline__marker > svg {
+  inline-size: calc(var(--timeline-marker-size) / 2);
+  block-size: calc(var(--timeline-marker-size) / 2);
+}
+
+.jds-timeline__marker[data-status='current'] {
+  --timeline-marker-color: var(--timeline-current-color);
+  --timeline-marker-stroke: var(--timeline-current-color);
+  --timeline-marker-fill: var(--accent-soft);
+}
+
+.jds-timeline__marker[data-status='success'] { --timeline-tone: var(--success); }
+.jds-timeline__marker[data-status='warning'] { --timeline-tone: var(--warning); }
+.jds-timeline__marker[data-status='danger'] { --timeline-tone: var(--danger); }
+
+.jds-timeline__marker:is([data-status='success'], [data-status='warning'], [data-status='danger']) {
+  --timeline-marker-color: var(--timeline-tone);
+  --timeline-marker-stroke: color-mix(in srgb, var(--timeline-tone) 55%, var(--timeline-marker-border));
+  --timeline-marker-fill: color-mix(in srgb, var(--timeline-tone) 12%, transparent);
+}
+
+.jds-timeline__connector {
+  position: absolute;
+  inset-block: var(--timeline-marker-size) calc(-1 * var(--timeline-item-gap));
+  inset-inline-start: calc((100% - var(--timeline-connector-size)) / 2);
+  inline-size: var(--timeline-connector-size);
+  background-color: var(--timeline-connector-color);
+  pointer-events: none;
+}
+
+.jds-timeline__item:last-child > .jds-timeline__rail > .jds-timeline__connector:not([data-force='true']) { display: none; }
+
+.jds-timeline__content {
+  display: flex;
+  flex-direction: column;
+  grid-column: var(--timeline-content-column);
+  grid-row: 1;
+  min-inline-size: 0;
+  min-block-size: var(--timeline-marker-size);
+  overflow-wrap: anywhere;
+}
+
+.jds-timeline__item--align-center > .jds-timeline__content { justify-content: center; }
+
+.jds-timeline--axis-center > .jds-timeline__item > .jds-timeline__content {
+  justify-self: start;
+  max-inline-size: 100%;
+  align-items: start;
+  text-align: start;
+}
+
+.jds-timeline--axis-center > .jds-timeline__item > .jds-timeline__content[data-side='start'],
+.jds-timeline--axis-center > .jds-timeline__item[data-side='start'] > .jds-timeline__content:not([data-side]),
+.jds-timeline--axis-center[data-placement='start'] > .jds-timeline__item:not([data-side]) > .jds-timeline__content:not([data-side]),
+.jds-timeline--axis-center[data-placement='alternate'] > .jds-timeline__item:nth-child(even of .jds-timeline__item):not([data-side]) > .jds-timeline__content:not([data-side]) {
+  grid-column: var(--timeline-start-content-column, 1);
+  justify-self: var(--timeline-start-content-justify, end);
+  align-items: var(--timeline-start-content-align, end);
+  text-align: var(--timeline-start-content-align, end);
+}

@@ -1,18 +1,18 @@
 @php
-    $imageBase = 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars';
+    $imageBase = '/images/avatar';
     $users = [
-        ['John Doe', 'blue', 'JD'],
-        ['Kate Wilson', 'green', 'KW'],
-        ['Emily Chen', 'purple', 'EC'],
-        ['Michael Brown', 'orange', 'MB'],
-        ['Olivia Davis', 'red', 'OD'],
+        ['John Doe', 'portrait-1.webp', 'JD'],
+        ['Kate Wilson', 'portrait-2.webp', 'KW'],
+        ['Emily Chen', 'portrait-3.webp', 'EC'],
+        ['Michael Brown', 'portrait-4.webp', 'MB'],
+        ['Olivia Davis', 'portrait-5.webp', 'OD'],
     ];
 @endphp
 
 <x-jds::avatar-group is-grid :max="5">
     @foreach ($users as [$name, $image, $initials])
         <x-jds::avatar>
-            <x-jds::avatar.image :src="$imageBase.'/'.$image.'.jpg'" :alt="$name" />
+            <x-jds::avatar.image :src="$imageBase.'/'.$image" :alt="$name" />
             <x-jds::avatar.fallback role="img" :aria-label="$name">{{ $initials }}</x-jds::avatar.fallback>
         </x-jds::avatar>
     @endforeach

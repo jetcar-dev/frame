@@ -4,7 +4,7 @@ Frame v3 저장소에서 작업하는 에이전트를 위한 지침입니다.
 
 ## 저장소 개요
 
-Frame v3는 HeroUI v3의 디자인 구조를 따르는 Laravel Blade 컴포넌트 라이브러리입니다. 워크스페이스에 한국어 문서 앱과 Blade·스타일 패키지가 있습니다.
+Frame v3는 Laravel Blade 컴포넌트 라이브러리입니다. 워크스페이스에 한국어 문서 앱과 Blade·스타일 패키지가 있습니다.
 
 ### 기술 스택
 
@@ -31,7 +31,7 @@ apps/docs/
   turbo.json          문서 앱에만 적용되는 Turbo 설정
 packages/blade/      Blade 컴포넌트와 브라우저 동작
 packages/styles/     컴포넌트 CSS와 기본 테마
-skills/jds-blade/    Blade 작업 지침과 HeroUI 원본 조회 스크립트
+skills/jds-blade/    Blade 작업 지침과 개발용 도구
 package.json         npm 워크스페이스 범위와 루트 명령
 package-lock.json    워크스페이스 의존성 락파일
 turbo.json           공통 작업 설정
@@ -73,7 +73,7 @@ turbo.json           공통 작업 설정
 | 폼과 상태 | 접근성 이름과 오류 메시지, 비활성·읽기 전용 상태, 실제 폼 제출 값과 리셋, 화면 상태와 ARIA 상태의 일치 |
 | 브라우저 동작 | 키보드 이동과 활성화, 오버레이 닫기와 포커스 복귀, 포인터 캡처와 드래그, 스크롤과 레이아웃 측정, 전환 종료, 모션 감소 |
 
-동작 테스트는 역할·접근성 이름·레이블·텍스트로 요소를 찾고, 공개 상태 속성과 포커스·선택·제출 결과를 단언합니다. `data-slot`이나 BEM 클래스는 공개 계약에 해당하는 항목만 검사합니다. 색상·크기·모션의 일치는 대상 HeroUI 버전과 같은 상태에서 실제 렌더링이나 계산된 스타일을 비교해 확인합니다.
+동작 테스트는 역할·접근성 이름·레이블·텍스트로 요소를 찾고, 공개 상태 속성과 포커스·선택·제출 결과를 단언합니다. `data-slot`이나 BEM 클래스는 공개 계약에 해당하는 항목만 검사합니다. 색상·크기·모션의 일치는 대상 기준과 같은 상태에서 실제 렌더링이나 계산된 스타일을 비교해 확인합니다.
 
 포커스 트랩, 실제 치수·스크롤 측정, 포인터 캡처, 전환 종료에 의존하는 변경은 브라우저에서 확인합니다. 검증 결과에는 실행한 검사와 실제로 확인한 상태를 적습니다.
 
@@ -85,7 +85,7 @@ turbo.json           공통 작업 설정
 
 아래 기준은 Frame Blade 컴포넌트 구현을 요청받은 작업에 적용합니다. 문서 틀, 컴포넌트 패키지, 미리보기 앱은 각각 요청된 범위에서 작업합니다.
 
-Frame은 대상 HeroUI v3 배포본의 시각적 결과와 상호작용을 Blade, 일반 CSS, 필요한 브라우저 JavaScript로 재현합니다. 구현 기술을 바꿀 때도 기본 스타일, 상태별 동작, 키보드 조작, 접근성 결과를 동일하게 유지합니다. 차이가 필요한 경우 작업 전에 사용자와 범위를 정합니다.
+Frame은 Blade, 일반 CSS와 필요한 브라우저 JavaScript로 컴포넌트를 구현합니다. 참조 구현이 지정된 작업에서는 해당 버전의 시각적 결과와 상호작용을 검수합니다. 구현 기술을 바꿀 때도 기본 스타일, 상태별 동작, 키보드 조작, 접근성 결과를 동일하게 유지합니다. 차이가 필요한 경우 작업 전에 사용자와 범위를 정합니다.
 
 Frame Blade 컴포넌트를 설계하거나 수정·검수할 때는 [디자인 원칙](apps/docs/content/docs/getting-started/design-principles.mdx)의 구현·검수 기준에서 변경에 해당하는 행을 적용합니다. 기존 컴포넌트를 수정할 때는 그 컴포넌트의 공개 속성, 슬롯, 렌더링 결과를 먼저 확인합니다.
 
@@ -93,9 +93,9 @@ Frame Blade 컴포넌트를 설계하거나 수정·검수할 때는 [디자인 
 
 ### 파일 구성과 새 컴포넌트
 
-HeroUI 원본에서 컴포넌트의 공개 API, 슬롯, 마크업, CSS, 상태를 먼저 확인합니다. Frame에서는 Blade 마크업, 스타일, 브라우저 동작을 역할별로 구분합니다. 패키지 경로와 등록 방식은 구현 시 확정한 구조를 따릅니다.
+기존 구현과 작업에서 지정한 참조의 공개 API, 슬롯, 마크업, CSS, 상태를 먼저 확인합니다. Frame에서는 Blade 마크업, 스타일, 브라우저 동작을 역할별로 구분합니다. 패키지 경로와 등록 방식은 구현 시 확정한 구조를 따릅니다.
 
-1. 참고할 HeroUI v3 버전과 컴포넌트의 문서, 구현, 스타일 매핑, CSS 및 동작 테스트를 확인합니다.
+1. 대상 버전과 컴포넌트의 문서, 구현, 스타일 매핑, CSS 및 동작 테스트를 확인합니다.
 2. 기본 variant와 크기, 슬롯 순서, 네이티브 HTML 및 ARIA 의미를 정리합니다. 기본 크기는 블록 클래스에 두고 크기 modifier에는 필요한 차이만 둡니다.
 3. Blade 속성에서 공개 modifier 클래스로 매핑하고 선언은 컴포넌트 CSS에 둡니다. 공통 요소의 스타일을 먼저 불러오고 특화 스타일을 그 위에 적용합니다.
 4. 패키지의 Blade 등록과 스타일 진입점에서 새 컴포넌트를 사용할 수 있는지 확인합니다. 구현과 함께 사용 예제와 지원 컴포넌트 목록을 갱신합니다.
@@ -103,7 +103,7 @@ HeroUI 원본에서 컴포넌트의 공개 API, 슬롯, 마크업, CSS, 상태�
 
 ### 복합 컴포넌트와 공개 API
 
-HeroUI의 루트와 하위 요소를 Blade로 조합할 수 있게 표현합니다. 예를 들어 Card의 Header, Title, Content, Footer는 독립적으로 배치할 수 있는 요소입니다. 공개 API는 실제로 등록된 Blade 태그, 속성, 슬롯을 기준으로 문서화합니다. 공통 Label, Description, FieldError 같은 요소가 있으면 여러 컴포넌트에서 조합해 씁니다.
+루트와 하위 요소를 Blade로 조합할 수 있게 표현합니다. 예를 들어 Card의 Header, Title, Content, Footer는 독립적으로 배치할 수 있는 요소입니다. 공개 API는 실제로 등록된 Blade 태그, 속성, 슬롯을 기준으로 문서화합니다. 공통 Label, Description, FieldError 같은 요소가 있으면 여러 컴포넌트에서 조합해 씁니다.
 
 호출자가 전달한 `id`, `class`, `aria-*`, `data-*`는 `$attributes`로 해당 의미를 가진 실제 HTML 요소에 전달합니다. 예를 들어 버튼 속성은 래퍼 대신 상호작용 요소에 연결합니다. 공개 하위 요소의 `data-slot` 이름과 레이블·패널의 ID 관계를 유지합니다.
 
@@ -111,7 +111,7 @@ HeroUI의 루트와 하위 요소를 Blade로 조합할 수 있게 표현합니�
 
 - 테마의 의미 기반 토큰과 컴포넌트의 variant 매핑을 구분합니다. 예를 들어 `accent`는 색상 토큰이고 `primary`는 버튼 variant입니다.
 - 라이트·다크 모드는 동일한 토큰 이름을 사용합니다. 모드별 색상 값은 테마에서 해석합니다.
-- 대상 HeroUI 배포본의 BEM 구조를 유지하고 Frame 공개 CSS 클래스에는 `jds-`를 붙입니다. 예를 들어 블록은 `jds-button`, 하위 요소는 `jds-accordion__trigger`, 변형은 `jds-button--primary`입니다.
+- Frame은 BEM 구조를 사용하며 공개 CSS 클래스에는 `jds-`를 붙입니다. 예를 들어 블록은 `jds-button`, 하위 요소는 `jds-accordion__trigger`, 변형은 `jds-button--primary`입니다.
 - 패키지가 제공하는 Blade 컴포넌트는 `jds` 네임스페이스에 등록합니다. 문서와 앱에서는 `<x-jds::button>`처럼 호출합니다.
 - 배포하는 Frame Blade 컴포넌트의 마크업과 스타일은 공개 BEM 클래스, 일반 CSS, CSS 변수로 작성합니다. 컴포넌트 동작이나 스타일을 위해 소비자에게 Tailwind 설치 또는 빌드를 요구하지 않습니다. 문서 앱에서는 Tailwind를 사용할 수 있습니다.
 - 문서 앱에서 Tailwind 유틸리티를 조건에 따라 선택할 때는 유틸리티 이름 전체를 소스에 적습니다.
@@ -120,7 +120,7 @@ HeroUI의 루트와 하위 요소를 Blade로 조합할 수 있게 표현합니�
 
 원본이 지원하는 네이티브 선택자와 상태 속성을 함께 적용합니다. 예를 들어 버튼 hover는 `@media (hover: hover)`에서 `:hover`와 `[data-hovered="true"]`를 사용하며, 누름은 `:active`와 `[data-pressed="true"]`를 사용합니다. 브라우저 컨트롤러에서 포커스를 관리하는 대상은 `[data-focus-visible="true"]`를 사용하고, 원본과 같이 `:focus-visible:not([data-focused])`로 네이티브 폴백을 제한합니다. 필드처럼 포커스 규칙이 다른 컴포넌트는 해당 스타일을 따릅니다.
 
-애니메이션은 `data-entering`·`data-exiting`의 적용 시점, 재생 시간, 지연, easing, 배율, 이동 거리와 방향, 불투명도를 대상 배포본에 맞춥니다. 시스템의 모션 감소 설정과 HeroUI의 `data-reduce-motion`도 해당 동작에 포함합니다.
+애니메이션은 `data-entering`·`data-exiting`의 적용 시점, 재생 시간, 지연, easing, 배율, 이동 거리와 방향, 불투명도를 대상 배포본에 맞춥니다. 시스템의 모션 감소 설정과 `data-reduce-motion`도 해당 동작에 포함합니다.
 
 ## 문서와 외부 참조
 
@@ -131,12 +131,12 @@ HeroUI의 루트와 하위 요소를 Blade로 조합할 수 있게 표현합니�
 - App Router 코드를 수정할 때는 설치된 Next.js 버전의 가이드를 확인합니다. 공개 예제에는 문서화된 설치 방식으로 호출할 수 있는 Blade 태그와 자산을 사용합니다.
 - 컴포넌트를 문서화할 때는 실제로 제공하는 속성, 슬롯, 접근성 동작을 기준으로 설명합니다. 미리보기를 추가할 때는 Blade 파일 하나를 렌더링과 복사 코드에 함께 사용합니다.
 - 기본 사용법과 변형·상태 예제에는 패키지의 색상과 상태 스타일을 적용합니다. 미리보기 배치에 지정한 여백과 모서리 반경이 패키지 기본값과 다르면 문서에 명시합니다. 사용자 정의를 보여주는 예제에는 해당 CSS를 복사 코드에 포함합니다.
-- HeroUI는 문서 구성과 예제의 참고로 사용합니다. 설명은 Frame Blade에서 독자가 실제로 할 일을 먼저 보여주고, API 이름은 코드와 동일하게 적습니다.
+- 설명은 Frame Blade에서 독자가 실제로 할 일을 먼저 보여주고, API 이름은 코드와 동일하게 적습니다.
 - 기존 컴포넌트의 예제를 옮길 때는 해당 버전의 공식 문서에 연결된 데모 소스를 기준으로 예제 순서, 제목, 항목, 기본 선택값, 배치와 상호작용을 검수합니다. Blade API 때문에 같은 예제를 제공하기 어려우면 해당 차이를 문서에 적습니다.
 - 문서의 본문은 Pretendard, 코드는 JetBrains Mono를 사용합니다. 기존 자간과 행간을 유지하고, 제목과 본문 크기, 라이트·다크 모드의 글자 대비, 모바일 표와 API 이름의 줄바꿈을 브라우저에서 확인합니다.
-- Frame의 기본 동작을 설명하는 예제는 컴포넌트와 같은 값을 사용합니다. HeroUI 가이드의 예제와 배포본의 기본값이 다를 때는 배포본을 기준으로 기본 동작을 설명합니다. 가이드의 값이 필요한 경우 사용자 정의 예제로 표시합니다.
+- Frame의 기본 동작을 설명하는 예제는 컴포넌트와 같은 값을 사용합니다. 가이드 예제와 Frame의 기본값이 다르면 Frame 기준을 설명하고, 가이드의 값은 사용자 정의 예제로 표시합니다.
 
-참고 원본은 [HeroUI v3 디자인 기준](https://heroui.com/react/DESIGN.md), [공식 컴포넌트 문서](https://heroui.com/react/llms-full.txt), [HeroUI v3 저장소](https://github.com/heroui-inc/heroui/tree/v3)입니다. `heroui-react` MCP 연결을 사용할 수 있으면 공개 API와 예제를 조회합니다. 로컬 체크아웃이나 공식 문서에서도 확인할 수 있습니다. 세부 동작이나 스타일이 문서와 다르면 Frame이 대상으로 삼는 버전의 배포본을 기준으로 판단합니다.
+외부 참조가 정해진 작업은 해당 버전의 공개 API, 실제 배포 스타일과 동작을 확인합니다. 공개 사용자 문서는 Frame의 API와 사용법을 설명합니다. 포함한 외부 코드·자산의 출처와 라이선스 고지는 소스 또는 `NOTICE`에 유지합니다.
 
 ## 현재 컴포넌트
 
@@ -191,12 +191,17 @@ HeroUI의 루트와 하위 요소를 Blade로 조합할 수 있게 표현합니�
 - ListBox — `<x-jds::list-box>`. 단일·복수 선택, 옵션 그룹과 목록 동작은 [ListBox 레퍼런스](apps/docs/content/docs/components/list-box.mdx)에서 확인합니다.
 - TagGroup — `<x-jds::tag-group>`. 태그 선택과 제거는 [TagGroup 레퍼런스](apps/docs/content/docs/components/tag-group.mdx)에서 확인합니다.
 - Table — `<x-jds::table>`. 데이터 정렬, 선택, 열 너비 조절은 [Table 레퍼런스](apps/docs/content/docs/components/table.mdx)에서 확인합니다.
+- Timeline — `<x-jds::timeline>`. 시간순 사건, 상태 표식과 중앙축 배치는 [Timeline 레퍼런스](apps/docs/content/docs/components/timeline.mdx)에서 확인합니다.
+- Widget — `<x-jds::widget>`. 차트·표·지표를 담는 표면, 헤더와 범례는 [Widget 레퍼런스](apps/docs/content/docs/components/widget.mdx)에서 확인합니다.
+- Item Card — `<x-jds::item-card>`. 설정 행, 보조 동작과 클릭 피드백은 [Item Card 레퍼런스](apps/docs/content/docs/components/item-card.mdx)에서 확인합니다.
 - Meter — `<x-jds::meter>`. 값 범위와 표시 형식은 [Meter 레퍼런스](apps/docs/content/docs/components/meter.mdx)에서 확인합니다.
 - NumberField — `<x-jds::number-field>`. 증감 버튼, 숫자 서식과 폼 제출은 [NumberField 레퍼런스](apps/docs/content/docs/components/number-field.mdx)에서 확인합니다.
 - ProgressBar — `<x-jds::progress-bar>`. 값 범위와 진행률을 알 수 없는 상태는 [ProgressBar 레퍼런스](apps/docs/content/docs/components/progress-bar.mdx)에서 확인합니다.
 - ProgressCircle — `<x-jds::progress-circle>`. 원형 진행률, 회전 동작, SVG 구성은 [ProgressCircle 레퍼런스](apps/docs/content/docs/components/progress-circle.mdx)에서 확인합니다.
 - RadioGroup — `<x-jds::radio-group>`. Radio의 구성과 선택 동작은 [RadioGroup 레퍼런스](apps/docs/content/docs/components/radio-group.mdx)에서 확인합니다.
 - Select — `<x-jds::select>`. 단일·복수 선택, 옵션 목록과 폼 제출은 [Select 레퍼런스](apps/docs/content/docs/components/select.mdx)에서 확인합니다.
+- Cell Select — `<x-jds::cell-select>`. 설정 행의 라벨, 선택값과 옵션 목록은 [Cell Select 레퍼런스](apps/docs/content/docs/components/cell-select.mdx)에서 확인합니다.
+- Cell Switch — `<x-jds::cell-switch>`. 행 전체를 눌러 바꾸는 스위치 설정은 [Cell Switch 레퍼런스](apps/docs/content/docs/components/cell-switch.mdx)에서 확인합니다.
 - SearchField — `<x-jds::search-field>`. 검색, 지우기와 입력 검증은 [SearchField 레퍼런스](apps/docs/content/docs/components/search-field.mdx)에서 확인합니다.
 - ScrollShadow — `<x-jds::scroll-shadow>`. 스크롤 방향과 가려진 콘텐츠 표시는 [ScrollShadow 레퍼런스](apps/docs/content/docs/components/scroll-shadow.mdx)에서 확인합니다.
 - TextArea — `<x-jds::textarea>`. 지원 속성과 예제는 [TextArea 레퍼런스](apps/docs/content/docs/components/text-area.mdx)에서 확인합니다.

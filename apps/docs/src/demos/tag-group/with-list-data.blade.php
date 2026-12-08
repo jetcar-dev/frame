@@ -1,11 +1,11 @@
 @php
     $members = [
-        'fred' => ['Fred', 'blue'],
-        'michael' => ['Michael', 'green'],
-        'jane' => ['Jane', 'purple'],
-        'alice' => ['Alice', 'red'],
-        'bob' => ['Bob', 'orange'],
-        'charlie' => ['Charlie', 'black'],
+        'fred' => ['Fred', 'portrait-1.webp'],
+        'michael' => ['Michael', 'portrait-2.webp'],
+        'jane' => ['Jane', 'portrait-3.webp'],
+        'alice' => ['Alice', 'portrait-5.webp'],
+        'bob' => ['Bob', 'portrait-4.webp'],
+        'charlie' => ['Charlie', 'portrait-2-small.webp'],
     ];
     $selected = ['fred', 'michael'];
 @endphp
@@ -36,7 +36,7 @@
             @foreach ($members as $key => [$name, $color])
                 <x-jds::tag id="{{ $key }}" text-value="{{ $name }}">
                     <x-jds::avatar size="sm" aria-hidden="true">
-                        <x-jds::avatar.image src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/{{ $color }}.jpg" alt="" />
+                        <x-jds::avatar.image src="/images/avatar/{{ $color }}" alt="" />
                         <x-jds::avatar.fallback>{{ $name[0] }}</x-jds::avatar.fallback>
                     </x-jds::avatar>
                     {{ $name }}
@@ -53,7 +53,7 @@
             @foreach ($members as $key => [$name, $color])
                 <span class="team-tags-member" data-member="{{ $key }}" @if (! in_array($key, $selected, true)) hidden @endif>
                     <x-jds::avatar size="sm" aria-hidden="true">
-                        <x-jds::avatar.image src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/{{ $color }}.jpg" alt="" />
+                        <x-jds::avatar.image src="/images/avatar/{{ $color }}" alt="" />
                         <x-jds::avatar.fallback>{{ $name[0] }}</x-jds::avatar.fallback>
                     </x-jds::avatar>
                     {{ $name }}

@@ -1,0 +1,113 @@
+---
+title: Item Card
+description: 아이콘, 제목, 설명과 보조 동작을 한 줄에 배치하는 카드입니다.
+---
+
+## 기본 사용법
+
+설정 행 하나를 표시하려면 `title`만 지정하면 됩니다. 설명과 기본 아이콘은 필요할 때만 추가하세요.
+
+```blade
+<x-jds::item-card title="알림 설정" description="이메일 알림을 관리합니다" icon-name="bell" />
+```
+
+오른쪽에 버튼이나 스위치를 넣을 때는 `<x-slot:action>`을 사용합니다. 자체 아이콘이나 이미지는 `<x-slot:icon>`에 넣으세요. 기본 아이콘을 표시하는 데 SVG 복사나 추가 설치는 필요 없습니다.
+
+<ItemCardExample name="usage" label="Item Card 기본 사용법" />
+
+## 구조
+
+제목 옆에 배지를 붙이거나 제목에 HTML을 넣으려면 `item-card.content`를 직접 구성합니다. 이때 루트의 `title`·`description`은 생략합니다. `icon-name`이나 `action` 슬롯은 그대로 쓸 수 있습니다.
+
+```blade
+<x-jds::item-card icon-name="bell">
+    <x-jds::item-card.content>
+        <x-jds::item-card.title>이메일 알림</x-jds::item-card.title>
+        <x-jds::item-card.description>새 공지를 이메일로 받습니다.</x-jds::item-card.description>
+    </x-jds::item-card.content>
+    <x-slot:action>
+        <x-jds::switch name="email_notifications" aria-label="이메일 알림" />
+    </x-slot:action>
+</x-jds::item-card>
+```
+
+## 지갑 카드
+
+오른쪽의 더보기에서 지갑 메뉴를 열 수 있습니다. 메뉴 항목은 조합 예제이며 실제 송금이나 지갑 변경을 하지 않습니다.
+
+<ItemCardExample name="wallet-card" label="지갑 카드" />
+
+## 기기 목록
+
+<ItemCardExample name="device-list" label="기기 목록" />
+
+## 변형
+
+기본값인 `default`는 일반 표면과 그림자를 사용합니다. `secondary`와 `tertiary`는 단계가 다른 표면 색상, `outline`은 테두리, `transparent`는 표면 없는 형태입니다.
+
+<ItemCardExample name="variants" label="Item Card 변형" />
+
+## 아이콘 없음
+
+<ItemCardExample name="without-icon" label="아이콘 없는 Item Card" />
+
+## 제목만 표시
+
+<ItemCardExample name="title-only" label="제목만 있는 Item Card" />
+
+## 스위치
+
+스위치에 자체 접근성 이름을 지정합니다. 이 예제의 스위치는 선택 상태만 변경하며 문서의 테마는 변경하지 않습니다.
+
+<ItemCardExample name="with-switch" label="스위치가 있는 Item Card" />
+
+## 단일 선택
+
+기존 Frame Select를 `action` 슬롯에 넣고 루트에 `jds-item-card__inline-select`를 지정하면 작은 텍스트 트리거로 표시됩니다. 폼 전송과 키보드 동작은 Frame Select와 같습니다.
+
+<ItemCardExample name="with-select" label="Select가 있는 Item Card" />
+
+## 복수 선택
+
+`selection-mode="multiple"`을 사용합니다. 예제의 `data-jds-select-list-format="true"` 옵션은 선택 항목을 페이지 언어에 맞춰 연결합니다.
+
+<ItemCardExample name="with-multi-select" label="복수 Select가 있는 Item Card" />
+
+## 세로 목록
+
+여러 카드를 나열할 때 간격과 최대 너비는 목록에서 지정합니다. 예제의 최대 너비는 카드 자체의 기본값이 아닙니다.
+
+<ItemCardExample name="vertical-stack" label="세로 Item Card 목록" />
+
+## 이메일 설정
+
+<ItemCardExample name="email-setting" label="이메일 설정 카드" />
+
+## 카드 전체 클릭
+
+이동은 `href`, 실행은 `as="button"`으로 지정합니다. `action`이 독립 버튼, 링크, 스위치 또는 셀렉트라면 루트를 기본 컨테이너로 두세요. 아래 카드는 누름 효과를 보여 주며 실제 설정 화면으로 이동하지 않습니다.
+
+<ItemCardExample name="pressable" label="카드 전체 누름 효과" />
+
+## API Reference
+
+| 속성 | 기본값 | 설명 |
+| --- | --- | --- |
+| `variant` | `default` | `default`, `secondary`, `tertiary`, `outline`, `transparent` |
+| `as` | `div` | `div`, `article`, `li`, `button`. 버튼은 기본적으로 `type="button"`을 사용합니다. |
+| `href` | — | 지정하면 루트를 링크로 렌더링합니다. |
+| `title`, `description` | — | 단축 API의 텍스트입니다. HTML은 하위 태그에 작성합니다. |
+| `icon-name` | — | 예: `bell`, `globe`, `moon`, `key`, `person`, `palette`, `cloud`, `display`, `smartphone`, `shield-check`. `icon` 슬롯을 주면 슬롯이 우선합니다. |
+| `feedback` | `highlight` | 버튼·링크의 효과: `highlight`, `ripple`, `none`. |
+
+| 하위 태그 | `data-slot` | 용도 |
+| --- | --- | --- |
+| `item-card` | `item-card` | 카드 루트 |
+| `item-card.icon` | `item-card-icon` | 앞쪽 아이콘 또는 이미지 |
+| `item-card.content` | `item-card-content` | 제목과 설명 영역 |
+| `item-card.title` | `item-card-title` | 기본 텍스트 |
+| `item-card.description` | `item-card-description` | 보조 텍스트 |
+| `item-card.action` | `item-card-action` | 뒤쪽 버튼이나 상태 표시 |
+| `item-card.glyph` | — | `name`으로 기본 아이콘을 지정합니다. `size` 기본값은 16px입니다. `ellipsis`, `chevron-right`, `circle-chevron-right`, `chevrons-expand-vertical`도 지원합니다. |
+
+접근성 이름은 카드나 실제로 조작되는 컨트롤에 지정합니다. 버튼과 링크는 브라우저의 키보드 동작을 따르고, 모션 감소 설정에서는 전환과 리플 애니메이션을 끕니다.

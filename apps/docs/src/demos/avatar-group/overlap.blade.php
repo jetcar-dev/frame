@@ -1,9 +1,9 @@
 @php
-    $imageBase = 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars';
+    $imageBase = '/images/avatar';
     $users = [
-        ['John', 'blue', 'JD'],
+        ['John', 'portrait-1.webp', 'JD'],
         ['AB', null, 'AB'],
-        ['Emily', 'purple', 'EC'],
+        ['Emily', 'portrait-3.webp', 'EC'],
         ['SM', null, 'SM'],
     ];
 @endphp
@@ -17,7 +17,7 @@
                     @foreach ($users as [$name, $image, $initials])
                         <x-jds::avatar>
                             @if ($image)
-                                <x-jds::avatar.image :src="$imageBase.'/'.$image.'.jpg'" :alt="$name" />
+                                <x-jds::avatar.image :src="$imageBase.'/'.$image" :alt="$name" />
                             @endif
                             <x-jds::avatar.fallback role="img" :aria-label="$name">{{ $initials }}</x-jds::avatar.fallback>
                         </x-jds::avatar>

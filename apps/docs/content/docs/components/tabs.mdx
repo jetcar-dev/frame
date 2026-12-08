@@ -85,5 +85,3 @@ Blade에서는 React 렌더 함수 대신 HTML 속성을 각 요소에 직접 �
 Tab으로 탭 목록에 진입하고 방향키나 Home·End로 이동합니다. 기본 `keyboard-activation="automatic"`은 포커스된 탭을 바로 선택하고, `manual`은 Enter·Space를 눌러야 선택합니다. 방향키 이동은 비활성 탭을 건너뜁니다.
 
 `jds:tabs-change`의 `detail`에는 `key`와 `previousKey`가 들어갑니다. `selected-key`를 지정했다면 이 이벤트는 변경 요청만 전달하므로, 루트에 `jds:tabs-set-selected`를 `{bubbles: true, detail: {key}}`로 보내 상태를 반영하세요.
-
-[HeroUI v3.2.8 Tabs](https://heroui.com/en/docs/react/components/tabs)를 기준으로 합니다.

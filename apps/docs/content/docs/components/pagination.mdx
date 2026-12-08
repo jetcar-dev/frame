@@ -53,5 +53,3 @@ description: 페이지 번호와 이전·다음 버튼으로 결과를 탐색합
 `total-pages`를 지정하면 클라이언트에서 이전·다음과 숫자 버튼이 상태를 바꿉니다. `windowed`는 미리 렌더링한 항목의 표시만 제어합니다. 서버에서 페이지를 나눠 제공할 때는 `total-pages` 대신 각 버튼에 `href`를 전달하고 현재 페이지에 `is-active`를 지정하세요.
 
 현재 항목은 `aria-current="page"`로 표시합니다. Tab으로 항목에 이동한 뒤 버튼은 Enter 또는 Space, 링크는 Enter로 실행합니다. `jds:pagination-change`의 `detail`에 `page`와 `previousPage`가 전달됩니다. `controlled`일 때 상태를 반영하려면 루트에 `jds:pagination-set-page` 이벤트를 `{bubbles: true, detail: {page}}`로 전달하세요.
-
-기준은 [HeroUI v3.2.8 Pagination](https://heroui.com/en/docs/react/components/pagination)입니다.

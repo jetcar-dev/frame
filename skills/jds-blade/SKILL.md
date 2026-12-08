@@ -1,11 +1,11 @@
 ---
 name: jds-blade
-description: Implement or review Frame v3 Laravel Blade components and interface examples using the corresponding HeroUI v3 appearance, behavior, state, and accessibility.
+description: Implement or review Frame v3 Laravel Blade components and interface examples against Frame's documented API, appearance, interaction states, and accessibility.
 ---
 
 # Frame v3 Blade 개발 가이드
 
-Frame v3는 HeroUI v3의 UI와 행동을 Laravel Blade, 일반 CSS, 브라우저 JavaScript로 구현한다.
+Frame v3는 Laravel Blade, 일반 CSS, 브라우저 JavaScript로 구성된다.
 
 ## 스킬 설치
 
@@ -23,16 +23,16 @@ npx skills add ./skills/jds-blade --skill jds-blade
 | 구성 | 루트와 하위 요소, 이름 있는 슬롯 |
 | 스타일 | 일반 CSS, 의미 기반 변수, `jds-` BEM 클래스 |
 | 동작 | HTML 기본 동작과 필요한 브라우저 JavaScript |
-| 참조 버전 | 같은 버전의 HeroUI v3 문서, 소스, 배포 CSS |
+| 참조 버전 | Frame 문서와 구현, 작업에 명시된 참조 버전 |
 
-JDS v2와 HeroUI v2의 예시는 버전별 레퍼런스로 취급한다. 작업 전에 대상 v3 컴포넌트의 문서와 구현을 확인한다.
+이전 버전의 예시는 현재 API의 근거로 사용하지 않는다. 작업 전에 대상 v3 컴포넌트의 문서와 구현을 확인한다.
 
 ## 핵심 원칙
 
 1. **동작의 의미에 따라 변형을 고른다.** 한 작업 영역의 주 동작에는 `primary`, 대안에는 `secondary`, 닫기와 건너뛰기에는 `tertiary`, 삭제 같은 파괴적 동작에는 `danger`를 쓴다. 예를 들어 편집 화면에서 저장, 미리보기, 닫기는 각각 다른 역할을 가진다.
 2. **설정보다 구성을 우선한다.** Card의 헤더, 본문, 푸터 같은 영역을 Blade 하위 요소나 슬롯으로 조합한다. 기본 사용에 필요한 속성만 요구하고, 선택 슬롯을 생략하면 해당 영역도 생략한다.
 3. **OKLCH 색상과 CSS 변수로 테마를 구성한다.** 테마에서 배경과 전경을 쌍으로 정의하고, 컴포넌트는 해당 역할의 변수를 읽는다. 라이트와 다크는 같은 토큰 이름을 공유한다. 앱의 테마 변경은 CSS 변수로, 특정 컴포넌트의 스타일 변경은 공개 클래스로 적용한다.
-4. **BEM 이름으로 구조와 변형을 드러낸다.** HeroUI v3의 구조에 `jds-`를 붙여 블록은 `jds-button`, 변형은 `jds-button--primary`, 하위 요소는 `jds-accordion__trigger`로 표기한다. 패키지 태그는 `<x-jds::button>` 형식을 사용한다.
+4. **BEM 이름으로 구조와 변형을 드러낸다.** 공개 클래스에는 `jds-`를 붙여 블록은 `jds-button`, 변형은 `jds-button--primary`, 하위 요소는 `jds-accordion__trigger`로 표기한다. 패키지 태그는 `<x-jds::button>` 형식을 사용한다.
 
 ### Frame 구현에 적용하기
 
@@ -44,21 +44,8 @@ JDS v2와 HeroUI v2의 예시는 버전별 레퍼런스로 취급한다. 작업 
 ## 문서와 원본 찾기
 
 1. Frame 저장소를 수정할 때는 루트 `AGENTS.md`에서 작업 범위와 검수 기준을 확인한다. Frame 문서의 `/llms.txt`에서 관련 가이드를 찾고 화면 작업에는 `/DESIGN.md`를 참고한다.
-2. 대응하는 HeroUI v3 컴포넌트 문서에서 공개 속성, 변형, 슬롯을 확인한다. 선택한 v3 버전의 소스에서는 `packages/react/src/components/<컴포넌트>/`에서 마크업과 상태를, `packages/styles/components/<컴포넌트>.css`와 `packages/styles/src/components/<컴포넌트>/`에서 CSS와 변형 기본값을 확인한다.
+2. [Frame 컴포넌트 레퍼런스](/docs/components)와 `packages/blade`, `packages/styles`에서 공개 속성, 슬롯, 실제 출력과 상태 규칙을 확인한다. 외부 참조가 지정됐다면 해당 버전과 비교한다.
 3. 화면에 들어가는 기본 색상이나 모션 토큰이 필요하면 같은 버전의 `packages/styles/themes/`를 확인한다. 가이드의 사용자 정의 예제와 배포 기본값이 다르면 Frame의 기본 동작은 배포본을 기준으로 삼는다.
-
-### 로컬 HeroUI 조회 도구
-
-스킬 디렉터리에서 다음 명령을 실행한다. 첫 인수로 확인할 HeroUI v3 체크아웃 경로를 전달한다. 컴포넌트나 가이드 이름은 kebab-case를 사용한다.
-
-```bash
-node scripts/inspect-heroui.mjs C:/Dev/heroui list
-node scripts/inspect-heroui.mjs C:/Dev/heroui docs button
-node scripts/inspect-heroui.mjs C:/Dev/heroui source button
-node scripts/inspect-heroui.mjs C:/Dev/heroui styles button
-node scripts/inspect-heroui.mjs C:/Dev/heroui theme
-node scripts/inspect-heroui.mjs C:/Dev/heroui guide theming
-```
 
 ### Frame 문서 주소
 
@@ -77,13 +64,13 @@ Blade 컴포넌트를 사용하는 앱에서는 현재 프로젝트에 등록된
 
 ### 적용 전에 확인할 것
 
-- 대상 HeroUI v3 버전의 기본 변형, 크기, 슬롯 순서와 CSS 상태를 확인한다.
+- 대상 컴포넌트의 기본 변형, 크기, 슬롯 순서와 CSS 상태를 확인한다.
 - 스타일 진입점이 기본 CSS와 테마를 컴포넌트 스타일보다 먼저 연결하는지 확인한다. Frame Blade의 배포 스타일은 일반 CSS로 적용한다.
 - HTML 기본 동작과 컴포넌트가 제공하는 키보드·포커스 동작을 실제 렌더링 결과에서 확인한다.
 
 ## 컴포넌트 구성
 
-복합 컴포넌트는 HeroUI v3의 Root, Header, Content, Footer 같은 구조를 Blade 하위 요소나 슬롯으로 표현한다. 아래는 Card의 출력 구조를 검토하기 위한 Blade 예시다. 현재 저장소에서 등록된 태그와 슬롯은 실제 레퍼런스를 확인한다.
+복합 컴포넌트는 Root, Header, Content, Footer 같은 구조를 Blade 하위 요소나 슬롯으로 표현한다. 아래는 Card의 출력 구조를 검토하기 위한 Blade 예시다. 현재 저장소에서 등록된 태그와 슬롯은 실제 레퍼런스를 확인한다.
 
 ```blade
 <article class="jds-card">
@@ -124,7 +111,7 @@ Button의 v3 기본 변형은 `primary`, 크기는 `md`다. 버튼은 명령 실
 라이트와 다크에 같은 토큰 이름을 사용한다. `--accent`와 `--surface`는 배경에, `--accent-foreground`와 `--surface-foreground`는 그 위의 텍스트나 아이콘에 적용한다.
 
 ```css
-/* HeroUI v3 기본 라이트 테마의 일부 */
+/* Frame 기본 라이트 테마의 일부 */
 :root {
   --accent: oklch(0.6204 0.195 253.83);
   --accent-foreground: var(--snow);
@@ -146,6 +133,6 @@ Button의 v3 기본 변형은 `primary`, 크기는 `md`다. 버튼은 명령 실
 
 ## 구현과 검수
 
-1. 등록된 Frame 태그와 슬롯을 사용하고, HeroUI의 기본 변형, 출력 요소, 슬롯 순서, 상태 선택자, 키보드와 포커스 동작을 보존한다.
+1. 등록된 Frame 태그와 슬롯을 사용하고, 문서에 정의된 기본 변형, 출력 요소, 슬롯 순서, 상태 선택자, 키보드와 포커스 동작을 보존한다.
 2. 변경한 상태에서 라이트·다크, 포커스와 키보드, 비활성화, 모션 감소를 검증한다. 애니메이션 값은 시간, 지연, easing, 배율, 이동 방향과 거리까지 대조한다.
 3. 문서 예시는 등록된 Blade 태그, 허용 속성, 슬롯과 실제 출력에 맞춘다. 설계 단계의 코드는 예제로 표시한다.

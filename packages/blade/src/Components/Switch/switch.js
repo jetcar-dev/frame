@@ -1,12 +1,31 @@
 (() => {
     const selector = 'input.jds-switch__input';
     const nativeErrors = new WeakSet();
+    const initialized = new WeakSet();
+    const checkedProperty = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'checked');
 
     function sync(input) {
         const content = input.parentElement;
         const field = content?.parentElement;
         if (!field?.classList.contains('jds-switch')) return;
 
+        if (!initialized.has(input)) {
+            initialized.add(input);
+            if (!Object.hasOwn(input, 'checked')) {
+                Object.defineProperty(input, 'checked', {
+                    configurable: true,
+                    get: () => checkedProperty.get.call(input),
+                    set: value => {
+                        checkedProperty.set.call(input, value);
+                        sync(input);
+                    },
+                });
+            }
+        }
+
+        if (input.validity.valid && nativeErrors.delete(input)) {
+            input.removeAttribute('aria-invalid');
+        }
         const invalid = ![null, '', 'false'].includes(input.getAttribute('aria-invalid'));
         const states = {
             selected: input.checked,
@@ -49,9 +68,6 @@
     for (const event of ['input', 'change']) {
         document.addEventListener(event, ({target}) => {
             if (!target.matches?.(selector)) return;
-            if (target.validity.valid && nativeErrors.delete(target)) {
-                target.removeAttribute('aria-invalid');
-            }
             sync(target);
         }, true);
     }

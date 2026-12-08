@@ -8,7 +8,7 @@
 
 <x-jds::button size="sm" variant="secondary" data-toast-show="팀에 초대받았습니다"
     :data-toast-options="json_encode([
-        'description' => 'Bob 님이 HeroUI 팀에 초대했습니다.',
+        'description' => 'Bob 님이 Frame 팀에 초대했습니다.',
         'indicator' => 'team',
         'action' => ['label' => '닫기', 'variant' => 'tertiary', 'dismiss' => true],
     ])">

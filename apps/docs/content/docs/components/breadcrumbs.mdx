@@ -52,5 +52,3 @@ description: 현재 페이지와 그 위의 탐색 경로를 표시합니다.
 | `<x-jds::breadcrumbs.item>` | `link-class` | 링크 또는 현재 페이지 텍스트에 클래스를 추가합니다. |
 
 루트 속성은 `ol`에, Item의 `id`, `class`, `data-*`는 `li`에 전달합니다. Item의 `aria-*`, 링크의 `target`과 `rel`은 내부 링크에 전달합니다. 마지막 항목에는 `aria-current="page"`가 적용됩니다. 활성 링크는 Tab으로 이동하고 Enter로 열며 현재 페이지와 비활성 항목은 탭 순서에서 빠집니다. `dir="rtl"`에서는 화살표가 반전됩니다.
-
-기준은 [HeroUI v3.2.8 Breadcrumbs](https://heroui.com/en/docs/react/components/breadcrumbs)와 [배포 스타일 소스](https://github.com/heroui-inc/heroui/blob/v3.2.8/packages/styles/components/breadcrumbs.css)입니다.

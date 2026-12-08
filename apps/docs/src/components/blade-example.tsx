@@ -173,6 +173,10 @@ async function BladeExample<Component extends BladeExampleComponent>({
       body:is([data-component="date-picker"], [data-component="date-range-picker"]) { min-height: ${previewMinHeight}px; }
       body[data-component="dropdown"]:not([data-example="usage"]) { align-content: start; padding-block-start: 48px; }
       body[data-component="select"][data-example="controlled-open-state"] { align-content: end; padding-block-end: 32px; }
+      body[data-component="item-card"]:is([data-example="wallet-card"], [data-example="email-setting"], [data-example="with-select"], [data-example="with-multi-select"]) {
+        align-content: start;
+        padding-block-start: 24px;
+      }
       body[data-component="link"] { line-height: 1.75; }
       @media (width < 20rem) { body[data-component="pagination"] { padding-inline: 4px; } }
       body:is([data-component="alert"], [data-component="button-group"]) { padding-inline: 20px; }
@@ -264,11 +268,15 @@ async function BladeExample<Component extends BladeExampleComponent>({
     className: isTallUsage ? 'jds-demo-stage jds-demo-stage--usage' : 'jds-demo-stage',
     'data-example': `${component}.${name}`,
     loading: name === 'usage' ? 'eager' : 'lazy',
-    sandbox: hasForm ? 'allow-scripts allow-forms' : 'allow-scripts',
+    sandbox: component === 'action-bar' ? 'allow-scripts allow-forms allow-downloads'
+      : hasForm ? 'allow-scripts allow-forms' : 'allow-scripts',
     srcDoc,
     style: datePickerPreviewHeight ? {height: datePickerPreviewHeight}
       : component === 'popover' ? {minHeight: name === 'interactive' ? 400 : 340}
-      : component === 'action-bar' ? {minHeight: name === 'vertical' ? 300 : 380}
+      : component === 'action-bar' ? {height: 540}
+      : component === 'cell-select' ? {height: name === 'font-family' ? 430 : 360}
+      : component === 'cell-switch' ? {height: 360}
+      : component === 'item-card' ? {minHeight: ['variants', 'wallet-card'].includes(name) ? 420 : ['with-select', 'with-multi-select', 'email-setting'].includes(name) ? 280 : ['device-list', 'vertical-stack'].includes(name) ? 280 : 180}
       : component === 'table' ? {minHeight: ({usage: 320, 'secondary-variant': 320, 'empty-state': 300,
           'expandable-rows': 420, pagination: 400, 'column-resizing': 420, 'tanstack-table': 420, 'custom-cells': 420} as Record<string, number>)[name] ?? 380}
       : component === 'scroll-shadow' ? {height: scrollShadowPreviewHeights[name]}
@@ -361,6 +369,14 @@ export function AccordionExample(props: ExampleProps<'accordion'>) {
 
 export function ActionBarExample(props: ExampleProps<'action-bar'>) {
   return <BladeExample component="action-bar" {...props} />;
+}
+
+export function CellSelectExample(props: ExampleProps<'cell-select'>) {
+  return <BladeExample component="cell-select" {...props} />;
+}
+
+export function CellSwitchExample(props: ExampleProps<'cell-switch'>) {
+  return <BladeExample component="cell-switch" {...props} />;
 }
 
 export function TableExample(props: ExampleProps<'table'>) {
@@ -517,6 +533,18 @@ export function CodeBlockExample(props: ExampleProps<'code-block'>) {
 
 export function EmptyStateExample(props: ExampleProps<'empty-state'>) {
   return <BladeExample component="empty-state" {...props} />;
+}
+
+export function TimelineExample(props: ExampleProps<'timeline'>) {
+  return <BladeExample component="timeline" {...props} />;
+}
+
+export function WidgetExample(props: ExampleProps<'widget'>) {
+  return <BladeExample component="widget" {...props} />;
+}
+
+export function ItemCardExample(props: ExampleProps<'item-card'>) {
+  return <BladeExample component="item-card" {...props} />;
 }
 
 export function SurfaceExample(props: ExampleProps<'surface'>) {

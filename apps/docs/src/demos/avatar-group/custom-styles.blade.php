@@ -1,9 +1,9 @@
 @php
-    $imageBase = 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars';
+    $imageBase = '/images/avatar';
     $assignees = [
-        ['John Doe', 'blue', 'JD'],
-        ['Kate Wilson', 'green', 'KW'],
-        ['Emily Chen', 'purple', 'EC'],
+        ['John Doe', 'portrait-1.webp', 'JD'],
+        ['Kate Wilson', 'portrait-2.webp', 'KW'],
+        ['Emily Chen', 'portrait-3.webp', 'EC'],
     ];
 @endphp
 
@@ -12,7 +12,7 @@
         role="group" aria-label="Assignees">
         @foreach ($assignees as [$name, $image, $initials])
             <x-jds::avatar>
-                <x-jds::avatar.image :src="$imageBase.'/'.$image.'.jpg'" :alt="$name" />
+                <x-jds::avatar.image :src="$imageBase.'/'.$image" :alt="$name" />
                 <x-jds::avatar.fallback role="img" :aria-label="$name">{{ $initials }}</x-jds::avatar.fallback>
             </x-jds::avatar>
         @endforeach

@@ -8,6 +8,26 @@ const exec = promisify(execFile);
 const root = resolve(process.cwd(), '..', '..');
 
 export const bladeExamples = {
+  'cell-switch': {
+    tag: 'CellSwitchExample',
+    names: ['usage', 'feature-announcement', 'secondary-group', 'basic', 'variants', 'disabled', 'controlled'],
+  },
+  'item-card': {
+    tag: 'ItemCardExample',
+    names: ['usage', 'wallet-card', 'device-list', 'variants', 'without-icon', 'title-only', 'with-switch', 'with-select', 'with-multi-select', 'vertical-stack', 'email-setting', 'pressable'],
+  },
+  widget: {
+    tag: 'WidgetExample',
+    names: ['simple', 'usage', 'dashboard-grid', 'with-kpis', 'with-line-chart', 'with-bar-chart', 'with-pie-chart', 'with-table', 'usage-summary'],
+  },
+  timeline: {
+    tag: 'TimelineExample',
+    names: ['usage', 'incident-response', 'repository-activity', 'centered-milestones', 'split-content', 'compact-log', 'studio-review', 'document-revisions'],
+  },
+  'cell-select': {
+    tag: 'CellSelectExample',
+    names: ['usage', 'font-family', 'basic', 'variants', 'disabled', 'controlled', 'custom-value'],
+  },
   'empty-state': {
     tag: 'EmptyStateExample',
     names: ['usage', 'outline', 'sizes', 'minimal', 'with-avatar', 'with-avatar-group', 'with-background', 'full-height'],
@@ -90,7 +110,7 @@ export const bladeExamples = {
   },
   'action-bar': {
     tag: 'ActionBarExample',
-    names: ['usage', 'with-table', 'vertical'],
+    names: ['usage', 'with-table'],
   },
   table: {
     tag: 'TableExample',
@@ -387,9 +407,11 @@ const readCommonStyles = cache(() => Promise.all([
 
 export const readPreviewAssets = cache(async (component: BladeExampleComponent) => {
   const components = {
+    'cell-switch': ['description', 'switch', 'cell-switch', 'chip'],
+    'cell-select': ['list-box', 'select', 'cell-select'],
     popover: ['popover', 'button', 'avatar'],
     table: ['table', 'avatar', 'button', 'checkbox', 'chip', 'link', 'pagination', 'spinner', 'dropdown', 'label', 'description', 'separator'],
-    'action-bar': ['toolbar', 'action-bar', 'table', 'card', 'button', 'checkbox', 'separator', 'close-button'],
+    'action-bar': ['toolbar', 'action-bar', 'table', 'button', 'checkbox', 'chip', 'avatar', 'input', 'separator'],
     sheet: ['overlay', 'sheet', 'button', 'close-button', 'field', 'textfield', 'label', 'input', 'search-field', 'list-box'],
     toast: ['button', 'close-button', 'spinner', 'toast'],
     tooltip: ['button', 'avatar', 'chip', 'tooltip'],
@@ -448,6 +470,9 @@ export const readPreviewAssets = cache(async (component: BladeExampleComponent) 
     loader: ['loader'],
     'code-block': ['code-block'],
     'empty-state': ['empty-state', 'button', 'avatar', 'avatar-group'],
+    timeline: ['timeline', 'button', 'field', 'input', 'chip', 'avatar', 'card', 'link', 'separator'],
+    widget: ['widget', 'chip', 'table', 'progress-circle'],
+    'item-card': ['item-card', 'button', 'chip', 'switch', 'select', 'label', 'list-box', 'dropdown', 'separator'],
     surface: ['surface', 'field', 'input', 'textarea'],
     switch: ['switch', 'label', 'description', 'field-error', 'button'],
     textarea: ['field', 'textarea', 'label', 'description', 'surface', 'textfield'],
@@ -458,6 +483,7 @@ export const readPreviewAssets = cache(async (component: BladeExampleComponent) 
     toolbar: ['toolbar', 'button', 'button-group', 'separator', 'toggle-button', 'toggle-button-group'],
   }[component];
   const behavior = [
+    {components: ['item-card'], file: 'ItemCard/item-card.js'},
     {components: ['code-block'], file: 'CodeBlock/code-block.js'},
     {components: ['popover'], file: 'Overlay/popover.js'},
     {components: ['sheet'], file: 'Overlay/sheet.js'},

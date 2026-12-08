@@ -21,17 +21,17 @@
             </x-jds::search-field>
             <x-jds::list-box>
                 @foreach ([
-                    ['1', 'Bob', 'blue'], ['2', 'Fred', 'green'], ['3', 'Martha', 'purple'],
-                    ['4', 'John', 'red'], ['5', 'Jane', 'orange'],
+                    ['1', 'Bob', 'portrait-1.webp'], ['2', 'Fred', 'portrait-2.webp'], ['3', 'Martha', 'portrait-3.webp'],
+                    ['4', 'John', 'portrait-5.webp'], ['5', 'Jane', 'portrait-4.webp'],
                 ] as [$value, $name, $color])
                     <x-jds::list-box.item :value="$value" :text-value="$name">
                         <x-jds::avatar size="sm">
-                            <x-jds::avatar.image :src="'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/'.$color.'.jpg'" :alt="$name" />
+                            <x-jds::avatar.image :src="'/images/avatar/'.$color" :alt="$name" />
                             <x-jds::avatar.fallback>{{ $name[0] }}</x-jds::avatar.fallback>
                         </x-jds::avatar>
                         <div style="display:flex; flex-direction:column">
                             <x-jds::label>{{ $name }}</x-jds::label>
-                            <x-jds::description>{{ strtolower($name) }}@heroui.com</x-jds::description>
+                            <x-jds::description>{{ strtolower($name) }}@example.com</x-jds::description>
                         </div>
                         <x-jds::list-box.item-indicator />
                     </x-jds::list-box.item>

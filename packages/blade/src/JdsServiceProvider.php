@@ -16,6 +16,8 @@ use Jetcar\Jds\Components\ButtonGroup\ButtonGroup;
 use Jetcar\Jds\Components\Calendar\Calendar;
 use Jetcar\Jds\Components\RangeCalendar\RangeCalendar;
 use Jetcar\Jds\Components\Card\Card;
+use Jetcar\Jds\Components\CellSelect\CellSelect;
+use Jetcar\Jds\Components\CellSwitch\CellSwitch;
 use Jetcar\Jds\Components\Checkbox\Checkbox;
 use Jetcar\Jds\Components\CheckboxGroup\CheckboxGroup;
 use Jetcar\Jds\Components\Chip\Chip;
@@ -186,6 +188,27 @@ final class JdsServiceProvider extends ServiceProvider
             'jds::components.empty-state.title' => 'jds::empty-state.title',
             'jds::components.empty-state.description' => 'jds::empty-state.description',
             'jds::components.empty-state.content' => 'jds::empty-state.content',
+            'jds::components.timeline.timeline' => 'jds::timeline',
+            'jds::components.timeline.item' => 'jds::timeline.item',
+            'jds::components.timeline.rail' => 'jds::timeline.rail',
+            'jds::components.timeline.marker' => 'jds::timeline.marker',
+            'jds::components.timeline.connector' => 'jds::timeline.connector',
+            'jds::components.timeline.content' => 'jds::timeline.content',
+            'jds::components.item-card.item-card' => 'jds::item-card',
+            'jds::components.item-card.icon' => 'jds::item-card.icon',
+            'jds::components.item-card.glyph' => 'jds::item-card.glyph',
+            'jds::components.item-card.content' => 'jds::item-card.content',
+            'jds::components.item-card.title' => 'jds::item-card.title',
+            'jds::components.item-card.description' => 'jds::item-card.description',
+            'jds::components.item-card.action' => 'jds::item-card.action',
+            'jds::components.widget.widget' => 'jds::widget',
+            'jds::components.widget.header' => 'jds::widget.header',
+            'jds::components.widget.title' => 'jds::widget.title',
+            'jds::components.widget.description' => 'jds::widget.description',
+            'jds::components.widget.content' => 'jds::widget.content',
+            'jds::components.widget.footer' => 'jds::widget.footer',
+            'jds::components.widget.legend' => 'jds::widget.legend',
+            'jds::components.widget.legend-item' => 'jds::widget.legend-item',
             Surface::class => 'jds::surface',
             SwitchField::class => 'jds::switch',
             'jds::components.switch.control' => 'jds::switch.control',
@@ -208,7 +231,15 @@ final class JdsServiceProvider extends ServiceProvider
         ]);
 
         $compiler->component('jds::components.action-bar.action-bar', 'jds::action-bar');
-        foreach (['prefix', 'content', 'suffix', 'close-button'] as $part) {
+        $compiler->component(CellSelect::class, 'jds::cell-select');
+        $compiler->component(CellSwitch::class, 'jds::cell-switch');
+        foreach (['trigger', 'label', 'control'] as $part) {
+            $compiler->component('jds::components.cell-switch.'.$part, 'jds::cell-switch.'.$part);
+        }
+        foreach (['trigger', 'label', 'value', 'indicator', 'popover'] as $part) {
+            $compiler->component('jds::components.cell-select.'.$part, 'jds::cell-select.'.$part);
+        }
+        foreach (['prefix', 'content', 'suffix', 'close-button', 'selection-count'] as $part) {
             $compiler->component('jds::components.action-bar.'.$part, 'jds::action-bar.'.$part);
         }
 

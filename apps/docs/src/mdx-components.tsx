@@ -1,5 +1,6 @@
 import defaultComponents from 'fumadocs-ui/mdx';
-import {CodeBlockExample, EmptyStateExample, LoaderExample} from '@/components/blade-example';
+import {CellSwitchExample} from '@/components/blade-example';
+import {CellSelectExample, CodeBlockExample, EmptyStateExample, ItemCardExample, LoaderExample, TimelineExample, WidgetExample} from '@/components/blade-example';
 import {AgentFilePreview} from '@/components/agent-file-preview';
 import {ActionBarExample, AvatarGroupExample, DateRangePickerExample, DisclosureGroupExample, PaginationExample, RangeCalendarExample, TableExample, TabsExample} from '@/components/blade-example';
 import {AccordionExample, AutocompleteExample, BreadcrumbsExample, CalendarExample, ComboBoxExample, DatePickerExample, DisclosureExample, ListBoxExample, SelectExample, SliderExample} from '@/components/blade-example';
@@ -15,6 +16,8 @@ export function getMDXComponents() {
   return {
     ...defaultComponents,
     AgentFilePreview,
+    CellSelectExample,
+    CellSwitchExample,
     AccordionExample,
     AlertExample,
     AlertDialogExample,
@@ -76,6 +79,9 @@ export function getMDXComponents() {
     LoaderExample,
     CodeBlockExample,
     EmptyStateExample,
+    TimelineExample,
+    WidgetExample,
+    ItemCardExample,
     SurfaceExample,
     SwitchExample,
     TextAreaExample,

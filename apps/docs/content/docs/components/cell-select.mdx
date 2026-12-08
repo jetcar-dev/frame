@@ -1,0 +1,162 @@
+---
+title: Cell Select
+description: 설정 행에 라벨과 선택값을 함께 표시하는 선택 입력입니다.
+---
+
+## Usage
+
+설정 패널에서 라벨은 왼쪽, 선택값과 표시 아이콘은 오른쪽에 배치합니다. Select의 선택, 키보드 조작과 폼 제출을 사용합니다.
+
+<CellSelectExample name="usage" label="테마·언어·글자 크기를 선택하는 설정 그룹" />
+
+기본 사용은 `label`과 `options`만 지정합니다. 라벨, 선택값, 아이콘과 옵션 목록은 자동으로 구성됩니다. `name`을 지정하면 폼에 선택값이 제출됩니다.
+
+```blade
+<x-jds::cell-select id="theme" name="theme" label="Theme" value="default"
+    :options="['default' => 'Default', 'dark' => 'Dark', 'system' => 'System']" />
+```
+
+## Anatomy
+
+표시 내용을 직접 바꿀 때는 루트의 `label`·`options` 속성을 생략하고 하위 요소를 조합합니다. `trigger` 안에 `label`, `value`, `indicator`를 놓고 `popover` 안에 ListBox를 구성합니다. 배치와 상태 스타일은 패키지에 포함되어 있습니다.
+
+```blade
+<x-jds::cell-select id="theme" name="theme" default-value="default">
+    <x-jds::cell-select.trigger>
+        <x-jds::cell-select.label>Theme</x-jds::cell-select.label>
+        <x-jds::cell-select.value />
+        <x-jds::cell-select.indicator />
+    </x-jds::cell-select.trigger>
+    <x-jds::cell-select.popover>
+        <x-jds::list-box>
+            <x-jds::list-box.item value="default">Default</x-jds::list-box.item>
+            <x-jds::list-box.item value="dark">Dark</x-jds::list-box.item>
+            <x-jds::list-box.item value="system">System</x-jds::list-box.item>
+        </x-jds::list-box>
+    </x-jds::cell-select.popover>
+</x-jds::cell-select>
+```
+
+## Font Family
+
+표시 아이콘 자리에 글꼴 미리보기를 넣을 수 있습니다. 선택 결과에 따라 미리보기 글꼴을 변경합니다. 글꼴 파일은 사용하는 앱이나 기기에 있어야 하며, 문서 본문과 컨트롤의 글꼴은 Pretendard입니다.
+
+<CellSelectExample name="font-family" label="제목과 본문 글꼴을 선택하고 Ag로 미리보기" />
+
+## Basic
+
+라벨, 현재 값과 옵션 목록을 갖춘 한 개의 설정 행입니다.
+
+<CellSelectExample name="basic" label="단일 테마 설정 행" />
+
+## Variants
+
+`default`는 Surface 배경을, `secondary`는 Default 배경을 사용합니다.
+
+<CellSelectExample name="variants" label="default와 secondary 변형" />
+
+## Disabled
+
+`is-disabled`를 지정하면 트리거가 비활성화되고 폼 제출에서도 제외됩니다. 특정 옵션만 막을 때는 ListBox Item의 `is-disabled` 또는 루트의 `disabled-keys`를 사용합니다.
+
+<CellSelectExample name="disabled" label="비활성화된 설정 행" />
+
+## Controlled
+
+일반 Select처럼 ID로 요소를 찾고 `value`, `onchange`를 사용합니다. `name`을 지정하면 선택값이 폼에 포함됩니다.
+
+<CellSelectExample name="controlled" label="현재 선택값을 표시하는 제어 예제" />
+
+```js
+const select = document.getElementById('theme');
+
+select.value = 'dark';
+select.disabled = true;
+select.disabled = false;
+select.required = true;
+select.isOpen = true;
+
+select.onchange = () => {
+    console.log(select.value);
+};
+```
+
+`value` 대입은 화면과 제출 값을 갱신하고, 값이 바뀌면 Select와 같이 `change`를 발생시킵니다. `select.isOpen = true` 또는 `false`로 옵션 목록을 열고 닫을 수도 있습니다. `select.disabled = true`로 비활성화하고 `select.required = true`로 필수 선택을 지정합니다.
+
+인라인 JavaScript에서도 `this.value`로 선택값을 읽습니다.
+
+```blade
+<x-jds::cell-select label="Theme" name="theme" value="default"
+    :options="['default' => 'Default', 'dark' => 'Dark', 'system' => 'System']"
+    onchange="document.getElementById('theme-result').value = this.value" />
+<output id="theme-result">default</output>
+```
+
+## Custom Value
+
+Value의 슬롯에 아이콘과 텍스트를 조합합니다. `data-select-text`가 있는 요소에는 선택한 옵션의 텍스트가 들어갑니다. 이 예제의 펜 아이콘은 선택값과 함께 표시하는 고정 아이콘입니다.
+
+<CellSelectExample name="custom-value" label="아이콘과 선택값을 함께 표시하는 설정 행" />
+
+## Styling Reference
+
+기본 행 높이는 36px입니다. 안쪽 여백은 상하 8px·좌우 12px, 요소 사이 간격은 12px이며 기본 아이콘은 12px입니다. 라벨과 선택값은 남은 너비를 나눠 사용합니다. 문구가 길면 행이 늘어납니다. 예제의 `15.75rem` 너비와 설정 그룹의 8px 행 간격은 미리보기 배치 값입니다.
+
+| CSS 클래스 | 역할 |
+| --- | --- |
+| `.jds-cell-select` | 루트 |
+| `.jds-cell-select--default`, `--secondary` | 배경 변형 |
+| `.jds-cell-select__trigger` | 라벨과 선택값을 배치하는 버튼 |
+| `.jds-cell-select__trigger--default`, `--secondary` | 변형 식별자 |
+| `.jds-cell-select__label` | 왼쪽 라벨 |
+| `.jds-cell-select__value` | 오른쪽 선택값 |
+| `.jds-cell-select__indicator` | 기본 아이콘 또는 사용자 슬롯 |
+| `.jds-cell-select__popover` | 옵션 목록 패널 |
+
+Select의 공개 상태 속성과 `data-slot`도 함께 사용합니다. 열고 닫는 모션, 모션 감소, 호버·누름·키보드 포커스는 [Select](/docs/components/select)를 따릅니다.
+
+## API Reference
+
+### CellSelect
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `variant` | `default \| secondary` | `default` | 설정 행 배경 |
+| `label` | `string \| null` | `null` | 간단한 사용법의 라벨. 기본 트리거와 옵션 목록을 자동 구성합니다. |
+| `options` | `array` | `[]` | `['값' => '표시 문구']` 형태의 옵션. `disabled-keys`로 일부 항목을 비활성화할 수 있습니다. |
+| `value`, `default-value` | `string \| array \| null` | `null` | 초기 선택값. `value`가 우선합니다. |
+| `selection-mode` | `single \| multiple` | `single` | 선택 방식. 복수 선택은 배열을 전달합니다. |
+| `placeholder` | `string` | `Select an option` | 선택하지 않았을 때 표시할 문구 |
+| `name`, `form` | `string` | — | 제출 이름과 연결할 폼 ID |
+| `id`, `class`, `style` | `string` | — | 루트 HTML 속성 |
+| `aria-label`, `aria-labelledby`, `aria-describedby` | `string` | — | 트리거의 접근성 이름과 설명 참조 |
+| `full-width` | `bool` | `false` | 부모 너비 사용 |
+| `is-disabled`, `disabled` | `bool` | `false` | 비활성화와 제출 제외 |
+| `is-required`, `required` | `bool` | `false` | 필수 선택 |
+| `is-invalid` | `bool \| null` | `null` | 오류 상태 |
+| `validation-behavior` | `native \| aria` | `native` | 브라우저 제출 검증 또는 접근성 상태 |
+| `validation-errors` | `array` | `[]` | Select의 검증 메시지 |
+| `disabled-keys` | `array` | `[]` | 선택할 수 없는 옵션 키 |
+| `default-open`, `is-open` | `bool \| null` | `false`, `null` | 초기 열림 상태. `is-open`이 우선합니다. |
+| `auto-focus` | `bool` | `false` | 초기 포커스 |
+
+### 하위 요소
+
+| 태그 | 속성과 슬롯 |
+| --- | --- |
+| `cell-select.trigger` | `full-width`와 네이티브 버튼 속성. 기본 슬롯에 라벨·값·아이콘을 배치합니다. |
+| `cell-select.label` | 네이티브 `span` 속성. 슬롯의 텍스트로 접근성 이름을 연결합니다. |
+| `cell-select.value` | `placeholder`와 네이티브 `span` 속성. 선택적으로 사용자 정의 표시 슬롯을 받습니다. |
+| `cell-select.indicator` | 네이티브 `span` 속성. 슬롯을 생략하면 Gravity UI의 ChevronsExpandVertical 아이콘을 표시합니다. |
+| `cell-select.popover` | `placement` 기본값 `bottom end`, `offset` 기본값 `4`. 옵션 목록을 기본 슬롯에 넣습니다. |
+
+브라우저의 `value`, `selectedOptions`, `disabled`, `required`, `isOpen`, `change` 이벤트와 폼 리셋은 [Select API](/docs/components/select#api-reference)를 사용합니다. Tab으로 트리거에 접근하고 Enter·Space·방향키로 목록을 엽니다. 방향키와 문자 입력으로 옵션을 찾고 Enter로 선택하며 Escape로 닫으면 포커스가 트리거로 돌아옵니다.
+
+기본 표시는 Gravity UI의 ChevronsExpandVertical 아이콘을 사용합니다. [출처와 MIT 라이선스](https://github.com/gravity-ui/icons)
+
+Custom Value 예제의 펜은 480 Design의 Solar Icons이며 CC BY 4.0으로 제공됩니다. [출처](https://www.figma.com/community/file/1166831539721848736) · [라이선스](https://creativecommons.org/licenses/by/4.0/)
+
+## Related Components
+
+- [Select](/docs/components/select)
+- [ListBox](/docs/components/list-box)

@@ -1,0 +1,98 @@
+.jds-cell-switch {
+  --cell-switch-bg: var(--field-background, var(--default));
+  --cell-switch-focus-bg: var(--field-focus);
+  --cell-switch-shadow: var(--field-shadow);
+
+  width: 100%;
+  gap: 0;
+}
+
+.jds-cell-switch .jds-cell-switch__trigger {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.25rem;
+  gap: .75rem;
+  padding: 0 .75rem;
+  border: var(--field-border-width, var(--border-width)) solid var(--field-border);
+  border-radius: var(--field-radius, calc(var(--radius) * 1.5));
+  background-color: var(--cell-switch-bg);
+  color: var(--field-foreground, var(--foreground));
+  box-shadow: var(--cell-switch-shadow);
+  transition:
+    background-color 150ms var(--ease-smooth),
+    border-color 150ms var(--ease-smooth),
+    box-shadow 150ms var(--ease-out);
+}
+
+.jds-cell-switch__trigger:is([data-disabled="true"], :has(> .jds-switch__input:disabled)) {
+  opacity: var(--disabled-opacity);
+}
+
+.jds-cell-switch__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: .25rem;
+}
+
+.jds-cell-switch__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: start;
+  color: var(--foreground);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.jds-cell-switch__trigger:has(.jds-cell-switch__description) { padding-block: .5rem; }
+.jds-cell-switch .jds-cell-switch__description {
+  font-weight: 400;
+  cursor: inherit;
+}
+
+.jds-cell-switch--secondary {
+  --cell-switch-bg: var(--default);
+  --cell-switch-focus-bg: var(--default);
+  --cell-switch-shadow: 0 0 0 0 transparent;
+  --switch-control-bg: color-mix(in oklab, var(--muted) 20%, transparent);
+  --switch-control-bg-hover: var(--switch-control-bg);
+  --switch-control-bg-pressed: color-mix(in oklab, var(--muted) 30%, transparent);
+}
+
+@media (hover: hover) {
+  .jds-cell-switch .jds-cell-switch__trigger:is(:hover, [data-hovered="true"]) {
+    background-color: var(--field-hover);
+    border-color: var(--field-border-hover);
+  }
+
+  .jds-cell-switch .jds-cell-switch__trigger--secondary:is(:hover, [data-hovered="true"]) {
+    background-color: var(--default-hover);
+  }
+}
+
+.jds-cell-switch .jds-cell-switch__trigger:is(:has(> .jds-switch__input:focus-visible), [data-focus-visible="true"]) {
+  background-color: var(--cell-switch-focus-bg);
+  border-color: var(--field-border-focus);
+  box-shadow:
+    0 0 0 var(--ring-offset-width) var(--background),
+    0 0 0 calc(2px + var(--ring-offset-width)) var(--focus),
+    var(--cell-switch-shadow);
+}
+
+.jds-cell-switch .jds-cell-switch__trigger:is(:has(> .jds-switch__input:focus-visible), [data-focus-visible="true"]) .jds-cell-switch__control {
+  box-shadow: none;
+}
+
+.jds-cell-switch__trigger:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) {
+  transition-property: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-cell-switch .jds-cell-switch__trigger { transition-property: none; }
+}

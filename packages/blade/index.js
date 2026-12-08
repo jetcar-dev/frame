@@ -22,6 +22,7 @@ import './src/Components/Overlay/sheet.js';
 import './src/Components/Toast/toast.js';
 import './src/Components/Tooltip/tooltip.js';
 import './src/Components/CodeBlock/code-block.js';
+import './src/Components/ItemCard/item-card.js';
 import './src/Components/Overlay/overlay.js';
 import './src/Components/Drawer/drawer-drag.js';
 import './src/Components/Overlay/popover.js';

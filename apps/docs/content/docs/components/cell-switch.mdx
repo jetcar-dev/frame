@@ -1,0 +1,172 @@
+---
+title: Cell Switch
+description: 라벨과 스위치를 한 행에 배치하는 설정 입력입니다.
+---
+
+## Usage
+
+행의 라벨이나 스위치, 빈 영역을 눌러 켜고 끕니다. `label`만 지정하면 트리거와 컨트롤이 자동 구성됩니다.
+
+```blade
+<x-jds::cell-switch id="animations" name="animations" label="Animations" checked />
+```
+
+<CellSwitchExample name="usage" label="애니메이션·소리·햅틱 설정 그룹" />
+
+## Anatomy
+
+내용을 직접 구성할 때는 `label` 속성을 생략하고 하위 요소를 조합합니다. 컨트롤은 슬롯을 생략하면 기본 Thumb를 표시합니다.
+
+```blade
+<x-jds::cell-switch id="animations" name="animations" checked>
+    <x-jds::cell-switch.trigger>
+        <x-jds::cell-switch.label>Animations</x-jds::cell-switch.label>
+        <x-jds::cell-switch.control />
+    </x-jds::cell-switch.trigger>
+</x-jds::cell-switch>
+```
+
+## Feature Announcement
+
+라벨에 배지와 설명을 조합합니다. 이 예제의 320px 너비, 테두리, 배지 크기와 투명한 행은 복사 코드에 포함된 사용자 정의 스타일입니다. 기본 Cell Switch에는 테두리가 없습니다.
+
+<CellSwitchExample name="feature-announcement" label="배지와 설명을 조합한 새 사이드바 설정" />
+
+간단한 설명은 속성으로 지정합니다. 설명 ID와 `aria-describedby`는 자동 연결됩니다.
+
+```blade
+<x-jds::cell-switch id="notifications" name="notifications"
+    label="Notifications" description="새 알림을 받을 때 알려줍니다." />
+```
+
+## Secondary Group
+
+`secondary`는 Default 배경을 사용하며, 꺼진 트랙이 배경과 구분됩니다.
+
+<CellSwitchExample name="secondary-group" label="알림과 마케팅 메일 보조 설정 그룹" />
+
+## Basic
+
+<CellSwitchExample name="basic" label="기본 애니메이션 설정 행" />
+
+## Variants
+
+`default`는 Surface 배경과 필드 그림자, `secondary`는 Default 배경을 사용합니다.
+
+<CellSwitchExample name="variants" label="기본 변형과 보조 변형" />
+
+## Disabled
+
+`disabled`를 지정하면 행을 눌러도 상태가 바뀌지 않으며 폼 제출에서 제외됩니다. `is-read-only`는 포커스와 제출을 유지하면서 사용자 변경을 막습니다.
+
+<CellSwitchExample name="disabled" label="켜진 상태와 꺼진 상태의 비활성 스위치" />
+
+## Controlled
+
+추가 제어 함수 없이 일반 체크박스처럼 사용합니다. `id`로 실제 입력을 찾고, `checked`로 켜짐 여부를 읽거나 바꿉니다. 사용자가 바꾼 값은 `onchange`에서 `this.checked`로 받습니다.
+
+<CellSwitchExample name="controlled" label="인라인 onchange로 상태를 표시하는 설정 행" />
+
+### 값 읽기와 변경
+
+위 예제의 입력 ID는 `controlled-animations`입니다. 아래 코드는 해당 입력이 렌더링된 페이지에서 실행합니다.
+
+```js
+const animations = document.getElementById('controlled-animations');
+
+console.log(animations.checked); // true: 켜짐, false: 꺼짐
+
+animations.checked = true;  // 켜기
+animations.checked = false; // 끄기
+animations.disabled = true; // 비활성화
+animations.disabled = false; // 다시 활성화
+```
+
+`checked`를 바꾸면 스위치의 모양과 상태도 함께 바뀝니다. 별도 새로고침이나 동기화 함수는 필요하지 않습니다.
+
+### 변경된 값 받기
+
+간단한 처리는 태그에 바로 작성합니다.
+
+```blade
+<x-jds::cell-switch label="Animations" onchange="console.log(this.checked)" />
+```
+
+JavaScript를 따로 작성할 때도 같은 입력 ID를 사용합니다. 아래 방식과 인라인 `onchange` 중 하나를 선택하면 됩니다.
+
+```js
+const animations = document.getElementById('controlled-animations');
+
+animations.addEventListener('change', () => {
+    console.log(animations.checked);
+});
+```
+
+일반 체크박스처럼 코드로 `checked`에 대입할 때는 `change` 이벤트가 발생하지 않습니다. 사용자의 조작으로 바뀌었을 때만 위 코드가 실행됩니다.
+
+### Blade에서 초기값 전달
+
+PHP의 `true`·`false` 값은 `:`를 붙여 전달합니다. `checked="false"`처럼 문자열로 쓰지 않습니다.
+
+```blade
+<x-jds::cell-switch id="animations" name="animations" value="1"
+    label="Animations" :checked="$animationsEnabled" :disabled="$isLocked" />
+```
+
+`checked`를 생략하면 꺼진 상태로 시작하고, `checked`만 쓰면 켜진 상태로 시작합니다. `required`를 지정하면 켜야 폼을 제출할 수 있습니다.
+
+### 폼 제출
+
+`name`과 `value`를 지정하면 켜진 상태의 값만 폼에 제출됩니다. 꺼진 스위치와 비활성 스위치는 제외됩니다. 폼을 리셋하면 처음 `checked` 상태로 돌아갑니다.
+
+## Styling Reference
+
+기본 행 높이는 36px, 좌우 여백과 라벨·컨트롤 간격은 12px입니다. 기본 트랙은 40×20px이며 Switch의 크기와 모션을 재사용합니다. 긴 라벨은 말줄임표로 표시하고, `description`을 넣으면 설명을 줄바꿈하며 행 높이가 늘어납니다. 예제의 252px 너비와 8px 행 간격은 미리보기 배치 값입니다.
+
+| CSS 클래스 | 역할 |
+| --- | --- |
+| `.jds-cell-switch` | 루트 |
+| `.jds-cell-switch--default`, `--secondary` | 배경 변형 |
+| `.jds-cell-switch__trigger` | 행 전체를 누를 수 있는 네이티브 라벨 |
+| `.jds-cell-switch__trigger--default`, `--secondary` | 트리거 배경 |
+| `.jds-cell-switch__label` | 라벨 |
+| `.jds-cell-switch__text`, `__description` | 라벨·설명 묶음과 설명 |
+| `.jds-cell-switch__control`, `__control--secondary` | 스위치 트랙 |
+
+Switch의 BEM 클래스와 상태 속성도 함께 출력됩니다. 호버하면 행 배경과 컨트롤이 바뀌고, 키보드 포커스는 행 전체에 표시됩니다. 시스템 모션 감소 및 `data-reduce-motion="true"`를 지원합니다.
+
+행은 공통 `--field-background`, `--field-foreground`, `--field-radius`, `--field-border-width`와 상태별 필드 토큰을 사용합니다. 특정 행만 바꿀 때는 `--cell-switch-bg`, `--cell-switch-focus-bg`, `--cell-switch-shadow`로 기본 배경·포커스 배경·그림자를 조정할 수 있습니다.
+
+## API Reference
+
+### CellSwitch
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `variant` | `default \| secondary` | `default` | 설정 행 배경 |
+| `label` | `string \| null` | `null` | 기본 행을 자동 구성할 라벨. 일반 텍스트 슬롯으로도 지정할 수 있습니다. |
+| `description` | `string \| null` | `null` | 기본 행의 설명과 접근성 연결 |
+| `size` | `sm \| md \| lg` | `md` | Switch의 트랙과 Thumb 크기 |
+| `checked` | `bool` | `false` | 초기 선택 상태 |
+| `disabled` | `bool` | `false` | 비활성화와 제출 제외 |
+| `required` | `bool` | `false` | 필수 체크 |
+| `is-read-only` | `bool` | `false` | 포커스·제출을 유지하며 사용자 변경 방지 |
+| `is-invalid` | `bool` | `false` | 접근성 오류 상태 |
+| `id`, `name`, `value`, `form` | `string` | — | 실제 입력의 ID, 제출 이름·값과 외부 폼 ID |
+| `aria-*`, `onchange`, `onclick`, `tabindex`, `autofocus` | HTML 속성 | — | 실제 입력에 전달합니다. |
+| `class`, `style`, `data-*` | HTML 속성 | — | 루트에 전달합니다. |
+
+### 하위 요소
+
+| 태그 | 속성과 슬롯 |
+| --- | --- |
+| `cell-switch.trigger` | 실제 라벨 행입니다. HTML 속성을 전달하고 라벨과 컨트롤을 슬롯에 배치합니다. |
+| `cell-switch.label` | `span` 속성과 표시할 콘텐츠. 입력의 접근성 이름이 자동 연결됩니다. |
+| `cell-switch.control` | Switch Control의 속성을 사용합니다. 슬롯을 생략하면 기본 Thumb가 들어갑니다. 사용자 정의 Thumb는 `<x-jds::switch.thumb>`로 구성합니다. |
+
+Tab으로 입력에 접근하고 Space로 바꿉니다. 루트의 ID를 찾으면 실제 입력이 반환되므로 추가 JavaScript 어댑터를 만들지 않고 폼·jQuery·브라우저 API와 함께 사용할 수 있습니다.
+
+## Related Components
+
+- [Switch](/docs/components/switch)
+- [Cell Select](/docs/components/cell-select)

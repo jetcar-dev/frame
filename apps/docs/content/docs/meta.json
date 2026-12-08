@@ -88,6 +88,8 @@
     "components/autocomplete",
     "components/combo-box",
     "components/select",
+    "components/cell-select",
+    "components/cell-switch",
     "---타이포그래피---",
     "components/kbd",
     "---데이터 표시---",
@@ -95,7 +97,10 @@
     "components/action-bar",
     "components/badge",
     "components/chip",
+    "components/item-card",
     "components/table",
+    "components/timeline",
+    "components/widget",
     "---유틸리티---",
     "components/scroll-shadow"
   ]

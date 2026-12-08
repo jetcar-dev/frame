@@ -2,14 +2,14 @@
 <x-jds::dropdown>
     <x-jds::dropdown.trigger aria-label="User menu" style="border-radius: 50%;">
         <x-jds::avatar>
-            <x-jds::avatar.image src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg" alt="Junior Garcia" />
+            <x-jds::avatar.image src="/images/avatar/portrait-4.webp" alt="Junior Garcia" />
             <x-jds::avatar.fallback :delay-ms="600">JD</x-jds::avatar.fallback>
         </x-jds::avatar>
     </x-jds::dropdown.trigger>
     <x-jds::dropdown.popover>
         <div class="dropdown-profile">
             <x-jds::avatar size="sm">
-                <x-jds::avatar.image src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg" alt="Jane" />
+                <x-jds::avatar.image src="/images/avatar/portrait-4.webp" alt="Jane" />
                 <x-jds::avatar.fallback :delay-ms="600">JD</x-jds::avatar.fallback>
             </x-jds::avatar>
             <div>

@@ -3,5 +3,5 @@ function greet(name: string) {
   return `Hello, ${name}!`;
 }
 
-console.log(greet("HeroUI"));
+console.log(greet("Frame"));
 </x-jds::code-block>

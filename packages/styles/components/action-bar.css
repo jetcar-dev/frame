@@ -33,19 +33,12 @@
   align-items: center;
   gap: .5rem;
   font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
-  font-size: .875rem;
-  line-height: 1.25rem;
 }
 
 .jds-action-bar[is-open]:not([inert]) .jds-action-bar__wrapper { pointer-events: auto; }
 
 .jds-action-bar .jds-action-bar__wrapper--attached {
-  border: 1px solid var(--border);
-  border-inline-start: 3px solid var(--accent);
-  border-radius: calc(var(--radius) * 1.5);
-  padding: .5rem .625rem;
-  background: var(--overlay, var(--surface));
-  box-shadow: var(--overlay-shadow);
+  padding: .375rem .75rem;
 }
 
 .jds-action-bar .jds-action-bar__wrapper.jds-toolbar--vertical {

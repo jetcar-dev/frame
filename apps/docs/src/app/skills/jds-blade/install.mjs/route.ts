@@ -5,12 +5,11 @@ import {readSkillMarkdown} from '@/lib/agent-files';
 export const dynamic = 'force-static';
 
 export async function GET() {
-  const [markdown, inspector, installer] = await Promise.all([
+  const [markdown, installer] = await Promise.all([
     readSkillMarkdown(),
-    readFile(resolve(process.cwd(), '../../skills/jds-blade/scripts/inspect-heroui.mjs'), 'utf8'),
     readFile(resolve(process.cwd(), 'scripts/install-skill.mjs'), 'utf8'),
   ]);
-  const script = `const skillFiles = ${JSON.stringify({markdown, inspector})};\n${installer}`;
+  const script = `const skillFiles = ${JSON.stringify({markdown})};\n${installer}`;
   return new Response(script, {
     headers: {
       'Content-Type': 'text/javascript; charset=utf-8',

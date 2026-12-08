@@ -1,0 +1,53 @@
+.jds-cell-select { min-width: 0; }
+
+.jds-cell-select .jds-cell-select__trigger {
+  --select-trigger-bg: var(--surface);
+  --select-trigger-hover: var(--surface-secondary);
+  --select-trigger-focus: var(--surface);
+  --select-trigger-shadow: var(--field-shadow);
+  display: flex;
+  width: 100%;
+  min-height: 2.25rem;
+  gap: .75rem;
+  padding: .5rem .75rem;
+  border: 0;
+  border-radius: calc(var(--radius) * 1.5);
+  color: var(--foreground);
+}
+
+.jds-cell-select--secondary .jds-cell-select__trigger {
+  --select-trigger-bg: var(--default);
+  --select-trigger-hover: var(--default-hover);
+  --select-trigger-focus: var(--default);
+  --select-trigger-shadow: none;
+}
+
+.jds-cell-select__label {
+  min-width: 0;
+  flex: 1;
+  text-align: start;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+
+.jds-cell-select .jds-cell-select__value {
+  flex: 1;
+  margin-inline-start: auto;
+  text-align: end;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  color: var(--muted);
+}
+
+.jds-cell-select .jds-cell-select__indicator {
+  position: static;
+  flex: none;
+  min-width: .75rem;
+  width: auto;
+  height: auto;
+  margin: 0;
+  rotate: none;
+}
+
+.jds-cell-select__indicator svg { display: block; width: .75rem; height: .75rem; }
+.jds-cell-select__popover { min-width: var(--trigger-width); }

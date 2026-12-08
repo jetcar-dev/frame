@@ -1,10 +1,10 @@
 @php
     $users = [
-        [4586932, 'Kate Moore', 'kate@acme.com', 'Chief Executive Officer', 'Active', 'red', 'KM'],
-        [5273849, 'John Smith', 'john@acme.com', 'Chief Technology Officer', 'Active', 'green', 'JS'],
-        [7492836, 'Sara Johnson', 'sara@acme.com', 'Chief Marketing Officer', 'On Leave', 'blue', 'SJ'],
-        [8293746, 'Michael Brown', 'michael@acme.com', 'Chief Financial Officer', 'Active', 'purple', 'MB'],
-        [1234567, 'Emily Davis', 'emily@acme.com', 'Product Manager', 'Inactive', 'orange', 'ED'],
+        [4586932, 'Kate Moore', 'kate@acme.com', 'Chief Executive Officer', 'Active', 'portrait-5.webp', 'KM'],
+        [5273849, 'John Smith', 'john@acme.com', 'Chief Technology Officer', 'Active', 'portrait-2.webp', 'JS'],
+        [7492836, 'Sara Johnson', 'sara@acme.com', 'Chief Marketing Officer', 'On Leave', 'portrait-1.webp', 'SJ'],
+        [8293746, 'Michael Brown', 'michael@acme.com', 'Chief Financial Officer', 'Active', 'portrait-3.webp', 'MB'],
+        [1234567, 'Emily Davis', 'emily@acme.com', 'Product Manager', 'Inactive', 'portrait-4.webp', 'ED'],
     ];
     $columns = ['id' => 'Worker ID', 'name' => 'Member', 'role' => 'Role', 'status' => 'Status'];
     $statusColors = ['Active' => 'success', 'On Leave' => 'warning', 'Inactive' => 'danger'];
@@ -79,7 +79,7 @@
                         <x-jds::table.cell :sort-value="$name">
                             <div class="member-table__profile">
                                 <x-jds::avatar size="sm">
-                                    <x-jds::avatar.image :src="'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/'.$image.'.jpg'" />
+                                    <x-jds::avatar.image :src="'/images/avatar/'.$image" />
                                     <x-jds::avatar.fallback>{{ $initials }}</x-jds::avatar.fallback>
                                 </x-jds::avatar>
                                 <span class="member-table__profile-text">

@@ -85,5 +85,3 @@ Indicator 슬롯에 SVG를 넣으면 지정한 아이콘을 사용합니다. 펼
 - `jds:accordion-change`의 `detail.expandedKeys`는 펼칠 키 배열입니다. `jds:accordion-item-change`의 `detail`은 `{key, expanded}`입니다.
 - 앱에서 상태를 적용할 때는 `new CustomEvent('jds:accordion-set-expanded', {bubbles: true, detail: {expandedKeys: [...]}})`를 루트에 전달합니다. 개별 Item의 제어에는 `detail: {expanded: true}`를 사용합니다.
 - 시스템의 모션 감소 설정 또는 루트의 `data-reduce-motion="true"`에 따라 전환을 끕니다.
-
-기준은 [HeroUI v3.2.8 Accordion](https://heroui.com/en/docs/react/components/accordion)과 [배포 스타일 소스](https://github.com/heroui-inc/heroui/blob/v3.2.8/packages/styles/components/accordion.css)입니다.

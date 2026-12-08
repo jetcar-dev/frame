@@ -8,7 +8,7 @@ use Illuminate\View\ComponentAttributeBag;
 use InvalidArgumentException;
 use Jetcar\Jds\Support\FieldAttributes;
 
-final class SwitchField extends Component
+class SwitchField extends Component
 {
     public function __construct(
         public string $size = 'md',
