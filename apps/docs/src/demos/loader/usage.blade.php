@@ -14,6 +14,6 @@
 <style>
     .loader-gallery { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:1.5rem .75rem; width:min(100%,32.5rem); }
     .loader-gallery > div { display:grid; justify-items:center; gap:.5rem; }
-    .loader-gallery code { color:var(--muted); font: .75rem/1.25 monospace; }
+    .loader-gallery code { color:var(--jds-muted); font: .75rem/1.25 monospace; }
     @media (width < 30rem) { .loader-gallery { grid-template-columns:repeat(4,minmax(0,1fr)); } }
 </style>

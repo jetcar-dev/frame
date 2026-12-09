@@ -51,7 +51,7 @@ description: 내용이나 항목 사이를 나누는 가로·세로 구분선입
 
 ### Custom CSS
 
-특정 구분선에 스타일을 적용하려면 `class`를 전달하세요. 아래 예제는 계정 설정 제목 아래의 가로선에 `--separator-secondary` 색상을 사용합니다.
+특정 구분선에 스타일을 적용하려면 `class`를 전달하세요. 아래 예제는 계정 설정 제목 아래의 가로선에 `--jds-separator-secondary` 색상을 사용합니다.
 
 <SeparatorExample name="custom-styles" label="보조 색상을 적용한 구분선" />
 
@@ -64,7 +64,7 @@ description: 내용이나 항목 사이를 나누는 가로·세로 구분선입
 
 @layer app-components {
   .jds-separator {
-    background-color: var(--accent);
+    background-color: var(--jds-accent);
   }
 
   .jds-separator--horizontal {
@@ -85,13 +85,13 @@ description: 내용이나 항목 사이를 나누는 가로·세로 구분선입
 
 - `.jds-separator` — 구분선의 공통 스타일
 - `.jds-separator--horizontal` — 전체 너비, 높이 1px
-- `.jds-separator--vertical` — 너비 1px, 최소 높이 8px (`--spacing` 기본값 기준)
+- `.jds-separator--vertical` — 너비 1px, 최소 높이 8px (`--jds-spacing` 기본값 기준)
 
 #### Variant Classes
 
-- `.jds-separator--default` — `--separator`
-- `.jds-separator--secondary` — `--separator-secondary`
-- `.jds-separator--tertiary` — `--separator-tertiary`
+- `.jds-separator--default` — `--jds-separator`
+- `.jds-separator--secondary` — `--jds-separator-secondary`
+- `.jds-separator--tertiary` — `--jds-separator-tertiary`
 
 ## API Reference
 

@@ -10,7 +10,7 @@
         width: min(100%, 20rem);
         gap: 1rem;
         padding: 1.5rem;
-        border-radius: calc(var(--radius) * 3);
+        border-radius: calc(var(--jds-radius) * 3);
     }
 
 </style>

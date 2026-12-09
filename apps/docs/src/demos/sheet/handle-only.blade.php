@@ -11,7 +11,7 @@
                     <x-jds::sheet.heading>Swipe the sheet</x-jds::sheet.heading>
                 </x-jds::sheet.header>
                 <x-jds::sheet.body>
-                    <p style="margin:0; font-size:14px; line-height:20px; color:var(--muted)">
+                    <p style="margin:0; font-size:14px; line-height:20px; color:var(--jds-muted)">
                         The handle is a visual grip. Swipe anywhere on the sheet until it is fully expanded.
                         After that, the body scrolls instead of moving the sheet.
                     </p>

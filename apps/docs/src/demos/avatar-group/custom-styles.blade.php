@@ -33,20 +33,20 @@
         display: inline-flex;
         align-items: center;
         gap: 0.625rem;
-        border: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+        border: 1px solid color-mix(in oklab, var(--jds-border) 70%, transparent);
         border-radius: 9999px;
-        background-color: color-mix(in oklab, var(--surface) 95%, transparent);
+        background-color: color-mix(in oklab, var(--jds-surface) 95%, transparent);
         padding: 0.25rem 0.75rem 0.25rem 0.25rem;
         box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 0 0 1px rgb(0 0 0 / 0.04);
-        color: var(--foreground);
+        color: var(--jds-foreground);
         font-size: 0.875rem;
         font-weight: 500;
         line-height: 1.25rem;
     }
     .assignees__avatars { --avatar-group-overlap: 0.7rem; --avatar-group-seam: 2px; }
-    :root[data-theme="dark"] .assignees {
-        border-color: color-mix(in oklab, var(--border) 80%, transparent);
-        background-color: color-mix(in oklab, var(--surface) 90%, transparent);
+    :root[data-jds-theme="dark"] .assignees {
+        border-color: color-mix(in oklab, var(--jds-border) 80%, transparent);
+        background-color: color-mix(in oklab, var(--jds-surface) 90%, transparent);
         box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 0 0 1px rgb(255 255 255 / 0.1);
     }
 </style>

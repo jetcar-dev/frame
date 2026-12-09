@@ -2,14 +2,14 @@
     .custom-calendar {
         box-sizing: border-box;
         padding: .75rem;
-        border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
-        border-radius: calc(var(--radius) * 2);
-        background: var(--surface);
-        box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 5%, transparent), var(--shadow-sm);
+        border: 1px solid color-mix(in oklab, var(--jds-border) 80%, transparent);
+        border-radius: calc(var(--jds-radius) * 2);
+        background: var(--jds-surface);
+        box-shadow: 0 0 0 1px color-mix(in oklab, var(--jds-accent) 5%, transparent), var(--shadow-sm);
     }
-    :is(.dark, [data-theme="dark"]) .custom-calendar {
-        border-color: color-mix(in oklab, var(--border) 90%, transparent);
-        box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 10%, transparent), var(--shadow-sm);
+    [data-jds-theme="dark"] .custom-calendar {
+        border-color: color-mix(in oklab, var(--jds-border) 90%, transparent);
+        box-shadow: 0 0 0 1px color-mix(in oklab, var(--jds-accent) 10%, transparent), var(--shadow-sm);
     }
 </style>
 

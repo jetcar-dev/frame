@@ -1,4 +1,4 @@
-<div style="display: flex; align-items: center; gap: 1rem; color: var(--muted); font-size: .75rem;">
+<div style="display: flex; align-items: center; gap: 1rem; color: var(--jds-muted); font-size: .75rem;">
     <div style="display: grid; justify-items: center; gap: .5rem;">
         <x-jds::close-button aria-label="Close (circle icon)">
             <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">

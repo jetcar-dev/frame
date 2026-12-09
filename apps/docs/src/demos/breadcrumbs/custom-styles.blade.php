@@ -1,7 +1,7 @@
 <style>
     .product-path { gap: 1rem; }
     .product-path .jds-breadcrumbs__link { font-weight: 600; }
-    .product-path .jds-breadcrumbs__separator { color: var(--accent); }
+    .product-path .jds-breadcrumbs__separator { color: var(--jds-accent); }
 </style>
 
 <x-jds::breadcrumbs class="product-path" aria-label="페이지 경로">

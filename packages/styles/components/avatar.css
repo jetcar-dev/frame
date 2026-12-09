@@ -1,6 +1,6 @@
 .jds-avatar {
   --avatar-size: 2.5rem;
-  --avatar-radius: calc(var(--radius) * 3);
+  --avatar-radius: calc(var(--jds-radius) * 3);
 
   position: relative;
   display: flex;
@@ -12,7 +12,7 @@
   justify-content: center;
   overflow: hidden;
   border-radius: var(--avatar-radius);
-  background-color: var(--default);
+  background-color: var(--jds-default);
 }
 
 .jds-avatar__image {
@@ -38,8 +38,8 @@
   height: 100%;
   align-items: center;
   justify-content: center;
-  background-color: var(--default);
-  color: var(--avatar-fallback-foreground, var(--default-soft-foreground));
+  background-color: var(--jds-default);
+  color: var(--avatar-fallback-foreground, var(--jds-default-soft-foreground));
   font-size: 0.875rem;
   font-weight: 500;
   line-height: calc(1.25 / 0.875);
@@ -53,7 +53,7 @@
 
 .jds-avatar--sm {
   --avatar-size: 2rem;
-  --avatar-radius: calc(var(--radius) * 2);
+  --avatar-radius: calc(var(--jds-radius) * 2);
 }
 
 .jds-avatar--sm > .jds-avatar__fallback {
@@ -71,28 +71,28 @@
 }
 
 .jds-avatar__fallback--default {
-  --avatar-fallback-background: var(--default-soft);
-  --avatar-fallback-foreground: var(--default-soft-foreground);
+  --avatar-fallback-background: var(--jds-default-soft);
+  --avatar-fallback-foreground: var(--jds-default-soft-foreground);
 }
 
 .jds-avatar__fallback--accent {
-  --avatar-fallback-background: var(--accent-soft);
-  --avatar-fallback-foreground: var(--accent-soft-foreground);
+  --avatar-fallback-background: var(--jds-accent-soft);
+  --avatar-fallback-foreground: var(--jds-accent-soft-foreground);
 }
 
 .jds-avatar__fallback--success {
-  --avatar-fallback-background: var(--success-soft);
-  --avatar-fallback-foreground: var(--success-soft-foreground);
+  --avatar-fallback-background: var(--jds-success-soft);
+  --avatar-fallback-foreground: var(--jds-success-soft-foreground);
 }
 
 .jds-avatar__fallback--warning {
-  --avatar-fallback-background: var(--warning-soft);
-  --avatar-fallback-foreground: var(--warning-soft-foreground);
+  --avatar-fallback-background: var(--jds-warning-soft);
+  --avatar-fallback-foreground: var(--jds-warning-soft-foreground);
 }
 
 .jds-avatar__fallback--danger {
-  --avatar-fallback-background: var(--danger-soft);
-  --avatar-fallback-foreground: var(--danger-soft-foreground);
+  --avatar-fallback-background: var(--jds-danger-soft);
+  --avatar-fallback-foreground: var(--jds-danger-soft-foreground);
 }
 
 .jds-avatar--soft {
@@ -100,7 +100,7 @@
 }
 
 .jds-avatar--soft > .jds-avatar__fallback {
-  background-color: var(--avatar-fallback-background, var(--default-soft));
+  background-color: var(--avatar-fallback-background, var(--jds-default-soft));
 }
 
 .jds-avatar:has(> .jds-avatar__image[data-avatar-loaded]:not([hidden]), > picture > .jds-avatar__image[data-avatar-loaded]:not([hidden])) > .jds-avatar__fallback,

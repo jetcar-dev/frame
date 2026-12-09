@@ -23,7 +23,7 @@
                         <x-jds::modal.dialog class="scroll-comparison-dialog">
                             <x-jds::modal.header>
                                 <x-jds::modal.heading>{{ $label }} 스크롤</x-jds::modal.heading>
-                                <p style="margin: 0; font-size: .875rem; color: var(--muted);">내부 스크롤에서는 본문만 이동하고, 외부 스크롤에서는 대화상자 전체가 이동합니다.</p>
+                                <p style="margin: 0; font-size: .875rem; color: var(--jds-muted);">내부 스크롤에서는 본문만 이동하고, 외부 스크롤에서는 대화상자 전체가 이동합니다.</p>
                             </x-jds::modal.header>
                             <x-jds::modal.body>
                                 @foreach (range(1, 30) as $item)

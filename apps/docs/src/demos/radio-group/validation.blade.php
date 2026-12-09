@@ -31,7 +31,7 @@
         <x-jds::field-error>Choose a subscription before continuing.</x-jds::field-error>
     </x-jds::radio-group>
     <x-jds::button type="submit" style="justify-self: start; margin-block-start: .5rem;">Submit</x-jds::button>
-    <p id="plan-result" role="status" style="margin: 0; font-size: .875rem; line-height: 1.25rem; color: var(--muted);" hidden></p>
+    <p id="plan-result" role="status" style="margin: 0; font-size: .875rem; line-height: 1.25rem; color: var(--jds-muted);" hidden></p>
 </form>
 
 <script>

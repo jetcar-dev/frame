@@ -15,7 +15,7 @@
     .dispatch-demo { width: 100%; align-self: start; padding: 1.25rem; }
     .dispatch-demo__vehicle { display: flex; align-items: center; gap: .75rem; }
     .dispatch-demo__vehicle-text { display: grid; }
-    .dispatch-demo__driver { font-size: .75rem; color: var(--muted); }
+    .dispatch-demo__driver { font-size: .75rem; color: var(--jds-muted); }
     .dispatch-demo__result { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
 

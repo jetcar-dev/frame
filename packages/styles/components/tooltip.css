@@ -1,5 +1,5 @@
 /* Adapted from HeroUI v3.2.8. Copyright 2025 NextUI Inc. Apache-2.0. */
-[data-slot="tooltip-root"] { display: contents; }
+.jds-tooltip-root { display: contents; }
 
 .jds-tooltip {
   position: fixed;
@@ -11,10 +11,10 @@
   padding: 0.5rem;
   overflow: visible;
   border: 0;
-  border-radius: min(32px, calc(var(--radius) * 1.5));
-  background: var(--overlay);
-  color: var(--overlay-foreground);
-  box-shadow: var(--overlay-shadow);
+  border-radius: min(32px, calc(var(--jds-radius) * 1.5));
+  background: var(--jds-overlay);
+  color: var(--jds-overlay-foreground);
+  box-shadow: var(--jds-overlay-shadow);
   font: inherit;
   font-size: 0.75rem;
   line-height: 1rem;
@@ -22,14 +22,14 @@
 }
 .jds-tooltip :where(p) { margin: 0; }
 .jds-tooltip[data-entering="true"] {
-  animation: jds-tooltip-enter 150ms var(--ease-smooth);
+  animation: jds-tooltip-enter 150ms var(--jds-ease-smooth);
 }
 .jds-tooltip[data-entering="true"][data-placement="top"] { animation-name: jds-tooltip-enter-top; }
 .jds-tooltip[data-entering="true"][data-placement="bottom"] { animation-name: jds-tooltip-enter-bottom; }
 .jds-tooltip[data-entering="true"][data-placement="left"] { animation-name: jds-tooltip-enter-left; }
 .jds-tooltip[data-entering="true"][data-placement="right"] { animation-name: jds-tooltip-enter-right; }
 .jds-tooltip[data-exiting="true"] {
-  animation: jds-tooltip-exit 100ms var(--ease-smooth);
+  animation: jds-tooltip-exit 100ms var(--jds-ease-smooth);
   pointer-events: none;
 }
 @keyframes jds-tooltip-enter { from { opacity: 0; transform: translate3d(0, 0, 0) scale(.9); } }
@@ -43,7 +43,7 @@
 }
 
 .jds-tooltip__arrow { position: absolute; display: flex; pointer-events: none; }
-.jds-tooltip__arrow > svg { display: block; fill: var(--overlay); stroke: color-mix(in oklab, var(--border) 40%, transparent); }
+.jds-tooltip__arrow > svg { display: block; fill: var(--jds-overlay); stroke: color-mix(in oklab, var(--jds-border) 40%, transparent); }
 .jds-tooltip[data-placement="top"] .jds-tooltip__arrow { top: 100%; translate: -50% 0; }
 .jds-tooltip[data-placement="bottom"] .jds-tooltip__arrow { bottom: 100%; translate: -50% 0; }
 .jds-tooltip[data-placement="left"] .jds-tooltip__arrow { left: 100%; translate: 0 -50%; }
@@ -54,12 +54,12 @@
 
 .jds-tooltip__trigger {
   display: inline-block;
-  transition: color 150ms var(--ease-smooth), background-color 150ms var(--ease-smooth), box-shadow 150ms var(--ease-out);
+  transition: color 150ms var(--jds-ease-smooth), background-color 150ms var(--jds-ease-smooth), box-shadow 150ms var(--jds-ease-out);
 }
 .jds-tooltip__trigger:focus-visible:not([data-focused]),
 .jds-tooltip__trigger[data-focus-visible="true"] {
-  outline: 2px solid var(--focus);
-  outline-offset: var(--ring-offset-width, 2px);
+  outline: 2px solid var(--jds-focus);
+  outline-offset: var(--jds-ring-offset-width, 2px);
 }
 @media (prefers-reduced-motion: reduce) {
   .jds-tooltip:is([data-entering="true"], [data-exiting="true"])[data-placement] { animation: none; }

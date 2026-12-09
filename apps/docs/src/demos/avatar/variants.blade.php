@@ -47,10 +47,10 @@
 
 <style>
     .avatar-matrix { max-width: 100%; min-width: 0; overflow-x: auto; }
-    .avatar-matrix:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+    .avatar-matrix:focus-visible { outline: 2px solid var(--jds-focus); outline-offset: -2px; }
     .avatar-matrix__table { display: grid; width: max-content; gap: 1rem; }
     .avatar-matrix__row { display: grid; grid-template-columns: 6rem repeat(5, 5rem); gap: .75rem; align-items: center; }
-    .avatar-matrix__color { color: var(--muted); font-size: .75rem; line-height: 1rem; text-align: center; text-transform: capitalize; }
-    .avatar-matrix__label { color: var(--muted); font-size: .875rem; line-height: 1.25rem; }
+    .avatar-matrix__color { color: var(--jds-muted); font-size: .75rem; line-height: 1rem; text-align: center; text-transform: capitalize; }
+    .avatar-matrix__label { color: var(--jds-muted); font-size: .875rem; line-height: 1.25rem; }
     .avatar-matrix__cell { display: flex; justify-content: center; }
 </style>

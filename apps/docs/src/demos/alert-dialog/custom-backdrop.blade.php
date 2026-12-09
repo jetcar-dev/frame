@@ -36,7 +36,7 @@
             color-mix(in oklab, var(--demo-alert-red) var(--demo-alert-red-middle), transparent),
             transparent);
     }
-    [data-theme="dark"] .demo-alert-backdrop {
+    [data-jds-theme="dark"] .demo-alert-backdrop {
         --demo-alert-red-start: 95%;
         --demo-alert-red-middle: 60%;
     }

@@ -9,13 +9,13 @@
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: var(--foreground);
+    color: var(--jds-foreground);
     cursor: pointer;
 }
 
 .playground-toggle:hover,
 .playground-toggle[aria-expanded="true"] {
-    background: var(--default);
+    background: var(--jds-default);
 }
 
 .playground-toggle svg,
@@ -33,15 +33,15 @@
     box-sizing: border-box;
     width: min(248px, 100%);
     padding: 12px 16px 18px;
-    background: var(--preview-background, var(--background));
+    background: var(--preview-background, var(--jds-background));
     font-size: .8125rem;
     overflow: auto;
 }
 
 [data-demo-playground][hidden] { display: none; }
 
-[data-theme="light"] { --preview-background: oklch(.985 0 0); }
-[data-theme="dark"] { --preview-background: oklch(.13 .004 286); }
+[data-jds-theme="light"] { --preview-background: oklch(.985 0 0); }
+[data-jds-theme="dark"] { --preview-background: oklch(.13 .004 286); }
 
 @media (width >= 36rem) {
     body:has([data-demo-playground]:not([hidden])) .demo-actions {
@@ -50,27 +50,27 @@
 }
 
 body[data-component="calendar"] .playground-toggle {
-    color: var(--muted);
+    color: var(--jds-muted);
 }
 
 body[data-component="calendar"] .playground-toggle:is(:hover, [aria-expanded="true"]) {
-    color: color-mix(in oklab, var(--foreground) 90%, transparent);
+    color: color-mix(in oklab, var(--jds-foreground) 90%, transparent);
 }
 
 #calendar-playground {
     width: min(240px, 100%);
     gap: 20px;
     padding-bottom: 24px;
-    background: var(--background);
+    background: var(--jds-background);
 }
 
 #calendar-playground :is(.playground-field, .playground-states) {
-    color: var(--muted);
+    color: var(--jds-muted);
     font: 12px/16px "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
 #calendar-playground .playground-states { margin-block-start: 0; }
-#calendar-playground .playground-reset { color: var(--muted); font-size: .75rem; }
+#calendar-playground .playground-reset { color: var(--jds-muted); font-size: .75rem; }
 #calendar-playground .playground-reset svg { width: 14px; height: 14px; }
 #calendar-playground .playground-field { position: relative; }
 #calendar-playground .playground-field select {
@@ -108,7 +108,7 @@ body:is([data-component="checkbox"], [data-component="date-field"], [data-compon
 }
 
 body:is([data-component="checkbox"], [data-component="date-field"], [data-component="input"], [data-component="textarea"], [data-component="radio-group"], [data-component="spinner"], [data-component="toggle-button"], [data-component="toggle-button-group"]) [data-demo-playground] {
-    --preview-background: var(--background);
+    --preview-background: var(--jds-background);
 }
 
 body:is([data-component="radio-group"], [data-component="spinner"]) [data-demo-playground] {
@@ -122,19 +122,19 @@ body:is([data-component="radio-group"], [data-component="spinner"]) [data-demo-p
 }
 
 body:is([data-component="toggle-button"], [data-component="toggle-button-group"]) .playground-toggle {
-    color: color-mix(in oklab, var(--muted) 82%, var(--background));
+    color: color-mix(in oklab, var(--jds-muted) 82%, var(--jds-background));
 }
 
 body:is([data-component="toggle-button"], [data-component="toggle-button-group"]) .playground-toggle:is(:hover, [aria-expanded="true"]) {
-    color: color-mix(in oklab, var(--foreground) 90%, var(--background));
+    color: color-mix(in oklab, var(--jds-foreground) 90%, var(--jds-background));
 }
 
 body[data-component="toggle-button-group"] .playground-toggle:focus-visible {
     outline: 2px solid transparent;
     outline-offset: 2px;
     box-shadow:
-        0 0 0 var(--ring-offset-width) var(--background),
-        0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus);
+        0 0 0 var(--jds-ring-offset-width) var(--jds-background),
+        0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
 }
 
 #toggle-button-playground {
@@ -147,28 +147,28 @@ body[data-component="toggle-button-group"] .playground-toggle:focus-visible {
 
 #toggle-button-playground .playground-reset {
     gap: 6px;
-    color: var(--muted);
+    color: var(--jds-muted);
 }
 
 #toggle-button-playground .playground-reset svg { width: 14px; height: 14px; }
 
 #toggle-button-playground :is(legend, .playground-states label) {
-    color: var(--muted);
+    color: var(--jds-muted);
     font-family: ui-monospace, monospace;
 }
 
 #toggle-button-playground .playground-states { margin-block-start: 0; }
 #toggle-button-playground .playground-states label { min-height: 24px; }
-#toggle-button-playground .playground-segments label { color: var(--muted); font-weight: 500; }
+#toggle-button-playground .playground-segments label { color: var(--jds-muted); font-weight: 500; }
 
 #toggle-button-playground .playground-segments label:has(:checked) {
-    background: var(--surface);
-    color: var(--foreground);
+    background: var(--jds-surface);
+    color: var(--jds-foreground);
     box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
 }
 
-[data-theme="dark"] #toggle-button-playground .playground-segments label:has(:checked) {
-    background: color-mix(in oklab, var(--default) 88%, var(--foreground));
+[data-jds-theme="dark"] #toggle-button-playground .playground-segments label:has(:checked) {
+    background: color-mix(in oklab, var(--jds-default) 88%, var(--jds-foreground));
 }
 
 @media (width >= 36rem) {
@@ -229,7 +229,7 @@ body[data-component="toggle-button-group"][data-playground] .demo-actions { min-
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--foreground);
+    color: var(--jds-foreground);
     cursor: pointer;
     font: inherit;
 }
@@ -247,8 +247,8 @@ body[data-component="toggle-button-group"][data-playground] .demo-actions { min-
     padding-inline: 12px;
     border: 0;
     border-radius: 12px;
-    background: var(--default);
-    color: var(--default-foreground);
+    background: var(--jds-default);
+    color: var(--jds-default-foreground);
     font: inherit;
 }
 
@@ -265,7 +265,7 @@ body[data-component="toggle-button-group"][data-playground] .demo-actions { min-
     grid-template-columns: repeat(3, 1fr);
     padding: 2px;
     border-radius: 9999px;
-    background: var(--default);
+    background: var(--jds-default);
 }
 
 .playground-segments[data-field-variants] { grid-template-columns: repeat(2, 1fr); }
@@ -276,12 +276,12 @@ body[data-component="toggle-button-group"][data-playground] .demo-actions { min-
     place-items: center;
     min-height: 28px;
     border-radius: 9999px;
-    color: var(--default-foreground);
+    color: var(--jds-default-foreground);
     cursor: pointer;
 }
 
 .playground-segments label:has(:checked) {
-    background: color-mix(in oklab, var(--default) 87%, var(--foreground));
+    background: color-mix(in oklab, var(--jds-default) 87%, var(--jds-foreground));
     font-weight: 600;
 }
 
@@ -291,7 +291,7 @@ body[data-component="toggle-button-group"][data-playground] .demo-actions { min-
 }
 
 .playground-segments label:has(:focus-visible) {
-    outline: 2px solid var(--focus);
+    outline: 2px solid var(--jds-focus);
 }
 
 .playground-states {
@@ -321,7 +321,7 @@ body[data-component="toggle-button-group"][data-playground] .demo-actions { min-
     border: 0;
     border-radius: 9999px;
     appearance: none;
-    background: var(--default);
+    background: var(--jds-default);
     cursor: pointer;
 }
 
@@ -329,11 +329,11 @@ body[data-component="toggle-button-group"][data-playground] .demo-actions { min-
     width: 20px;
     height: 16px;
     border-radius: 9999px;
-    background: var(--white);
+    background: var(--jds-white);
     content: "";
 }
 
 .playground-states input:checked {
     justify-content: end;
-    background: var(--accent);
+    background: var(--jds-accent);
 }

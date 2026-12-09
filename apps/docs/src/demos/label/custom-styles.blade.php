@@ -5,7 +5,7 @@
 
 <style>
     .repository-label {
-        color: var(--accent);
+        color: var(--jds-accent);
         font-size: .75rem;
         font-weight: 600;
         line-height: 1rem;

@@ -9,7 +9,7 @@
                     <x-jds::sheet.heading>Confirm Action</x-jds::sheet.heading>
                 </x-jds::sheet.header>
                 <x-jds::sheet.body>
-                    <p style="margin:0; font-size:14px; line-height:20px; color:var(--muted)">
+                    <p style="margin:0; font-size:14px; line-height:20px; color:var(--jds-muted)">
                         This sheet cannot be dismissed by clicking outside or dragging. You must use one of
                         the buttons below.
                     </p>

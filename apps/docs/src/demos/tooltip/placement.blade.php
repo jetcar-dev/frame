@@ -24,5 +24,5 @@
         gap: 1rem;
         text-align: center;
     }
-    .tooltip-placement-demo > span:not([data-slot]) { font-size: .875rem; color: var(--muted); }
+    .tooltip-placement-demo > span:not([data-slot]) { font-size: .875rem; color: var(--jds-muted); }
 </style>

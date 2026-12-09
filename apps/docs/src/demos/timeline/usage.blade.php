@@ -34,9 +34,9 @@
                             <h3 style="font-size:inherit;font-weight:500;margin:0">{{ $title }}</h3>
                             <x-jds::chip size="sm" variant="soft">{{ $label }}</x-jds::chip>
                         </div>
-                        <p style="color:var(--muted);margin:4px 0 0">{{ $description }}</p>
+                        <p style="color:var(--jds-muted);margin:4px 0 0">{{ $description }}</p>
                     </div>
-                    <time datetime="{{ $time }}" style="color:var(--muted);white-space:nowrap">{{ $time }}</time>
+                    <time datetime="{{ $time }}" style="color:var(--jds-muted);white-space:nowrap">{{ $time }}</time>
                 </article>
             </x-jds::timeline.content>
         </x-jds::timeline.item>

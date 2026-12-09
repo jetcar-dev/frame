@@ -1,6 +1,6 @@
 @props(['delay' => null, 'closeDelay' => null, 'trigger' => 'hover', 'isDisabled' => false, 'shouldSkipAnimation' => false, 'defaultOpen' => false, 'isOpen' => null])
 
-<span {{ $attributes->merge([
+<span {{ $attributes->class('jds-tooltip-root')->merge([
     'data-slot' => 'tooltip-root',
     'data-tooltip-trigger' => $trigger === 'focus' ? 'focus' : 'hover',
     'data-disabled' => $isDisabled ? 'true' : null,

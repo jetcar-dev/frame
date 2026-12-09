@@ -1,6 +1,6 @@
 <div style="display: flex; flex-direction: column; gap: 2rem;">
     <section style="display: flex; flex-direction: column; gap: .5rem;">
-        <p id="primary-plan-label" style="margin: 0; color: var(--muted); font-size: .875rem; font-weight: 500; line-height: 1.25rem;">Primary variant</p>
+        <p id="primary-plan-label" style="margin: 0; color: var(--jds-muted); font-size: .875rem; font-weight: 500; line-height: 1.25rem;">Primary variant</p>
         <x-jds::radio-group name="primary-plan" default-value="option1" variant="primary" aria-labelledby="primary-plan-label">
             <x-jds::radio value="option1">
                 <x-jds::radio.content>
@@ -23,7 +23,7 @@
         </x-jds::radio-group>
     </section>
     <section style="display: flex; flex-direction: column; gap: .5rem;">
-        <p id="secondary-plan-label" style="margin: 0; color: var(--muted); font-size: .875rem; font-weight: 500; line-height: 1.25rem;">Secondary variant</p>
+        <p id="secondary-plan-label" style="margin: 0; color: var(--jds-muted); font-size: .875rem; font-weight: 500; line-height: 1.25rem;">Secondary variant</p>
         <x-jds::radio-group name="secondary-plan" default-value="option1" variant="secondary" aria-labelledby="secondary-plan-label">
             <x-jds::radio value="option1">
                 <x-jds::radio.content>

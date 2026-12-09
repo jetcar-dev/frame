@@ -15,7 +15,7 @@
             <x-jds::accordion.heading level="4" data-custom="heading">
                 <x-jds::accordion.trigger :id="'example-heading-'.$loop->index" data-custom="trigger">
                     <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none"
-                        style="margin-inline-end: .75rem; flex-shrink: 0; color: var(--muted);">
+                        style="margin-inline-end: .75rem; flex-shrink: 0; color: var(--jds-muted);">
                         <path d="{{ $icon }}" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                     {{ $question }}

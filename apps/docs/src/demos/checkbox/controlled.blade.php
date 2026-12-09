@@ -1,6 +1,6 @@
 <div style="display: grid; gap: .75rem;">
     <x-jds::checkbox id="email-notifications" checked> Email notifications </x-jds::checkbox>
-    <output for="email-notifications" style="color: var(--muted); font-size: .875rem;">
+    <output for="email-notifications" style="color: var(--jds-muted); font-size: .875rem;">
         Status: <strong id="notification-status">Enabled</strong>
     </output>
 </div>

@@ -186,7 +186,7 @@ Frame Alert는 Root, Indicator, Content, Title, Description으로 구성됩니�
 
 **툴팁이 있는 아이콘 버튼**
 
-버튼의 접근성 이름은 `aria-label`로 제공합니다. 브라우저 컨트롤러가 hover와 키보드 포커스에 반응해 툴팁을 표시하고, 표시 중에는 트리거의 `aria-describedby`를 툴팁 ID에 연결합니다. Escape나 포커스 이동으로 닫히는 동작도 연결합니다. Frame 기본 테마의 포인터 지연은 `--tooltip-delay: 1500ms`와 `--tooltip-close-delay: 500ms`입니다.
+버튼의 접근성 이름은 `aria-label`로 제공합니다. 브라우저 컨트롤러가 hover와 키보드 포커스에 반응해 툴팁을 표시하고, 표시 중에는 트리거의 `aria-describedby`를 툴팁 ID에 연결합니다. Escape나 포커스 이동으로 닫히는 동작도 연결합니다. Frame 기본 테마의 포인터 지연은 `--jds-tooltip-delay: 1500ms`와 `--jds-tooltip-close-delay: 500ms`입니다.
 
 ```blade
 <button type="button" aria-label="설정"
@@ -237,12 +237,12 @@ Frame Alert는 Root, Indicator, Content, Title, Description으로 구성됩니�
   }
 
   .app-button.jds-button--primary {
-    color: var(--white);
+    color: var(--jds-white);
   }
 
-  [data-theme="dark"] .app-button.jds-button--primary {
-    --button-bg: color-mix(in oklab, var(--white) 10%, transparent);
-    --button-bg-hover: color-mix(in oklab, var(--white) 15%, transparent);
+  [data-jds-theme="dark"] .app-button.jds-button--primary {
+    --button-bg: color-mix(in oklab, var(--jds-white) 10%, transparent);
+    --button-bg-hover: color-mix(in oklab, var(--jds-white) 15%, transparent);
   }
 }
 ```

@@ -11,11 +11,11 @@
     .widget-kpi-demo__metric { box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:16px;min-width:0;min-height:148px; }
     .widget-kpi-demo__data { display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:end; }
     .widget-kpi-demo__number { font-size:1.875rem;line-height:2.25rem;font-weight:600;font-variant-numeric:tabular-nums; }
-    .widget-kpi-demo__metric + .widget-kpi-demo__metric { border-inline-start:1px solid var(--separator); }
+    .widget-kpi-demo__metric + .widget-kpi-demo__metric { border-inline-start:1px solid var(--jds-separator); }
     @container (max-width:44rem) {
         .widget-kpi-demo__grid { grid-template-columns:minmax(0,1fr);gap:0; }
         .widget-kpi-demo__metric { min-height:100px;padding:12px 4px; }
-        .widget-kpi-demo__metric + .widget-kpi-demo__metric { border-inline-start:0;border-block-start:1px solid var(--separator); }
+        .widget-kpi-demo__metric + .widget-kpi-demo__metric { border-inline-start:0;border-block-start:1px solid var(--jds-separator); }
     }
 </style>
 <x-jds::widget as="section" aria-label="Key metrics" class="widget-kpi-demo" style="width:min(100%,900px)">
@@ -27,7 +27,7 @@
                 <div class="widget-kpi-demo__data">
                     <div style="display:grid;gap:4px;min-width:0">
                         <strong class="widget-kpi-demo__number">{{ $value }}</strong>
-                        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted)">
+                        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--jds-muted)">
                             <x-jds::chip size="sm" variant="soft" :color="$tone === 'danger' ? 'danger' : 'success'"><span aria-hidden="true">{{ $tone === 'danger' ? '↓' : '↑' }}</span> {{ $delta }}</x-jds::chip>{{ $period }}
                         </div>
                     </div>

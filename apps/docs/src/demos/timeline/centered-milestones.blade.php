@@ -33,12 +33,12 @@
                 </x-jds::timeline.rail>
                 <x-jds::timeline.content style="width:min(100%,260px);gap:.375rem;font-size:12px;line-height:20px">
                     <div style="display:flex;align-items:center;gap:.375rem;flex-wrap:wrap">
-                        <time datetime="{{ $date }}" style="font-size:12px;color:var(--muted)">{{ $month }}</time>
+                        <time datetime="{{ $date }}" style="font-size:12px;color:var(--jds-muted)">{{ $month }}</time>
                         <x-jds::chip size="sm" variant="soft">{{ $phase }}</x-jds::chip>
                     </div>
                     <h3 style="font:inherit;font-size:14px;font-weight:500;margin:0">{{ $title }}</h3>
-                    <p style="color:var(--muted);margin:0">{{ $text }}</p>
-                    <span style="color:var(--muted)">{{ $count }}</span>
+                    <p style="color:var(--jds-muted);margin:0">{{ $text }}</p>
+                    <span style="color:var(--jds-muted)">{{ $count }}</span>
                 </x-jds::timeline.content>
             </x-jds::timeline.item>
         @endforeach

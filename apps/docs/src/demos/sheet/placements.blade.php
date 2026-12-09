@@ -15,7 +15,7 @@
                             <x-jds::sheet.heading>{{ ucfirst($placement) }} Sheet</x-jds::sheet.heading>
                         </x-jds::sheet.header>
                         <x-jds::sheet.body>
-                            <p style="margin:0; font-size:14px; line-height:20px; color:var(--muted)">
+                            <p style="margin:0; font-size:14px; line-height:20px; color:var(--jds-muted)">
                                 This sheet slides in from the <strong>{{ $placement }}</strong> edge of the screen with a smooth spring-like animation.
                             </p>
                         </x-jds::sheet.body>

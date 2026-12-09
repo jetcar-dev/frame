@@ -84,7 +84,7 @@
     .gallery-featured, .gallery-clubs, .gallery-club-pair, .gallery-bottom, .gallery-list { display: grid; gap: 1rem; }
     .card-gallery .jds-card { min-width: 0; }
     .card-gallery strong { font-size: .875rem; font-weight: 500; }
-    .card-gallery small { display: block; color: var(--muted); font-size: .75rem; }
+    .card-gallery small { display: block; color: var(--jds-muted); font-size: .75rem; }
     .gallery-banner { min-height: 152px; }
     .gallery-banner-image { width: 100%; height: 140px; border-radius: 1rem; object-fit: cover; }
     .gallery-banner-content { gap: .75rem; }
@@ -93,23 +93,23 @@
     .gallery-dismiss { position: absolute; inset-block-start: .75rem; inset-inline-end: .75rem; z-index: 1; }
     .gallery-notice { gap: .75rem; padding-inline-end: 2rem; }
     .gallery-info { display: grid; width: 2rem; height: 2rem; box-sizing: border-box; place-items: center; border: 2px solid currentColor; border-radius: 50%; }
-    .gallery-link { color: var(--foreground); font-weight: 500; text-decoration: none; }
+    .gallery-link { color: var(--jds-foreground); font-weight: 500; text-decoration: none; }
     .gallery-link:hover { text-decoration: underline; }
     .gallery-club { gap: .5rem; }
     .gallery-club-image { width: 3.5rem; height: 3.5rem; border-radius: .75rem; object-fit: cover; }
     .gallery-club .jds-card__header { margin-top: .25rem; }
     .gallery-club .jds-card__title { line-height: 1rem; }
     .gallery-club .jds-card__description { font-size: .75rem; line-height: 1.125rem; }
-    .gallery-host { gap: .5rem; color: var(--muted); font-size: .75rem; }
-    .gallery-host span { display: grid; place-items: center; width: 1rem; height: 1rem; border-radius: 50%; background: var(--default); font-size: .625rem; }
+    .gallery-host { gap: .5rem; color: var(--jds-muted); font-size: .75rem; }
+    .gallery-host span { display: grid; place-items: center; width: 1rem; height: 1rem; border-radius: 50%; background: var(--jds-default); font-size: .625rem; }
     .gallery-cover { position: relative; isolation: isolate; overflow: hidden; color: white; }
     .gallery-cover > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .gallery-cover::after { position: absolute; z-index: -1; inset: 0; content: ''; background: linear-gradient(rgb(0 0 0 / 55%), transparent 40%, transparent 60%, rgb(0 0 0 / 80%)); }
-    .gallery-cover :is(.jds-card__title, .jds-card__description, small) { color: var(--white); }
+    .gallery-cover :is(.jds-card__title, .jds-card__description, small) { color: var(--jds-white); }
     .gallery-cover--tall { min-height: 230px; }
     .gallery-cover--wide { height: 250px; overflow: visible; }
     .gallery-cover-footer { justify-content: space-between; gap: .5rem; margin-top: auto; }
-    .gallery-cover-footer .jds-button { --jds-button-bg: var(--white); --jds-button-bg-hover: var(--white); --jds-button-fg: var(--eclipse); }
+    .gallery-cover-footer .jds-button { --jds-button-bg: var(--jds-white); --jds-button-bg-hover: var(--jds-white); --jds-button-fg: var(--jds-eclipse); }
     .gallery-list { gap: .5rem; align-content: space-between; }
     .gallery-list-item { flex-direction: row; align-items: center; padding: .25rem; }
     .gallery-list-item img { flex: none; width: 4rem; height: 4rem; object-fit: cover; border-radius: .75rem; }

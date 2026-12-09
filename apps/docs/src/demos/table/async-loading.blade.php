@@ -25,7 +25,7 @@
 <x-jds::table style="width: 100%;">
     <x-jds::table.scroll-container style="height: 280px;">
         <x-jds::table.content id="table-async-demo" aria-label="Async loading table" style="min-width: 600px;">
-            <x-jds::table.header style="position: sticky; inset-block-start: 0; z-index: 1; background: var(--surface-secondary);">
+            <x-jds::table.header style="position: sticky; inset-block-start: 0; z-index: 1; background: var(--jds-surface-secondary);">
                 <x-jds::table.column is-row-header>Name</x-jds::table.column>
                 <x-jds::table.column>Role</x-jds::table.column>
                 <x-jds::table.column>Status</x-jds::table.column>

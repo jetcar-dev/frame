@@ -5,7 +5,7 @@
             <span style="display:flex;align-items:center;gap:.5rem">
                 <span style="display:grid;text-align:end;font-variant-numeric:tabular-nums">
                     <strong style="font-size:.875rem;font-weight:500;line-height:1.25rem">$34.99</strong>
-                    <span style="font-size:.75rem;line-height:1rem;color:var(--muted)">0.021 ETH</span>
+                    <span style="font-size:.75rem;line-height:1rem;color:var(--jds-muted)">0.021 ETH</span>
                 </span>
                 <x-jds::dropdown>
                     <x-jds::button size="sm" variant="ghost" is-icon-only aria-label="Wallet actions">

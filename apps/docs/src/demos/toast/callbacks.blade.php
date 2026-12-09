@@ -11,7 +11,7 @@
             <span style="font-size:.875rem;font-weight:500">닫힘 기록</span>
             <x-jds::button size="sm" variant="tertiary" data-clear-history hidden>비우기</x-jds::button>
         </div>
-        <div data-history aria-live="polite" style="min-height:120px;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:1rem;font-size:.875rem">
+        <div data-history aria-live="polite" style="min-height:120px;border:1px solid var(--jds-border);background:var(--jds-surface);border-radius:var(--jds-radius);padding:1rem;font-size:.875rem">
             아직 닫힌 토스트가 없습니다.
         </div>
     </div>

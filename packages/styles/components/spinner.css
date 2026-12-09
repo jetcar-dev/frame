@@ -2,8 +2,8 @@
 .jds-spinner {
   display: inline-flex;
   flex-shrink: 0;
-  width: calc(var(--spacing) * 6);
-  height: calc(var(--spacing) * 6);
+  width: calc(var(--jds-spacing) * 6);
+  height: calc(var(--jds-spacing) * 6);
   pointer-events: none;
   animation: jds-spinner-rotate var(--jds-spinner-duration, 750ms) linear infinite;
 }
@@ -15,15 +15,15 @@
   height: 100%;
 }
 
-.jds-spinner--sm { width: calc(var(--spacing) * 4); height: calc(var(--spacing) * 4); }
-.jds-spinner--lg { width: calc(var(--spacing) * 8); height: calc(var(--spacing) * 8); }
-.jds-spinner--xl { width: calc(var(--spacing) * 10); height: calc(var(--spacing) * 10); }
+.jds-spinner--sm { width: calc(var(--jds-spacing) * 4); height: calc(var(--jds-spacing) * 4); }
+.jds-spinner--lg { width: calc(var(--jds-spacing) * 8); height: calc(var(--jds-spacing) * 8); }
+.jds-spinner--xl { width: calc(var(--jds-spacing) * 10); height: calc(var(--jds-spacing) * 10); }
 
 .jds-spinner--current { color: inherit; }
-.jds-spinner--accent { color: var(--accent); }
-.jds-spinner--danger { color: var(--danger); }
-.jds-spinner--success { color: var(--success); }
-.jds-spinner--warning { color: var(--warning); }
+.jds-spinner--accent { color: var(--jds-accent); }
+.jds-spinner--danger { color: var(--jds-danger); }
+.jds-spinner--success { color: var(--jds-success); }
+.jds-spinner--warning { color: var(--jds-warning); }
 
 @keyframes jds-spinner-rotate {
   to { transform: rotate(360deg); }

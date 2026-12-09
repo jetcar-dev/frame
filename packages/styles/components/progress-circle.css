@@ -1,8 +1,8 @@
 /* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
 .jds-progress-circle {
   --progress-circle-size: 1.75rem;
-  --progress-circle-stroke: var(--accent);
-  --progress-circle-track-stroke: var(--default);
+  --progress-circle-stroke: var(--jds-accent);
+  --progress-circle-track-stroke: var(--jds-default);
 
   display: inline-flex;
   align-items: center;
@@ -22,7 +22,7 @@
 
 .jds-progress-circle__fill-circle {
   stroke: var(--progress-circle-stroke);
-  transition: stroke-dashoffset 300ms var(--ease-out);
+  transition: stroke-dashoffset 300ms var(--jds-ease-out);
 }
 
 .jds-progress-circle:not([aria-valuenow]) .jds-progress-circle__track {
@@ -34,19 +34,19 @@
 }
 
 .jds-progress-circle:is(:disabled, [data-disabled="true"], [aria-disabled="true"]) {
-  opacity: var(--disabled-opacity);
+  opacity: var(--jds-disabled-opacity);
   pointer-events: none;
-  cursor: var(--cursor-disabled);
+  cursor: var(--jds-cursor-disabled);
 }
 
 .jds-progress-circle--sm { --progress-circle-size: 1.25rem; }
 .jds-progress-circle--lg { --progress-circle-size: 2.25rem; }
 
-.jds-progress-circle--default { --progress-circle-stroke: var(--default-foreground); }
-.jds-progress-circle--accent { --progress-circle-stroke: var(--accent); }
-.jds-progress-circle--success { --progress-circle-stroke: var(--success); }
-.jds-progress-circle--warning { --progress-circle-stroke: var(--warning); }
-.jds-progress-circle--danger { --progress-circle-stroke: var(--danger); }
+.jds-progress-circle--default { --progress-circle-stroke: var(--jds-default-foreground); }
+.jds-progress-circle--accent { --progress-circle-stroke: var(--jds-accent); }
+.jds-progress-circle--success { --progress-circle-stroke: var(--jds-success); }
+.jds-progress-circle--warning { --progress-circle-stroke: var(--jds-warning); }
+.jds-progress-circle--danger { --progress-circle-stroke: var(--jds-danger); }
 
 .jds-progress-circle .jds-progress-circle__track:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) {
   animation: none;

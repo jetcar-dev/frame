@@ -7,8 +7,8 @@
     .custom-email-field { width: min(100%, 16rem); gap: .375rem; }
 
     .custom-email-field .jds-input {
-        --field-border-width: 1px;
-        --field-border: var(--border);
-        --field-background: var(--surface);
+        --jds-field-border-width: 1px;
+        --jds-field-border: var(--jds-border);
+        --jds-field-background: var(--jds-surface);
     }
 </style>

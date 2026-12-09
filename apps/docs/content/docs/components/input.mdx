@@ -18,7 +18,7 @@ Label, Description, FieldError를 Input과 묶을 때는 [필드 구성 예제](
 ### Variants
 
 - **`primary`** — 기본 필드 배경과 그림자를 적용합니다.
-- **`secondary`** — 그림자 없이 `--default` 배경을 적용합니다. Surface 위에 배치할 때 사용합니다.
+- **`secondary`** — 그림자 없이 `--jds-default` 배경을 적용합니다. Surface 위에 배치할 때 사용합니다.
 
 <InputExample name="variants" label="Primary와 Secondary 입력 필드" />
 
@@ -135,8 +135,8 @@ Label, Description, FieldError를 Input과 묶을 때는 [필드 구성 예제](
 
 @layer app-components {
   .jds-input {
-    --field-border-width: 1px;
-    --field-radius: calc(var(--radius) * 2);
+    --jds-field-border-width: 1px;
+    --jds-field-radius: calc(var(--jds-radius) * 2);
 
     padding-inline: 1rem;
   }

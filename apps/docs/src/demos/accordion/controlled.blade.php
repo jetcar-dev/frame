@@ -1,6 +1,6 @@
 <div style="width: 100%; max-width: 28rem;">
     <div style="display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: 1rem;">
-        <p style="margin: 0; color: var(--muted); font-size: .875rem;">펼친 항목: <strong id="open-section">소개</strong></p>
+        <p style="margin: 0; color: var(--jds-muted); font-size: .875rem;">펼친 항목: <strong id="open-section">소개</strong></p>
         <div style="display: flex; gap: .5rem;">
             <x-jds::button id="accordion-prev" size="sm" variant="secondary" is-icon-only is-disabled aria-label="이전 항목">
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">

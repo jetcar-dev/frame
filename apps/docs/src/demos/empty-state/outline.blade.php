@@ -1,4 +1,4 @@
-<x-jds::empty-state style="width:min(100%, 420px);border:1px dashed var(--border);border-radius:calc(var(--radius) * 2)">
+<x-jds::empty-state style="width:min(100%, 420px);border:1px dashed var(--jds-border);border-radius:calc(var(--jds-radius) * 2)">
     <x-jds::empty-state.header>
         <x-jds::empty-state.media variant="icon" aria-hidden="true">
             {{-- cloud: Gravity UI Icons 2.23.1 (MIT), see NOTICE. --}}

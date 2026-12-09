@@ -1,4 +1,4 @@
-<x-jds::surface variant="secondary" style="width: min(100%, 20rem); padding: 1rem; border-radius: var(--radius);">
+<x-jds::surface variant="secondary" style="width: min(100%, 20rem); padding: 1rem; border-radius: var(--jds-radius);">
     <x-jds::autocomplete variant="secondary" full-width placeholder="Select one">
         <x-jds::label>State</x-jds::label>
         <x-jds::autocomplete.trigger>

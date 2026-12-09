@@ -8,6 +8,7 @@ import './src/Components/Input/input.js';
 import './src/Components/InputGroup/input-group.js';
 import './src/Components/InputOtp/input-otp.js';
 import './src/Components/ListBox/list-box.js';
+import './src/Components/ListView/list-view.js';
 import './src/Components/NumberField/number-field.js';
 import './src/Components/Pagination/pagination.js';
 import './src/Components/DateInputGroup/date-input-group.js';
@@ -18,6 +19,7 @@ import './src/Components/Skeleton/skeleton.js';
 import './src/Components/Slider/slider.js';
 import './src/Components/Switch/switch.js';
 import './src/Components/Tabs/tabs.js';
+import './src/Components/Segment/segment.js';
 import './src/Components/Overlay/sheet.js';
 import './src/Components/Toast/toast.js';
 import './src/Components/Tooltip/tooltip.js';
@@ -38,3 +40,6 @@ import './src/Components/TagGroup/tag-group.js';
 import './src/Components/Table/table.js';
 
 export const toast = globalThis.JdsToast;
+
+import './src/Components/DropZone/drop-zone.js';
+import './src/Components/Stepper/stepper.js';

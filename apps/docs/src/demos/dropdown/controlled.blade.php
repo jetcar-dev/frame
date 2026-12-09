@@ -1,5 +1,5 @@
 <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem; min-width: min(24rem, 100%);">
-    <p style="font-size: 0.875rem; color: var(--muted);">Selected: <span id="dropdown-selected" aria-live="polite">bold</span></p>
+    <p style="font-size: 0.875rem; color: var(--jds-muted);">Selected: <span id="dropdown-selected" aria-live="polite">bold</span></p>
     <x-jds::dropdown>
         <x-jds::button aria-label="Menu" variant="secondary">Actions</x-jds::button>
         <x-jds::dropdown.popover>

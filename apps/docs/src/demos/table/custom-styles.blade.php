@@ -10,14 +10,14 @@
     .team-table {
         width: min(100%, 42rem);
         overflow: hidden;
-        border: 1px solid var(--border);
+        border: 1px solid var(--jds-border);
         border-radius: .75rem;
-        box-shadow: 0 1px 3px color-mix(in oklab, var(--foreground) 10%, transparent);
+        box-shadow: 0 1px 3px color-mix(in oklab, var(--jds-foreground) 10%, transparent);
     }
 
     .team-table .jds-table__column {
-        background: var(--surface-secondary);
-        color: var(--muted);
+        background: var(--jds-surface-secondary);
+        color: var(--jds-muted);
         font-size: .75rem;
         font-weight: 600;
         letter-spacing: .025em;
@@ -25,12 +25,12 @@
     }
 
     .team-table .jds-table__row:nth-child(even) > .jds-table__cell {
-        background: color-mix(in oklab, var(--surface-secondary) 45%, var(--surface));
+        background: color-mix(in oklab, var(--jds-surface-secondary) 45%, var(--jds-surface));
     }
 
     @media (hover: hover) {
         .team-table .jds-table__row:hover > .jds-table__cell {
-            background: var(--surface-secondary);
+            background: var(--jds-surface-secondary);
         }
     }
 

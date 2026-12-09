@@ -108,11 +108,11 @@
     }
 
     body[data-component="switch"] .playground-toggle {
-        color: color-mix(in oklab, var(--muted) 82%, var(--background));
+        color: color-mix(in oklab, var(--jds-muted) 82%, var(--jds-background));
     }
 
     body[data-component="switch"] .playground-toggle:is(:hover, [aria-expanded="true"]) {
-        color: var(--foreground);
+        color: var(--jds-foreground);
     }
 
     #switch-playground {
@@ -134,26 +134,26 @@
 
     #switch-playground .playground-size legend,
     #switch-playground .switch-playground-states .jds-switch__content > span:not(.jds-switch__control) {
-        color: var(--muted);
+        color: var(--jds-muted);
         font: 400 12px/16px "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
     }
 
     #switch-playground .playground-segments { border-radius: 16px; }
     #switch-playground .playground-segments label {
         border-radius: 14px;
-        color: var(--muted);
+        color: var(--jds-muted);
         font-size: 12px;
         font-weight: 500;
         line-height: calc(1.25 / .875);
     }
-    #switch-playground .playground-segments label:hover { color: var(--foreground); }
+    #switch-playground .playground-segments label:hover { color: var(--jds-foreground); }
     #switch-playground .playground-segments label:has(:checked) {
-        background: var(--surface);
+        background: var(--jds-surface);
         box-shadow: 0 1px 2px rgb(0 0 0 / .06);
-        color: var(--foreground);
+        color: var(--jds-foreground);
     }
-    :root[data-theme="dark"] #switch-playground .playground-segments label:has(:checked) {
-        background: color-mix(in oklab, var(--default) 88%, var(--foreground));
+    :root[data-jds-theme="dark"] #switch-playground .playground-segments label:has(:checked) {
+        background: color-mix(in oklab, var(--jds-default) 88%, var(--jds-foreground));
     }
 
     .switch-playground-reset-row { display: flex; align-items: center; height: 32px; }
@@ -164,10 +164,10 @@
         padding-inline: 10px;
         gap: 6px;
         border-radius: 9999px;
-        color: var(--muted);
+        color: var(--jds-muted);
         font-size: 12px;
     }
-    #switch-playground .playground-reset:hover:enabled { background: var(--default); color: var(--foreground); }
+    #switch-playground .playground-reset:hover:enabled { background: var(--jds-default); color: var(--jds-foreground); }
     #switch-playground .playground-reset:disabled { opacity: .5; }
     #switch-playground .playground-reset svg { width: 14px; height: 14px; }
 

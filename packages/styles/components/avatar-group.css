@@ -32,13 +32,13 @@
 .jds-avatar-group--ring:not(.jds-avatar-group--grid) > .jds-avatar,
 .jds-avatar-group--ring:not(.jds-avatar-group--grid) > .jds-avatar-group__count {
   position: relative;
-  box-shadow: 0 0 0 var(--avatar-group-seam, 2px) var(--background);
+  box-shadow: 0 0 0 var(--avatar-group-seam, 2px) var(--jds-background);
 }
 
 /* --------------------------------------------------------------------------
    Overlap: clip
    The seam traces the next avatar's own outline — its `--avatar-radius` grown
-   by the seam width — so a themed `--radius` reshapes avatars and seams
+   by the seam width — so a themed `--jds-radius` reshapes avatars and seams
    together. CSS has no rounded-rect mask image, so that outline is assembled
    from a tall bar, a wide bar and four corner arcs, then XOR-ed out of a fully
    opaque layer.

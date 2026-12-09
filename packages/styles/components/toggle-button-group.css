@@ -1,6 +1,6 @@
 /* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
 .jds-toggle-button-group {
-  --toggle-button-group-radius: var(--radius-3xl, calc(var(--radius) * 3));
+  --toggle-button-group-radius: var(--radius-3xl, calc(var(--jds-radius) * 3));
 
   display: inline-flex;
   box-sizing: border-box;
@@ -43,18 +43,18 @@
 }
 
 .jds-toggle-button-group > .jds-toggle-button:is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
-  box-shadow: inset 0 0 0 2px var(--focus), var(--toggle-button-shadow, 0 0 transparent);
+  box-shadow: inset 0 0 0 2px var(--jds-focus), var(--toggle-button-shadow, 0 0 transparent);
 }
 
 .jds-toggle-button-group--full-width > .jds-toggle-button { flex: 1; }
 
 .jds-toggle-button-group__separator {
   position: absolute;
-  border-radius: calc(var(--radius) * 0.5);
+  border-radius: calc(var(--jds-radius) * 0.5);
   background-color: currentColor;
   opacity: 0.15;
   pointer-events: none;
-  transition: opacity 150ms var(--ease-smooth);
+  transition: opacity 150ms var(--jds-ease-smooth);
 }
 
 .jds-toggle-button-group--horizontal > .jds-toggle-button .jds-toggle-button-group__separator {
@@ -71,7 +71,7 @@
   height: 1px;
 }
 
-.jds-toggle-button-group--detached { gap: var(--spacing); }
+.jds-toggle-button-group--detached { gap: var(--jds-spacing); }
 
 .jds-toggle-button-group--detached > .jds-toggle-button {
   border-radius: var(--toggle-button-group-radius);

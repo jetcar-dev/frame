@@ -25,7 +25,7 @@
   function delay(state, opening) {
     const explicit = opening ? state.root.dataset.delay : state.root.dataset.closeDelay;
     if (explicit !== undefined && Number.isFinite(Number(explicit))) return Math.max(0, Number(explicit));
-    const property = opening ? '--tooltip-delay' : '--tooltip-close-delay';
+    const property = opening ? '--jds-tooltip-delay' : '--jds-tooltip-close-delay';
     const css = getComputedStyle(state.trigger).getPropertyValue(property).trim();
     const match = /^([\d.]+)(ms|s)$/.exec(css);
     return match && Number.isFinite(Number(match[1])) ? Number(match[1]) * (match[2] === 's' ? 1000 : 1) : opening ? 1500 : 500;

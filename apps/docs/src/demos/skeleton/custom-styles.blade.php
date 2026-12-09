@@ -18,19 +18,19 @@
         display: grid;
         gap: 1.25rem;
         padding: 1rem;
-        border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
-        border-radius: calc(var(--radius) * 1.5);
-        background: var(--surface);
+        border: 1px solid color-mix(in oklab, var(--jds-border) 80%, transparent);
+        border-radius: calc(var(--jds-radius) * 1.5);
+        background: var(--jds-surface);
         box-shadow: 0 0 0 1px var(--skeleton-example-ring), 0 1px 3px rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1);
     }
-    :is(.dark, [data-theme="dark"]) .skeleton-custom-card {
+    [data-jds-theme="dark"] .skeleton-custom-card {
         --skeleton-example-background: oklch(.269 0 0);
         --skeleton-example-ring: rgb(255 255 255 / .1);
         --skeleton-example-shine: rgb(255 255 255 / .1);
         --skeleton-example-shine-tail: rgb(255 255 255 / .04);
     }
     .skeleton-custom-card .jds-skeleton {
-        border-radius: var(--radius);
+        border-radius: var(--jds-radius);
         background: color-mix(in oklab, var(--skeleton-example-background) 90%, transparent);
     }
     .skeleton-custom-card .jds-skeleton::after {

@@ -53,7 +53,7 @@
     .popover-placements__bottom { grid-area: bottom; }
     .popover-placements__hint {
         grid-area: hint;
-        color: var(--muted);
+        color: var(--jds-muted);
         font-size: 14px;
         text-align: center;
     }

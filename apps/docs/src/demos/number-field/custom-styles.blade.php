@@ -8,7 +8,7 @@
 </x-jds::number-field>
 
 <style>
-    .guest-counter { background-color: var(--default); }
-    .guest-counter button { color: var(--muted); }
-    .guest-counter button:hover { color: var(--foreground); }
+    .guest-counter { background-color: var(--jds-default); }
+    .guest-counter button { color: var(--jds-muted); }
+    .guest-counter button:hover { color: var(--jds-foreground); }
 </style>

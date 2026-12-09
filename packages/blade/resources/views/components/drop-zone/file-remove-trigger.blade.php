@@ -1,0 +1,1 @@
+<button {{ $attributes->class('jds-drop-zone__file-remove-trigger')->merge(['data-slot' => 'drop-zone-file-remove-trigger', 'type' => 'button', 'aria-label' => 'Remove file']) }}>@if ($slot->isEmpty())<x-jds::drop-zone.glyph name="trash" />@else{{ $slot }}@endif</button>

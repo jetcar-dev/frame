@@ -4,7 +4,7 @@
   width: fit-content;
   grid-auto-flow: column;
   align-items: center;
-  gap: calc(var(--spacing) * 2);
+  gap: calc(var(--jds-spacing) * 2);
 }
 
 .jds-toolbar .jds-separator--vertical {
@@ -27,8 +27,8 @@
 .jds-toolbar--vertical .jds-button-group { justify-content: start; }
 
 .jds-toolbar--attached {
-  padding: var(--spacing);
-  border-radius: calc(var(--radius) * 3);
-  background-color: var(--surface);
-  box-shadow: var(--overlay-shadow);
+  padding: var(--jds-spacing);
+  border-radius: calc(var(--jds-radius) * 3);
+  background-color: var(--jds-surface);
+  box-shadow: var(--jds-overlay-shadow);
 }

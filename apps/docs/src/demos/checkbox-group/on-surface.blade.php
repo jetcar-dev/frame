@@ -1,4 +1,4 @@
-<x-jds::surface style="box-sizing: border-box; width: 100%; padding: 1.5rem; border-radius: calc(var(--radius) * 3);">
+<x-jds::surface style="box-sizing: border-box; width: 100%; padding: 1.5rem; border-radius: calc(var(--jds-radius) * 3);">
     <x-jds::checkbox-group name="interests[]" variant="secondary">
         <x-jds::label>Select your interests</x-jds::label>
         <x-jds::description>Choose all that apply</x-jds::description>

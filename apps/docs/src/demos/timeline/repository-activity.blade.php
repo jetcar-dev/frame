@@ -20,17 +20,17 @@
             <x-jds::timeline.item :$status>
                 <x-jds::timeline.rail><x-jds::timeline.marker><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="{{ $markerPaths[$loop->index] }}"/></svg></x-jds::timeline.marker><x-jds::timeline.connector /></x-jds::timeline.rail>
                 <x-jds::timeline.content style="gap:10px;font-size:12px;line-height:20px">
-                    <div style="display:flex;flex-direction:column"><h4 style="font:inherit;font-weight:500;margin:0">{{ $title }}</h4><span style="color:var(--muted)">{{ $name }}</span></div>
+                    <div style="display:flex;flex-direction:column"><h4 style="font:inherit;font-weight:500;margin:0">{{ $title }}</h4><span style="color:var(--jds-muted)">{{ $name }}</span></div>
                     @if ($status === 'current')
-                        <x-jds::card variant="transparent" style="border:1px solid var(--border);padding:12px;gap:.5rem">
+                        <x-jds::card variant="transparent" style="border:1px solid var(--jds-border);padding:12px;gap:.5rem">
                             <strong>Reporting grid improvements</strong>
-                            <p style="margin:0;color:var(--muted)">Updated keyboard focus, empty states and column resize controls in the audit table.</p>
-                            <div style="display:flex;flex-wrap:wrap;gap:.5rem"><span style="color:var(--success)">+18</span><span style="color:var(--danger)">−4</span><span style="color:var(--muted)">· 8 comments</span></div>
+                            <p style="margin:0;color:var(--jds-muted)">Updated keyboard focus, empty states and column resize controls in the audit table.</p>
+                            <div style="display:flex;flex-wrap:wrap;gap:.5rem"><span style="color:var(--jds-success)">+18</span><span style="color:var(--jds-danger)">−4</span><span style="color:var(--jds-muted)">· 8 comments</span></div>
                         </x-jds::card>
                     @else
                         <ul style="display:grid;gap:4px;list-style:none;padding:0;margin:0;line-height:16px">
                             @foreach ($details as [$repository, $count])
-                                <li style="display:grid;grid-template-columns:minmax(0,200px) auto;gap:.75rem"><span style="color:var(--accent)">{{ $repository }}</span><span style="color:var(--muted)">{{ $count }}</span></li>
+                                <li style="display:grid;grid-template-columns:minmax(0,200px) auto;gap:.75rem"><span style="color:var(--jds-accent)">{{ $repository }}</span><span style="color:var(--jds-muted)">{{ $count }}</span></li>
                             @endforeach
                         </ul>
                     @endif

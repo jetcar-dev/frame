@@ -35,7 +35,7 @@
         color: var(--topic-selected-text);
     }
     .demo-topic-list .jds-tag[data-selected="true"] svg { color: inherit; }
-    :is([data-theme="dark"], .dark) .demo-topic-list .jds-tag {
+    :is([data-jds-theme="dark"], .dark) .demo-topic-list .jds-tag {
         --topic-border: rgb(82 82 82 / .8);
         --topic-background: rgb(23 23 23 / .6);
         --topic-text: #e5e5e5;

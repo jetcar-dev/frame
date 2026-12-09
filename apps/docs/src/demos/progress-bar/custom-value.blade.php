@@ -123,7 +123,7 @@
         padding: 0;
         border: 0;
     }
-    .progress-scale__options legend { padding: 0; margin-bottom: .75rem; color: var(--muted); font-weight: 500; font-size: .75rem; line-height: 1rem; }
+    .progress-scale__options legend { padding: 0; margin-bottom: .75rem; color: var(--jds-muted); font-weight: 500; font-size: .75rem; line-height: 1rem; }
     .progress-scale__field { display: grid; }
     .progress-scale__field:has(select) { gap: .25rem; }
     .progress-scale__field :is(.jds-input-group, select) { box-sizing: border-box; height: 2.5rem; }
@@ -150,16 +150,16 @@
         place-items: center;
         border: 0;
         background: transparent;
-        color: var(--field-foreground, var(--foreground));
+        color: var(--jds-field-foreground, var(--jds-foreground));
         cursor: pointer;
     }
     .progress-scale__step[data-step="-1"] {
         grid-area: 1 / 1;
-        border-inline-end: 1px solid color-mix(in oklab, var(--field-placeholder) 15%, transparent);
+        border-inline-end: 1px solid color-mix(in oklab, var(--jds-field-placeholder) 15%, transparent);
     }
     .progress-scale__step[data-step="1"] {
         grid-area: 1 / 3;
-        border-inline-start: 1px solid color-mix(in oklab, var(--field-placeholder) 15%, transparent);
+        border-inline-start: 1px solid color-mix(in oklab, var(--jds-field-placeholder) 15%, transparent);
     }
     .progress-scale__step::before,
     .progress-scale__step[data-step="1"]::after {
@@ -171,9 +171,9 @@
         content: "";
     }
     .progress-scale__step[data-step="1"]::after { transform: rotate(90deg); }
-    .progress-scale__step:active:enabled { background-color: color-mix(in oklab, var(--field-foreground) 10%, transparent); }
-    .progress-scale__step:disabled { opacity: var(--disabled-opacity); cursor: var(--cursor-disabled); }
-    .progress-scale__step:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+    .progress-scale__step:active:enabled { background-color: color-mix(in oklab, var(--jds-field-foreground) 10%, transparent); }
+    .progress-scale__step:disabled { opacity: var(--jds-disabled-opacity); cursor: var(--jds-cursor-disabled); }
+    .progress-scale__step:focus-visible { outline: 2px solid var(--jds-focus); outline-offset: -2px; }
     .progress-scale__select { position: relative; }
     .progress-scale__select::after {
         position: absolute;
@@ -181,7 +181,7 @@
         inset-block-start: calc(50% - 5px);
         width: 6px;
         height: 6px;
-        border: solid var(--muted);
+        border: solid var(--jds-muted);
         border-width: 0 1.5px 1.5px 0;
         transform: rotate(45deg);
         pointer-events: none;
@@ -193,9 +193,9 @@
         width: 100%;
         padding-inline: .75rem 2rem;
         border: 0;
-        border-radius: var(--field-radius);
-        background: var(--default);
-        color: var(--foreground);
+        border-radius: var(--jds-field-radius);
+        background: var(--jds-default);
+        color: var(--jds-foreground);
         font: inherit;
         cursor: pointer;
     }

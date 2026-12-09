@@ -15,7 +15,7 @@
     .team-tags .jds-tag-group__list:has(> [data-slot="tag"]) > .team-tags-empty { display: none; }
     .team-tags-empty { padding: 4px; }
     .team-tags-summary { margin-top: 16px; font-size: 14px; line-height: 20px; }
-    .team-tags-summary > p { margin: 0 0 8px; color: var(--muted); font-weight: 500; }
+    .team-tags-summary > p { margin: 0 0 8px; color: var(--jds-muted); font-weight: 500; }
     .team-tags-summary-list { display: flex; flex-wrap: wrap; gap: 8px; }
     .team-tags-member {
         display: flex;
@@ -23,7 +23,7 @@
         gap: 8px;
         padding: 4px 8px;
         border-radius: 8px;
-        background: var(--surface-tertiary);
+        background: var(--jds-surface-tertiary);
     }
     .team-tags .jds-avatar { width: 16px; height: 16px; }
     .team-tags-member[hidden] { display: none; }

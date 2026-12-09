@@ -28,9 +28,9 @@
     .framework-picker-input,
     .framework-picker-popover {
         --framework-ring: rgb(0 0 0 / 5%);
-        border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
-        border-radius: calc(var(--radius) * 1.5);
-        background: var(--surface);
+        border: 1px solid color-mix(in oklab, var(--jds-border) 80%, transparent);
+        border-radius: calc(var(--jds-radius) * 1.5);
+        background: var(--jds-surface);
     }
     .framework-picker-input {
         --framework-focus: oklch(70.8% 0 0 / 25%);
@@ -40,23 +40,23 @@
     .framework-picker-input:focus-within {
         box-shadow: 0 0 0 2px var(--framework-focus), 0 1px 3px rgb(0 0 0 / 10%), 0 1px 2px -1px rgb(0 0 0 / 10%);
     }
-    .framework-picker-trigger { color: var(--muted); }
+    .framework-picker-trigger { color: var(--jds-muted); }
     .framework-picker-popover {
         padding: .25rem;
         box-shadow: 0 0 0 1px var(--framework-ring), 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
     }
     .framework-picker-popover .jds-list-box-item {
-        border-radius: var(--radius);
+        border-radius: var(--jds-radius);
     }
     .framework-picker-popover .jds-list-box-item[data-focused="true"] {
-        background: color-mix(in oklab, var(--muted) 70%, transparent);
+        background: color-mix(in oklab, var(--jds-muted) 70%, transparent);
     }
     .framework-picker-popover .jds-list-box-item[data-selected="true"] {
-        color: var(--foreground);
+        color: var(--jds-foreground);
         font-weight: 500;
     }
-    [data-theme="dark"] .framework-picker-label { color: oklch(97% 0 0); }
-    [data-theme="dark"] :is(.framework-picker-input, .framework-picker-popover) {
+    [data-jds-theme="dark"] .framework-picker-label { color: oklch(97% 0 0); }
+    [data-jds-theme="dark"] :is(.framework-picker-input, .framework-picker-popover) {
         --framework-ring: rgb(255 255 255 / 10%);
         --framework-focus: oklch(55.6% 0 0 / 30%);
     }

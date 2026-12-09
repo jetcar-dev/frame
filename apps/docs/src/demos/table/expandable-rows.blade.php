@@ -12,8 +12,8 @@
 
 <style>
     .file-table [slot="chevron"] svg {
-        color: var(--muted);
-        transition: transform 150ms var(--ease-out);
+        color: var(--jds-muted);
+        transition: transform 150ms var(--jds-ease-out);
     }
 
     .file-table:dir(rtl) [slot="chevron"] svg {

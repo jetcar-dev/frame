@@ -12,7 +12,7 @@
 </div>
 <style>
     .loader-shimmer {
-        background:linear-gradient(100deg,var(--muted) 34%,var(--foreground) 50%,var(--muted) 66%);
+        background:linear-gradient(100deg,var(--jds-muted) 34%,var(--jds-foreground) 50%,var(--jds-muted) 66%);
         background-size:240% 100%;
         background-clip:text;
         color:transparent;

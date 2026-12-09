@@ -12,7 +12,7 @@
         --progress-circle-track-stroke: oklch(.922 0 0);
         --progress-circle-stroke: oklch(.371 0 0);
     }
-    :is(.dark, [data-theme="dark"]) .sync-progress {
+    [data-jds-theme="dark"] .sync-progress {
         --progress-circle-track-stroke: oklch(.269 0 0);
         --progress-circle-stroke: oklch(.87 0 0);
     }

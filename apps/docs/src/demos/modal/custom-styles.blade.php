@@ -1,22 +1,22 @@
 <style>
-    .styled-modal-backdrop { background: color-mix(in oklab, var(--overlay) 50%, transparent); }
+    .styled-modal-backdrop { background: color-mix(in oklab, var(--jds-overlay) 50%, transparent); }
     .styled-modal-dialog {
         position: relative;
         overflow: hidden;
-        border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
-        background: color-mix(in oklab, var(--surface) 90%, transparent);
+        border: 1px solid color-mix(in oklab, var(--jds-border) 80%, transparent);
+        background: color-mix(in oklab, var(--jds-surface) 90%, transparent);
         box-shadow: 0 24px 48px -12px rgb(0 0 0 / .25), 0 0 0 1px rgb(0 0 0 / .05);
         backdrop-filter: blur(24px);
     }
     .styled-modal-dialog::before,
     .styled-modal-dialog::after { position: absolute; top: 0; pointer-events: none; content: ""; }
-    .styled-modal-dialog::before { inset-inline: 0; height: 5rem; background: linear-gradient(color-mix(in oklab, var(--muted) 8%, transparent), transparent); }
-    .styled-modal-dialog::after { inset-inline: 2.5rem; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--muted) 40%, transparent), transparent); }
-    .styled-modal-icon { background: var(--default); color: var(--foreground); }
-    [data-theme="dark"] .styled-modal-backdrop { background: color-mix(in oklab, var(--overlay) 65%, transparent); }
-    [data-theme="dark"] .styled-modal-dialog {
-        border-color: color-mix(in oklab, var(--border) 90%, transparent);
-        background: color-mix(in oklab, var(--surface) 85%, transparent);
+    .styled-modal-dialog::before { inset-inline: 0; height: 5rem; background: linear-gradient(color-mix(in oklab, var(--jds-muted) 8%, transparent), transparent); }
+    .styled-modal-dialog::after { inset-inline: 2.5rem; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--jds-muted) 40%, transparent), transparent); }
+    .styled-modal-icon { background: var(--jds-default); color: var(--jds-foreground); }
+    [data-jds-theme="dark"] .styled-modal-backdrop { background: color-mix(in oklab, var(--jds-overlay) 65%, transparent); }
+    [data-jds-theme="dark"] .styled-modal-dialog {
+        border-color: color-mix(in oklab, var(--jds-border) 90%, transparent);
+        background: color-mix(in oklab, var(--jds-surface) 85%, transparent);
         box-shadow: 0 24px 48px -12px rgb(0 0 0 / .25), 0 0 0 1px rgb(255 255 255 / .1);
     }
     @media (min-width: 40rem) {
@@ -40,7 +40,7 @@
                     <x-jds::modal.heading>변경사항을 저장했습니다</x-jds::modal.heading>
                 </x-jds::modal.header>
                 <x-jds::modal.body style="position: relative;">
-                    <p style="margin: 0; color: var(--muted); font-size: .875rem;">다른 기기에서도 저장한 초안을 열 수 있습니다.</p>
+                    <p style="margin: 0; color: var(--jds-muted); font-size: .875rem;">다른 기기에서도 저장한 초안을 열 수 있습니다.</p>
                 </x-jds::modal.body>
                 <x-jds::modal.footer>
                     <x-jds::button slot="close" full-width>완료</x-jds::button>

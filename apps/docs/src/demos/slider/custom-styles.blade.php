@@ -1,6 +1,6 @@
 <style>
     .demo-brightness .jds-slider__output {
-        color: var(--muted);
+        color: var(--jds-muted);
         font-size: 0.75rem;
         line-height: 1rem;
     }

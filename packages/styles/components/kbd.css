@@ -2,12 +2,12 @@
 .jds-kbd {
   display: inline-flex;
   box-sizing: border-box;
-  height: calc(var(--spacing) * 6);
+  height: calc(var(--jds-spacing) * 6);
   align-items: center;
-  padding-inline: calc(var(--spacing) * 2);
-  border-radius: var(--radius);
-  background-color: var(--default);
-  color: var(--muted);
+  padding-inline: calc(var(--jds-spacing) * 2);
+  border-radius: var(--jds-radius);
+  background-color: var(--jds-default);
+  color: var(--jds-muted);
   font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
   font-size: .875rem;
   font-weight: 500;
@@ -17,10 +17,10 @@
   word-spacing: -.25rem;
 }
 
-.jds-kbd > :where(:not(:last-child)) { margin-inline-end: calc(var(--spacing) * .5); }
+.jds-kbd > :where(:not(:last-child)) { margin-inline-end: calc(var(--jds-spacing) * .5); }
 
 .jds-kbd:where(:dir(rtl), [dir="rtl"] *) > :where(:not(:last-child)) {
-  margin-inline-start: calc(var(--spacing) * .5);
+  margin-inline-start: calc(var(--jds-spacing) * .5);
   margin-inline-end: 0;
 }
 

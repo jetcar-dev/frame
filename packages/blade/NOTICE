@@ -2,6 +2,12 @@ Solar Icons by 480 Design
 Source: https://www.figma.com/community/file/1166831539721848736
 License: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
 
+Item Card account brand marks
+Reference: https://heroui.pro/docs/react/demos/item-card-group-linked-accounts
+The Google, Apple, GitHub, LinkedIn and Notion marks identify their respective
+services in account settings. Their original SVG view boxes and colors are
+preserved. Brand names and marks belong to their respective owners.
+
 The Action Bar default close icon embeds the Solar close-circle-linear SVG.
 The original paths are preserved and displayed at the component icon size.
 
@@ -30,3 +36,15 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+Drop Zone reference
+Public API, visual states and preview reference: https://heroui.pro/docs/react/components/drop-zone
+Upload, attachment, image, status and delete glyphs follow the Gravity UI icon shapes
+shown in the public previews. See the Gravity UI Icons MIT notice above.
+
+Stepper reference
+Public API, markup, states and example reference:
+https://heroui.pro/docs/react/components/stepper (observed 2026-12-09).
+Frame implements the Blade and native browser behavior independently.
+Example SVG glyphs preserve the Gravity UI Icons shapes in the public previews.
+See the Gravity UI Icons MIT notice above. HeroUI Pro belongs to NextUI Inc.

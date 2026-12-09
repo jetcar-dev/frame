@@ -2,146 +2,142 @@
  * Adapted from HeroUI. Copyright 2025 NextUI Inc. Apache-2.0. See ../../LICENSE.
  */
 :root {
-  --white: oklch(100% 0 0);
-  --snow: oklch(0.9911 0 0);
-  --eclipse: oklch(0.2103 0.0059 285.89);
-  --spacing: 0.25rem;
-  --radius: 0.5rem;
-  --border-width: 1px;
-  --field-border-width: 0px;
-  --field-border: transparent;
-  --field-radius: calc(var(--radius) * 1.5);
-  --disabled-opacity: 0.5;
-  --skeleton-animation: shimmer;
-  --ring-offset-width: 2px;
-  --cursor-interactive: pointer;
-  --cursor-disabled: not-allowed;
-  --ease-smooth: ease;
-  --ease-out: cubic-bezier(0, 0, 0.2, 1);
-  --ease-out-fluid: cubic-bezier(0.32, 0.72, 0, 1);
-  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
-  --tooltip-delay: 1500ms;
-  --tooltip-close-delay: 500ms;
-  --accent: oklch(0.6204 0.195 253.83);
-  --accent-foreground: var(--snow);
-  --success: oklch(0.7329 0.1935 150.81);
-  --success-foreground: var(--eclipse);
+  --jds-white: oklch(100% 0 0);
+  --jds-snow: oklch(0.9911 0 0);
+  --jds-eclipse: oklch(0.2103 0.0059 285.89);
+  --jds-spacing: 0.25rem;
+  --jds-radius: 0.5rem;
+  --jds-border-width: 1px;
+  --jds-field-border-width: 0px;
+  --jds-field-border: transparent;
+  --jds-field-radius: calc(var(--jds-radius) * 1.5);
+  --jds-disabled-opacity: 0.5;
+  --jds-skeleton-animation: shimmer;
+  --jds-ring-offset-width: 2px;
+  --jds-cursor-interactive: pointer;
+  --jds-cursor-disabled: not-allowed;
+  --jds-ease-smooth: ease;
+  --jds-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --jds-ease-out-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+  --jds-ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --jds-tooltip-delay: 1500ms;
+  --jds-tooltip-close-delay: 500ms;
+  --jds-accent: oklch(0.6204 0.195 253.83);
+  --jds-accent-foreground: var(--jds-snow);
+  --jds-success: oklch(0.7329 0.1935 150.81);
+  --jds-success-foreground: var(--jds-eclipse);
 }
 
 :root,
-.default,
-.light,
-[data-theme="default"],
-[data-theme="light"],
-.dark,
-[data-theme="dark"] {
-  --danger-foreground: var(--snow);
-  --warning-foreground: var(--eclipse);
-  --default-soft: color-mix(in oklab, var(--default) 50%, transparent);
-  --default-soft-foreground: var(--default-foreground);
-  --focus: var(--accent);
-  --link: var(--foreground);
-  --scrollbar-thumb: color-mix(in oklch, var(--foreground) 15%, transparent);
-  --scrollbar-track: transparent;
-  --scrollbar-width: thin;
-  --scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-  --scrollbar-gutter: auto;
-  --surface-foreground: var(--foreground);
-  --surface-secondary-foreground: var(--foreground);
-  --surface-tertiary-foreground: var(--foreground);
-  --separator-secondary: color-mix(in oklab, var(--surface) 85%, var(--surface-foreground) 15%);
-  --separator-tertiary: color-mix(in oklab, var(--surface) 81%, var(--surface-foreground) 19%);
-  --accent-hover: color-mix(in oklab, var(--accent) 90%, var(--accent-foreground) 10%);
-  --default-hover: color-mix(in oklab, var(--default) 96%, var(--default-foreground) 4%);
-  --danger-hover: color-mix(in oklab, var(--danger) 90%, var(--danger-foreground) 10%);
-  --danger-soft: color-mix(in oklab, var(--danger) 15%, transparent);
-  --danger-soft-hover: color-mix(in oklab, var(--danger) 20%, transparent);
-  --success-hover: color-mix(in oklab, var(--success) 90%, var(--success-foreground) 10%);
-  --field-placeholder: var(--muted);
-  --field-hover: color-mix(in oklab, var(--field-background, var(--default)) 90%, var(--field-foreground, var(--foreground)) 2%);
-  --field-focus: var(--field-background, var(--default));
-  --field-placeholder: var(--muted);
-  --field-border-hover: color-mix(in oklab, var(--field-border, var(--border)) 88%, var(--field-foreground, var(--foreground)) 10%);
-  --field-border-focus: color-mix(in oklab, var(--field-border, var(--border)) 74%, var(--field-foreground, var(--foreground)) 22%);
+[data-jds-theme] {
+  --jds-danger-foreground: var(--jds-snow);
+  --jds-warning-foreground: var(--jds-eclipse);
+  --jds-default-soft: color-mix(in oklab, var(--jds-default) 50%, transparent);
+  --jds-default-soft-foreground: var(--jds-default-foreground);
+  --jds-focus: var(--jds-accent);
+  --jds-link: var(--jds-foreground);
+  --jds-scrollbar-thumb: color-mix(in oklch, var(--jds-foreground) 15%, transparent);
+  --jds-scrollbar-track: transparent;
+  --jds-scrollbar-width: thin;
+  --jds-scrollbar-color: var(--jds-scrollbar-thumb) var(--jds-scrollbar-track);
+  --jds-scrollbar-gutter: auto;
+  --jds-surface-foreground: var(--jds-foreground);
+  --jds-surface-secondary-foreground: var(--jds-foreground);
+  --jds-surface-tertiary-foreground: var(--jds-foreground);
+  --jds-separator-secondary: color-mix(in oklab, var(--jds-surface) 85%, var(--jds-surface-foreground) 15%);
+  --jds-separator-tertiary: color-mix(in oklab, var(--jds-surface) 81%, var(--jds-surface-foreground) 19%);
+  --jds-accent-hover: color-mix(in oklab, var(--jds-accent) 90%, var(--jds-accent-foreground) 10%);
+  --jds-default-hover: color-mix(in oklab, var(--jds-default) 96%, var(--jds-default-foreground) 4%);
+  --jds-danger-hover: color-mix(in oklab, var(--jds-danger) 90%, var(--jds-danger-foreground) 10%);
+  --jds-danger-soft: color-mix(in oklab, var(--jds-danger) 15%, transparent);
+  --jds-danger-soft-hover: color-mix(in oklab, var(--jds-danger) 20%, transparent);
+  --jds-success-hover: color-mix(in oklab, var(--jds-success) 90%, var(--jds-success-foreground) 10%);
+  --jds-field-placeholder: var(--jds-muted);
+  --jds-field-hover: color-mix(in oklab, var(--jds-field-background, var(--jds-default)) 90%, var(--jds-field-foreground, var(--jds-foreground)) 2%);
+  --jds-field-focus: var(--jds-field-background, var(--jds-default));
+  --jds-field-placeholder: var(--jds-muted);
+  --jds-field-border-hover: color-mix(in oklab, var(--jds-field-border, var(--jds-border)) 88%, var(--jds-field-foreground, var(--jds-foreground)) 10%);
+  --jds-field-border-focus: color-mix(in oklab, var(--jds-field-border, var(--jds-border)) 74%, var(--jds-field-foreground, var(--jds-foreground)) 22%);
 }
 
 :root,
-.default,
-.light,
-[data-theme="default"],
-[data-theme="light"] {
-  color-scheme: light;
-  --background: oklch(0.9702 0 0);
-  --foreground: var(--eclipse);
-  --muted: oklch(0.5517 0.0138 285.94);
-  --surface: var(--white);
-  --segment: var(--white);
-  --segment-foreground: var(--eclipse);
-  --overlay: var(--white);
-  --backdrop: rgb(0 0 0 / 50%);
-  --overlay-foreground: var(--foreground);
-  --overlay-shadow: 0 2px 8px rgb(0 0 0 / 6%), 0 -6px 12px rgb(0 0 0 / 3%), 0 14px 28px rgb(0 0 0 / 8%);
-  --surface-secondary: oklch(0.9524 0.0013 286.37);
-  --surface-tertiary: oklch(0.9373 0.0013 286.37);
-  --surface-shadow: 0 2px 4px 0 rgb(0 0 0 / 4%), 0 1px 2px 0 rgb(0 0 0 / 6%), 0 0 1px 0 rgb(0 0 0 / 6%);
-  --field-background: var(--white);
-  --field-foreground: var(--eclipse);
-  --field-shadow: 0 2px 4px 0 rgb(0 0 0 / 4%), 0 1px 2px 0 rgb(0 0 0 / 6%), 0 0 1px 0 rgb(0 0 0 / 6%);
-  --separator: oklch(92% 0.004 286.32);
-  --default: oklch(94% 0.001 286.375);
-  --default-foreground: var(--eclipse);
-  --danger: oklch(0.6532 0.2328 25.74);
-  --warning: oklch(0.7819 0.1585 72.33);
-  --border: oklch(90% 0.004 286.32);
-  --accent-soft-foreground: color-mix(in oklab, var(--accent) 70%, var(--foreground) 30%);
-  --accent-soft: color-mix(in oklab, var(--accent) 15%, transparent);
-  --accent-soft-hover: color-mix(in oklab, var(--accent) 20%, transparent);
-  --danger-soft-foreground: color-mix(in oklab, var(--danger) 70%, var(--foreground) 40%);
-  --success-soft: color-mix(in oklab, var(--success) 15%, transparent);
-  --success-soft-foreground: color-mix(in oklab, var(--success) 80%, var(--foreground) 60%);
-  --success-soft-hover: color-mix(in oklab, var(--success) 20%, transparent);
-  --warning-soft: color-mix(in oklab, var(--warning) 15%, transparent);
-  --warning-soft-foreground: color-mix(in oklab, var(--warning) 80%, var(--foreground) 70%);
+[data-jds-theme="default"],
+[data-jds-theme="light"] {
+  --jds-color-scheme: light;
+  --jds-background: oklch(0.9702 0 0);
+  --jds-foreground: var(--jds-eclipse);
+  --jds-muted: oklch(0.5517 0.0138 285.94);
+  --jds-surface: var(--jds-white);
+  --jds-segment: var(--jds-white);
+  --jds-segment-foreground: var(--jds-eclipse);
+  --jds-overlay: var(--jds-white);
+  --jds-backdrop: rgb(0 0 0 / 50%);
+  --jds-overlay-foreground: var(--jds-foreground);
+  --jds-overlay-shadow: 0 2px 8px rgb(0 0 0 / 6%), 0 -6px 12px rgb(0 0 0 / 3%), 0 14px 28px rgb(0 0 0 / 8%);
+  --jds-surface-secondary: oklch(0.9524 0.0013 286.37);
+  --jds-surface-tertiary: oklch(0.9373 0.0013 286.37);
+  --jds-surface-shadow: 0 2px 4px 0 rgb(0 0 0 / 4%), 0 1px 2px 0 rgb(0 0 0 / 6%), 0 0 1px 0 rgb(0 0 0 / 6%);
+  --jds-field-background: var(--jds-white);
+  --jds-field-foreground: var(--jds-eclipse);
+  --jds-field-shadow: 0 2px 4px 0 rgb(0 0 0 / 4%), 0 1px 2px 0 rgb(0 0 0 / 6%), 0 0 1px 0 rgb(0 0 0 / 6%);
+  --jds-separator: oklch(92% 0.004 286.32);
+  --jds-default: oklch(94% 0.001 286.375);
+  --jds-default-foreground: var(--jds-eclipse);
+  --jds-danger: oklch(0.6532 0.2328 25.74);
+  --jds-warning: oklch(0.7819 0.1585 72.33);
+  --jds-border: oklch(90% 0.004 286.32);
+  --jds-accent-soft-foreground: color-mix(in oklab, var(--jds-accent) 70%, var(--jds-foreground) 30%);
+  --jds-accent-soft: color-mix(in oklab, var(--jds-accent) 15%, transparent);
+  --jds-accent-soft-hover: color-mix(in oklab, var(--jds-accent) 20%, transparent);
+  --jds-danger-soft-foreground: color-mix(in oklab, var(--jds-danger) 70%, var(--jds-foreground) 40%);
+  --jds-success-soft: color-mix(in oklab, var(--jds-success) 15%, transparent);
+  --jds-success-soft-foreground: color-mix(in oklab, var(--jds-success) 80%, var(--jds-foreground) 60%);
+  --jds-success-soft-hover: color-mix(in oklab, var(--jds-success) 20%, transparent);
+  --jds-warning-soft: color-mix(in oklab, var(--jds-warning) 15%, transparent);
+  --jds-warning-soft-foreground: color-mix(in oklab, var(--jds-warning) 80%, var(--jds-foreground) 70%);
 }
 
-.dark,
-[data-theme="dark"] {
-  color-scheme: dark;
-  --background: oklch(12% 0.005 285.823);
-  --foreground: var(--snow);
-  --muted: oklch(70.5% 0.015 286.067);
-  --surface: oklch(0.2103 0.0059 285.89);
-  --segment: oklch(0.3964 0.01 285.93);
-  --segment-foreground: var(--foreground);
-  --overlay: var(--surface);
-  --backdrop: rgb(0 0 0 / 60%);
-  --overlay-shadow: 0 0 1px rgb(255 255 255 / 30%) inset;
-  --surface-secondary: oklch(0.257 0.0037 286.14);
-  --surface-tertiary: oklch(0.2721 0.0024 247.91);
-  --surface-shadow: 0 0 0 0 transparent inset;
-  --field-background: var(--eclipse);
-  --field-foreground: var(--foreground);
-  --field-shadow: 0 0 0 0 transparent inset;
-  --separator: oklch(25% 0.006 286.033);
-  --default: oklch(27.4% 0.006 286.033);
-  --default-foreground: var(--snow);
-  --danger: oklch(0.594 0.1967 24.63);
-  --warning: oklch(0.8203 0.1388 76.34);
-  --border: oklch(28% 0.006 286.033);
-  --accent-soft-foreground: color-mix(in oklab, var(--accent) 80%, var(--foreground) 30%);
-  --accent-soft: color-mix(in oklab, var(--accent) 12%, transparent);
-  --accent-soft-hover: color-mix(in oklab, var(--accent) 16%, transparent);
-  --danger-soft-foreground: color-mix(in oklab, var(--danger) 80%, var(--foreground) 30%);
-  --success-soft: color-mix(in oklab, var(--success) 12%, transparent);
-  --success-soft-foreground: color-mix(in oklab, var(--success) 80%, var(--foreground) 30%);
-  --success-soft-hover: color-mix(in oklab, var(--success) 16%, transparent);
-  --warning-soft: color-mix(in oklab, var(--warning) 12%, transparent);
-  --warning-soft-foreground: color-mix(in oklab, var(--warning) 80%, var(--foreground) 30%);
+[data-jds-theme="dark"] {
+  --jds-color-scheme: dark;
+  --jds-background: oklch(12% 0.005 285.823);
+  --jds-foreground: var(--jds-snow);
+  --jds-muted: oklch(70.5% 0.015 286.067);
+  --jds-surface: oklch(0.2103 0.0059 285.89);
+  --jds-segment: oklch(0.3964 0.01 285.93);
+  --jds-segment-foreground: var(--jds-foreground);
+  --jds-overlay: var(--jds-surface);
+  --jds-backdrop: rgb(0 0 0 / 60%);
+  --jds-overlay-shadow: 0 0 1px rgb(255 255 255 / 30%) inset;
+  --jds-surface-secondary: oklch(0.257 0.0037 286.14);
+  --jds-surface-tertiary: oklch(0.2721 0.0024 247.91);
+  --jds-surface-shadow: 0 0 0 0 transparent inset;
+  --jds-field-background: var(--jds-eclipse);
+  --jds-field-foreground: var(--jds-foreground);
+  --jds-field-shadow: 0 0 0 0 transparent inset;
+  --jds-separator: oklch(25% 0.006 286.033);
+  --jds-default: oklch(27.4% 0.006 286.033);
+  --jds-default-foreground: var(--jds-snow);
+  --jds-danger: oklch(0.594 0.1967 24.63);
+  --jds-warning: oklch(0.8203 0.1388 76.34);
+  --jds-border: oklch(28% 0.006 286.033);
+  --jds-accent-soft-foreground: color-mix(in oklab, var(--jds-accent) 80%, var(--jds-foreground) 30%);
+  --jds-accent-soft: color-mix(in oklab, var(--jds-accent) 12%, transparent);
+  --jds-accent-soft-hover: color-mix(in oklab, var(--jds-accent) 16%, transparent);
+  --jds-danger-soft-foreground: color-mix(in oklab, var(--jds-danger) 80%, var(--jds-foreground) 30%);
+  --jds-success-soft: color-mix(in oklab, var(--jds-success) 12%, transparent);
+  --jds-success-soft-foreground: color-mix(in oklab, var(--jds-success) 80%, var(--jds-foreground) 30%);
+  --jds-success-soft-hover: color-mix(in oklab, var(--jds-success) 16%, transparent);
+  --jds-warning-soft: color-mix(in oklab, var(--jds-warning) 12%, transparent);
+  --jds-warning-soft-foreground: color-mix(in oklab, var(--jds-warning) 80%, var(--jds-foreground) 30%);
 }
 
-[data-vibrant-palette="true"] {
-  --accent-soft-foreground: color-mix(in oklab, var(--accent) 92%, var(--foreground) 8%);
-  --danger-soft-foreground: color-mix(in oklab, var(--danger) 92%, var(--foreground) 8%);
-  --success-soft-foreground: color-mix(in oklab, var(--success) 92%, var(--foreground) 8%);
-  --warning-soft-foreground: color-mix(in oklab, var(--warning) 92%, var(--foreground) 8%);
+[data-jds-vibrant-palette="true"] {
+  --jds-accent-soft-foreground: color-mix(in oklab, var(--jds-accent) 92%, var(--jds-foreground) 8%);
+  --jds-danger-soft-foreground: color-mix(in oklab, var(--jds-danger) 92%, var(--jds-foreground) 8%);
+  --jds-success-soft-foreground: color-mix(in oklab, var(--jds-success) 92%, var(--jds-foreground) 8%);
+  --jds-warning-soft-foreground: color-mix(in oklab, var(--jds-warning) 92%, var(--jds-foreground) 8%);
+}
+
+:where([class^="jds-"], [class*=" jds-"]) {
+  color-scheme: var(--jds-color-scheme);
 }

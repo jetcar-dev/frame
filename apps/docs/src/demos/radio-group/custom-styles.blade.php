@@ -27,30 +27,30 @@
         width: 100%;
         align-items: start;
         padding: .75rem 1rem;
-        border: 1px solid color-mix(in oklab, var(--success) 10%, transparent);
+        border: 1px solid color-mix(in oklab, var(--jds-success) 10%, transparent);
         border-radius: .75rem;
-        background: color-mix(in oklab, var(--success-soft) 30%, transparent);
-        transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+        background: color-mix(in oklab, var(--jds-success-soft) 30%, transparent);
+        transition: background-color 150ms var(--jds-ease-out), border-color 150ms var(--jds-ease-out);
     }
     .billing-details { display: flex; flex-direction: column; gap: .125rem; }
     .billing-option:has(:checked) {
-        --accent: var(--success);
-        --accent-hover: var(--success-hover);
-        --accent-foreground: var(--success-foreground);
-        border-color: color-mix(in oklab, var(--success) 30%, transparent);
-        background: var(--success-soft);
-        color: var(--success-soft-foreground);
+        --jds-accent: var(--jds-success);
+        --jds-accent-hover: var(--jds-success-hover);
+        --jds-accent-foreground: var(--jds-success-foreground);
+        border-color: color-mix(in oklab, var(--jds-success) 30%, transparent);
+        background: var(--jds-success-soft);
+        color: var(--jds-success-soft-foreground);
     }
     .billing-option:has(:checked) .jds-description {
-        color: color-mix(in oklab, var(--success-soft-foreground) 80%, transparent);
+        color: color-mix(in oklab, var(--jds-success-soft-foreground) 80%, transparent);
     }
-    .billing-option[data-hovered="true"] { background: var(--success-soft-hover); }
-    .billing-option[data-focus-visible="true"] { box-shadow: 0 0 0 2px color-mix(in oklab, var(--success) 15%, transparent); }
+    .billing-option[data-hovered="true"] { background: var(--jds-success-soft-hover); }
+    .billing-option[data-focus-visible="true"] { box-shadow: 0 0 0 2px color-mix(in oklab, var(--jds-success) 15%, transparent); }
     .billing-option .billing-control {
         width: 1.25rem;
         height: 1.25rem;
         margin-block-start: .125rem;
-        border: 1px solid var(--border);
+        border: 1px solid var(--jds-border);
         border-radius: 50%;
     }
     .billing-option:has(:checked) .billing-control { border-color: transparent; }

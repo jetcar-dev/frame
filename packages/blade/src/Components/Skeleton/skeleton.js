@@ -11,7 +11,7 @@
     }
 
     function syncTheme() {
-        const configured = getComputedStyle(root).getPropertyValue('--skeleton-animation').trim();
+        const configured = getComputedStyle(root).getPropertyValue('--jds-skeleton-animation').trim();
         const next = variants.includes(configured) ? configured : 'shimmer';
         if (next === animation) return;
 
@@ -23,7 +23,7 @@
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme);
     new MutationObserver(syncTheme).observe(root, {
         attributes: true,
-        attributeFilter: ['class', 'data-theme', 'style'],
+        attributeFilter: ['class', 'data-jds-theme', 'style'],
     });
     new MutationObserver(records => {
         for (const {addedNodes} of records) {

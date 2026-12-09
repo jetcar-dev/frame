@@ -6,7 +6,7 @@
         value="example.com"
         oninput="document.getElementById('input-domain-url').textContent = 'https://' + (this.value || 'your-domain')"
     />
-    <span id="input-domain-url" style="padding-inline: .25rem; color: var(--muted); font-size: .875rem; line-height: 1.25rem;">
+    <span id="input-domain-url" style="padding-inline: .25rem; color: var(--jds-muted); font-size: .875rem; line-height: 1.25rem;">
         https://example.com
     </span>
 </div>

@@ -6,3 +6,7 @@ https://github.com/heroui-inc/heroui/tree/4d13b2bef0ade086e17bc699cf36f39f73d995
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 Frame translates the source styles and motion into scoped CSS for Blade and native dialog elements.
+
+Stepper visual reference: https://heroui.pro/docs/react/components/stepper
+Observed public deployment 2026-12-09, HeroUI Pro / NextUI Inc.
+Frame reproduces the visual states and motion using scoped CSS variables and BEM classes.

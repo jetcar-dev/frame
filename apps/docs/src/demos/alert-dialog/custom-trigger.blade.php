@@ -39,12 +39,12 @@
         gap: 12px;
         padding: 16px;
         border-radius: 16px;
-        background-color: var(--surface);
+        background-color: var(--jds-surface);
         box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
         user-select: none;
     }
     @media (hover: hover) {
-        .demo-alert-trigger:hover { background-color: var(--surface-secondary); }
+        .demo-alert-trigger:hover { background-color: var(--jds-surface-secondary); }
     }
     .demo-alert-trigger-icon {
         display: grid;
@@ -53,10 +53,10 @@
         width: 48px;
         height: 48px;
         border-radius: 12px;
-        color: var(--danger-soft-foreground);
-        background-color: var(--danger-soft);
+        color: var(--jds-danger-soft-foreground);
+        background-color: var(--jds-danger-soft);
     }
     .demo-alert-trigger-copy { display: flex; flex-direction: column; gap: 2px; }
     .demo-alert-trigger-copy strong { font-size: 14px; font-weight: 600; line-height: 20px; }
-    .demo-alert-trigger-copy > span { color: var(--muted); font-size: 12px; line-height: 16px; }
+    .demo-alert-trigger-copy > span { color: var(--jds-muted); font-size: 12px; line-height: 16px; }
 </style>

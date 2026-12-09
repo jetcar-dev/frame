@@ -1,8 +1,8 @@
 <div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:1.5rem;width:min(100%, 948px);min-width:0">
     @foreach (['sm' => [16, 32], 'md' => [20, 48], 'lg' => [24, 64]] as $size => [$iconSize, $inlinePadding])
         <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;flex:0 1 300px;min-width:0;max-width:100%">
-            <span style="color:var(--muted);font-size:.75rem;line-height:1rem;text-align:center">{{ $size }}</span>
-            <div style="border:1px dashed var(--border);border-radius:calc(var(--radius) * 2)">
+            <span style="color:var(--jds-muted);font-size:.75rem;line-height:1rem;text-align:center">{{ $size }}</span>
+            <div style="border:1px dashed var(--jds-border);border-radius:calc(var(--jds-radius) * 2)">
                 <x-jds::empty-state :$size>
                     <x-jds::empty-state.header>
                         <x-jds::empty-state.media variant="icon" aria-hidden="true">

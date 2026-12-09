@@ -43,11 +43,11 @@
         overflow-y: auto;
         overscroll-behavior: contain;
         padding: .375rem;
-        border: 1px solid var(--border);
+        border: 1px solid var(--jds-border);
         border-radius: 0;
-        background: var(--overlay, var(--surface));
-        color: var(--overlay-foreground, var(--surface-foreground));
-        box-shadow: var(--overlay-shadow, var(--surface-shadow));
+        background: var(--jds-overlay, var(--jds-surface));
+        color: var(--jds-overlay-foreground, var(--jds-surface-foreground));
+        box-shadow: var(--jds-overlay-shadow, var(--jds-surface-shadow));
     }
 
     @supports (top: anchor(bottom)) {
@@ -76,7 +76,7 @@
         cursor: pointer;
     }
 
-    .merge-options button:is(:hover, :focus-visible) { background: var(--default); }
+    .merge-options button:is(:hover, :focus-visible) { background: var(--jds-default); }
     .merge-options strong { font-size: .875rem; line-height: 1.25rem; font-weight: 500; }
-    .merge-options small { color: var(--muted); font-size: .75rem; line-height: 1rem; }
+    .merge-options small { color: var(--jds-muted); font-size: .75rem; line-height: 1rem; }
 </style>

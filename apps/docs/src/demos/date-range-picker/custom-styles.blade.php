@@ -39,19 +39,19 @@
 
 <style>
     .trip-range .jds-date-input-group {
-        border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+        border: 1px solid color-mix(in oklab, var(--jds-border) 80%, transparent);
         border-radius: 12px;
-        background: var(--default);
-        box-shadow: var(--surface-shadow);
+        background: var(--jds-default);
+        box-shadow: var(--jds-surface-shadow);
     }
-    .trip-range :is(.jds-date-range-picker__range-separator, .jds-date-range-picker__trigger) { color: var(--muted); }
+    .trip-range :is(.jds-date-range-picker__range-separator, .jds-date-range-picker__trigger) { color: var(--jds-muted); }
     .trip-range-panel {
-        border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
-        box-shadow: var(--surface-shadow);
+        border: 1px solid color-mix(in oklab, var(--jds-border) 80%, transparent);
+        box-shadow: var(--jds-surface-shadow);
     }
-    .trip-range-panel .jds-range-calendar { padding: 8px; border-radius: 16px; background: var(--surface); }
-    .trip-range-panel .jds-range-calendar__heading { font-weight: 500; color: var(--foreground); }
-    .trip-range-panel .jds-range-calendar__nav-button { color: var(--muted); }
-    .trip-range-panel .jds-range-calendar__nav-button:hover { background: var(--default); }
-    .trip-range-panel .jds-range-calendar__header-cell { font-size: .75rem; color: var(--muted); }
+    .trip-range-panel .jds-range-calendar { padding: 8px; border-radius: 16px; background: var(--jds-surface); }
+    .trip-range-panel .jds-range-calendar__heading { font-weight: 500; color: var(--jds-foreground); }
+    .trip-range-panel .jds-range-calendar__nav-button { color: var(--jds-muted); }
+    .trip-range-panel .jds-range-calendar__nav-button:hover { background: var(--jds-default); }
+    .trip-range-panel .jds-range-calendar__header-cell { font-size: .75rem; color: var(--jds-muted); }
 </style>

@@ -1,4 +1,4 @@
-<x-jds::surface style="width: min(100%, 20rem); padding: 1.5rem; border-radius: calc(var(--radius) * 3);">
+<x-jds::surface style="width: min(100%, 20rem); padding: 1.5rem; border-radius: calc(var(--jds-radius) * 3);">
     <form id="surface-animal" style="display: grid; gap: 1rem;">
         <x-jds::combo-box variant="secondary" full-width name="animal" is-required>
             <x-jds::label>Favorite Animal</x-jds::label>
@@ -19,7 +19,7 @@
             </x-jds::combo-box.popover>
         </x-jds::combo-box>
         <x-jds::button type="submit">Submit</x-jds::button>
-        <output style="font-size: .875rem; color: var(--muted);" hidden></output>
+        <output style="font-size: .875rem; color: var(--jds-muted);" hidden></output>
     </form>
 </x-jds::surface>
 

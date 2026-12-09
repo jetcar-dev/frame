@@ -31,6 +31,6 @@
 </x-jds::radio-group>
 
 <style>
-    .plan-check { display: none; color: var(--background); font-size: .75rem; line-height: 1; }
+    .plan-check { display: none; color: var(--jds-background); font-size: .75rem; line-height: 1; }
     .plan-with-check .jds-radio:has(:checked) .plan-check { display: inline; }
 </style>

@@ -1,14 +1,14 @@
 /* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
 .jds-toggle-button {
-  --toggle-button-bg: var(--default);
-  --toggle-button-bg-hover: var(--default-hover);
-  --toggle-button-bg-pressed: var(--default-hover);
+  --toggle-button-bg: var(--jds-default);
+  --toggle-button-bg-hover: var(--jds-default-hover);
+  --toggle-button-bg-pressed: var(--jds-default-hover);
   --toggle-button-fg: currentColor;
-  --toggle-button-bg-selected: var(--accent-soft);
-  --toggle-button-bg-selected-hover: var(--accent-soft-hover);
-  --toggle-button-bg-selected-pressed: var(--accent-soft-hover);
-  --toggle-button-fg-selected: var(--accent-soft-foreground);
-  --jds-toggle-button-height: calc(var(--spacing) * 10);
+  --toggle-button-bg-selected: var(--jds-accent-soft);
+  --toggle-button-bg-selected-hover: var(--jds-accent-soft-hover);
+  --toggle-button-bg-selected-pressed: var(--jds-accent-soft-hover);
+  --toggle-button-fg-selected: var(--jds-accent-soft-foreground);
+  --jds-toggle-button-height: calc(var(--jds-spacing) * 10);
   --jds-toggle-button-press-scale: 0.97;
 
   position: relative;
@@ -16,14 +16,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--spacing) * 2);
+  gap: calc(var(--jds-spacing) * 2);
   box-sizing: border-box;
   width: fit-content;
   height: var(--jds-toggle-button-height);
   margin: 0;
-  padding: 0 calc(var(--spacing) * 4);
+  padding: 0 calc(var(--jds-spacing) * 4);
   border: 0 solid;
-  border-radius: var(--radius-3xl, calc(var(--radius) * 3));
+  border-radius: var(--radius-3xl, calc(var(--jds-radius) * 3));
   appearance: none;
   background-color: var(--toggle-button-bg);
   box-shadow: var(--toggle-button-shadow, none);
@@ -38,13 +38,13 @@
   outline-offset: 2px;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  cursor: var(--cursor-interactive);
+  cursor: var(--jds-cursor-interactive);
   transform: translateZ(0);
   transform-origin: center;
   transition:
-    transform 250ms var(--ease-smooth),
-    background-color 100ms var(--ease-out),
-    box-shadow 100ms var(--ease-out);
+    transform 250ms var(--jds-ease-smooth),
+    background-color 100ms var(--jds-ease-out),
+    box-shadow 100ms var(--jds-ease-out);
 }
 
 .jds-toggle-button:where([hidden]) { display: none; }
@@ -52,15 +52,15 @@
 .jds-toggle-button:focus-visible:not([data-focused]),
 .jds-toggle-button[data-focus-visible="true"] {
   box-shadow:
-    0 0 0 var(--ring-offset-width) var(--background),
-    0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus),
+    0 0 0 var(--jds-ring-offset-width) var(--jds-background),
+    0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus),
     var(--toggle-button-shadow, 0 0 transparent);
 }
 
 .jds-toggle-button:disabled,
 .jds-toggle-button[aria-disabled="true"] {
-  opacity: var(--disabled-opacity);
-  cursor: var(--cursor-disabled);
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
   pointer-events: none;
 }
 
@@ -93,49 +93,49 @@
 .jds-toggle-button svg {
   flex-shrink: 0;
   align-self: center;
-  width: calc(var(--spacing) * 5);
-  height: calc(var(--spacing) * 5);
-  margin: calc(var(--spacing) * 0.5) calc(var(--spacing) * -0.5);
+  width: calc(var(--jds-spacing) * 5);
+  height: calc(var(--jds-spacing) * 5);
+  margin: calc(var(--jds-spacing) * 0.5) calc(var(--jds-spacing) * -0.5);
   pointer-events: none;
 }
 
 @media (width >= 40rem) {
   .jds-toggle-button svg {
-    width: calc(var(--spacing) * 4);
-    height: calc(var(--spacing) * 4);
-    margin-block: var(--spacing);
+    width: calc(var(--jds-spacing) * 4);
+    height: calc(var(--jds-spacing) * 4);
+    margin-block: var(--jds-spacing);
   }
 }
 
 .jds-toggle-button--sm {
-  --jds-toggle-button-height: calc(var(--spacing) * 9);
+  --jds-toggle-button-height: calc(var(--jds-spacing) * 9);
   --jds-toggle-button-press-scale: 0.98;
-  padding-inline: calc(var(--spacing) * 3);
+  padding-inline: calc(var(--jds-spacing) * 3);
 }
 
 .jds-toggle-button--sm svg {
-  width: calc(var(--spacing) * 4);
-  height: calc(var(--spacing) * 4);
+  width: calc(var(--jds-spacing) * 4);
+  height: calc(var(--jds-spacing) * 4);
 }
 
 .jds-toggle-button--lg {
-  --jds-toggle-button-height: calc(var(--spacing) * 11);
+  --jds-toggle-button-height: calc(var(--jds-spacing) * 11);
   --jds-toggle-button-press-scale: 0.96;
   font-size: 1rem;
   line-height: 1.5;
 }
 
 @media (width >= 48rem) {
-  .jds-toggle-button { --jds-toggle-button-height: calc(var(--spacing) * 9); }
-  .jds-toggle-button--sm { --jds-toggle-button-height: calc(var(--spacing) * 8); }
-  .jds-toggle-button--lg { --jds-toggle-button-height: calc(var(--spacing) * 10); }
+  .jds-toggle-button { --jds-toggle-button-height: calc(var(--jds-spacing) * 9); }
+  .jds-toggle-button--sm { --jds-toggle-button-height: calc(var(--jds-spacing) * 8); }
+  .jds-toggle-button--lg { --jds-toggle-button-height: calc(var(--jds-spacing) * 10); }
 }
 
 .jds-toggle-button--ghost {
   --toggle-button-bg: transparent;
-  --toggle-button-bg-hover: var(--default);
-  --toggle-button-bg-pressed: var(--default);
-  --toggle-button-fg: var(--default-foreground);
+  --toggle-button-bg-hover: var(--jds-default);
+  --toggle-button-bg-pressed: var(--jds-default);
+  --toggle-button-fg: var(--jds-default-foreground);
 }
 
 .jds-toggle-button--icon-only {

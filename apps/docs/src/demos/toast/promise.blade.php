@@ -2,7 +2,7 @@
 <div id="toast-async-demo" style="display:grid;gap:1.5rem;text-align:center">
     <div>
         <div style="font-size:.875rem;font-weight:500">Promise 사용</div>
-        <p style="font-size:.75rem;color:var(--muted);margin:.25rem 0 .75rem">로딩, 성공, 실패 상태가 자동으로 전환됩니다.</p>
+        <p style="font-size:.75rem;color:var(--jds-muted);margin:.25rem 0 .75rem">로딩, 성공, 실패 상태가 자동으로 전환됩니다.</p>
         <div style="display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center">
             <x-jds::button size="sm" variant="secondary" data-job="upload">파일 업로드</x-jds::button>
             <x-jds::button size="sm" variant="secondary" data-job="event">이벤트 생성 (실패)</x-jds::button>
@@ -12,7 +12,7 @@
     </div>
     <div>
         <div style="font-size:.875rem;font-weight:500">로딩 상태 직접 제어</div>
-        <p style="font-size:.75rem;color:var(--muted);margin:.25rem 0 .75rem">같은 토스트의 내용을 바꿉니다.</p>
+        <p style="font-size:.75rem;color:var(--jds-muted);margin:.25rem 0 .75rem">같은 토스트의 내용을 바꿉니다.</p>
         <div style="display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center">
             <x-jds::button size="sm" variant="secondary" data-manual="upload">업로드 로딩</x-jds::button>
             <x-jds::button size="sm" variant="secondary" data-manual="payment">결제 처리</x-jds::button>

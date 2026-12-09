@@ -13,7 +13,7 @@
                         @endif
                         <x-jds::sheet.body style="display:flex; flex-direction:column; gap:16px; padding-block:20px">
                             <x-jds::sheet.heading>Detached {{ $placement }}</x-jds::sheet.heading>
-                            <p style="margin:0; font-size:14px; line-height:20px; color:var(--muted)">
+                            <p style="margin:0; font-size:14px; line-height:20px; color:var(--jds-muted)">
                                 The sheet floats away from the viewport edge with rounded corners on all sides.
                             </p>
                         </x-jds::sheet.body>

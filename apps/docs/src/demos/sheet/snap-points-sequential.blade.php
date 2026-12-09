@@ -10,7 +10,7 @@
                     <x-jds::sheet.heading>Snap points</x-jds::sheet.heading>
                 </x-jds::sheet.header>
                 <x-jds::sheet.body>
-                    <p style="margin:0; font-size:14px; line-height:20px; color:var(--muted)">
+                    <p style="margin:0; font-size:14px; line-height:20px; color:var(--jds-muted)">
                         A swipe can move across several detents. Full height is the end of the gesture, so
                         it is not listed as its own snap point.
                     </p>

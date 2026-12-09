@@ -8,7 +8,7 @@
         <x-jds::card.footer class="drive-card-actions">
             <div style="display: grid;">
                 <span style="font-size: .875rem; font-weight: 500;">주말 추천 경로</span>
-                <small style="font-size: .75rem; color: var(--muted);">차량 준비부터 출발까지</small>
+                <small style="font-size: .75rem; color: var(--jds-muted);">차량 준비부터 출발까지</small>
             </div>
             <a href="/docs" class="jds-button jds-button--primary jds-button--md">가이드 보기</a>
         </x-jds::card.footer>

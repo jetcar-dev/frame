@@ -40,14 +40,14 @@
         line-height: 20px;
     }
     .demo-alert-region-copy p { margin: 0; }
-    .demo-alert-region-copy p + p { color: var(--muted); }
+    .demo-alert-region-copy p + p { color: var(--jds-muted); }
     .demo-alert-region {
         display: grid;
         place-items: center;
         height: 380px;
         overflow: hidden;
         border-radius: 4px;
-        background: color-mix(in oklab, var(--muted) 20%, transparent);
+        background: color-mix(in oklab, var(--jds-muted) 20%, transparent);
     }
     .demo-alert-region-backdrop { inset: auto; border-radius: 4px; }
     .demo-alert-region-panel { height: 100%; }

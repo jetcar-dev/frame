@@ -13,7 +13,7 @@
         border: 2px solid currentColor;
         border-inline-start-color: transparent;
         border-radius: 50%;
-        color: var(--accent);
+        color: var(--jds-accent);
         animation: sending-spin .75s linear infinite;
     }
     @keyframes sending-spin { to { transform: rotate(1turn); } }

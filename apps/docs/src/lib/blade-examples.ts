@@ -8,6 +8,18 @@ const exec = promisify(execFile);
 const root = resolve(process.cwd(), '..', '..');
 
 export const bladeExamples = {
+  stepper: {
+    tag: 'StepperExample',
+    names: ['usage', 'package-tracking', 'onboarding-timeline', 'with-descriptions', 'with-icons', 'bullet-steps', 'vertical', 'vertical-with-icons', 'sizes', 'vertical-sizes', 'custom-color', 'custom-color-vertical', 'free-trial-timeline', 'display-only', 'controlled', 'controlled-vertical', 'custom-completed-icon', 'render-function', 'dynamic-icon'],
+  },
+  'drop-zone': {
+    tag: 'DropZoneExample',
+    names: ['usage','with-file-list','compact-file-list','image-only','max-size-limit','multiple-files','disabled','custom-icon','custom-triggers','controlled','form'],
+  },
+  'list-view': {
+    tag: 'ListViewExample',
+    names: ['usage', 'with-action-bar', 'variants', 'selection-modes', 'disabled'],
+  },
   'cell-switch': {
     tag: 'CellSwitchExample',
     names: ['usage', 'feature-announcement', 'secondary-group', 'basic', 'variants', 'disabled', 'controlled'],
@@ -15,6 +27,10 @@ export const bladeExamples = {
   'item-card': {
     tag: 'ItemCardExample',
     names: ['usage', 'wallet-card', 'device-list', 'variants', 'without-icon', 'title-only', 'with-switch', 'with-select', 'with-multi-select', 'vertical-stack', 'email-setting', 'pressable'],
+  },
+  'item-card-group': {
+    tag: 'ItemCardGroupExample',
+    names: ['usage', 'linked-accounts', 'wallet-list', 'variants', 'list', 'grid', 'grid-three-columns', 'with-header', 'multiple-sections', 'pressable', 'notification-preferences', 'permission-levels', 'controlled'],
   },
   widget: {
     tag: 'WidgetExample',
@@ -75,6 +91,14 @@ export const bladeExamples = {
   dropdown: {
     tag: 'DropdownExample',
     names: ['usage', 'with-icons', 'with-descriptions', 'with-disabled-items', 'with-sections', 'with-multiple-selection', 'controlled', 'controlled-open-state', 'with-single-selection', 'single-with-custom-indicator', 'with-section-level-selection', 'with-keyboard-shortcuts', 'with-submenus', 'with-custom-submenu-indicator', 'custom-trigger', 'long-press-trigger', 'custom-styles'],
+  },
+  'context-menu': {
+    tag: 'ContextMenuExample',
+    names: ['usage', 'with-sections', 'with-selection', 'with-submenus', 'long-press', 'disabled', 'controlled'],
+  },
+  segment: {
+    tag: 'SegmentExample',
+    names: ['usage', 'icon-expand', 'basic', 'two-items', 'ghost', 'sizes', 'with-icons', 'with-separators', 'disabled', 'disabled-item', 'controlled'],
   },
   tabs: {
     tag: 'TabsExample',
@@ -447,6 +471,8 @@ export const readPreviewAssets = cache(async (component: BladeExampleComponent) 
     'date-range-picker': ['date-input-group', 'calendar', 'range-calendar', 'calendar-year-picker', 'date-picker',
       'date-range-picker', 'label', 'description', 'field-error', 'button'],
     dropdown: ['dropdown', 'button', 'label', 'description', 'separator', 'kbd', 'avatar'],
+    'context-menu': ['dropdown', 'context-menu', 'separator', 'kbd', 'label'],
+    segment: ['segment'],
     description: ['description', 'field', 'field-error', 'input', 'label', 'checkbox', 'textfield'],
     'field-error': ['field-error', 'field', 'input', 'textarea', 'label', 'description', 'checkbox', 'textfield'],
     input: ['field', 'input', 'label', 'surface', 'textfield'],
@@ -455,6 +481,9 @@ export const readPreviewAssets = cache(async (component: BladeExampleComponent) 
     label: ['field', 'input', 'label', 'textfield'],
     link: ['link'],
     'list-box': ['list-box', 'avatar', 'label', 'description', 'kbd', 'separator', 'surface', 'button'],
+    stepper: ['button', 'stepper'],
+    'drop-zone': ['button','progress-bar','field-error','drop-zone'],
+    'list-view': ['list-view', 'checkbox', 'button', 'chip', 'action-bar', 'toolbar', 'separator', 'close-button'],
     meter: ['meter', 'label'],
     'number-field': ['number-field', 'label', 'description', 'field-error', 'surface', 'button', 'spinner'],
     'progress-bar': ['progress-bar', 'label', 'input-group', 'separator', 'switch'],
@@ -473,6 +502,7 @@ export const readPreviewAssets = cache(async (component: BladeExampleComponent) 
     timeline: ['timeline', 'button', 'field', 'input', 'chip', 'avatar', 'card', 'link', 'separator'],
     widget: ['widget', 'chip', 'table', 'progress-circle'],
     'item-card': ['item-card', 'button', 'chip', 'switch', 'select', 'label', 'list-box', 'dropdown', 'separator'],
+    'item-card-group': ['item-card', 'item-card-group', 'button', 'chip', 'switch', 'select', 'label', 'list-box', 'separator', 'dropdown', 'kbd', 'avatar'],
     surface: ['surface', 'field', 'input', 'textarea'],
     switch: ['switch', 'label', 'description', 'field-error', 'button'],
     textarea: ['field', 'textarea', 'label', 'description', 'surface', 'textfield'],
@@ -483,6 +513,8 @@ export const readPreviewAssets = cache(async (component: BladeExampleComponent) 
     toolbar: ['toolbar', 'button', 'button-group', 'separator', 'toggle-button', 'toggle-button-group'],
   }[component];
   const behavior = [
+    {components: ['stepper'], file: 'Stepper/stepper.js'},
+    {components: ['drop-zone'], file: 'DropZone/drop-zone.js'},
     {components: ['item-card'], file: 'ItemCard/item-card.js'},
     {components: ['code-block'], file: 'CodeBlock/code-block.js'},
     {components: ['popover'], file: 'Overlay/popover.js'},
@@ -500,6 +532,7 @@ export const readPreviewAssets = cache(async (component: BladeExampleComponent) 
     {components: ['avatar'], file: 'Avatar/avatar.js'},
     {components: ['button', 'close-button', 'pagination', 'tabs'], file: 'Button/button.js'},
     {components: ['tabs'], file: 'Tabs/tabs.js'},
+    {components: ['segment'], file: 'Segment/segment.js'},
     {components: ['pagination'], file: 'Pagination/pagination.js'},
     {components: ['calendar'], file: 'Calendar/calendar.js'},
     {components: ['checkbox'], file: 'Checkbox/checkbox.js'},
@@ -507,6 +540,7 @@ export const readPreviewAssets = cache(async (component: BladeExampleComponent) 
     {components: ['input', 'input-group'], file: 'Input/input.js'},
     {components: ['input-group'], file: 'InputGroup/input-group.js'},
     {components: ['list-box'], file: 'ListBox/list-box.js'},
+    {components: ['list-view'], file: 'ListView/list-view.js'},
     {components: ['number-field'], file: 'NumberField/number-field.js'},
     {components: ['radio-group'], file: 'RadioGroup/radio-group.js'},
     {components: ['select'], file: 'Select/select.js'},

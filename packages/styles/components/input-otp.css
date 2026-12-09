@@ -3,28 +3,28 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: calc(var(--spacing) * 2);
+  gap: calc(var(--jds-spacing) * 2);
   width: 100%;
   font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
 }
 
 .jds-input-otp[data-disabled="true"] {
-  cursor: var(--cursor-disabled);
-  opacity: var(--disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
+  opacity: var(--jds-disabled-opacity);
 }
 
 .jds-input-otp__group {
   display: flex;
   align-items: center;
   min-width: 0;
-  gap: calc(var(--spacing) * 2);
+  gap: calc(var(--jds-spacing) * 2);
 }
 
 .jds-input-otp__slot {
-  --input-otp-slot-bg: var(--field-background, var(--default));
-  --input-otp-slot-bg-hover: var(--field-hover);
-  --input-otp-slot-bg-focus: var(--field-focus);
-  --input-otp-slot-shadow: var(--field-shadow, 0 0 0 0 transparent);
+  --input-otp-slot-bg: var(--jds-field-background, var(--jds-default));
+  --input-otp-slot-bg-hover: var(--jds-field-hover);
+  --input-otp-slot-bg-focus: var(--jds-field-focus);
+  --input-otp-slot-shadow: var(--jds-field-shadow, 0 0 0 0 transparent);
 
   position: relative;
   display: flex;
@@ -32,42 +32,42 @@
   flex: 1;
   align-items: center;
   justify-content: center;
-  width: calc(var(--spacing) * 9.5);
+  width: calc(var(--jds-spacing) * 9.5);
   min-width: 0;
-  height: calc(var(--spacing) * 10);
-  border: var(--field-border-width, var(--border-width)) solid var(--field-border);
-  border-radius: var(--field-radius);
+  height: calc(var(--jds-spacing) * 10);
+  border: var(--jds-field-border-width, var(--jds-border-width)) solid var(--jds-field-border);
+  border-radius: var(--jds-field-radius);
   background-color: var(--input-otp-slot-bg);
-  color: var(--field-foreground, var(--foreground));
+  color: var(--jds-field-foreground, var(--jds-foreground));
   font-size: .875rem;
   font-weight: 600;
   line-height: calc(1.25 / .875);
   box-shadow: var(--input-otp-slot-shadow);
   outline: none;
   transition:
-    background-color 150ms var(--ease-smooth),
-    border-color 150ms var(--ease-smooth),
-    box-shadow 150ms var(--ease-out);
+    background-color 150ms var(--jds-ease-smooth),
+    border-color 150ms var(--jds-ease-smooth),
+    box-shadow 150ms var(--jds-ease-out);
 }
 
 .jds-input-otp--secondary .jds-input-otp__slot {
-  --input-otp-slot-bg: var(--default);
-  --input-otp-slot-bg-hover: var(--default-hover);
-  --input-otp-slot-bg-focus: var(--default);
+  --input-otp-slot-bg: var(--jds-default);
+  --input-otp-slot-bg-hover: var(--jds-default-hover);
+  --input-otp-slot-bg-focus: var(--jds-default);
   --input-otp-slot-shadow: 0 0 0 0 transparent;
 }
 
 @media (hover: hover) {
   .jds-input-otp__slot:hover,
   .jds-input-otp__slot[data-hovered="true"] {
-    border-color: var(--field-border-hover);
+    border-color: var(--jds-field-border-hover);
     background-color: var(--input-otp-slot-bg-hover);
   }
 }
 
 .jds-input-otp__slot[data-active="true"] {
   z-index: 10;
-  box-shadow: 0 0 0 2px var(--focus), var(--input-otp-slot-shadow);
+  box-shadow: 0 0 0 2px var(--jds-focus), var(--input-otp-slot-shadow);
 }
 
 .jds-input-otp__slot:is([data-active="true"], [data-filled="true"], [data-invalid="true"]) {
@@ -75,19 +75,19 @@
 }
 
 .jds-input-otp__slot[data-disabled="true"] {
-  opacity: var(--disabled-opacity);
+  opacity: var(--jds-disabled-opacity);
   pointer-events: none;
 }
 
 .jds-input-otp__slot[data-invalid="true"] {
-  outline: 1px solid var(--danger);
+  outline: 1px solid var(--jds-danger);
 }
 
 .jds-input-otp__slot-value {
   font-size: 1.125rem;
   line-height: 1.5rem;
   letter-spacing: -.27px;
-  animation: jds-input-otp-value-in 250ms var(--ease-smooth) both;
+  animation: jds-input-otp-value-in 250ms var(--jds-ease-smooth) both;
   transform-origin: bottom center;
 }
 
@@ -95,8 +95,8 @@
   position: absolute;
   width: 2px;
   height: 1rem;
-  border-radius: calc(var(--radius) - 4px);
-  background-color: var(--field-placeholder);
+  border-radius: calc(var(--jds-radius) - 4px);
+  background-color: var(--jds-field-placeholder);
   animation: jds-input-otp-caret-blink 1.2s ease-out infinite;
 }
 
@@ -104,19 +104,19 @@
   flex-shrink: 0;
   width: 6px;
   height: 2px;
-  border-radius: calc(var(--radius) - 4px);
-  background-color: var(--separator);
+  border-radius: calc(var(--jds-radius) - 4px);
+  background-color: var(--jds-separator);
 }
 
 .jds-input-otp__input {
   box-sizing: border-box;
   width: 100%;
-  min-height: calc(var(--spacing) * 10);
-  padding-inline: calc(var(--spacing) * 3);
-  border: var(--field-border-width, var(--border-width)) solid var(--field-border);
-  border-radius: var(--field-radius);
-  background: var(--field-background);
-  color: var(--field-foreground, var(--foreground));
+  min-height: calc(var(--jds-spacing) * 10);
+  padding-inline: calc(var(--jds-spacing) * 3);
+  border: var(--jds-field-border-width, var(--jds-border-width)) solid var(--jds-field-border);
+  border-radius: var(--jds-field-radius);
+  background: var(--jds-field-background);
+  color: var(--jds-field-foreground, var(--jds-foreground));
   font: inherit;
   font-size: 1rem;
 }
@@ -143,7 +143,7 @@
 }
 
 .jds-input-otp[data-disabled="true"] > .jds-input-otp__input {
-  cursor: var(--cursor-disabled);
+  cursor: var(--jds-cursor-disabled);
 }
 
 @keyframes jds-input-otp-value-in {

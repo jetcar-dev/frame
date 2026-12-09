@@ -1,5 +1,5 @@
 <style>
-    .demo-accordion .jds-accordion__trigger { color: var(--accent); }
+    .demo-accordion .jds-accordion__trigger { color: var(--jds-accent); }
     .demo-accordion .jds-accordion__body-inner { padding-inline: 1.5rem; }
 </style>
 

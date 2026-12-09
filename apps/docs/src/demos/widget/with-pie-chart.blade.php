@@ -1,7 +1,7 @@
 @php
     $shares = [
         ['Chrome', 62, 'oklch(0.74039 0.194983 253.825)'],
-        ['Safari', 19, 'var(--accent)'],
+        ['Safari', 19, 'var(--jds-accent)'],
         ['Firefox', 10, 'oklch(0.50039 0.194983 253.825)'],
         ['Edge', 9, 'oklch(0.38039 0.194983 253.825)'],
     ];
@@ -16,7 +16,7 @@
                 @php
                     $angleEnd = $angle + 2 * M_PI * $value / 100;
                 @endphp
-                <path d="M {{ $point($angle) }} A 80 80 0 {{ $value > 50 ? 1 : 0 }} 0 {{ $point($angleEnd) }} L 100 100 Z" fill="{{ $color }}" stroke="var(--surface)" stroke-linejoin="round"><title>{{ $browser }}: {{ $value }}%</title></path>
+                <path d="M {{ $point($angle) }} A 80 80 0 {{ $value > 50 ? 1 : 0 }} 0 {{ $point($angleEnd) }} L 100 100 Z" fill="{{ $color }}" stroke="var(--jds-surface)" stroke-linejoin="round"><title>{{ $browser }}: {{ $value }}%</title></path>
                 @php
                     $angle = $angleEnd;
                 @endphp

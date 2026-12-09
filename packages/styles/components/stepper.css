@@ -1,0 +1,83 @@
+/* Visual reference: HeroUI Pro Stepper public deployment, 2026-12-09.
+   https://heroui.pro/docs/react/components/stepper — see ../NOTICE. */
+.jds-stepper {
+  --jds-stepper-indicator-size: 28px;
+  --jds-stepper-separator-size: 2px;
+  --jds-stepper-vertical-gap: 16px;
+  --jds-stepper-active-color: var(--jds-accent);
+  --jds-stepper-complete-color: var(--jds-accent);
+  --jds-stepper-complete-fg: var(--jds-accent-foreground);
+  --jds-stepper-inactive-border: var(--jds-border);
+  --jds-stepper-inactive-fg: var(--jds-muted);
+  margin: 0; padding: 0; list-style: none;
+}
+.jds-stepper--horizontal { display: flex; align-items: flex-start; }
+.jds-stepper, .jds-stepper * { box-sizing: border-box; }
+.jds-stepper--vertical { display: flex; flex-direction: column; }
+.jds-stepper__step { position: relative; }
+.jds-stepper__step--horizontal { display: flex; flex: 1; flex-direction: column; align-items: center; overflow: visible; }
+.jds-stepper__step--vertical { display: flex; flex-direction: column; padding-bottom: var(--jds-stepper-vertical-gap); }
+.jds-stepper__step--vertical:last-child { padding-bottom: 0; }
+.jds-stepper__step-button {
+  display: flex; align-items: center; padding: 0; border: 0; border-radius: var(--jds-radius);
+  background: transparent; color: inherit; font: inherit; outline: none;
+  transform: translateZ(0); -webkit-tap-highlight-color: transparent;
+  transition: color 100ms, background-color 100ms, border-color 100ms, outline-color 100ms, text-decoration-color 100ms, fill 100ms, stroke 100ms;
+  transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+}
+.jds-stepper__step-button[data-clickable="true"] { cursor: var(--jds-cursor-interactive); }
+@media (hover: hover) {
+  .jds-stepper__step-button[data-clickable="true"]:is(:hover, [data-hovered="true"]) .jds-stepper__indicator { opacity: .8; }
+}
+.jds-stepper__step-button[data-clickable="true"]:is(:active, [data-pressed="true"]) { opacity: .8; }
+.jds-stepper__step-button[data-clickable="true"]:focus-visible {
+  box-shadow: 0 0 0 var(--jds-ring-offset-width) var(--jds-background), 0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
+}
+.jds-stepper__step-button--horizontal { position: relative; z-index: 10; flex-direction: column; gap: calc(var(--jds-spacing) * 1.5); align-items: center; }
+.jds-stepper__step-button--vertical { position: relative; z-index: 10; flex-direction: row; gap: calc(var(--jds-spacing) * 2.5); align-items: flex-start; }
+.jds-stepper__indicator { display: flex; width: var(--jds-stepper-indicator-size); height: var(--jds-stepper-indicator-size); flex-shrink: 0; align-items: center; justify-content: center; border: 2px solid; border-radius: 9999px; }
+.jds-stepper__indicator[data-status="inactive"] { background: transparent; border-color: var(--jds-stepper-inactive-border); color: var(--jds-stepper-inactive-fg); }
+.jds-stepper__indicator[data-status="active"] { background: transparent; border-color: var(--jds-stepper-active-color); color: var(--jds-stepper-active-color); }
+.jds-stepper__indicator[data-status="complete"] { background: var(--jds-stepper-complete-color); border-color: var(--jds-stepper-complete-color); color: var(--jds-stepper-complete-fg); box-shadow: 0 1px 3px #0000001a, 0 1px 2px -1px #0000001a; animation: jds-stepper-indicator-complete 300ms ease-out; }
+.jds-stepper__indicator--sm { font-size: 10px; font-weight: 600; }
+.jds-stepper__indicator--md { font-size: .75rem; line-height: calc(1 / .75); font-weight: 600; }
+.jds-stepper__indicator--lg { font-size: .875rem; line-height: calc(1.25 / .875); font-weight: 600; }
+.jds-stepper__separator { display: flex; }
+.jds-stepper__separator--horizontal { position: absolute; top: calc(var(--jds-stepper-indicator-size) / 2 - var(--jds-stepper-separator-size) / 2); inset-inline-start: calc(50% + var(--jds-stepper-indicator-size) / 2); inset-inline-end: calc(-50% + var(--jds-stepper-indicator-size) / 2); }
+.jds-stepper__separator--vertical { position: absolute; top: var(--jds-stepper-indicator-size); bottom: 0; inset-inline-start: calc(var(--jds-stepper-indicator-size) / 2 - var(--jds-stepper-separator-size) / 2); }
+.jds-stepper__separator-track { position: relative; overflow: hidden; background: var(--jds-separator); }
+.jds-stepper__separator-track--horizontal { width: 100%; height: var(--jds-stepper-separator-size); }
+.jds-stepper__separator-track--vertical { height: 100%; width: var(--jds-stepper-separator-size); }
+.jds-stepper__separator-fill { position: absolute; inset: 0; background: var(--jds-stepper-complete-color); }
+.jds-stepper__separator-fill--horizontal { transform: scaleX(var(--jds-stepper-separator-progress, 0)); transform-origin: 0; transition: transform 300ms; }
+.jds-stepper__separator-fill--horizontal:dir(rtl) { transform-origin: 100%; }
+.jds-stepper__separator-fill--vertical { transform: scaleY(var(--jds-stepper-separator-progress, 0)); transform-origin: top; transition: transform 300ms; }
+.jds-stepper__content { display: flex; flex-direction: column; }
+.jds-stepper__content--horizontal { text-align: center; align-items: center; }
+.jds-stepper__content--vertical { text-align: start; min-height: var(--jds-stepper-indicator-size); align-items: flex-start; }
+.jds-stepper__title { line-height: 1.25; font-weight: 500; color: var(--jds-foreground); transition: color 300ms; }
+.jds-stepper__step[data-status="inactive"] .jds-stepper__title { color: var(--jds-muted); }
+.jds-stepper__title--sm { font-size: 11px; }
+.jds-stepper__title--md { font-size: .75rem; }
+.jds-stepper__title--lg { font-size: .875rem; }
+.jds-stepper__description { line-height: 1.375; color: var(--jds-muted); transition: color 300ms; }
+.jds-stepper__step[data-status="inactive"] .jds-stepper__description { opacity: .6; }
+.jds-stepper__description--sm { margin-top: calc(var(--jds-spacing) * .5); font-size: 10px; }
+.jds-stepper__description--md, .jds-stepper__description--lg { margin-top: calc(var(--jds-spacing) * .5); font-size: .75rem; }
+.jds-stepper__icon { display: flex; align-items: center; justify-content: center; }
+.jds-stepper__icon svg { width: 55%; height: 55%; }
+.jds-stepper__icon [data-slot="stepper-default-checkmark"] { width: 44%; height: 44%; }
+[data-slot="stepper-default-checkmark"] { transform: translateZ(0); }
+[data-slot="stepper-default-checkmark"] polyline { stroke-dasharray: 22; stroke-dashoffset: 0; animation: jds-stepper-checkmark-draw 200ms ease-out 50ms both; }
+@keyframes jds-stepper-indicator-complete { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+@keyframes jds-stepper-checkmark-draw { from { stroke-dashoffset: 22px; } to { stroke-dashoffset: 0; } }
+.jds-stepper--sm { --jds-stepper-indicator-size: 22px; --jds-stepper-vertical-gap: 12px; }
+.jds-stepper--md { --jds-stepper-indicator-size: 28px; --jds-stepper-vertical-gap: 16px; }
+.jds-stepper--lg { --jds-stepper-indicator-size: 36px; --jds-stepper-vertical-gap: 24px; }
+.jds-stepper__step-button:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) { transition-property: none; }
+.jds-stepper__indicator[data-status="complete"]:is([data-reduce-motion="true"], [data-reduce-motion="true"] *),
+[data-slot="stepper-default-checkmark"] polyline:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .jds-stepper__step-button { transition-property: none; }
+  .jds-stepper__indicator[data-status="complete"], [data-slot="stepper-default-checkmark"] polyline { animation: none; }
+}

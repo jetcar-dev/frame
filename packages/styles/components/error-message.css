@@ -1,11 +1,11 @@
 /* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. */
 .jds-error-message {
   height: auto;
-  color: var(--danger);
+  color: var(--jds-danger);
   font-size: 0.75rem;
   line-height: 1rem;
   overflow-wrap: break-word;
-  transition: opacity 150ms var(--ease-out), height 350ms var(--ease-smooth);
+  transition: opacity 150ms var(--jds-ease-out), height 350ms var(--jds-ease-smooth);
 }
 
 @media (prefers-reduced-motion: reduce) {

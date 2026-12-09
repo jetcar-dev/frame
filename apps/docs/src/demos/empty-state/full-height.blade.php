@@ -1,4 +1,4 @@
-<div style="box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:400px;width:min(100%, 500px);border:1px dashed var(--border);border-radius:calc(var(--radius) * 2)">
+<div style="box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:400px;width:min(100%, 500px);border:1px dashed var(--jds-border);border-radius:calc(var(--jds-radius) * 2)">
     <x-jds::empty-state>
         <x-jds::empty-state.header>
             <x-jds::empty-state.media variant="icon" aria-hidden="true">

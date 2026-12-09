@@ -1,4 +1,4 @@
-<x-jds::surface style="width: min(100%, 256px); border-radius: calc(var(--radius) * 3); box-shadow: var(--surface-shadow);">
+<x-jds::surface style="width: min(100%, 256px); border-radius: calc(var(--jds-radius) * 3); box-shadow: var(--jds-surface-shadow);">
     <x-jds::list-box aria-label="Users" selection-mode="multiple">
         @foreach ([['1', 'Bob', 'bob@example.com', 'portrait-1.webp'], ['2', 'Fred', 'fred@example.com', 'portrait-2.webp'], ['3', 'Martha', 'martha@example.com', 'portrait-3.webp']] as [$key, $name, $email, $image])
             <x-jds::list-box.item :value="$key" :text-value="$name">

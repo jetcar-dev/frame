@@ -22,8 +22,8 @@
         </x-jds::calendar.grid>
     </x-jds::calendar>
     <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
-        <x-jds::description><span aria-hidden="true" style="display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--muted);"></span> Has bookings</x-jds::description>
-        <x-jds::description><span aria-hidden="true" style="display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--default);"></span> Weekend/Unavailable</x-jds::description>
+        <x-jds::description><span aria-hidden="true" style="display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--jds-muted);"></span> Has bookings</x-jds::description>
+        <x-jds::description><span aria-hidden="true" style="display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--jds-default);"></span> Weekend/Unavailable</x-jds::description>
     </div>
     <div id="booking-action" hidden><x-jds::button size="sm" id="booking-date-button">Book</x-jds::button></div>
 </div>

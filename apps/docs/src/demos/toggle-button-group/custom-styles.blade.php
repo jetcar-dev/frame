@@ -13,18 +13,18 @@
 
 <style>
     .formatting-toolbar {
-        gap: var(--spacing);
-        padding: var(--spacing);
-        border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
-        border-radius: calc(var(--radius) * 1.5);
-        background: var(--surface);
+        gap: var(--jds-spacing);
+        padding: var(--jds-spacing);
+        border: 1px solid color-mix(in oklab, var(--jds-border) 80%, transparent);
+        border-radius: calc(var(--jds-radius) * 1.5);
+        background: var(--jds-surface);
         box-shadow: 0 1px 3px rgb(0 0 0 / 10%), 0 1px 2px -1px rgb(0 0 0 / 10%);
     }
 
     .formatting-toolbar > .jds-toggle-button {
-        --toggle-button-fg: var(--muted);
+        --toggle-button-fg: var(--jds-muted);
         --toggle-button-bg-selected-hover: var(--toggle-button-bg-selected);
         --toggle-button-bg-selected-pressed: var(--toggle-button-bg-selected);
-        border-radius: var(--radius);
+        border-radius: var(--jds-radius);
     }
 </style>

@@ -8,7 +8,7 @@
 <div class="icon-group-examples" style="display: grid; gap: 1.5rem;">
     @foreach (['With icons' => false, 'Icon only buttons' => true] as $name => $iconOnly)
         <div style="display: grid; justify-items: start; gap: .5rem;">
-            <span style="color: var(--muted); font-size: .875rem; line-height: 1.25rem;">{{ $name }}</span>
+            <span style="color: var(--jds-muted); font-size: .875rem; line-height: 1.25rem;">{{ $name }}</span>
             <x-jds::button-group :variant="$iconOnly ? 'tertiary' : 'secondary'" :aria-label="$name">
                 @foreach ($icons as $label => $path)
                     <x-jds::button :is-icon-only="$iconOnly" :aria-label="$iconOnly ? $label : null">

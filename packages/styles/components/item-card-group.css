@@ -1,0 +1,72 @@
+.jds-item-card-group {
+  box-sizing: border-box;
+  min-width: 0;
+  border-radius: calc(var(--jds-radius) * 2);
+  font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
+}
+
+.jds-item-card-group > [data-slot="item-card"] {
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.jds-item-card-group--default {
+  background-color: var(--jds-surface);
+  box-shadow: var(--jds-surface-shadow);
+}
+.jds-item-card-group--secondary { background-color: var(--jds-surface-secondary); }
+.jds-item-card-group--tertiary { background-color: var(--jds-surface-tertiary); }
+
+:is(.jds-item-card-group--secondary, .jds-item-card-group--tertiary) [data-slot="separator"] {
+  background-color: color-mix(in oklab, var(--jds-muted) 10%, transparent);
+}
+:is(.jds-item-card-group--secondary, .jds-item-card-group--tertiary) > [data-slot="item-card"] > [data-slot="item-card-icon"] {
+  background-color: color-mix(in oklab, var(--jds-surface) 50%, transparent);
+}
+
+.jds-item-card-group--outline {
+  border: 1px solid var(--jds-border);
+  background-color: transparent;
+  box-shadow: none;
+}
+.jds-item-card-group--transparent {
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.jds-item-card-group__header { padding: 1rem 1rem .5rem; }
+.jds-item-card-group__title {
+  margin: 0;
+  color: var(--jds-foreground);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+.jds-item-card-group__description {
+  margin: .125rem 0 0;
+  color: var(--jds-muted);
+  font-size: .75rem;
+  line-height: 1rem;
+}
+
+.jds-item-card-group--list { display: flex; flex-direction: column; }
+.jds-item-card-group--grid {
+  --item-card-group-columns: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--item-card-group-columns), minmax(0, 1fr));
+  gap: .75rem;
+  background-color: transparent;
+  box-shadow: none;
+}
+.jds-item-card-group--grid .jds-item-card-group__header { padding: 0; }
+.jds-item-card-group--grid > [data-slot="item-card-group-header"] { grid-column: 1 / -1; }
+.jds-item-card-group--grid > [data-slot="item-card"] {
+  border-radius: calc(var(--jds-radius) * 2);
+  background-color: var(--jds-surface);
+  box-shadow: var(--jds-surface-shadow);
+}
+.jds-item-card-group > .jds-item-card--pressable:focus-visible:not([data-focused]) { outline: 1px auto -webkit-focus-ring-color; outline-offset: 0; }
+.jds-item-card-group[hidden] { display: none; }

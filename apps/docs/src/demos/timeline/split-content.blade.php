@@ -23,7 +23,7 @@
                     <time datetime="{{ $time }}" style="font-weight:500">{{ $time }}</time>
                     <x-jds::chip size="sm" variant="soft">{{ $team }}</x-jds::chip>
                 </div>
-                <span style="color:var(--muted)">{{ $owner }}</span>
+                <span style="color:var(--jds-muted)">{{ $owner }}</span>
             </x-jds::timeline.content>
             <x-jds::timeline.rail>
                 <x-jds::timeline.marker><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="{{ $markerPaths[$loop->index] }}"/></svg></x-jds::timeline.marker>
@@ -31,11 +31,11 @@
             </x-jds::timeline.rail>
             <x-jds::timeline.content side="end" style="width:min(100%,320px);gap:.5rem;font-size:12px;line-height:20px">
                 <h3 style="font:inherit;font-size:14px;font-weight:500;margin:0">{{ $title }}</h3>
-                <x-jds::card variant="transparent" style="box-sizing:border-box;width:100%;border:1px solid var(--border);border-radius:calc(var(--radius) * 3);padding:12px;gap:12px">
-                    <p style="margin:0;color:var(--muted)">{{ $description }}</p>
+                <x-jds::card variant="transparent" style="box-sizing:border-box;width:100%;border:1px solid var(--jds-border);border-radius:calc(var(--jds-radius) * 3);padding:12px;gap:12px">
+                    <p style="margin:0;color:var(--jds-muted)">{{ $description }}</p>
                     <dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:.5rem;margin:0">
-                        <div><dt style="color:var(--muted)">{{ $metric1 }}</dt><dd style="margin:0;font-weight:500">{{ $value1 }}</dd></div>
-                        <div><dt style="color:var(--muted)">{{ $metric2 }}</dt><dd style="margin:0;font-weight:500">{{ $value2 }}</dd></div>
+                        <div><dt style="color:var(--jds-muted)">{{ $metric1 }}</dt><dd style="margin:0;font-weight:500">{{ $value1 }}</dd></div>
+                        <div><dt style="color:var(--jds-muted)">{{ $metric2 }}</dt><dd style="margin:0;font-weight:500">{{ $value2 }}</dd></div>
                     </dl>
                 </x-jds::card>
             </x-jds::timeline.content>

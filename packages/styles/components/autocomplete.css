@@ -8,17 +8,17 @@
   margin-block: auto;
   background: transparent;
   border: 0;
-  cursor: var(--cursor-interactive);
+  cursor: var(--jds-cursor-interactive);
 }
-.jds-autocomplete__trigger-group .jds-autocomplete__clear-button:hover { background: var(--default-hover); }
+.jds-autocomplete__trigger-group .jds-autocomplete__clear-button:hover { background: var(--jds-default-hover); }
 
 .jds-autocomplete__popover {
   display: flex;
   flex-direction: column;
   width: var(--trigger-width);
   max-width: var(--trigger-width);
-  border-radius: min(32px, calc(var(--radius) * 2 + var(--spacing) * 1.5));
-  padding-block-start: calc(var(--spacing) * 2);
+  border-radius: min(32px, calc(var(--jds-radius) * 2 + var(--jds-spacing) * 1.5));
+  padding-block-start: calc(var(--jds-spacing) * 2);
   overflow: hidden;
   scrollbar-width: auto;
 }
@@ -39,17 +39,17 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: var(--scrollbar-width);
-  scrollbar-color: var(--scrollbar-color);
-  scrollbar-gutter: var(--scrollbar-gutter);
+  scrollbar-width: var(--jds-scrollbar-width);
+  scrollbar-color: var(--jds-scrollbar-color);
+  scrollbar-gutter: var(--jds-scrollbar-gutter);
 }
 .jds-autocomplete__popover [hidden] { display: none; }
 .jds-autocomplete__popover .jds-list-box > :not([hidden]) { margin-block-start: 0; }
-.jds-autocomplete__popover .jds-list-box > :not([hidden]) ~ :not([hidden]) { margin-block-start: var(--spacing); }
+.jds-autocomplete__popover .jds-list-box > :not([hidden]) ~ :not([hidden]) { margin-block-start: var(--jds-spacing); }
 .jds-autocomplete__popover [data-slot="empty-state"] {
   margin: 0;
   padding: .375rem .75rem .625rem;
-  color: color-mix(in oklab, var(--overlay-foreground) 60%, transparent);
+  color: color-mix(in oklab, var(--jds-overlay-foreground) 60%, transparent);
   text-align: center;
 }
 .jds-autocomplete__popover .jds-search-field {

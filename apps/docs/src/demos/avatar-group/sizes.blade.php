@@ -30,5 +30,5 @@
     .avatar-group-size { display: flex; flex-direction: column; align-items: center; }
     .avatar-group-sizes { gap: 1.5rem; }
     .avatar-group-size { gap: 0.5rem; }
-    .avatar-group-size p { margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.25rem; }
+    .avatar-group-size p { margin: 0; color: var(--jds-muted); font-size: 0.875rem; line-height: 1.25rem; }
 </style>

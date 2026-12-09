@@ -17,8 +17,8 @@
                     <x-jds::timeline.rail><x-jds::timeline.marker /><x-jds::timeline.connector /></x-jds::timeline.rail>
                     <x-jds::timeline.content style="gap:6px;min-height:92px;font-size:12px;line-height:20px">
                         <div style="display:flex;align-items:center;gap:.5rem;min-height:20px"><h4 style="margin:0;font:inherit;font-weight:500">{{ $version }}</h4>@if ($badge)<x-jds::chip size="sm" variant="soft" :color="$status === 'current' ? 'accent' : 'success'">{{ $badge }}</x-jds::chip>@endif</div>
-                        <p style="margin:0;color:var(--muted)">{{ $summary }}</p>
-                        <div style="display:flex;align-items:center;gap:.375rem;flex-wrap:wrap;color:var(--muted);font-size:12px">
+                        <p style="margin:0;color:var(--jds-muted)">{{ $summary }}</p>
+                        <div style="display:flex;align-items:center;gap:.375rem;flex-wrap:wrap;color:var(--jds-muted);font-size:12px">
                             <x-jds::avatar size="sm" style="--avatar-size:16px" aria-hidden="true"><x-jds::avatar.fallback>{{ $name[0] }}</x-jds::avatar.fallback></x-jds::avatar>
                             <span>{{ $name }} · {{ $time }}</span>
                         </div>

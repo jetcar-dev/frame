@@ -1,9 +1,9 @@
 /* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
 :is(.jds-calendar, .jds-range-calendar) {
-  width: calc(var(--spacing) * 63);
-  max-width: min(100%, calc(var(--spacing) * 63));
+  width: calc(var(--jds-spacing) * 63);
+  max-width: min(100%, calc(var(--jds-spacing) * 63));
   container-type: inline-size;
-  color: var(--foreground);
+  color: var(--jds-foreground);
   font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
 }
 
@@ -21,8 +21,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-inline: calc(var(--spacing) * .5);
-  padding-bottom: calc(var(--spacing) * 4);
+  padding-inline: calc(var(--jds-spacing) * .5);
+  padding-bottom: calc(var(--jds-spacing) * 4);
 }
 
 :is(.jds-calendar__heading, .jds-range-calendar__heading) {
@@ -41,7 +41,7 @@
   color: inherit;
   font-family: inherit;
   -webkit-tap-highlight-color: transparent;
-  cursor: var(--cursor-interactive);
+  cursor: var(--jds-cursor-interactive);
 }
 
 :is(.jds-calendar, .jds-range-calendar) :is(.jds-calendar__nav-button, .jds-range-calendar__nav-button) {
@@ -49,14 +49,14 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: calc(var(--spacing) * 6);
-  height: calc(var(--spacing) * 6);
-  border-radius: calc(var(--radius) * 2);
-  color: var(--accent-soft-foreground);
+  width: calc(var(--jds-spacing) * 6);
+  height: calc(var(--jds-spacing) * 6);
+  border-radius: calc(var(--jds-radius) * 2);
+  color: var(--jds-accent-soft-foreground);
   will-change: scale;
   transform: translateZ(0);
-  transition: transform 250ms var(--ease-out), background-color 100ms var(--ease-out),
-    box-shadow 100ms var(--ease-out), opacity 150ms var(--ease-out);
+  transition: transform 250ms var(--jds-ease-out), background-color 100ms var(--jds-ease-out),
+    box-shadow 100ms var(--jds-ease-out), opacity 150ms var(--jds-ease-out);
 }
 
 :is(.jds-calendar__nav-button-icon, .jds-range-calendar__nav-button-icon) { width: 1rem; height: 1rem; }
@@ -77,14 +77,14 @@
 }
 
 :is(.jds-calendar__grid-body, .jds-range-calendar__grid-body) > tr > td { min-width: 0; padding: 0; }
-:is(.jds-calendar__grid-body, .jds-range-calendar__grid-body) > tr:first-child > td { margin-top: var(--spacing); }
+:is(.jds-calendar__grid-body, .jds-range-calendar__grid-body) > tr:first-child > td { margin-top: var(--jds-spacing); }
 
 :is(.jds-calendar__header-cell, .jds-range-calendar__header-cell) {
   display: block;
   min-width: 0;
   overflow: hidden;
-  padding: 0 0 calc(var(--spacing) * 2);
-  color: var(--muted);
+  padding: 0 0 calc(var(--jds-spacing) * 2);
+  color: var(--jds-muted);
   font-size: .75rem;
   font-weight: 500;
   line-height: 1rem;
@@ -101,7 +101,7 @@
   width: 100%;
   height: 100%;
   aspect-ratio: 1;
-  border-radius: calc(var(--radius) * 3);
+  border-radius: calc(var(--jds-radius) * 3);
   outline: none;
   font-size: .875rem;
   font-weight: 500;
@@ -109,7 +109,7 @@
   text-align: center;
   will-change: scale;
   transform: translateZ(0);
-  transition: transform 250ms var(--ease-out), box-shadow 100ms var(--ease-out);
+  transition: transform 250ms var(--jds-ease-out), box-shadow 100ms var(--jds-ease-out);
 }
 
 :is(.jds-calendar--day-view, .jds-range-calendar--day-view) :is(.jds-calendar__grid, .jds-range-calendar__grid) { display: flex; flex-direction: column; }
@@ -118,51 +118,51 @@
   grid-template-columns: repeat(7, minmax(0, 1fr));
   width: 100%;
 }
-:is(.jds-calendar--day-view, .jds-range-calendar--day-view) :is(.jds-calendar__grid-body, .jds-range-calendar__grid-body) { margin-top: var(--spacing); }
+:is(.jds-calendar--day-view, .jds-range-calendar--day-view) :is(.jds-calendar__grid-body, .jds-range-calendar__grid-body) { margin-top: var(--jds-spacing); }
 :is(.jds-calendar--day-view, .jds-range-calendar--day-view) :is(.jds-calendar__grid-body, .jds-range-calendar__grid-body) > tr:first-child > td { margin-top: 0; }
 :is(.jds-calendar--week-view, .jds-calendar--day-view) .jds-calendar__cell { height: auto; place-self: center; }
 
 :is(.jds-calendar, .jds-range-calendar) .jds-calendar__cell[data-today="true"] {
-  background: var(--accent-soft);
-  color: var(--accent-soft-foreground);
+  background: var(--jds-accent-soft);
+  color: var(--jds-accent-soft-foreground);
 }
 
 :is(.jds-calendar, .jds-range-calendar) .jds-calendar__cell[data-selected="true"] {
-  background: var(--accent);
-  color: var(--accent-foreground);
+  background: var(--jds-accent);
+  color: var(--jds-accent-foreground);
 }
 
 :is(.jds-calendar, .jds-range-calendar) .jds-calendar__cell:is(:active, [data-pressed="true"]) {
-  background: var(--default);
+  background: var(--jds-default);
   transform: scale(.95);
 }
 
 :is(.jds-calendar, .jds-range-calendar) .jds-calendar__cell[data-selected="true"]:is(:active, [data-pressed="true"]) {
-  background: var(--accent-hover);
+  background: var(--jds-accent-hover);
 }
 
 @media (hover: hover) {
   :is(.jds-calendar, .jds-range-calendar) :is(.jds-calendar__nav-button, .jds-range-calendar__nav-button):is(:hover, [data-hovered="true"]),
   :is(.jds-calendar, .jds-range-calendar) .jds-calendar__cell:is(:hover, [data-hovered="true"]):not([data-selected="true"]) {
-    background: var(--default);
+    background: var(--jds-default);
   }
   :is(.jds-calendar, .jds-range-calendar) .jds-calendar__cell[data-today="true"]:is(:hover, [data-hovered="true"]):not([data-selected="true"]) {
-    background: var(--accent-soft-hover);
+    background: var(--jds-accent-soft-hover);
   }
 }
 
 :is(.jds-calendar, .jds-range-calendar) .jds-calendar__cell[data-outside-month="true"] {
-  color: var(--muted);
+  color: var(--jds-muted);
   opacity: .5;
 }
-:is(.jds-calendar, .jds-range-calendar) .jds-calendar__cell[data-selected="true"][data-outside-month="true"] { background: var(--default); }
+:is(.jds-calendar, .jds-range-calendar) .jds-calendar__cell[data-selected="true"][data-outside-month="true"] { background: var(--jds-default); }
 :is(.jds-calendar__grid, .jds-range-calendar__grid)[aria-readonly="true"] .jds-calendar__cell { pointer-events: none; }
 
 :is(.jds-calendar, .jds-range-calendar) :is(:is(.jds-calendar__nav-button, .jds-range-calendar__nav-button), .jds-calendar-year-picker__trigger):is(:disabled, [data-disabled="true"]),
 :is(.jds-calendar, .jds-range-calendar) .jds-calendar__cell[data-unavailable="true"],
 :is(.jds-calendar, .jds-range-calendar) .jds-calendar__cell:is(:disabled, [data-disabled="true"]):not([data-outside-month="true"]) {
-  opacity: var(--disabled-opacity);
-  cursor: var(--cursor-disabled);
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
   pointer-events: none;
 }
 :is(.jds-calendar, .jds-range-calendar) .jds-calendar__cell:is(:disabled, [data-disabled="true"]):not([data-outside-month="true"]) { text-decoration: line-through; }
@@ -172,22 +172,22 @@
 .jds-calendar-year-picker__trigger:focus-visible,
 .jds-calendar-year-picker__year-cell:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 var(--ring-offset-width) var(--background),
-    0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus);
+  box-shadow: 0 0 0 var(--jds-ring-offset-width) var(--jds-background),
+    0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
 }
 
 :is(.jds-calendar__cell-indicator, .jds-range-calendar__cell-indicator) {
   position: absolute;
   inset-inline-start: 50%;
-  bottom: var(--spacing);
+  bottom: var(--jds-spacing);
   width: 3px;
   height: 3px;
   border-radius: 2px;
-  background: var(--muted);
+  background: var(--jds-muted);
   translate: -50% 0;
 }
 :is(.jds-calendar__cell-indicator, .jds-range-calendar__cell-indicator):dir(rtl) { translate: 50% 0; }
-[data-selected="true"] > :is(.jds-calendar__cell-indicator, .jds-range-calendar__cell-indicator) { background: var(--accent-foreground); }
+[data-selected="true"] > :is(.jds-calendar__cell-indicator, .jds-range-calendar__cell-indicator) { background: var(--jds-accent-foreground); }
 
 @media (prefers-reduced-motion: reduce) {
   :is(.jds-calendar, .jds-range-calendar) :is(:is(.jds-calendar__nav-button, .jds-range-calendar__nav-button), .jds-calendar__cell) { transition: none; }

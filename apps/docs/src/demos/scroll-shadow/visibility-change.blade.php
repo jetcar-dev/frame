@@ -8,7 +8,7 @@
 <div style="display:grid;gap:2rem;width:100%;max-width:24rem;line-height:1.5">
     @foreach (['vertical' => 'Vertical', 'horizontal' => 'Horizontal'] as $orientation => $label)
         <div style="display:grid;gap:.5rem;min-width:0">
-            <p style="margin:0;border-radius:.25rem;padding:1rem;background:var(--default);font-size:.875rem;font-weight:600">
+            <p style="margin:0;border-radius:.25rem;padding:1rem;background:var(--jds-default);font-size:.875rem;font-weight:600">
                 {{ $label }} Shadow State: <output id="{{ $orientation }}-shadow-state">none</output>
             </p>
             <x-jds::scroll-shadow id="{{ $orientation }}-shadow" :orientation="$orientation"

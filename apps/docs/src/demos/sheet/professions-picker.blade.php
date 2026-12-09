@@ -125,7 +125,7 @@
                                 </x-jds::list-box.item>
                             @endforeach
                         </x-jds::list-box>
-                        <div id="occupation-empty" hidden style="flex:1; min-height:128px; align-content:center; text-align:center; color:var(--muted); font-size:14px">
+                        <div id="occupation-empty" hidden style="flex:1; min-height:128px; align-content:center; text-align:center; color:var(--jds-muted); font-size:14px">
                             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
                                 <circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" stroke-linecap="round" />
                             </svg>
@@ -136,8 +136,8 @@
             </x-jds::sheet.content>
         </x-jds::sheet.backdrop>
     </x-jds::sheet>
-    <p style="margin:0; font-size:14px; color:var(--muted)">
-        Selected: <span id="occupation-selected" style="font-weight:500; color:var(--foreground)"></span>
+    <p style="margin:0; font-size:14px; color:var(--jds-muted)">
+        Selected: <span id="occupation-selected" style="font-weight:500; color:var(--jds-foreground)"></span>
     </p>
 </div>
 

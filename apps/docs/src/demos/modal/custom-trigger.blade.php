@@ -4,25 +4,25 @@
         align-items: center;
         gap: .75rem;
         padding: 1rem;
-        border-radius: calc(var(--radius) * 2);
-        background: var(--surface);
-        color: var(--foreground);
+        border-radius: calc(var(--jds-radius) * 2);
+        background: var(--jds-surface);
+        color: var(--jds-foreground);
         box-shadow: 0 1px 2px rgb(0 0 0 / .06);
         text-align: start;
         cursor: pointer;
     }
     @media (hover: hover) {
-        .settings-modal-trigger:hover { background: var(--surface-secondary); }
+        .settings-modal-trigger:hover { background: var(--jds-surface-secondary); }
     }
     .settings-modal-trigger-icon {
         display: grid;
         place-items: center;
         width: 3rem;
         height: 3rem;
-        border-radius: calc(var(--radius) * 1.5);
+        border-radius: calc(var(--jds-radius) * 1.5);
     }
     .settings-modal-trigger-icon,
-    .settings-modal-icon { background: var(--accent-soft); color: var(--accent-soft-foreground); }
+    .settings-modal-icon { background: var(--jds-accent-soft); color: var(--jds-accent-soft-foreground); }
     .settings-modal-trigger-text { display: grid; gap: .125rem; }
     @media (min-width: 40rem) {
         .settings-modal-dialog { max-width: 360px; }
@@ -38,7 +38,7 @@
     </span>
     <span class="settings-modal-trigger-text">
         <strong style="font-size: .875rem;">설정</strong>
-        <span style="font-size: .75rem; color: var(--muted);">환경설정 관리</span>
+        <span style="font-size: .75rem; color: var(--jds-muted);">환경설정 관리</span>
     </span>
 </x-jds::modal.trigger>
 

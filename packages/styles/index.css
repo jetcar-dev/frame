@@ -9,6 +9,8 @@
 @import url("./components/disclosure-group.css") layer(jds-components);
 @import url("./components/pagination.css") layer(jds-components);
 @import url("./components/tabs.css") layer(jds-components);
+@import url("./components/segment.css") layer(jds-components);
+@import url("./components/stepper.css") layer(jds-components);
 @import url("./components/overlay.css") layer(jds-components);
 @import url("./components/popover.css") layer(jds-components);
 @import url("./components/sheet.css") layer(jds-components);
@@ -41,6 +43,7 @@
 @import url("./components/input.css") layer(jds-components);
 @import url("./components/input-group.css") layer(jds-components);
 @import url("./components/list-box.css") layer(jds-components);
+@import url("./components/list-view.css") layer(jds-components);
 @import url("./components/select.css") layer(jds-components);
 @import url("./components/cell-select.css") layer(jds-components);
 @import url("./components/autocomplete.css") layer(jds-components);
@@ -66,6 +69,7 @@
 @import url("./components/timeline.css") layer(jds-components);
 @import url("./components/widget.css") layer(jds-components);
 @import url("./components/item-card.css") layer(jds-components);
+@import url("./components/item-card-group.css") layer(jds-components);
 @import url("./components/surface.css") layer(jds-components);
 @import url("./components/switch.css") layer(jds-components);
 @import url("./components/cell-switch.css") layer(jds-components);
@@ -77,3 +81,6 @@
 @import url("./components/textarea.css") layer(jds-components);
 @import url("./components/textfield.css") layer(jds-components);
 @import url("./components/dropdown.css") layer(jds-components);
+@import url("./components/context-menu.css") layer(jds-components);
+
+@import url("./components/drop-zone.css") layer(jds-components);

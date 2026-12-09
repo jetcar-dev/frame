@@ -1,0 +1,1 @@
+<span {{ $attributes->class('jds-drop-zone__icon')->merge(['data-slot' => 'drop-zone-icon', 'aria-hidden' => 'true']) }}>@if ($slot->isEmpty())<x-jds::drop-zone.glyph name="upload" />@else{{ $slot }}@endif</span>

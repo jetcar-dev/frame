@@ -1,0 +1,87 @@
+.jds-list-view {
+  --jds-list-view-divider: color-mix(in oklab, var(--jds-default), transparent 50%);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  color: var(--jds-foreground);
+}
+
+.jds-list-view--primary {
+  padding: .25rem;
+  border-radius: calc(var(--jds-radius) * 2.5);
+  background: var(--jds-surface-secondary);
+}
+
+.jds-list-view__item {
+  box-sizing: border-box;
+  padding: .75rem 1rem;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  transition: background-color 150ms ease;
+}
+
+.jds-list-view__item:has(+ .jds-list-view__item) {
+  border-block-end: 1px solid var(--jds-list-view-divider);
+}
+
+.jds-list-view--primary > .jds-list-view__item { background: var(--jds-surface); }
+
+.jds-list-view--primary > .jds-list-view__item:not(.jds-list-view__item + .jds-list-view__item) {
+  border-start-start-radius: calc(var(--jds-radius) * 2);
+  border-start-end-radius: calc(var(--jds-radius) * 2);
+}
+
+.jds-list-view--primary > .jds-list-view__item:not(:has(+ .jds-list-view__item)) {
+  border-end-start-radius: calc(var(--jds-radius) * 2);
+  border-end-end-radius: calc(var(--jds-radius) * 2);
+}
+
+.jds-list-view--primary > .jds-list-view__item[data-selected="true"] {
+  background: color-mix(in oklab, var(--jds-surface) 10%, var(--jds-surface-secondary));
+}
+
+.jds-list-view--secondary > .jds-list-view__item[data-selected="true"] { background: var(--jds-accent-soft); }
+.jds-list-view > .jds-list-view__item:not([aria-disabled="true"]):is([aria-selected], [data-actionable]) { cursor: pointer; }
+
+@media (hover: hover) {
+  .jds-list-view--primary > .jds-list-view__item:hover:not([aria-disabled="true"], [data-selected="true"]) {
+    background: color-mix(in oklab, var(--jds-surface) 40%, var(--jds-surface-secondary));
+  }
+
+  .jds-list-view--secondary > .jds-list-view__item:hover:not([aria-disabled="true"], [data-selected="true"]) {
+    background: color-mix(in oklab, var(--jds-default), transparent 50%);
+  }
+}
+
+.jds-list-view__item:focus-visible { outline: 2px solid var(--jds-focus); outline-offset: -2px; }
+.jds-list-view__item[aria-disabled="true"] > .jds-list-view__cell { opacity: var(--jds-disabled-opacity, .5); }
+.jds-list-view__item[aria-disabled="true"] .jds-list-view__checkbox { opacity: 1; }
+
+.jds-list-view__cell, .jds-list-view__item-content {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: .75rem;
+}
+
+.jds-list-view__body, .jds-list-view__link, .jds-list-view__item-text { flex: 1; min-width: 0; }
+.jds-list-view__link { color: inherit; text-decoration: none; }
+.jds-list-view__item-icon { display: inline-flex; flex: none; color: var(--jds-muted); }
+.jds-list-view__item-icon > svg:not([width]) { width: 1rem; }
+.jds-list-view__item-icon > svg:not([height]) { height: 1rem; }
+.jds-list-view__item-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: .125rem; }
+.jds-list-view__item-title { font-weight: 500; }
+.jds-list-view__item-description { font-size: .75rem; line-height: 1rem; color: var(--jds-muted); }
+.jds-list-view__item-title, .jds-list-view__item-description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.jds-list-view__item-action { display: flex; align-items: center; flex: none; padding-inline-start: .5rem; }
+.jds-list-view__empty { padding: .75rem 1rem; color: var(--jds-muted); font-size: .875rem; text-align: center; }
+.jds-list-view:has(> .jds-list-view__item) > .jds-list-view__empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-list-view__item { transition: none; }
+}

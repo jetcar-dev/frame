@@ -27,7 +27,7 @@
 
 <style>
     .login-fields { display: grid; gap: 1rem; }
-    .login-feedback { position: absolute; inset: 100% 0 auto; margin-top: .25rem; color: var(--muted); font-size: .875rem; text-align: center; }
+    .login-feedback { position: absolute; inset: 100% 0 auto; margin-top: .25rem; color: var(--jds-muted); font-size: .875rem; text-align: center; }
 </style>
 
 <script>

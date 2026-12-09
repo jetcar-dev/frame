@@ -32,7 +32,7 @@ Track은 SVG를 렌더링합니다. TrackCircle은 원 전체를 그리고, Fill
 
 ### Colors
 
-`color`는 진행 중인 호에 적용됩니다. 기본 트랙은 `--default` 색상입니다.
+`color`는 진행 중인 호에 적용됩니다. 기본 트랙은 `--jds-default` 색상입니다.
 
 <ProgressCircleExample name="colors" label="ProgressCircle 색상 다섯 가지" />
 
@@ -70,7 +70,7 @@ Track의 기본 좌표계는 `viewBox="0 0 36 36"`입니다. TrackCircle과 Fill
 @layer app-components {
     .jds-progress-circle.sync-progress {
         --progress-circle-size: 3rem;
-        --progress-circle-stroke: var(--success);
+        --progress-circle-stroke: var(--jds-success);
     }
 }
 ```

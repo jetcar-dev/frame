@@ -5,17 +5,17 @@
 }
 
 .jds-radio-group[data-orientation="vertical"] .jds-radio {
-  margin-top: calc(var(--spacing) * 4);
+  margin-top: calc(var(--jds-spacing) * 4);
 }
 
 .jds-radio-group[data-orientation="horizontal"] {
   flex-flow: row wrap;
-  gap: calc(var(--spacing) * 4);
+  gap: calc(var(--jds-spacing) * 4);
 }
 
 .jds-radio-group--secondary .jds-radio__control {
-  --radio-control-bg: var(--default);
-  --radio-control-hover: var(--default-hover);
+  --radio-control-bg: var(--jds-default);
+  --radio-control-hover: var(--jds-default-hover);
   --radio-control-shadow: 0 0 0 0 transparent;
 }
 

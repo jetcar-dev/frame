@@ -9,7 +9,7 @@
 <div style="display: flex; align-items: flex-start; gap: min(2rem, 6vw);">
     @foreach (['horizontal', 'vertical'] as $orientation)
         <div style="display: grid; gap: .5rem;">
-            <span style="color: var(--muted); font-size: .875rem; line-height: 1.25rem;">{{ ucfirst($orientation) }}</span>
+            <span style="color: var(--jds-muted); font-size: .875rem; line-height: 1.25rem;">{{ ucfirst($orientation) }}</span>
             <x-jds::button-group :orientation="$orientation" variant="tertiary" :aria-label="ucfirst($orientation)">
                 @foreach ($icons as $label => $path)
                     <x-jds::button is-icon-only :aria-label="$label">

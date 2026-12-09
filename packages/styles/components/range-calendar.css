@@ -1,7 +1,7 @@
 /* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
 
 .jds-range-calendar .jds-range-calendar__nav-button {
-  border-radius: calc(var(--radius) * 1.5);
+  border-radius: calc(var(--jds-radius) * 1.5);
 }
 
 .jds-range-calendar .jds-range-calendar__cell {
@@ -10,11 +10,11 @@
   display: block;
   width: 100%;
   margin: 2px 0;
-  border-radius: calc(var(--radius) * 3);
+  border-radius: calc(var(--jds-radius) * 3);
   outline: none;
   will-change: background-color, border-color;
   transform: translateZ(0);
-  transition: box-shadow 100ms var(--ease-out), border-color 100ms var(--ease-out);
+  transition: box-shadow 100ms var(--jds-ease-out), border-color 100ms var(--jds-ease-out);
 }
 
 :is(.jds-range-calendar--week-view, .jds-range-calendar--day-view) .jds-range-calendar__cell {
@@ -28,14 +28,14 @@
   aspect-ratio: 1;
   align-items: center;
   justify-content: center;
-  border-radius: calc(var(--radius) * 3);
-  color: var(--foreground);
+  border-radius: calc(var(--jds-radius) * 3);
+  color: var(--jds-foreground);
   font-size: .875rem;
   font-weight: 500;
   line-height: 1.25rem;
   will-change: scale;
   transform: translateZ(0);
-  transition: scale 200ms var(--ease-out);
+  transition: scale 200ms var(--jds-ease-out);
 }
 
 .jds-range-calendar__cell:is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
@@ -43,49 +43,49 @@
 }
 
 .jds-range-calendar__cell:is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) .jds-range-calendar__cell-button {
-  box-shadow: 0 0 0 var(--ring-offset-width) var(--background),
-    0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus);
+  box-shadow: 0 0 0 var(--jds-ring-offset-width) var(--jds-background),
+    0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
 }
 
 .jds-range-calendar__cell[data-today="true"] .jds-range-calendar__cell-button {
-  background: var(--accent-soft);
-  color: var(--accent-soft-foreground);
+  background: var(--jds-accent-soft);
+  color: var(--jds-accent-soft-foreground);
 }
 
 .jds-range-calendar .jds-range-calendar__cell[data-selected="true"]:not([data-outside-month="true"]) {
   border-radius: 0;
-  background: var(--accent-soft);
+  background: var(--jds-accent-soft);
 }
 
 .jds-range-calendar .jds-range-calendar__cell[data-selected="true"]:is(
   td:first-child > *, [aria-disabled] + td > *, td:has(> [data-outside-month="true"]) + td > *
 ) {
-  border-start-start-radius: var(--radius);
-  border-end-start-radius: var(--radius);
+  border-start-start-radius: var(--jds-radius);
+  border-end-start-radius: var(--jds-radius);
 }
 
 .jds-range-calendar .jds-range-calendar__cell[data-selected="true"]:is(
   td:last-child > *, td:has(+ [aria-disabled]) > *, td:has(+ td > [data-outside-month="true"]) > *
 ) {
-  border-start-end-radius: var(--radius);
-  border-end-end-radius: var(--radius);
+  border-start-end-radius: var(--jds-radius);
+  border-end-end-radius: var(--jds-radius);
 }
 
 .jds-range-calendar .jds-range-calendar__cell[data-selection-start="true"]:not([data-outside-month="true"]) {
   z-index: 2;
-  border-start-start-radius: calc(var(--radius) * 3);
-  border-end-start-radius: calc(var(--radius) * 3);
+  border-start-start-radius: calc(var(--jds-radius) * 3);
+  border-end-start-radius: calc(var(--jds-radius) * 3);
 }
 
 .jds-range-calendar .jds-range-calendar__cell[data-selection-end="true"]:not([data-outside-month="true"]) {
   z-index: 2;
-  border-start-end-radius: calc(var(--radius) * 3);
-  border-end-end-radius: calc(var(--radius) * 3);
+  border-start-end-radius: calc(var(--jds-radius) * 3);
+  border-end-end-radius: calc(var(--jds-radius) * 3);
 }
 
 .jds-range-calendar__cell:is([data-selection-start="true"], [data-selection-end="true"]) .jds-range-calendar__cell-button {
-  background: var(--accent);
-  color: var(--accent-foreground);
+  background: var(--jds-accent);
+  color: var(--jds-accent-foreground);
 }
 
 .jds-range-calendar__cell:is(:active, [data-pressed="true"]) .jds-range-calendar__cell-button {
@@ -93,25 +93,25 @@
 }
 
 .jds-range-calendar__cell:is(:active, [data-pressed="true"]):is([data-selection-start="true"], [data-selection-end="true"]) .jds-range-calendar__cell-button {
-  background: var(--accent-hover);
+  background: var(--jds-accent-hover);
 }
 
 @media (hover: hover) {
   .jds-range-calendar__cell:is(:hover, [data-hovered="true"]):not([data-selected="true"]) .jds-range-calendar__cell-button {
-    background: var(--default);
+    background: var(--jds-default);
   }
   .jds-range-calendar__cell[data-today="true"]:is(:hover, [data-hovered="true"]):not([data-selected="true"]) .jds-range-calendar__cell-button {
-    background: var(--accent-soft-hover);
+    background: var(--jds-accent-soft-hover);
   }
 }
 
 .jds-range-calendar .jds-range-calendar__cell[data-outside-month="true"] {
-  color: var(--muted);
+  color: var(--jds-muted);
   opacity: .5;
 }
 
 .jds-range-calendar .jds-range-calendar__cell[data-selected="true"][data-outside-month="true"] {
-  background: color-mix(in oklab, var(--default) 20%, transparent);
+  background: color-mix(in oklab, var(--jds-default) 20%, transparent);
 }
 
 .jds-range-calendar__grid[aria-readonly="true"] .jds-range-calendar__cell,
@@ -120,8 +120,8 @@
 }
 
 .jds-range-calendar .jds-range-calendar__cell:is([data-unavailable="true"], :disabled, [data-disabled="true"]:not([data-outside-month="true"])) {
-  opacity: var(--disabled-opacity);
-  cursor: var(--cursor-disabled);
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
 }
 
 .jds-range-calendar__cell:is(:disabled, [data-disabled="true"]):not([data-outside-month="true"]) {

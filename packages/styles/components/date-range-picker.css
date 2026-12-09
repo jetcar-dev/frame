@@ -2,8 +2,8 @@
 
 .jds-date-range-picker__range-separator {
   flex: none;
-  padding-inline: var(--spacing);
-  color: var(--field-placeholder);
+  padding-inline: var(--jds-spacing);
+  color: var(--jds-field-placeholder);
   user-select: none;
 }
 

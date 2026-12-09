@@ -1,4 +1,4 @@
-<x-jds::surface style="width: min(100%, 20rem); box-sizing: border-box; padding: 1.5rem; border-radius: calc(var(--radius) * 3);">
+<x-jds::surface style="width: min(100%, 20rem); box-sizing: border-box; padding: 1.5rem; border-radius: calc(var(--jds-radius) * 3);">
     <form id="state-form" style="display: flex; flex-direction: column; gap: 1rem; width: 100%;">
         <x-jds::select name="state" is-required full-width variant="secondary" placeholder="Select one">
             <x-jds::label>State</x-jds::label>

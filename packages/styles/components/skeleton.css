@@ -3,8 +3,8 @@
   position: relative;
   box-sizing: border-box;
   overflow: hidden;
-  border-radius: calc(var(--radius) * 0.5);
-  background-color: color-mix(in oklab, var(--surface-tertiary) 70%, transparent);
+  border-radius: calc(var(--jds-radius) * 0.5);
+  background-color: color-mix(in oklab, var(--jds-surface-tertiary) 70%, transparent);
   pointer-events: none;
 }
 
@@ -26,7 +26,7 @@
 }
 
 .jds-skeleton--shimmer::after {
-  background-image: linear-gradient(to right in oklab, transparent, var(--surface-tertiary), transparent);
+  background-image: linear-gradient(to right in oklab, transparent, var(--jds-surface-tertiary), transparent);
 }
 
 .jds-skeleton--shimmer:has(.jds-skeleton)::after,

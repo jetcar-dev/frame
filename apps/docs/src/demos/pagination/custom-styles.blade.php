@@ -1,7 +1,7 @@
 <style>
-    .demo-pagination .jds-pagination__content { padding: .25rem; border-radius: calc(var(--radius) * 1.5); background: var(--default); }
-    .demo-pagination .jds-pagination__link:not([data-active]) { --pagination-link-fg: var(--muted); --pagination-link-bg-hover: var(--surface); }
-    .demo-pagination .jds-pagination__link[data-active] { --pagination-link-bg: var(--accent); --pagination-link-bg-hover: var(--accent-hover); --pagination-link-bg-pressed: var(--accent-hover); --pagination-link-fg: var(--accent-foreground); }
+    .demo-pagination .jds-pagination__content { padding: .25rem; border-radius: calc(var(--jds-radius) * 1.5); background: var(--jds-default); }
+    .demo-pagination .jds-pagination__link:not([data-active]) { --pagination-link-fg: var(--jds-muted); --pagination-link-bg-hover: var(--jds-surface); }
+    .demo-pagination .jds-pagination__link[data-active] { --pagination-link-bg: var(--jds-accent); --pagination-link-bg-hover: var(--jds-accent-hover); --pagination-link-bg-pressed: var(--jds-accent-hover); --pagination-link-fg: var(--jds-accent-foreground); }
 </style>
 
 <x-jds::pagination :total-pages="3" style="justify-content: center;" :page="2" class="demo-pagination">

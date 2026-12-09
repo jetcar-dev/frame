@@ -14,7 +14,7 @@
                                 <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14m1-9.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0m-.25 3a.75.75 0 0 0-1.5 0V11a.75.75 0 0 0 1.5 0z" /></svg>
                             </x-jds::alert-dialog.icon>
                             <x-jds::alert-dialog.heading>is-dismissable = false</x-jds::alert-dialog.heading>
-                            <p style="margin:0; color:var(--muted); font-size:14px">Clicking the backdrop leaves the dialog open.</p>
+                            <p style="margin:0; color:var(--jds-muted); font-size:14px">Clicking the backdrop leaves the dialog open.</p>
                         </x-jds::alert-dialog.header>
                         <x-jds::alert-dialog.body>
                             <p>Click outside the panel. To dismiss it, choose Cancel or Confirm, or use the close button.</p>
@@ -43,7 +43,7 @@
                                 <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14m1-9.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0m-.25 3a.75.75 0 0 0-1.5 0V11a.75.75 0 0 0 1.5 0z" /></svg>
                             </x-jds::alert-dialog.icon>
                             <x-jds::alert-dialog.heading>is-keyboard-dismiss-disabled = true</x-jds::alert-dialog.heading>
-                            <p style="margin:0; color:var(--muted); font-size:14px">Escape is disabled.</p>
+                            <p style="margin:0; color:var(--jds-muted); font-size:14px">Escape is disabled.</p>
                         </x-jds::alert-dialog.header>
                         <x-jds::alert-dialog.body>
                             <p>Press Escape. The dialog stays open until you use one of its buttons.</p>
@@ -70,5 +70,5 @@
     }
     .demo-alert-sections > section { display: grid; gap: 8px; }
     .demo-alert-sections h3 { margin: 0; font-size: 18px; font-weight: 600; line-height: 28px; }
-    .demo-alert-sections > section > p { margin: 0; color: var(--muted); font-size: 14px; line-height: 20px; }
+    .demo-alert-sections > section > p { margin: 0; color: var(--jds-muted); font-size: 14px; line-height: 20px; }
 </style>

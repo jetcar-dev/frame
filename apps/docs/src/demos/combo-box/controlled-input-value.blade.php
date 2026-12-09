@@ -16,7 +16,7 @@
             </x-jds::list-box>
         </x-jds::combo-box.popover>
     </x-jds::combo-box>
-    <output id="animal-query-result" style="font-size: .875rem; color: var(--muted);">Input value: (empty)</output>
+    <output id="animal-query-result" style="font-size: .875rem; color: var(--jds-muted);">Input value: (empty)</output>
 </div>
 
 <script>

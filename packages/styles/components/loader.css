@@ -1,7 +1,7 @@
 /* Independently implemented from the public HeroUI Pro Loader preview. */
 .jds-loader {
   --loader-size: 20px;
-  --loader-radius: calc(var(--radius, 8px) * .2);
+  --loader-radius: calc(var(--jds-radius, 8px) * .2);
   display: inline-flex;
   align-items: center;
   gap: .5rem;
@@ -9,10 +9,10 @@
 }
 .jds-loader--sm { --loader-size: 16px; }
 .jds-loader--lg { --loader-size: 24px; }
-.jds-loader--accent { color: var(--accent); }
-.jds-loader--success { color: var(--success); }
-.jds-loader--warning { color: var(--warning); }
-.jds-loader--danger { color: var(--danger); }
+.jds-loader--accent { color: var(--jds-accent); }
+.jds-loader--success { color: var(--jds-success); }
+.jds-loader--warning { color: var(--jds-warning); }
+.jds-loader--danger { color: var(--jds-danger); }
 .jds-loader--current { color: inherit; }
 
 .jds-loader__indicator {
@@ -22,7 +22,7 @@
   height: var(--loader-size, 20px);
 }
 .jds-loader__indicator--infinity { width: calc(var(--loader-size, 20px) * 1.5); }
-.jds-loader__label { color: var(--muted); font-size: .875rem; line-height: 1.25rem; }
+.jds-loader__label { color: var(--jds-muted); font-size: .875rem; line-height: 1.25rem; }
 .jds-loader__fallback {
   position: absolute;
   width: 1px;

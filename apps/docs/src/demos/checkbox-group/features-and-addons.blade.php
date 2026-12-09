@@ -44,13 +44,13 @@
         gap: 1rem;
         align-items: flex-start;
         padding: 1rem 1.25rem;
-        border-radius: calc(var(--radius) * 3);
-        background-color: var(--surface);
-        transition: background-color 150ms var(--ease-out);
+        border-radius: calc(var(--jds-radius) * 3);
+        background-color: var(--jds-surface);
+        transition: background-color 150ms var(--jds-ease-out);
     }
-    .notification-options__item[data-selected="true"] { background-color: color-mix(in oklab, var(--accent) 10%, transparent); }
+    .notification-options__item[data-selected="true"] { background-color: color-mix(in oklab, var(--jds-accent) 10%, transparent); }
     .notification-options__item .jds-checkbox__control { position: absolute; inset-inline-end: 1rem; top: .75rem; }
-    .notification-options__icon { flex: none; width: 1.25rem; height: 1.25rem; color: var(--accent-soft-foreground); }
+    .notification-options__icon { flex: none; width: 1.25rem; height: 1.25rem; color: var(--jds-accent-soft-foreground); }
 
     @media (prefers-reduced-motion: reduce) {
         .notification-options__item { transition: none; }

@@ -1,13 +1,13 @@
 /* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
 .jds-meter {
-  --meter-fill: var(--accent);
+  --meter-fill: var(--jds-accent);
   --meter-height: 0.5rem;
-  --meter-radius: calc(var(--radius) * 0.5);
+  --meter-radius: calc(var(--jds-radius) * 0.5);
 
   display: grid;
   box-sizing: border-box;
   width: 100%;
-  gap: var(--spacing);
+  gap: var(--jds-spacing);
   grid-template-areas: "label output" "track track";
   grid-template-columns: 1fr auto;
   font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
@@ -40,7 +40,7 @@
   height: var(--meter-height);
   overflow: hidden;
   border-radius: var(--meter-radius);
-  background-color: var(--default);
+  background-color: var(--jds-default);
 }
 
 .jds-meter__fill {
@@ -51,12 +51,12 @@
   height: 100%;
   border-radius: var(--meter-radius);
   background-color: var(--meter-fill);
-  transition: width 300ms var(--ease-out);
+  transition: width 300ms var(--jds-ease-out);
 }
 
 .jds-meter:is(:disabled, [data-disabled="true"], [aria-disabled="true"]) {
-  opacity: var(--disabled-opacity);
-  cursor: var(--cursor-disabled);
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
   pointer-events: none;
 }
 
@@ -66,19 +66,19 @@
 
 .jds-meter--sm {
   --meter-height: 0.25rem;
-  --meter-radius: calc(var(--radius) * 0.25);
+  --meter-radius: calc(var(--jds-radius) * 0.25);
 }
 
 .jds-meter--lg {
   --meter-height: 0.75rem;
-  --meter-radius: calc(var(--radius) * 0.75);
+  --meter-radius: calc(var(--jds-radius) * 0.75);
 }
 
-.jds-meter--default { --meter-fill: var(--default-foreground); }
-.jds-meter--accent { --meter-fill: var(--accent); }
-.jds-meter--success { --meter-fill: var(--success); }
-.jds-meter--warning { --meter-fill: var(--warning); }
-.jds-meter--danger { --meter-fill: var(--danger); }
+.jds-meter--default { --meter-fill: var(--jds-default-foreground); }
+.jds-meter--accent { --meter-fill: var(--jds-accent); }
+.jds-meter--success { --meter-fill: var(--jds-success); }
+.jds-meter--warning { --meter-fill: var(--jds-warning); }
+.jds-meter--danger { --meter-fill: var(--jds-danger); }
 
 .jds-meter .jds-meter__fill:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) {
   transition: none;

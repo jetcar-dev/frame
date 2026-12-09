@@ -1,6 +1,6 @@
 <div style="display: grid; justify-items: center; gap: 1rem;">
     <x-jds::close-button id="close-counter" aria-label="Close (clicked 0 times)" />
-    <output id="close-count" style="font-size: .875rem; color: var(--muted);">Clicked: 0 times</output>
+    <output id="close-count" style="font-size: .875rem; color: var(--jds-muted);">Clicked: 0 times</output>
 </div>
 
 <script>

@@ -17,18 +17,18 @@
     .formatting-toolbar {
         gap: .25rem;
         padding: .375rem;
-        border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
-        border-radius: calc(var(--radius) * 1.5);
-        background-color: var(--surface-secondary);
+        border: 1px solid color-mix(in oklab, var(--jds-border) 80%, transparent);
+        border-radius: calc(var(--jds-radius) * 1.5);
+        background-color: var(--jds-surface-secondary);
     }
     .formatting-toolbar .jds-toggle-button-group {
         gap: .125rem;
     }
     .formatting-toolbar .jds-toggle-button {
-        border-radius: var(--radius);
+        border-radius: var(--jds-radius);
     }
     .formatting-toolbar .jds-toggle-button[data-selected="true"] {
-        background-color: var(--accent);
-        color: var(--accent-foreground);
+        background-color: var(--jds-accent);
+        color: var(--jds-accent-foreground);
     }
 </style>

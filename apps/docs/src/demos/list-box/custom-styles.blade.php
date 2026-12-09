@@ -1,15 +1,15 @@
 <style>
     .assignee-list {
         width: min(100%, 14rem);
-        border: var(--border-width) solid color-mix(in oklab, var(--border) 80%, transparent);
+        border: var(--jds-border-width) solid color-mix(in oklab, var(--jds-border) 80%, transparent);
         border-radius: 12px;
         padding: 4px;
-        background: var(--surface);
+        background: var(--jds-surface);
         box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
     }
     .assignee-list .jds-list-box-item { border-radius: 8px; }
-    .assignee-list [data-selected="true"] { background: color-mix(in oklab, var(--accent) 5%, transparent); }
-    .assignee-list [data-focused="true"] { background: color-mix(in oklab, var(--accent) 10%, transparent); }
+    .assignee-list [data-selected="true"] { background: color-mix(in oklab, var(--jds-accent) 5%, transparent); }
+    .assignee-list [data-focused="true"] { background: color-mix(in oklab, var(--jds-accent) 10%, transparent); }
 </style>
 
 <x-jds::list-box aria-label="Assignee" class="assignee-list" selection-mode="single">

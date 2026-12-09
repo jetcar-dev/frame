@@ -1,6 +1,6 @@
 /* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
 .jds-label {
-  color: var(--foreground);
+  color: var(--jds-foreground);
   font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
   font-size: 0.875rem;
   font-weight: 500;
@@ -12,21 +12,21 @@
 [data-required="true"]:not([role="group"]):not([role="radiogroup"]):not([role="checkboxgroup"])
   > .jds-label::after,
 [data-required="true"]:not([data-slot="radio"]):not([data-slot="checkbox"]) > .jds-label::after {
-  margin-inline-start: calc(var(--spacing) * 0.5);
-  color: var(--danger);
+  margin-inline-start: calc(var(--jds-spacing) * 0.5);
+  color: var(--jds-danger);
   content: "*";
 }
 
 .jds-label--disabled,
 .jds-textfield:has(> :is(.jds-input, .jds-textarea):is(:disabled, [data-disabled="true"], [aria-disabled="true"])) > .jds-label,
 [data-disabled="true"] .jds-label {
-  opacity: var(--disabled-opacity);
-  cursor: var(--cursor-disabled);
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
   pointer-events: none;
 }
 
 .jds-label--invalid,
 [data-invalid="true"] .jds-label,
 [aria-invalid="true"] .jds-label {
-  color: var(--danger);
+  color: var(--jds-danger);
 }

@@ -37,5 +37,5 @@
     .link-decoration-examples { gap: 1.5rem; }
     .link-decoration-examples > div { gap: .5rem; }
     .link-offsets { gap: .75rem; }
-    .link-decoration-examples p { margin: 0; color: var(--muted); font-size: .875rem; font-weight: 500; line-height: 1.25rem; }
+    .link-decoration-examples p { margin: 0; color: var(--jds-muted); font-size: .875rem; font-weight: 500; line-height: 1.25rem; }
 </style>

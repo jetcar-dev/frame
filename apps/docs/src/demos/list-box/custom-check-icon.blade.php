@@ -1,4 +1,4 @@
-<x-jds::surface style="width: min(100%, 256px); border-radius: calc(var(--radius) * 3); box-shadow: var(--surface-shadow);">
+<x-jds::surface style="width: min(100%, 256px); border-radius: calc(var(--jds-radius) * 3); box-shadow: var(--jds-surface-shadow);">
     <x-jds::list-box aria-label="Users" selection-mode="multiple">
         @foreach ([['1', 'Bob', 'bob@example.com', 'portrait-1.webp'], ['2', 'Fred', 'fred@example.com', 'portrait-2.webp'], ['3', 'Martha', 'martha@example.com', 'portrait-3.webp']] as [$key, $name, $email, $image])
             <x-jds::list-box.item :value="$key" :text-value="$name">
@@ -11,7 +11,7 @@
                     <x-jds::description>{{ $email }}</x-jds::description>
                 </div>
                 <x-jds::list-box.item-indicator>
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="color: var(--accent-soft-foreground);">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="color: var(--jds-accent-soft-foreground);">
                         <path d="m3.5 8.2 2.7 2.7 6.3-6.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                 </x-jds::list-box.item-indicator>

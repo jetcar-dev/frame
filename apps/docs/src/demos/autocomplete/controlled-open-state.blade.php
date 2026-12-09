@@ -26,7 +26,7 @@
             </x-jds::autocomplete.filter>
         </x-jds::autocomplete.popover>
     </x-jds::autocomplete>
-    <p id="state-picker-status" style="margin:0; font-size:14px; color:var(--muted)">Autocomplete is closed</p>
+    <p id="state-picker-status" style="margin:0; font-size:14px; color:var(--jds-muted)">Autocomplete is closed</p>
 </div>
 
 <script>

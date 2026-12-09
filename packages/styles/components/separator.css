@@ -7,8 +7,8 @@
   height: 1px;
   margin: 0;
   border: 0;
-  border-radius: calc(var(--radius) * 0.5);
-  background-color: var(--separator);
+  border-radius: calc(var(--jds-radius) * 0.5);
+  background-color: var(--jds-separator);
   color: inherit;
 }
 
@@ -21,17 +21,17 @@
   align-self: stretch;
   width: 1px;
   height: auto;
-  min-height: calc(var(--spacing) * 2);
+  min-height: calc(var(--jds-spacing) * 2);
 }
 
 .jds-separator--default {
-  background-color: var(--separator);
+  background-color: var(--jds-separator);
 }
 
 .jds-separator--secondary {
-  background-color: var(--separator-secondary);
+  background-color: var(--jds-separator-secondary);
 }
 
 .jds-separator--tertiary {
-  background-color: var(--separator-tertiary);
+  background-color: var(--jds-separator-tertiary);
 }

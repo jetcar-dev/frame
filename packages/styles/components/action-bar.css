@@ -6,12 +6,12 @@
   inset-block-end: max(var(--action-bar-inset), env(safe-area-inset-bottom));
   display: flex;
   justify-content: center;
-  color: var(--overlay-foreground, var(--foreground));
+  color: var(--jds-overlay-foreground, var(--jds-foreground));
   opacity: 0;
   visibility: hidden;
   transform: translateY(.5rem);
   pointer-events: none;
-  transition: opacity 140ms var(--ease-out), transform 180ms var(--ease-out), visibility 0s linear 180ms;
+  transition: opacity 140ms var(--jds-ease-out), transform 180ms var(--jds-ease-out), visibility 0s linear 180ms;
 }
 
 .jds-action-bar:dir(rtl) {

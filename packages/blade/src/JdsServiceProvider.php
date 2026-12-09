@@ -30,6 +30,7 @@ use Jetcar\Jds\Components\Disclosure\Disclosure;
 use Jetcar\Jds\Components\Disclosure\DisclosureGroup;
 use Jetcar\Jds\Components\Pagination\Pagination;
 use Jetcar\Jds\Components\Tabs\Tabs;
+use Jetcar\Jds\Components\Segment\Segment;
 use Jetcar\Jds\Components\Overlay\Drawer;
 use Jetcar\Jds\Components\Overlay\Modal;
 use Jetcar\Jds\Components\Overlay\AlertDialog;
@@ -53,6 +54,9 @@ use Jetcar\Jds\Components\SearchField\SearchField;
 use Jetcar\Jds\Components\Separator\Separator;
 use Jetcar\Jds\Components\Select\ListBoxItem;
 use Jetcar\Jds\Components\ListBox\ListBox;
+use Jetcar\Jds\Components\ListView\ListView;
+use Jetcar\Jds\Components\DropZone\DropZone;
+use Jetcar\Jds\Components\Stepper\Stepper;
 use Jetcar\Jds\Components\Select\Select;
 use Jetcar\Jds\Components\Autocomplete\Autocomplete;
 use Jetcar\Jds\Components\ComboBox\ComboBox;
@@ -156,6 +160,32 @@ final class JdsServiceProvider extends ServiceProvider
             ComboBox::class => 'jds::combo-box',
             ListBoxItem::class => 'jds::list-box.item',
             ListBox::class => 'jds::list-box',
+            DropZone::class => 'jds::drop-zone',
+            Stepper::class => 'jds::stepper',
+            'jds::components.drop-zone.area' => 'jds::drop-zone.area',
+            'jds::components.drop-zone.input' => 'jds::drop-zone.input',
+            'jds::components.drop-zone.icon' => 'jds::drop-zone.icon',
+            'jds::components.drop-zone.label' => 'jds::drop-zone.label',
+            'jds::components.drop-zone.description' => 'jds::drop-zone.description',
+            'jds::components.drop-zone.trigger' => 'jds::drop-zone.trigger',
+            'jds::components.drop-zone.file-list' => 'jds::drop-zone.file-list',
+            'jds::components.drop-zone.file-item' => 'jds::drop-zone.file-item',
+            'jds::components.drop-zone.file-format-icon' => 'jds::drop-zone.file-format-icon',
+            'jds::components.drop-zone.file-info' => 'jds::drop-zone.file-info',
+            'jds::components.drop-zone.file-name' => 'jds::drop-zone.file-name',
+            'jds::components.drop-zone.file-meta' => 'jds::drop-zone.file-meta',
+            'jds::components.drop-zone.file-progress' => 'jds::drop-zone.file-progress',
+            'jds::components.drop-zone.file-progress-track' => 'jds::drop-zone.file-progress-track',
+            'jds::components.drop-zone.file-progress-fill' => 'jds::drop-zone.file-progress-fill',
+            'jds::components.drop-zone.file-retry-trigger' => 'jds::drop-zone.file-retry-trigger',
+            'jds::components.drop-zone.file-remove-trigger' => 'jds::drop-zone.file-remove-trigger',
+            'jds::components.drop-zone.glyph' => 'jds::drop-zone.glyph',
+            ListView::class => 'jds::list-view',
+            'jds::components.list-view.item' => 'jds::list-view.item',
+            'jds::components.list-view.item-content' => 'jds::list-view.item-content',
+            'jds::components.list-view.item-title' => 'jds::list-view.item-title',
+            'jds::components.list-view.item-description' => 'jds::list-view.item-description',
+            'jds::components.list-view.item-action' => 'jds::list-view.item-action',
             'jds::components.list-box.section' => 'jds::list-box.section',
             'jds::components.list-box.section-header' => 'jds::list-box.section-header',
             'jds::components.list-box.item-indicator' => 'jds::list-box.item-indicator',
@@ -167,6 +197,9 @@ final class JdsServiceProvider extends ServiceProvider
             DisclosureGroup::class => 'jds::disclosure-group',
             Pagination::class => 'jds::pagination',
             Tabs::class => 'jds::tabs',
+            Segment::class => 'jds::segment',
+            'jds::components.segment.item' => 'jds::segment.item',
+            'jds::components.segment.separator' => 'jds::segment.separator',
             Drawer::class => 'jds::drawer',
             Modal::class => 'jds::modal',
             AlertDialog::class => 'jds::alert-dialog',
@@ -195,8 +228,13 @@ final class JdsServiceProvider extends ServiceProvider
             'jds::components.timeline.connector' => 'jds::timeline.connector',
             'jds::components.timeline.content' => 'jds::timeline.content',
             'jds::components.item-card.item-card' => 'jds::item-card',
+            'jds::components.item-card-group.item-card-group' => 'jds::item-card-group',
+            'jds::components.item-card-group.header' => 'jds::item-card-group.header',
+            'jds::components.item-card-group.title' => 'jds::item-card-group.title',
+            'jds::components.item-card-group.description' => 'jds::item-card-group.description',
             'jds::components.item-card.icon' => 'jds::item-card.icon',
             'jds::components.item-card.glyph' => 'jds::item-card.glyph',
+            'jds::components.item-card.brand' => 'jds::item-card.brand',
             'jds::components.item-card.content' => 'jds::item-card.content',
             'jds::components.item-card.title' => 'jds::item-card.title',
             'jds::components.item-card.description' => 'jds::item-card.description',
@@ -276,12 +314,23 @@ final class JdsServiceProvider extends ServiceProvider
         }
 
         $compiler->component('jds::components.dropdown.dropdown', 'jds::dropdown');
+        $compiler->component('jds::components.context-menu.context-menu', 'jds::context-menu');
+        foreach (['trigger', 'separator'] as $part) {
+            $compiler->component('jds::components.context-menu.'.$part, 'jds::context-menu.'.$part);
+        }
+        foreach (['popover', 'menu', 'item', 'item-indicator', 'section', 'section-header', 'submenu-trigger', 'submenu-indicator'] as $part) {
+            $compiler->component('jds::components.dropdown.'.$part, 'jds::context-menu.'.$part);
+        }
         foreach (['trigger', 'popover', 'menu', 'item', 'item-indicator', 'section', 'section-header', 'submenu-trigger', 'submenu-indicator'] as $part) {
             $compiler->component('jds::components.dropdown.'.$part, 'jds::dropdown.'.$part);
         }
 
         foreach (['summary', 'content', 'item', 'link', 'previous', 'previous-icon', 'next', 'next-icon', 'ellipsis'] as $part) {
             $compiler->component('jds::components.pagination.'.$part, 'jds::pagination.'.$part);
+        }
+
+        foreach (['step', 'indicator', 'content', 'title', 'description', 'icon', 'separator'] as $part) {
+            $compiler->component('jds::components.stepper.'.$part, 'jds::stepper.'.$part);
         }
 
         foreach (['list-container', 'list', 'tab', 'panel', 'indicator', 'separator'] as $part) {

@@ -1,9 +1,9 @@
 /* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
 .jds-scroll-shadow {
   position: relative;
-  scrollbar-width: var(--scrollbar-width);
-  scrollbar-color: var(--scrollbar-color);
-  scrollbar-gutter: var(--scrollbar-gutter);
+  scrollbar-width: var(--jds-scrollbar-width);
+  scrollbar-color: var(--jds-scrollbar-color);
+  scrollbar-gutter: var(--jds-scrollbar-gutter);
   --scroll-shadow-size: 40px;
   --scroll-shadow-offset: 0px;
   --scroll-shadow-scrollbar-size: 10px;
@@ -78,26 +78,26 @@
     #000 calc(100% - var(--scroll-shadow-size)), transparent;
 }
 
-@property --scroll-shadow-start-fade {
+@property --jds-scroll-shadow-start-fade {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
 }
 
-@property --scroll-shadow-end-fade {
+@property --jds-scroll-shadow-end-fade {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
 }
 
 @keyframes jds-scroll-shadow-start-fade {
-  from { --scroll-shadow-start-fade: 0px; }
-  to { --scroll-shadow-start-fade: var(--scroll-shadow-size); }
+  from { --jds-scroll-shadow-start-fade: 0px; }
+  to { --jds-scroll-shadow-start-fade: var(--scroll-shadow-size); }
 }
 
 @keyframes jds-scroll-shadow-end-fade {
-  from { --scroll-shadow-end-fade: var(--scroll-shadow-size); }
-  to { --scroll-shadow-end-fade: 0px; }
+  from { --jds-scroll-shadow-end-fade: var(--scroll-shadow-size); }
+  to { --jds-scroll-shadow-end-fade: 0px; }
 }
 
 @supports (animation-timeline: scroll(self)) {
@@ -112,21 +112,21 @@
   .jds-scroll-shadow.jds-scroll-shadow--fade.jds-scroll-shadow--vertical[data-scroll-shadow-mode="auto"] {
     animation-timeline: scroll(self block), scroll(self block);
     --scroll-linear-gradient:
-      180deg, transparent 0, #000 var(--scroll-shadow-start-fade),
-      #000 calc(100% - var(--scroll-shadow-end-fade)), transparent 100%;
+      180deg, transparent 0, #000 var(--jds-scroll-shadow-start-fade),
+      #000 calc(100% - var(--jds-scroll-shadow-end-fade)), transparent 100%;
   }
 
   .jds-scroll-shadow.jds-scroll-shadow--fade.jds-scroll-shadow--horizontal[data-scroll-shadow-mode="auto"] {
     animation-timeline: scroll(self inline), scroll(self inline);
     --scroll-linear-gradient:
-      90deg, transparent 0, #000 var(--scroll-shadow-start-fade),
-      #000 calc(100% - var(--scroll-shadow-end-fade)), transparent 100%;
+      90deg, transparent 0, #000 var(--jds-scroll-shadow-start-fade),
+      #000 calc(100% - var(--jds-scroll-shadow-end-fade)), transparent 100%;
   }
 
   .jds-scroll-shadow.jds-scroll-shadow--fade.jds-scroll-shadow--horizontal[data-scroll-shadow-mode="auto"]:dir(rtl) {
     --scroll-linear-gradient:
-      270deg, transparent 0, #000 var(--scroll-shadow-start-fade),
-      #000 calc(100% - var(--scroll-shadow-end-fade)), transparent 100%;
+      270deg, transparent 0, #000 var(--jds-scroll-shadow-start-fade),
+      #000 calc(100% - var(--jds-scroll-shadow-end-fade)), transparent 100%;
   }
 
   /* An inactive timeline may retain its last fade when previously overflowing content shrinks. */

@@ -1,22 +1,22 @@
 <style>
     .appointment-picker .jds-date-input-group {
-        border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+        border: 1px solid color-mix(in oklab, var(--jds-border) 80%, transparent);
         border-radius: 12px;
-        background: var(--default);
-        box-shadow: var(--surface-shadow);
+        background: var(--jds-default);
+        box-shadow: var(--jds-surface-shadow);
     }
-    .appointment-picker .jds-date-picker__trigger { color: var(--muted); }
+    .appointment-picker .jds-date-picker__trigger { color: var(--jds-muted); }
     .appointment-picker .jds-date-picker__popover {
-        border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
-        box-shadow: var(--surface-shadow);
+        border: 1px solid color-mix(in oklab, var(--jds-border) 80%, transparent);
+        box-shadow: var(--jds-surface-shadow);
     }
-    .appointment-picker .jds-calendar { padding: 8px; border-radius: 16px; background: var(--surface); }
-    .appointment-picker .jds-calendar__heading { font-weight: 500; color: var(--foreground); }
-    .appointment-picker .jds-calendar__nav-button { color: var(--muted); }
-    .appointment-picker .jds-calendar__nav-button:hover { background: var(--default); }
-    .appointment-picker .jds-calendar__header-cell { font-size: .75rem; color: var(--muted); }
+    .appointment-picker .jds-calendar { padding: 8px; border-radius: 16px; background: var(--jds-surface); }
+    .appointment-picker .jds-calendar__heading { font-weight: 500; color: var(--jds-foreground); }
+    .appointment-picker .jds-calendar__nav-button { color: var(--jds-muted); }
+    .appointment-picker .jds-calendar__nav-button:hover { background: var(--jds-default); }
+    .appointment-picker .jds-calendar__header-cell { font-size: .75rem; color: var(--jds-muted); }
     .appointment-picker .jds-calendar__cell { border-radius: 8px; }
-    .appointment-picker .jds-calendar__cell[data-selected="true"] { background: var(--accent); color: var(--accent-foreground); }
+    .appointment-picker .jds-calendar__cell[data-selected="true"] { background: var(--jds-accent); color: var(--jds-accent-foreground); }
 </style>
 
 <x-jds::date-picker locale="en-US" name="event-date" class="appointment-picker" style="width: min(100%, 18rem);">

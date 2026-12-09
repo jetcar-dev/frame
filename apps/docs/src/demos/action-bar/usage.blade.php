@@ -16,14 +16,14 @@
         padding: 0;
         list-style: none;
         overflow: hidden;
-        border: 1px solid var(--border);
+        border: 1px solid var(--jds-border);
         border-radius: var(--radius-3xl, 1.5rem);
-        background: var(--surface);
+        background: var(--jds-surface);
     }
-    .shipment-demo__row + .shipment-demo__row { border-top: 1px solid var(--separator); }
+    .shipment-demo__row + .shipment-demo__row { border-top: 1px solid var(--jds-separator); }
     .shipment-demo__row .jds-checkbox { display: flex; box-sizing: border-box; width: 100%; padding: .75rem 1rem; }
-    .shipment-demo__row:has(input:checked) { background: var(--default); }
-    .shipment-demo__result { position: absolute; inset-block-start: .75rem; font-size: .875rem; color: var(--muted); }
+    .shipment-demo__row:has(input:checked) { background: var(--jds-default); }
+    .shipment-demo__result { position: absolute; inset-block-start: .75rem; font-size: .875rem; color: var(--jds-muted); }
     .shipment-demo__editor:not([hidden]) { display: grid; gap: .5rem; margin-top: 1rem; }
 </style>
 

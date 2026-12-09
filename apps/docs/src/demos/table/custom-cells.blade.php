@@ -69,7 +69,7 @@
                             <div class="member-table__cell-content">
                                 <span style="font-weight: 500;">#{{ $id }}</span>
                                 <x-jds::button :aria-label="'Copy ID #'.$id" size="sm" variant="ghost" is-icon-only>
-                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true" style="color: var(--muted);">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true" style="color: var(--jds-muted);">
                                         <rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.25"/>
                                         <path d="M4 10.5H3.5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1V4"/>
                                     </svg>
@@ -84,7 +84,7 @@
                                 </x-jds::avatar>
                                 <span class="member-table__profile-text">
                                     <span>{{ $name }}</span>
-                                    <span style="color: var(--muted);">{{ $email }}</span>
+                                    <span style="color: var(--jds-muted);">{{ $email }}</span>
                                 </span>
                             </div>
                         </x-jds::table.cell>

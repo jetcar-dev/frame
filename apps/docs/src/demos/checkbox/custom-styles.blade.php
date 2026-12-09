@@ -9,16 +9,16 @@
 
 <style>
     .success-checkbox {
-        --checkbox-success: var(--success, oklch(.7329 .1935 150.81));
+        --checkbox-success: var(--jds-success, oklch(.7329 .1935 150.81));
         --checkbox-success-opacity: 15%;
     }
 
-    [data-theme="dark"] .success-checkbox { --checkbox-success-opacity: 12%; }
+    [data-jds-theme="dark"] .success-checkbox { --checkbox-success-opacity: 12%; }
 
     .success-checkbox .jds-checkbox__control {
-        background-color: var(--success-soft, color-mix(in oklab, var(--checkbox-success) var(--checkbox-success-opacity), transparent));
+        background-color: var(--jds-success-soft, color-mix(in oklab, var(--checkbox-success) var(--checkbox-success-opacity), transparent));
     }
 
     .success-checkbox .jds-checkbox__control::before { background-color: var(--checkbox-success); }
-    .success-checkbox [data-slot="checkbox-default-indicator--checkmark"] { color: var(--eclipse); }
+    .success-checkbox [data-slot="checkbox-default-indicator--checkmark"] { color: var(--jds-eclipse); }
 </style>

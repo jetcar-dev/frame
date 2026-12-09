@@ -151,10 +151,10 @@
     }
     body:has(#progress-playground) .demo-actions { margin-inline-end: 0; }
     body[data-playground] .playground-toggle {
-        color: color-mix(in oklab, var(--muted) 82%, var(--background));
+        color: color-mix(in oklab, var(--jds-muted) 82%, var(--jds-background));
     }
     body[data-playground] .playground-toggle:is(:hover, [aria-expanded="true"]) {
-        color: var(--foreground);
+        color: var(--jds-foreground);
     }
 
     #progress-playground {
@@ -166,10 +166,10 @@
     }
     #progress-playground[inert] { display: none; }
     #progress-playground :is(.playground-field label, legend, .jds-switch__content > span:not(.jds-switch__control), output) {
-        color: var(--muted);
+        color: var(--jds-muted);
         font: 400 12px/16px "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
     }
-    #progress-playground output { color: var(--foreground); }
+    #progress-playground output { color: var(--jds-foreground); }
     #progress-playground .jds-switch__content { width: 100%; height: 24px; justify-content: space-between; }
 
     .progress-playground-reset { display: flex; align-items: center; height: 32px; }
@@ -180,11 +180,11 @@
         padding-inline: 10px;
         gap: 6px;
         border-radius: 9999px;
-        color: var(--muted);
+        color: var(--jds-muted);
         font-size: 12px;
     }
     #progress-playground .playground-reset:disabled { opacity: .5; }
-    #progress-playground .playground-reset:hover:enabled { background: var(--default); color: var(--foreground); }
+    #progress-playground .playground-reset:hover:enabled { background: var(--jds-default); color: var(--jds-foreground); }
     #progress-playground .playground-reset svg { width: 14px; height: 14px; }
 
     #progress-playground [type="range"] {
@@ -197,27 +197,27 @@
         padding: 0;
         border: 0;
         border-radius: 9999px;
-        background: linear-gradient(to right, var(--accent) var(--progress-slider-stop), var(--default) var(--progress-slider-stop));
+        background: linear-gradient(to right, var(--jds-accent) var(--progress-slider-stop), var(--jds-default) var(--progress-slider-stop));
         cursor: grab;
     }
     #progress-playground [type="range"]:active { cursor: grabbing; }
-    #progress-playground [type="range"]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    #progress-playground [type="range"]:focus-visible { outline: 2px solid var(--jds-focus); outline-offset: 2px; }
     #progress-playground [type="range"]::-webkit-slider-thumb {
         appearance: none;
         box-sizing: border-box;
         width: 28px;
         height: 20px;
-        border: 2px solid var(--accent);
+        border: 2px solid var(--jds-accent);
         border-radius: 9999px;
-        background: var(--accent-foreground);
+        background: var(--jds-accent-foreground);
     }
     #progress-playground [type="range"]::-moz-range-thumb {
         box-sizing: border-box;
         width: 28px;
         height: 20px;
-        border: 2px solid var(--accent);
+        border: 2px solid var(--jds-accent);
         border-radius: 9999px;
-        background: var(--accent-foreground);
+        background: var(--jds-accent-foreground);
     }
 
     .progress-playground-select { position: relative; }
@@ -228,7 +228,7 @@
         inset-block-start: calc(50% - 5px);
         width: 6px;
         height: 6px;
-        border: solid var(--muted);
+        border: solid var(--jds-muted);
         border-width: 0 1.5px 1.5px 0;
         transform: rotate(45deg);
         pointer-events: none;
@@ -243,11 +243,11 @@
         .progress-playground-select select::picker-icon { display: none; }
         .progress-playground-select select::picker(select) {
             padding: 3px;
-            border: 1px solid var(--border);
+            border: 1px solid var(--jds-border);
             border-radius: 20px;
-            background: var(--overlay);
-            color: var(--overlay-foreground);
-            box-shadow: var(--overlay-shadow);
+            background: var(--jds-overlay);
+            color: var(--jds-overlay-foreground);
+            box-shadow: var(--jds-overlay-shadow);
             font: 500 .875rem/1.25rem "Pretendard Variable", "Pretendard", system-ui, sans-serif;
         }
         .progress-playground-select option {
@@ -259,7 +259,7 @@
             cursor: pointer;
         }
         .progress-playground-select option:is(:hover, :focus-visible) {
-            background: var(--default);
+            background: var(--jds-default);
         }
         .progress-playground-select option::checkmark {
             order: 1;
@@ -269,15 +269,15 @@
     }
 
     #progress-playground .playground-segments { border-radius: 16px; }
-    #progress-playground .playground-segments label { border-radius: 14px; color: var(--muted); font-size: 12px; }
-    #progress-playground .playground-segments label:hover { color: var(--foreground); }
+    #progress-playground .playground-segments label { border-radius: 14px; color: var(--jds-muted); font-size: 12px; }
+    #progress-playground .playground-segments label:hover { color: var(--jds-foreground); }
     #progress-playground .playground-segments label:has(:checked) {
-        background: var(--surface);
+        background: var(--jds-surface);
         box-shadow: 0 1px 2px rgb(0 0 0 / .06);
-        color: var(--foreground);
+        color: var(--jds-foreground);
     }
-    :root[data-theme="dark"] #progress-playground .playground-segments label:has(:checked) {
-        background: color-mix(in oklab, var(--default) 88%, var(--foreground));
+    :root[data-jds-theme="dark"] #progress-playground .playground-segments label:has(:checked) {
+        background: color-mix(in oklab, var(--jds-default) 88%, var(--jds-foreground));
     }
 
     :root[data-preview-sm] body[data-playground] .demo-actions { padding: 32px; }

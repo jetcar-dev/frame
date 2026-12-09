@@ -17,7 +17,7 @@
         position: sticky;
         inset-block-start: 0;
         z-index: 1;
-        background: var(--surface-secondary);
+        background: var(--jds-surface-secondary);
     }
 
     .virtual-team-table .jds-table__row,

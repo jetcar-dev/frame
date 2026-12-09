@@ -39,7 +39,7 @@
                     <x-jds::modal.dialog class="motion-example-dialog">
                         <x-jds::modal.close-trigger />
                         <x-jds::modal.header>
-                            <x-jds::modal.icon aria-hidden="true" style="background: var(--default); color: var(--foreground);">
+                            <x-jds::modal.icon aria-hidden="true" style="background: var(--jds-default); color: var(--jds-foreground);">
                                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="{{ $path }}" />
                                 </svg>

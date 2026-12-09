@@ -1,14 +1,14 @@
 .jds-timeline {
-  --timeline-spacing: var(--spacing, .25rem);
+  --timeline-spacing: var(--jds-spacing, .25rem);
   --timeline-marker-size: calc(var(--timeline-spacing) * 7);
   --timeline-rail-width: var(--timeline-marker-size);
   --timeline-gap: calc(var(--timeline-spacing) * 3.5);
   --timeline-item-gap: calc(var(--timeline-spacing) * 4);
-  --timeline-marker-border: var(--border);
-  --timeline-marker-fg: var(--muted);
-  --timeline-current-color: var(--accent);
+  --timeline-marker-border: var(--jds-border);
+  --timeline-marker-fg: var(--jds-muted);
+  --timeline-current-color: var(--jds-accent);
   --timeline-connector-size: calc(var(--timeline-spacing) * .5);
-  --timeline-connector-color: var(--separator);
+  --timeline-connector-color: var(--jds-separator);
   --timeline-columns: var(--timeline-rail-width) minmax(0, 1fr);
   --timeline-rail-column: 1;
   --timeline-content-column: 2;
@@ -89,12 +89,12 @@
 .jds-timeline__marker[data-status='current'] {
   --timeline-marker-color: var(--timeline-current-color);
   --timeline-marker-stroke: var(--timeline-current-color);
-  --timeline-marker-fill: var(--accent-soft);
+  --timeline-marker-fill: var(--jds-accent-soft);
 }
 
-.jds-timeline__marker[data-status='success'] { --timeline-tone: var(--success); }
-.jds-timeline__marker[data-status='warning'] { --timeline-tone: var(--warning); }
-.jds-timeline__marker[data-status='danger'] { --timeline-tone: var(--danger); }
+.jds-timeline__marker[data-status='success'] { --timeline-tone: var(--jds-success); }
+.jds-timeline__marker[data-status='warning'] { --timeline-tone: var(--jds-warning); }
+.jds-timeline__marker[data-status='danger'] { --timeline-tone: var(--jds-danger); }
 
 .jds-timeline__marker:is([data-status='success'], [data-status='warning'], [data-status='danger']) {
   --timeline-marker-color: var(--timeline-tone);

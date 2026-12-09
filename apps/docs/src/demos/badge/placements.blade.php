@@ -5,7 +5,7 @@
                 <img src="/images/avatar/portrait-2.webp" width="40" height="40" alt="" style="border-radius: 50%; object-fit: cover;" />
                 <x-jds::badge color="accent" :placement="$placement" size="sm" aria-hidden="true" />
             </x-jds::badge.anchor>
-            <span style="color: var(--muted); font-size: .75rem; line-height: 1rem;">{{ $placement }}</span>
+            <span style="color: var(--jds-muted); font-size: .75rem; line-height: 1rem;">{{ $placement }}</span>
         </div>
     @endforeach
 </div>

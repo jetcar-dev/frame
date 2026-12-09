@@ -1,5 +1,5 @@
 (() => {
-  const rootSelector = '[data-slot="dropdown"]';
+  const rootSelector = '[data-slot="dropdown"], [data-slot="context-menu"]';
   const popoverSelector = '[data-slot="dropdown-popover"]';
   const menuSelector = '[data-slot="dropdown-menu"]';
   const itemSelector = '[data-slot="menu-item"]';
@@ -8,6 +8,7 @@
   const disabledSelector = ':disabled, [aria-disabled="true"], [data-disabled="true"], [data-pending="true"]';
   const roots = new WeakSet();
   const panels = new WeakMap();
+  const contextPanels = new WeakMap();
   const selections = new WeakMap();
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const touchOnly = matchMedia('(hover: none) and (pointer: coarse)');
@@ -15,6 +16,12 @@
   let current;
   let outsidePress;
   let nextId = 0;
+  const contextResize = new ResizeObserver(entries => {
+    for (const {target} of entries) {
+      const panel = contextPanels.get(target);
+      if (panel?.open) place(panel);
+    }
+  });
 
   document.addEventListener('keydown', event => {
     if (!['Shift', 'Control', 'Alt', 'Meta'].includes(event.key)) keyboard = true;
@@ -31,6 +38,12 @@
     usePointer();
     outsidePress = null;
     if (!current || event.button !== 0) return;
+    if (current.context) {
+      if (![...current.openPanels].some(panel => panel.popover.contains(event.target))) {
+        current.request(false, null, false);
+      }
+      return;
+    }
     const {element, popover} = current;
     let backdrop = false;
     if (event.target === popover) {
@@ -146,29 +159,34 @@
 
   function place(panel) {
     const {popover, trigger, parent} = panel;
-    const anchor = trigger.getBoundingClientRect();
+    const context = !parent && panel.root.context;
+    const point = context ? panel.root.point : null;
+    const anchor = point
+      ? {left: point.x, right: point.x, top: point.y, bottom: point.y, height: 0, width: 0}
+      : trigger.getBoundingClientRect();
     const rtl = getComputedStyle(trigger).direction === 'rtl';
     const [placement, align = 'center'] = (popover.dataset.preferredPlacement
       || (parent ? (rtl ? 'left top' : 'right top') : 'bottom start')).split(' ');
     const requested = placement === 'start' ? (rtl ? 'right' : 'left')
       : placement === 'end' ? (rtl ? 'left' : 'right') : placement;
     const viewport = window.visualViewport;
-    const inset = 8;
+    const inset = panel.root.context ? 12 : 8;
     const left = (viewport?.offsetLeft ?? 0) + inset;
     const top = (viewport?.offsetTop ?? 0) + inset;
     const right = left + (viewport?.width ?? innerWidth) - 2 * inset;
     const bottom = top + (viewport?.height ?? innerHeight) - 2 * inset;
-    const offset = Number(popover.dataset.offset ?? 8);
+    const offset = Number(popover.dataset.offset ?? (context ? 2 : panel.root.context ? 12 : 8));
     const room = {top: anchor.top - top, bottom: bottom - anchor.bottom, left: anchor.left - left, right: right - anchor.right};
     const opposite = {top: 'bottom', bottom: 'top', left: 'right', right: 'left'};
     let side = opposite[requested] ? requested : 'bottom';
     const vertical = side === 'top' || side === 'bottom';
     const naturalHeight = popover.scrollHeight;
-    const width = popover.offsetWidth;
-    const size = vertical ? naturalHeight : width;
+    const size = vertical ? naturalHeight : popover.offsetWidth;
     if (room[side] < size + offset && room[opposite[side]] > room[side]) side = opposite[side];
     popover.style.maxHeight = Math.max(0, vertical ? room[side] - offset : bottom - top) + 'px';
-    const height = popover.offsetHeight;
+    const style = getComputedStyle(popover);
+    const width = parseFloat(style.width) || popover.offsetWidth;
+    const height = parseFloat(style.height) || popover.offsetHeight;
     const start = align === (rtl ? 'right' : 'left') || align === 'start' && !rtl || align === 'end' && rtl;
     const end = align === (rtl ? 'left' : 'right') || align === 'end' && !rtl || align === 'start' && rtl;
     let x = start ? anchor.left : end ? anchor.right - width : anchor.left + (anchor.width - width) / 2;
@@ -179,7 +197,9 @@
     y = Math.max(top, Math.min(y, bottom - height));
     popover.style.left = x + 'px';
     popover.style.top = y + 'px';
-    popover.style.transformOrigin = vertical
+    popover.style.transformOrigin = point
+      ? Math.max(0, Math.min(width, point.x - x)) + 'px ' + Math.max(0, Math.min(height, point.y - y)) + 'px'
+      : vertical
       ? Math.max(0, Math.min(width, anchor.left + anchor.width / 2 - x)) + 'px ' + (side === 'top' ? 'bottom' : 'top')
       : (side === 'left' ? 'right' : 'left') + ' ' + Math.max(0, Math.min(height, anchor.top + anchor.height / 2 - y)) + 'px';
     popover.dataset.placement = side;
@@ -194,9 +214,17 @@
     const key = entering ? 'entering' : 'exiting';
     popover.dataset[key] = 'true';
     const direction = {bottom: '0, -4px', top: '0, 4px', left: '4px, 0', right: '-4px, 0'};
+    const context = panel.root.context;
+    const normal = {opacity: 1, transform: 'none', ...(context ? {filter: 'none'} : {})};
+    const enter = context
+      ? {opacity: 0, transform: 'translate3d(' + direction[popover.dataset.placement] + ', 0) scale3d(.9, .9, .9)', filter: 'blur(0px)'}
+      : {opacity: 0, transform: 'translate(' + direction[popover.dataset.placement] + ') scale(.9)'};
+    const exit = context
+      ? {opacity: 0, transform: 'scale3d(.95, .95, .95)', filter: 'blur(0px)'}
+      : {opacity: 0, transform: 'scale(.95)'};
     const frames = entering
-      ? [startStyle ?? {opacity: 0, transform: 'translate(' + direction[popover.dataset.placement] + ') scale(.9)'}, {opacity: 1, transform: 'none'}]
-      : [startStyle ?? {opacity: 1, transform: 'none'}, {opacity: 0, transform: 'scale(.95)'}];
+      ? [startStyle ?? enter, normal]
+      : [startStyle ?? normal, exit];
     const finish = () => {
       delete popover.dataset[key];
       if (!entering) {
@@ -204,11 +232,11 @@
         popover.hidden = true;
       }
     };
-    if (reduced || entering && touchOnly.matches) {
+    if (reduced || entering && touchOnly.matches && !panel.root.context) {
       finish();
       return;
     }
-    const easing = getComputedStyle(popover).getPropertyValue('--ease-smooth').trim() || 'ease';
+    const easing = context ? 'ease' : getComputedStyle(popover).getPropertyValue('--jds-ease-smooth').trim() || 'ease';
     const animation = popover.animate(frames, {duration: entering ? 150 : 100, easing});
     panel.animation = animation;
     animation.finished.then(() => {
@@ -253,6 +281,7 @@
     panel.popover.inert = false;
     if (!panel.popover.matches(':popover-open')) panel.popover.showPopover?.();
     place(panel);
+    if (panel.root.context) contextResize.observe(panel.popover);
     panel.trigger.setAttribute('aria-expanded', 'true');
     animate(panel, true, interrupted);
     if (focus === 'menu') focusItem(panel);
@@ -265,10 +294,15 @@
     if (panel.child) hide(panel.child, false);
     const interrupted = snapshot(panel);
     panel.open = false;
+    if (panel.root.context) contextResize.unobserve(panel.popover);
     panel.root.openPanels.delete(panel);
     if (panel.parent) panel.parent.child = null;
     panel.trigger.setAttribute('aria-expanded', 'false');
-    if (restore) panel.trigger.focus({preventScroll: true});
+    if (restore) {
+      const target = !panel.parent && panel.root.context && panel.root.focusReturn?.isConnected
+        ? panel.root.focusReturn : panel.trigger;
+      target.focus({preventScroll: true});
+    }
     for (const item of items(panel.menu)) {
       delete item.dataset.hovered;
       delete item.dataset.pressed;
@@ -324,6 +358,10 @@
     const {key} = event;
     let target;
     if (key === 'Tab') {
+      if (panel.root.context) {
+        panel.root.request(false, null, true);
+        return;
+      }
       event.preventDefault();
       event.stopPropagation();
       return;
@@ -365,12 +403,14 @@
 
   function connectPanel(element, root, parent) {
     const trigger = element.querySelector(parent ? ':scope > ' + itemSelector
+      : root.context ? ':scope > [data-slot="context-menu-trigger"]'
       : ':scope > [data-slot="dropdown-trigger"], :scope > button, :scope > [role="button"]');
     const popover = element.querySelector(':scope > ' + popoverSelector);
     const menu = popover?.querySelector(':scope > ' + menuSelector);
     if (!trigger || !menu) return null;
     const panel = {root, parent, trigger, popover, menu, open: false};
     panels.set(element, panel);
+    if (root.context) contextPanels.set(popover, panel);
     menu.id ||= 'jds-dropdown-menu-' + ++nextId;
     if (!menu.hasAttribute('aria-label') && !menu.hasAttribute('aria-labelledby')) {
       trigger.id ||= 'jds-dropdown-trigger-' + ++nextId;
@@ -459,9 +499,83 @@
     trigger.addEventListener('contextmenu', event => event.preventDefault());
   }
 
+  function attachContextMenu(panel) {
+    const {root, trigger} = panel;
+    let press;
+    let suppressClickUntil = 0;
+    const disabled = () => root.element.matches(disabledSelector) || trigger.matches(disabledSelector);
+    const own = event => event.target.closest(rootSelector) === root.element;
+    const cancelPress = () => {
+      clearTimeout(press?.timeout);
+      press = null;
+    };
+    function openAt(point, focus, source) {
+      if (!panel.open) root.focusReturn = source;
+      root.point = point;
+      if (panel.open) {
+        if (panel.child) hide(panel.child, false);
+        place(panel);
+        show(panel, focus);
+      } else root.request(true, focus);
+    }
+
+    trigger.addEventListener('contextmenu', event => {
+      if (!own(event) || disabled() || event.defaultPrevented) return;
+      event.preventDefault();
+      if (press?.opened || event.pointerType === 'touch' && performance.now() < suppressClickUntil) return;
+      cancelPress();
+      const active = document.activeElement;
+      const viaKeyboard = event.button === 0 && !event.pointerType;
+      const anchor = (trigger.contains(active) ? active : trigger).getBoundingClientRect();
+      const point = viaKeyboard ? {x: anchor.left, y: anchor.bottom} : {x: event.clientX, y: event.clientY};
+      openAt(point, viaKeyboard ? 'first' : 'menu', trigger.contains(active) ? active : trigger);
+    });
+    trigger.addEventListener('keydown', event => {
+      if (!own(event) || disabled() || event.defaultPrevented || event.repeat) return;
+      const mac = /Mac|iPhone|iPad/.test(navigator.userAgent);
+      if (event.key !== 'ContextMenu' && !(event.shiftKey && event.key === 'F10')
+        && !(mac && event.ctrlKey && event.key === 'Enter')) return;
+      event.preventDefault();
+      const anchor = event.target.getBoundingClientRect();
+      const rtl = getComputedStyle(trigger).direction === 'rtl';
+      openAt({x: rtl ? anchor.right : anchor.left, y: anchor.bottom}, 'first', event.target);
+    });
+    trigger.addEventListener('pointerdown', event => {
+      if (!own(event) || event.pointerType !== 'touch' || !event.isPrimary
+        || event.defaultPrevented || disabled()) return;
+      cancelPress();
+      suppressClickUntil = 0;
+      const touch = {id: event.pointerId, x: event.clientX, y: event.clientY};
+      press = touch;
+      touch.timeout = setTimeout(() => {
+        if (disabled() || !trigger.isConnected) return;
+        touch.opened = true;
+        suppressClickUntil = Infinity;
+        openAt({x: touch.x, y: touch.y}, 'menu', trigger);
+      }, 500);
+    });
+    trigger.addEventListener('pointermove', event => {
+      if (press?.id === event.pointerId && !press.opened
+        && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 10) cancelPress();
+    });
+    for (const type of ['pointerup', 'pointercancel', 'pointerleave']) {
+      trigger.addEventListener(type, event => {
+        if (press?.id !== event.pointerId) return;
+        cancelPress();
+        if (suppressClickUntil === Infinity) suppressClickUntil = performance.now() + 400;
+      });
+    }
+    trigger.addEventListener('click', event => {
+      if (performance.now() >= suppressClickUntil || event.detail === 0) return;
+      suppressClickUntil = 0;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }, true);
+  }
+
   function connect(element) {
     if (roots.has(element)) return;
-    const root = {element, openPanels: new Set()};
+    const root = {element, context: element.dataset.slot === 'context-menu', openPanels: new Set()};
     const panel = connectPanel(element, root);
     if (!panel) return;
     root.popover = panel.popover;
@@ -473,15 +587,18 @@
       get: () => panel.open,
       set: open => {
         if (open) {
+          if (root.context && (element.matches(disabledSelector) || panel.trigger.matches(disabledSelector))) return;
           if (current && current !== root) current.close();
           current = root;
-          show(panel, desiredFocus);
+          show(panel, desiredFocus ?? (root.context ? 'first' : undefined));
         } else root.close(restoreFocus || panel.popover.contains(document.activeElement));
       },
     });
     root.close = restore => {
       for (const branch of element.querySelectorAll(submenuSelector)) clearTimeout(panels.get(branch)?.hoverTimer);
       hide(panel, restore);
+      root.point = null;
+      root.focusReturn = null;
       if (current === root) current = null;
     };
     root.request = (open, focus, restore) => {
@@ -494,6 +611,19 @@
       restoreFocus = false;
     };
     const {trigger} = panel;
+    if (root.context) {
+      element.open = (position) => {
+        if (!panel.open) root.focusReturn = document.activeElement !== document.body ? document.activeElement : trigger;
+        root.point = Number.isFinite(position?.x) && Number.isFinite(position?.y)
+          ? {x: position.x, y: position.y} : null;
+        if (panel.open) place(panel);
+        else element.isOpen = true;
+      };
+      element.close = () => { element.isOpen = false; };
+      attachContextMenu(panel);
+      if (element.dataset.defaultOpen === 'true') element.isOpen = true;
+      return;
+    }
     let openedOnPointerDown = false;
     trigger.addEventListener('pointerdown', event => {
       openedOnPointerDown = false;

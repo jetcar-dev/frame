@@ -30,7 +30,7 @@
         justify-content: center;
         gap: .5rem;
         padding: .5rem;
-        color: var(--muted);
+        color: var(--jds-muted);
         font-size: .875rem;
     }
 </style>

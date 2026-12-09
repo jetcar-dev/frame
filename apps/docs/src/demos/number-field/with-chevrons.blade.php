@@ -19,7 +19,7 @@
         display: flex;
         flex-direction: column;
         height: 100%;
-        border-inline-start: 1px solid color-mix(in oklab, var(--field-placeholder) 15%, transparent);
+        border-inline-start: 1px solid color-mix(in oklab, var(--jds-field-placeholder) 15%, transparent);
     }
     .quantity-chevrons__buttons button { width: 1.5rem; height: 50%; border: 0; border-radius: 0; }
 </style>

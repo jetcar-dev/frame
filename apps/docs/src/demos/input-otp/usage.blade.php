@@ -17,7 +17,7 @@
         </x-jds::input-otp.group>
     </x-jds::input-otp>
     <div style="display: flex; align-items: center; gap: 5px; padding: .25rem .25rem 0;">
-        <span style="font-size: .875rem; color: var(--muted);">Didn't receive a code?</span>
+        <span style="font-size: .875rem; color: var(--jds-muted);">Didn't receive a code?</span>
         <x-jds::link href="#" style="text-decoration: underline;">Resend</x-jds::link>
     </div>
 </div>

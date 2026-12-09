@@ -19,7 +19,7 @@
     </div>
     <x-jds::button id="verification-submit" type="submit" is-disabled full-width loading-text="Verifying...">Verify</x-jds::button>
     <div style="display: flex; justify-content: center; align-items: center; gap: .25rem; font-size: .875rem;">
-        <span style="color: var(--muted);">Having trouble?</span>
+        <span style="color: var(--jds-muted);">Having trouble?</span>
         <x-jds::link href="#" style="text-decoration: underline;">Use backup code</x-jds::link>
     </div>
 </form>

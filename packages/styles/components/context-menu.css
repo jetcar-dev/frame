@@ -1,0 +1,47 @@
+.jds-context-menu__trigger {
+  position: relative;
+  display: inline-block;
+}
+
+.jds-context-menu__trigger:focus-visible {
+  outline: 2px solid var(--jds-focus);
+  outline-offset: 2px;
+}
+
+.jds-context-menu:not([data-disabled="true"]) > .jds-context-menu__trigger:not([aria-disabled="true"]) {
+  -webkit-touch-callout: none;
+}
+
+.jds-context-menu > .jds-dropdown__popover,
+.jds-context-menu .jds-dropdown__submenu-trigger > .jds-dropdown__popover {
+  width: max-content;
+  min-width: 0;
+  max-width: 48vw;
+  border-radius: calc(var(--jds-radius) * 3);
+  outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--jds-scrollbar-thumb) var(--jds-scrollbar-track);
+}
+
+@media (min-width: 48rem) {
+  .jds-context-menu > .jds-dropdown__popover,
+  .jds-context-menu .jds-dropdown__submenu-trigger > .jds-dropdown__popover {
+    min-width: 220px;
+  }
+}
+
+.jds-context-menu .jds-menu-item { padding-inline: 8px; }
+.jds-context-menu .jds-menu-item:has(.jds-menu-item__indicator:not(.jds-menu-item__indicator--submenu)) { padding-inline-start: 28px; }
+.jds-context-menu .jds-menu-item[data-has-submenu="true"]:has(.jds-menu-item__indicator--submenu) { padding-inline-end: 28px; }
+
+.jds-context-menu .jds-dropdown__menu > :is(
+  .jds-menu-section + .jds-context-menu__separator,
+  .jds-context-menu__separator:has(+ .jds-menu-section)
+) {
+  width: 100%;
+  margin-inline: 0;
+}
+
+.jds-context-menu .jds-menu-item:is([data-disabled="true"], [aria-disabled="true"]) > .jds-label {
+  opacity: 1;
+}

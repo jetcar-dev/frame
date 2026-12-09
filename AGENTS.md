@@ -140,6 +140,8 @@ Frame Blade 컴포넌트를 설계하거나 수정·검수할 때는 [디자인 
 
 ## 현재 컴포넌트
 
+- Stepper — `<x-jds::stepper>`. 가로·세로 단계 표시와 진행률·단계 이동은 [Stepper 레퍼런스](apps/docs/content/docs/components/stepper.mdx)에서 확인합니다.
+
 - Empty State — `<x-jds::empty-state>`. 제목, 미디어와 다음 작업은 [Empty State 레퍼런스](apps/docs/content/docs/components/empty-state.mdx)에서 확인합니다.
 
 - Drawer — `<x-jds::drawer>`. 네 방향 배치와 닫기 동작은 [Drawer 레퍼런스](apps/docs/content/docs/components/drawer.mdx)에서 확인합니다.
@@ -172,6 +174,7 @@ Frame Blade 컴포넌트를 설계하거나 수정·검수할 때는 [디자인 
 - ComboBox — `<x-jds::combo-box>`. 입력, 검색과 폼 제출은 [ComboBox 레퍼런스](apps/docs/content/docs/components/combo-box.mdx)에서 확인합니다.
 - Description — `<x-jds::description>`. 지원 속성과 예제는 [Description 레퍼런스](apps/docs/content/docs/components/description.mdx)에서 확인합니다.
 - Dropdown — `<x-jds::dropdown>`. 동작 메뉴, 단일·복수 선택과 하위 메뉴는 [Dropdown 레퍼런스](apps/docs/content/docs/components/dropdown.mdx)에서 확인합니다.
+- Context Menu — `<x-jds::context-menu>`. 우클릭, 길게 누르기와 하위 메뉴는 [Context Menu 레퍼런스](apps/docs/content/docs/components/context-menu.mdx)에서 확인합니다.
 - FieldError — `<x-jds::field-error>`. 지원 속성과 예제는 [FieldError 레퍼런스](apps/docs/content/docs/components/field-error.mdx)에서 확인합니다.
 - ErrorMessage — `<x-jds::error-message>`. 선택 상태와 연동한 오류 문구는 [ErrorMessage 레퍼런스](apps/docs/content/docs/components/error-message.mdx)에서 확인합니다.
 - Separator — `<x-jds::separator>`. 지원 속성과 예제는 [Separator 레퍼런스](apps/docs/content/docs/components/separator.mdx)에서 확인합니다.
@@ -189,11 +192,13 @@ Frame Blade 컴포넌트를 설계하거나 수정·검수할 때는 [디자인 
 - Label — `<x-jds::label>`. 지원 속성과 예제는 [Label 레퍼런스](apps/docs/content/docs/components/label.mdx)에서 확인합니다.
 - Link — `<x-jds::link>`. 링크 이동과 아이콘 구성은 [Link 레퍼런스](apps/docs/content/docs/components/link.mdx)에서 확인합니다.
 - ListBox — `<x-jds::list-box>`. 단일·복수 선택, 옵션 그룹과 목록 동작은 [ListBox 레퍼런스](apps/docs/content/docs/components/list-box.mdx)에서 확인합니다.
+- List View — `<x-jds::list-view>`. 행 선택, 개별 동작과 일괄 작업은 [List View 레퍼런스](apps/docs/content/docs/components/list-view.mdx)에서 확인합니다.
 - TagGroup — `<x-jds::tag-group>`. 태그 선택과 제거는 [TagGroup 레퍼런스](apps/docs/content/docs/components/tag-group.mdx)에서 확인합니다.
 - Table — `<x-jds::table>`. 데이터 정렬, 선택, 열 너비 조절은 [Table 레퍼런스](apps/docs/content/docs/components/table.mdx)에서 확인합니다.
 - Timeline — `<x-jds::timeline>`. 시간순 사건, 상태 표식과 중앙축 배치는 [Timeline 레퍼런스](apps/docs/content/docs/components/timeline.mdx)에서 확인합니다.
 - Widget — `<x-jds::widget>`. 차트·표·지표를 담는 표면, 헤더와 범례는 [Widget 레퍼런스](apps/docs/content/docs/components/widget.mdx)에서 확인합니다.
 - Item Card — `<x-jds::item-card>`. 설정 행, 보조 동작과 클릭 피드백은 [Item Card 레퍼런스](apps/docs/content/docs/components/item-card.mdx)에서 확인합니다.
+- Item Card Group — `<x-jds::item-card-group>`. 목록·그리드 배치와 섹션 구성은 [Item Card Group 레퍼런스](apps/docs/content/docs/components/item-card-group.mdx)에서 확인합니다.
 - Meter — `<x-jds::meter>`. 값 범위와 표시 형식은 [Meter 레퍼런스](apps/docs/content/docs/components/meter.mdx)에서 확인합니다.
 - NumberField — `<x-jds::number-field>`. 증감 버튼, 숫자 서식과 폼 제출은 [NumberField 레퍼런스](apps/docs/content/docs/components/number-field.mdx)에서 확인합니다.
 - ProgressBar — `<x-jds::progress-bar>`. 값 범위와 진행률을 알 수 없는 상태는 [ProgressBar 레퍼런스](apps/docs/content/docs/components/progress-bar.mdx)에서 확인합니다.
@@ -202,6 +207,7 @@ Frame Blade 컴포넌트를 설계하거나 수정·검수할 때는 [디자인 
 - Select — `<x-jds::select>`. 단일·복수 선택, 옵션 목록과 폼 제출은 [Select 레퍼런스](apps/docs/content/docs/components/select.mdx)에서 확인합니다.
 - Cell Select — `<x-jds::cell-select>`. 설정 행의 라벨, 선택값과 옵션 목록은 [Cell Select 레퍼런스](apps/docs/content/docs/components/cell-select.mdx)에서 확인합니다.
 - Cell Switch — `<x-jds::cell-switch>`. 행 전체를 눌러 바꾸는 스위치 설정은 [Cell Switch 레퍼런스](apps/docs/content/docs/components/cell-switch.mdx)에서 확인합니다.
+- Drop Zone — `<x-jds::drop-zone>`. 파일 선택·드래그·유효성 검사와 업로드 상태는 [Drop Zone 레퍼런스](apps/docs/content/docs/components/drop-zone.mdx)에서 확인합니다.
 - SearchField — `<x-jds::search-field>`. 검색, 지우기와 입력 검증은 [SearchField 레퍼런스](apps/docs/content/docs/components/search-field.mdx)에서 확인합니다.
 - ScrollShadow — `<x-jds::scroll-shadow>`. 스크롤 방향과 가려진 콘텐츠 표시는 [ScrollShadow 레퍼런스](apps/docs/content/docs/components/scroll-shadow.mdx)에서 확인합니다.
 - TextArea — `<x-jds::textarea>`. 지원 속성과 예제는 [TextArea 레퍼런스](apps/docs/content/docs/components/text-area.mdx)에서 확인합니다.
@@ -214,6 +220,7 @@ Frame Blade 컴포넌트를 설계하거나 수정·검수할 때는 [디자인 
 - TimeField — `<x-jds::time-field>`. 시간 구간 입력, 표시 형식, 폼 제출은 [TimeField 레퍼런스](apps/docs/content/docs/components/time-field.mdx)에서 확인합니다.
 - ToggleButton — `<x-jds::toggle-button>`. 선택 상태와 제어 방식은 [ToggleButton 레퍼런스](apps/docs/content/docs/components/toggle-button.mdx)에서 확인합니다.
 - ToggleButtonGroup — `<x-jds::toggle-button-group>`. 단일·복수 선택과 방향키 이동은 [ToggleButtonGroup 레퍼런스](apps/docs/content/docs/components/toggle-button-group.mdx)에서 확인합니다.
+- Segment — `<x-jds::segment>`. 단일 옵션 선택과 이동하는 선택 표시는 [Segment 레퍼런스](apps/docs/content/docs/components/segment.mdx)에서 확인합니다.
 - Toolbar — `<x-jds::toolbar>`. 방향키 탐색과 버튼 그룹 조합은 [Toolbar 레퍼런스](apps/docs/content/docs/components/toolbar.mdx)에서 확인합니다.
 - Action Bar — `<x-jds::action-bar>`. 선택 상태에 따라 여는 작업 모음은 [Action Bar 레퍼런스](apps/docs/content/docs/components/action-bar.mdx)에서 확인합니다.
 

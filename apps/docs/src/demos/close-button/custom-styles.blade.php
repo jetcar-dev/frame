@@ -8,7 +8,7 @@
     }
 
     @media (hover: hover) {
-        .custom-close-button:hover { color: var(--foreground); }
+        .custom-close-button:hover { color: var(--jds-foreground); }
     }
 
     .custom-close-button:active,

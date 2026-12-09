@@ -16,7 +16,7 @@
 <style>
     .notification-channels { gap: .75rem; }
     .notification-channels [data-slot="checkbox"] { margin-top: 0; }
-    .notification-channels .jds-checkbox__control { background-color: var(--success-soft); }
-    .notification-channels .jds-checkbox__control::before { background-color: var(--success); }
-    .notification-channels [data-slot="checkbox-default-indicator--checkmark"] { color: var(--success-foreground); }
+    .notification-channels .jds-checkbox__control { background-color: var(--jds-success-soft); }
+    .notification-channels .jds-checkbox__control::before { background-color: var(--jds-success); }
+    .notification-channels [data-slot="checkbox-default-indicator--checkmark"] { color: var(--jds-success-foreground); }
 </style>

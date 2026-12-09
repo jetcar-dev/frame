@@ -24,41 +24,41 @@
   box-sizing: border-box;
   gap: 4px;
   padding: 4px 8px;
-  border-radius: calc(var(--radius) * 1.5);
+  border-radius: calc(var(--jds-radius) * 1.5);
   font: 500 .75rem / 1rem var(--jds-font-sans, system-ui, sans-serif);
   user-select: none;
   outline: none;
   -webkit-tap-highlight-color: transparent;
-  cursor: var(--cursor-interactive);
+  cursor: var(--jds-cursor-interactive);
   transform-origin: center;
   transform: translateZ(0);
-  transition: color 100ms var(--ease-smooth), scale 100ms var(--ease-smooth), opacity 100ms var(--ease-smooth),
-    background-color 100ms var(--ease-smooth), box-shadow 100ms var(--ease-out);
+  transition: color 100ms var(--jds-ease-smooth), scale 100ms var(--jds-ease-smooth), opacity 100ms var(--jds-ease-smooth),
+    background-color 100ms var(--jds-ease-smooth), box-shadow 100ms var(--jds-ease-out);
 }
 
 .jds-tag__cell { display: contents; }
 .jds-tag--sm { padding-block: 2px; }
-.jds-tag--lg { padding: 6px 10px; border-radius: calc(var(--radius) * 2); font-size: .875rem; line-height: 1.25rem; }
-.jds-tag--default { background: var(--default); color: var(--default-foreground); }
-.jds-tag--surface { background: var(--surface); color: var(--surface-foreground); }
-.jds-tag:is([data-selected="true"], [aria-selected="true"]) { background: var(--accent-soft); color: var(--accent-soft-foreground); }
+.jds-tag--lg { padding: 6px 10px; border-radius: calc(var(--jds-radius) * 2); font-size: .875rem; line-height: 1.25rem; }
+.jds-tag--default { background: var(--jds-default); color: var(--jds-default-foreground); }
+.jds-tag--surface { background: var(--jds-surface); color: var(--jds-surface-foreground); }
+.jds-tag:is([data-selected="true"], [aria-selected="true"]) { background: var(--jds-accent-soft); color: var(--jds-accent-soft-foreground); }
 
 @media (hover: hover) {
-  .jds-tag--default:is(:hover, [data-hovered="true"]):not([data-selected="true"], [aria-selected="true"], [data-disabled="true"]) { background: var(--default-hover); }
+  .jds-tag--default:is(:hover, [data-hovered="true"]):not([data-selected="true"], [aria-selected="true"], [data-disabled="true"]) { background: var(--jds-default-hover); }
   .jds-tag--surface:is(:hover, [data-hovered="true"]):not([data-selected="true"], [aria-selected="true"], [data-disabled="true"]) {
-    background: var(--surface-hover, color-mix(in oklab, var(--surface) 92%, var(--surface-foreground) 8%));
+    background: var(--surface-hover, color-mix(in oklab, var(--jds-surface) 92%, var(--jds-surface-foreground) 8%));
   }
-  .jds-tag:is([data-selected="true"], [aria-selected="true"]):is(:hover, [data-hovered="true"]) { background: var(--accent-soft-hover); }
+  .jds-tag:is([data-selected="true"], [aria-selected="true"]):is(:hover, [data-hovered="true"]) { background: var(--jds-accent-soft-hover); }
 }
 .jds-tag:is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
   z-index: 1;
   outline: none;
-  box-shadow: 0 0 0 var(--ring-offset-width) var(--background),
-    0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus);
+  box-shadow: 0 0 0 var(--jds-ring-offset-width) var(--jds-background),
+    0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
 }
 .jds-tag:is([aria-disabled="true"], [data-disabled="true"]) {
-  opacity: var(--disabled-opacity);
-  cursor: var(--cursor-disabled);
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
   pointer-events: none;
 }
 .jds-tag svg { width: 12px; height: 12px; flex-shrink: 0; align-self: center; pointer-events: none; }

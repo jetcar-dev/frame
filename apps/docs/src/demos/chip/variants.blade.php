@@ -46,13 +46,13 @@
 
 <style>
     .chip-matrix { width: 100%; min-width: 0; overflow-x: auto; }
-    .chip-matrix:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+    .chip-matrix:focus-visible { outline: 2px solid var(--jds-focus); outline-offset: -2px; }
     .chip-matrix__panels { display: grid; gap: 2rem; width: max-content; }
     .chip-matrix__section, .chip-matrix__table { display: grid; gap: 1rem; }
-    .chip-matrix h3 { margin: 0; color: var(--muted); font-size: .875rem; line-height: 1.25rem; font-weight: 600; text-transform: uppercase; }
+    .chip-matrix h3 { margin: 0; color: var(--jds-muted); font-size: .875rem; line-height: 1.25rem; font-weight: 600; text-transform: uppercase; }
     .chip-matrix__rows { display: grid; gap: .75rem; }
     .chip-matrix__row { display: grid; grid-template-columns: 6rem repeat(5, 130px); gap: .75rem; align-items: center; }
-    .chip-matrix__color { color: var(--muted); font-size: .75rem; line-height: 1rem; text-align: center; text-transform: capitalize; }
-    .chip-matrix__variant { color: var(--muted); font-size: .875rem; line-height: 1.25rem; text-transform: capitalize; }
+    .chip-matrix__color { color: var(--jds-muted); font-size: .75rem; line-height: 1rem; text-align: center; text-transform: capitalize; }
+    .chip-matrix__variant { color: var(--jds-muted); font-size: .875rem; line-height: 1.25rem; text-transform: capitalize; }
     .chip-matrix__cell { display: flex; justify-content: center; }
 </style>

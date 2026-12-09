@@ -10,7 +10,7 @@
                     <x-jds::sheet.heading>Backdrop fade</x-jds::sheet.heading>
                 </x-jds::sheet.header>
                 <x-jds::sheet.body>
-                    <p style="margin:0; font-size:14px; line-height:20px; color:var(--muted)">
+                    <p style="margin:0; font-size:14px; line-height:20px; color:var(--jds-muted)">
                         The backdrop stays clear through the snap points and fades in only after the last
                         detent, as the sheet opens to its full height.
                     </p>

@@ -6,7 +6,7 @@
         <x-jds::checkbox value="writing">Writing</x-jds::checkbox>
     </x-jds::checkbox-group>
 
-    <p id="selected-skills" style="margin: 1rem 0; color: var(--muted); font-size: .875rem; line-height: 1.25rem;">
+    <p id="selected-skills" style="margin: 1rem 0; color: var(--jds-muted); font-size: .875rem; line-height: 1.25rem;">
         Selected: coding, design
     </p>
 </div>

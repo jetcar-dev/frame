@@ -2,14 +2,14 @@
 .jds-field-error {
   box-sizing: border-box;
   height: 0;
-  padding-inline: var(--spacing);
+  padding-inline: var(--jds-spacing);
   opacity: 0;
-  color: var(--danger);
+  color: var(--jds-danger);
   font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
   font-size: 0.75rem;
   line-height: calc(1 / 0.75);
   overflow-wrap: break-word;
-  transition: opacity 150ms var(--ease-out), height 350ms var(--ease-smooth);
+  transition: opacity 150ms var(--jds-ease-out), height 350ms var(--jds-ease-smooth);
 }
 
 .jds-field-error[data-visible] {

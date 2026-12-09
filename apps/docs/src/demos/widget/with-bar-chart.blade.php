@@ -3,7 +3,7 @@
     $scaleLabels = ['0', '450', '900', '1350', '1800'];
     $series = [[680, 1150, 1470, 1130, 560, 470, 960, 1200, 1120, 1060, 780, 930, 950, 1050, 1740, 940, 1570, 1250, 930, 1280, 1180, 1320, 950, 980, 680, 510, 960, 860, 630, 380]];
     $limit = 1800;
-    $colors = ['var(--accent)'];
+    $colors = ['var(--jds-accent)'];
     $height = 220;
     $floor = $height - 30;
     $plotStart = 40;
@@ -23,11 +23,11 @@
                 @php
                     $y = $floor - ($floor - 8) * $loop->index / 4;
                 @endphp
-                <line x1="{{ $plotStart }}" x2="{{ $plotEnd }}" y1="{{ $y }}" y2="{{ $y }}" stroke="var(--separator)" stroke-dasharray="3 3" />
-                <text x="{{ $plotStart - 8 }}" y="{{ $y + 4 }}" text-anchor="end" fill="var(--muted)" font-size="11">{{ $label }}</text>
+                <line x1="{{ $plotStart }}" x2="{{ $plotEnd }}" y1="{{ $y }}" y2="{{ $y }}" stroke="var(--jds-separator)" stroke-dasharray="3 3" />
+                <text x="{{ $plotStart - 8 }}" y="{{ $y + 4 }}" text-anchor="end" fill="var(--jds-muted)" font-size="11">{{ $label }}</text>
             @endforeach
             @foreach ($axisLabels as $label)
-                <text x="{{ min(461, 75.67 + 42.8 * $loop->index) }}" y="{{ $height - 16 }}" text-anchor="middle" fill="var(--muted)" font-size="11">{{ $label }}</text>
+                <text x="{{ min(461, 75.67 + 42.8 * $loop->index) }}" y="{{ $height - 16 }}" text-anchor="middle" fill="var(--jds-muted)" font-size="11">{{ $label }}</text>
             @endforeach
             @foreach ($series[0] as $value)
                 @php

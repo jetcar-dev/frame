@@ -1,5 +1,5 @@
 <style>
-    .tag-empty { color: var(--muted); padding: 4px; }
+    .tag-empty { color: var(--jds-muted); padding: 4px; }
     .jds-tag-group:has([data-slot="tag"]) .tag-empty { display: none; }
 </style>
 

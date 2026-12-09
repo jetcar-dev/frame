@@ -5,7 +5,7 @@
     style="max-width: 16rem; --meter-radius: 9999px;"
 >
     <x-jds::label>Storage used</x-jds::label>
-    <x-jds::meter.output style="color: var(--muted);" />
+    <x-jds::meter.output style="color: var(--jds-muted);" />
     <x-jds::meter.track>
         <x-jds::meter.fill />
     </x-jds::meter.track>

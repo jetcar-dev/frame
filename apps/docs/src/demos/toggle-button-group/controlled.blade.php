@@ -18,7 +18,7 @@
         </x-jds::toggle-button>
     </x-jds::toggle-button-group>
 
-    <p style="margin: 0; color: var(--muted); font-size: .875rem; line-height: 1.25rem;">
+    <p style="margin: 0; color: var(--jds-muted); font-size: .875rem; line-height: 1.25rem;">
         Selected: <span id="formatting-selection" style="font-weight: 500;">bold</span>
     </p>
 </div>

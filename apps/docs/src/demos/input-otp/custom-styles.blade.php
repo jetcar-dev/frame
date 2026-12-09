@@ -1,17 +1,17 @@
 <style>
     .account-otp .account-otp-slot {
-        border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+        border: 1px solid color-mix(in oklab, var(--jds-border) 80%, transparent);
         border-radius: .5rem;
-        background-color: var(--default);
+        background-color: var(--jds-default);
     }
 
     .account-otp .account-otp-slot[data-active="true"] {
-        border-color: color-mix(in oklab, var(--accent) 40%, transparent);
-        background-color: var(--accent-soft);
+        border-color: color-mix(in oklab, var(--jds-accent) 40%, transparent);
+        background-color: var(--jds-accent-soft);
     }
 
     .account-otp .account-otp-separator {
-        background-color: var(--border);
+        background-color: var(--jds-border);
     }
 </style>
 

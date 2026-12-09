@@ -2,8 +2,8 @@
     <div style="display:flex; align-items:center; gap:12px">
         <x-jds::button id="sheet-open" size="sm" variant="secondary">Open Sheet</x-jds::button>
         <x-jds::button id="sheet-toggle" size="sm" variant="secondary">Toggle</x-jds::button>
-        <p style="margin:0; font-size:12px; color:var(--muted)">
-            Status: <code id="sheet-status" style="font-weight:500; color:var(--foreground)">closed</code>
+        <p style="margin:0; font-size:12px; color:var(--jds-muted)">
+            Status: <code id="sheet-status" style="font-weight:500; color:var(--jds-foreground)">closed</code>
         </p>
     </div>
 
@@ -17,7 +17,7 @@
                         <x-jds::sheet.heading>Controlled Sheet</x-jds::sheet.heading>
                     </x-jds::sheet.header>
                     <x-jds::sheet.body>
-                        <p style="margin:0; font-size:14px; line-height:20px; color:var(--muted)">
+                        <p style="margin:0; font-size:14px; line-height:20px; color:var(--jds-muted)">
                             This sheet is controlled via <code>sheet.isOpen</code> and <code>openchange</code>.
                             The parent manages the state externally.
                         </p>

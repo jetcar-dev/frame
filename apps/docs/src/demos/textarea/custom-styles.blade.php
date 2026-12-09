@@ -4,9 +4,9 @@
     .notes-field {
         width: min(100%, 20rem);
         height: 7rem;
-        border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
-        border-radius: calc(var(--radius) * 1.5);
-        background: var(--surface);
+        border: 1px solid color-mix(in oklab, var(--jds-border) 80%, transparent);
+        border-radius: calc(var(--jds-radius) * 1.5);
+        background: var(--jds-surface);
         color: oklch(0.269 0 0);
         font-size: .875rem;
         line-height: 1.25rem;
@@ -17,12 +17,12 @@
     .notes-field::placeholder { color: oklch(0.708 0 0); }
     .notes-field:focus-visible { box-shadow: 0 0 0 2px oklch(0.708 0 0 / 25%), 0 1px 2px rgb(0 0 0 / 5%); }
 
-    :is(.dark, [data-theme="dark"]) .notes-field {
+    [data-jds-theme="dark"] .notes-field {
         color: oklch(0.97 0 0);
         box-shadow: 0 0 0 1px rgb(255 255 255 / 10%), 0 1px 2px rgb(0 0 0 / 5%);
     }
-    :is(.dark, [data-theme="dark"]) .notes-field::placeholder { color: oklch(0.556 0 0); }
-    :is(.dark, [data-theme="dark"]) .notes-field:focus-visible { box-shadow: 0 0 0 2px oklch(0.556 0 0 / 30%), 0 1px 2px rgb(0 0 0 / 5%); }
+    [data-jds-theme="dark"] .notes-field::placeholder { color: oklch(0.556 0 0); }
+    [data-jds-theme="dark"] .notes-field:focus-visible { box-shadow: 0 0 0 2px oklch(0.556 0 0 / 30%), 0 1px 2px rgb(0 0 0 / 5%); }
 
     @media (prefers-reduced-motion: reduce) {
         .notes-field { transition-property: none; }

@@ -6,27 +6,27 @@
 
 <style>
     .save-article {
-        --toggle-button-bg: var(--surface);
+        --toggle-button-bg: var(--jds-surface);
         --toggle-button-bg-hover: var(--toggle-button-bg);
         --toggle-button-bg-pressed: var(--toggle-button-bg);
-        --toggle-button-fg: var(--foreground);
+        --toggle-button-fg: var(--jds-foreground);
         --toggle-button-bg-selected-hover: var(--toggle-button-bg-selected);
         --toggle-button-bg-selected-pressed: var(--toggle-button-bg-selected);
         --toggle-button-shadow: 0 1px 3px rgb(0 0 0 / 10%), 0 1px 2px -1px rgb(0 0 0 / 10%);
 
-        border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+        border: 1px solid color-mix(in oklab, var(--jds-border) 80%, transparent);
         border-radius: 9999px;
     }
 
     .save-article svg {
-        color: var(--muted);
+        color: var(--jds-muted);
     }
 
     .save-article[data-selected="true"] {
-        border-color: color-mix(in oklab, var(--accent) 30%, transparent);
+        border-color: color-mix(in oklab, var(--jds-accent) 30%, transparent);
     }
 
     .save-article[data-selected="true"] svg {
-        color: var(--accent);
+        color: var(--jds-accent);
     }
 </style>

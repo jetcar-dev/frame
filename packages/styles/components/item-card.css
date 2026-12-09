@@ -7,22 +7,22 @@
   margin: 0;
   padding: .75rem 1rem;
   border: 0;
-  border-radius: calc(var(--radius) * 2);
+  border-radius: calc(var(--jds-radius) * 2);
   background-color: transparent;
-  color: var(--foreground);
+  color: var(--jds-foreground);
   font: inherit;
   text-align: start;
   text-decoration: none;
 }
 
 .jds-item-card--default {
-  background-color: var(--surface);
-  box-shadow: var(--surface-shadow);
+  background-color: var(--jds-surface);
+  box-shadow: var(--jds-surface-shadow);
 }
 
-.jds-item-card--secondary { background-color: var(--surface-secondary); }
-.jds-item-card--tertiary { background-color: var(--surface-tertiary); }
-.jds-item-card--outline { border: 1px solid var(--border); }
+.jds-item-card--secondary { background-color: var(--jds-surface-secondary); }
+.jds-item-card--tertiary { background-color: var(--jds-surface-tertiary); }
+.jds-item-card--outline { border: 1px solid var(--jds-border); }
 
 .jds-item-card__icon {
   display: inline-flex;
@@ -31,8 +31,8 @@
   justify-content: center;
   inline-size: 2.25rem;
   block-size: 2.25rem;
-  border-radius: var(--radius);
-  background-color: var(--default);
+  border-radius: var(--jds-radius);
+  background-color: var(--jds-default);
 }
 
 .jds-item-card__content {
@@ -60,7 +60,7 @@
 }
 
 .jds-item-card__description {
-  color: var(--muted);
+  color: var(--jds-muted);
   font-size: .75rem;
   line-height: 1rem;
 }
@@ -73,7 +73,7 @@
 
 .jds-item-card__action > [data-item-card-glyph] {
   display: block;
-  color: var(--muted);
+  color: var(--jds-muted);
 }
 
 .jds-item-card [data-item-card-glyph$="chevron-right"]:dir(rtl) {
@@ -86,15 +86,15 @@
 
 .jds-item-card__inline-select .jds-select__trigger {
   --select-trigger-bg: transparent;
-  --select-trigger-hover: color-mix(in oklab, var(--default) 30%, transparent);
+  --select-trigger-hover: color-mix(in oklab, var(--jds-default) 30%, transparent);
   --select-trigger-focus: var(--select-trigger-hover);
   --select-trigger-shadow: none;
   gap: .5rem;
   min-block-size: 1.5rem;
   padding: .125rem .25rem;
   border: 0;
-  border-radius: calc(var(--radius) * .75);
-  color: var(--muted);
+  border-radius: calc(var(--jds-radius) * .75);
+  color: var(--jds-muted);
 }
 
 .jds-item-card__inline-select .jds-select__trigger:has(.jds-select__indicator) {
@@ -102,7 +102,7 @@
 }
 
 .jds-item-card__inline-select .jds-select__trigger:is(:hover, [aria-expanded="true"]) {
-  color: var(--foreground);
+  color: var(--jds-foreground);
 }
 
 .jds-item-card__inline-select .jds-select__value {
@@ -129,7 +129,7 @@
 }
 
 :is(.jds-item-card--secondary, .jds-item-card--tertiary) .jds-item-card__icon {
-  background-color: color-mix(in oklab, var(--surface) 50%, transparent);
+  background-color: color-mix(in oklab, var(--jds-surface) 50%, transparent);
 }
 
 .jds-item-card--pressable {
@@ -137,19 +137,20 @@
   inline-size: 100%;
   overflow: hidden;
   appearance: none;
-  cursor: var(--cursor-interactive);
+  cursor: var(--jds-cursor-interactive);
   -webkit-tap-highlight-color: transparent;
 }
 
 .jds-item-card--pressable:focus-visible:not([data-focused]),
 .jds-item-card--pressable[data-focus-visible="true"] {
-  outline: 2px solid var(--focus);
-  outline-offset: var(--ring-offset-width);
+  outline: 2px solid var(--jds-focus);
+  outline-offset: var(--jds-ring-offset-width);
 }
 
-.jds-item-card--pressable:disabled {
-  opacity: var(--disabled-opacity);
-  cursor: var(--cursor-disabled);
+.jds-item-card--pressable:is(:disabled, [aria-disabled="true"]) {
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
+  pointer-events: none;
 }
 
 .jds-item-card--pressable:is([data-item-card-feedback="highlight"], [data-item-card-feedback="ripple"])::after {
@@ -164,29 +165,36 @@
 }
 
 @media (hover: hover) {
-  .jds-item-card--pressable:is([data-item-card-feedback="highlight"], [data-item-card-feedback="ripple"]):not(:disabled):hover::after {
+  .jds-item-card--pressable:is([data-item-card-feedback="highlight"], [data-item-card-feedback="ripple"]):not(:disabled, [aria-disabled="true"]):is(:hover, [data-hovered="true"])::after {
     opacity: .08;
   }
 }
 
-.jds-item-card--pressable[data-item-card-feedback="highlight"]:not(:disabled):active::after {
+.jds-item-card--pressable[data-item-card-feedback="highlight"]:not(:disabled, [aria-disabled="true"]):is(:active, [data-pressed="true"])::after {
   opacity: .12;
 }
 
 .jds-item-card__ripple {
   position: absolute;
-  border-radius: 50%;
-  background-color: currentColor;
+  inset: 0 auto auto 0;
+  background: radial-gradient(closest-side, currentColor max(100% - 70px, 65%), transparent 100%);
+  transform-origin: 50% 50%;
+  opacity: 0;
+  transition: opacity 375ms ease;
   pointer-events: none;
 }
 
+.jds-item-card__ripple[data-pressed="true"] {
+  opacity: .12;
+  transition-duration: 75ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .jds-item-card--pressable::after {
+  .jds-item-card--pressable:is([data-item-card-feedback="highlight"], [data-item-card-feedback="ripple"])::after {
     transition: none;
   }
 }
 
-.jds-item-card--pressable[data-reduce-motion]::after,
-[data-reduce-motion] .jds-item-card--pressable::after {
+.jds-item-card--pressable:is([data-reduce-motion="true"], [data-reduce-motion="true"] *)::after {
   transition: none;
 }

@@ -38,7 +38,7 @@
                     </x-jds::range-calendar.year-picker-grid-body>
                 </x-jds::range-calendar.year-picker-grid>
             </x-jds::range-calendar>
-            <output id="formatted-trip-output" style="display: block; margin-top: 8px; color: var(--muted); font-size: .75rem;"></output>
+            <output id="formatted-trip-output" style="display: block; margin-top: 8px; color: var(--jds-muted); font-size: .75rem;"></output>
         </x-jds::date-range-picker.popover>
     </x-jds::date-range-picker>
     <div style="display: flex; flex-wrap: wrap; gap: 12px;">

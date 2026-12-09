@@ -31,8 +31,8 @@
 </div>
 <style>
     .toast-variant-example { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
-    .toast-variant-example [data-kind="success"] { color: var(--success-soft-foreground); }
-    .toast-variant-example [data-kind="warning"] { color: var(--warning-soft-foreground); }
-    #variant-toasts .jds-toast--success .jds-toast__action { background: var(--success); color: var(--success-foreground); }
-    #variant-toasts .jds-toast--warning .jds-toast__action { background: var(--warning); color: var(--warning-foreground); }
+    .toast-variant-example [data-kind="success"] { color: var(--jds-success-soft-foreground); }
+    .toast-variant-example [data-kind="warning"] { color: var(--jds-warning-soft-foreground); }
+    #variant-toasts .jds-toast--success .jds-toast__action { background: var(--jds-success); color: var(--jds-success-foreground); }
+    #variant-toasts .jds-toast--warning .jds-toast__action { background: var(--jds-warning); color: var(--jds-warning-foreground); }
 </style>

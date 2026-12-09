@@ -13,8 +13,8 @@
                             <x-jds::sheet.heading>Backdrop: {{ ucfirst($variant) }}</x-jds::sheet.heading>
                         </x-jds::sheet.header>
                         <x-jds::sheet.body>
-                            <p style="margin:0; font-size:14px; line-height:20px; color:var(--muted)">
-                                This sheet uses the <code style="color:var(--foreground)">{{ $variant }}</code> backdrop variant.
+                            <p style="margin:0; font-size:14px; line-height:20px; color:var(--jds-muted)">
+                                This sheet uses the <code style="color:var(--jds-foreground)">{{ $variant }}</code> backdrop variant.
                             </p>
                         </x-jds::sheet.body>
                         <x-jds::sheet.footer>

@@ -61,7 +61,7 @@
     }
     .demo-alert-sections > section { display: grid; gap: 8px; }
     .demo-alert-sections h3 { margin: 0; font-size: 18px; font-weight: 600; line-height: 28px; }
-    .demo-alert-sections > section > p { margin: 0; color: var(--muted); font-size: 14px; line-height: 20px; }
+    .demo-alert-sections > section > p { margin: 0; color: var(--jds-muted); font-size: 14px; line-height: 20px; }
 </style>
 
 <script>

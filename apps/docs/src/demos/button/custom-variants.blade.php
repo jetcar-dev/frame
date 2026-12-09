@@ -20,10 +20,10 @@
     }
     .custom-button[data-pending="true"] { opacity: .4; }
     .custom-button--radius-full { border-radius: 9999px; }
-    .custom-button--radius-lg { border-radius: var(--radius); }
-    .custom-button--radius-md { border-radius: calc(var(--radius) * .75); }
-    .custom-button--radius-sm { border-radius: calc(var(--radius) * .5); }
-    [data-theme="dark"] .custom-button {
+    .custom-button--radius-lg { border-radius: var(--jds-radius); }
+    .custom-button--radius-md { border-radius: calc(var(--jds-radius) * .75); }
+    .custom-button--radius-sm { border-radius: calc(var(--jds-radius) * .5); }
+    [data-jds-theme="dark"] .custom-button {
         --jds-button-bg: rgb(255 255 255 / .10);
         --jds-button-bg-hover: rgb(255 255 255 / .15);
     }

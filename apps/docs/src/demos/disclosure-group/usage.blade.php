@@ -1,7 +1,7 @@
 <style>
     .native-preview { box-sizing: border-box; width: 100%; max-width: 28rem; text-align: center; }
     .native-preview p { margin: 0; }
-    .native-preview-details { display: flex; flex-direction: column; align-items: center; padding: 1rem; color: var(--muted); font-size: .875rem; line-height: 1.25rem; }
+    .native-preview-details { display: flex; flex-direction: column; align-items: center; padding: 1rem; color: var(--jds-muted); font-size: .875rem; line-height: 1.25rem; }
     .native-preview-action { margin-top: 1rem; text-decoration: none; }
     .native-preview { margin-inline: auto; padding: 1rem; }
     .native-preview-details { gap: .5rem; margin-inline: .5rem; }
@@ -10,10 +10,10 @@
         --jds-button-bg: transparent;
         --jds-button-bg-hover: transparent;
         --jds-button-bg-pressed: transparent;
-        --jds-button-fg: color-mix(in oklab, var(--foreground) 90%, transparent);
+        --jds-button-fg: color-mix(in oklab, var(--jds-foreground) 90%, transparent);
     }
     .native-preview-trigger span { display: inline-flex; align-items: center; gap: .5rem; }
-    .native-preview .jds-disclosure__indicator { color: var(--muted); }
+    .native-preview .jds-disclosure__indicator { color: var(--jds-muted); }
     .native-preview .jds-separator { margin-block: .5rem; }
     .native-preview header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
     .native-preview header h3 { margin: 0; font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }

@@ -12,7 +12,7 @@
                 </x-jds::sheet.header>
                 <x-jds::sheet.body tabindex="0">
                     @for ($paragraph = 1; $paragraph <= 20; $paragraph++)
-                        <p style="margin:0 0 12px; font-size:14px; line-height:20px; color:var(--muted)">
+                        <p style="margin:0 0 12px; font-size:14px; line-height:20px; color:var(--jds-muted)">
                             Paragraph {{ $paragraph }}: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam
                             pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet hendrerit
                             risus, sed porttitor quam. Donec nec vestibulum libero.

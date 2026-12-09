@@ -16,5 +16,5 @@
 
 <style>
     .group-avatar { width: 3.5rem; height: 3.5rem; border-radius: 1rem; object-fit: cover; }
-    .host-avatar { display: grid; place-items: center; flex-shrink: 0; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--default); font-size: .6875rem; }
+    .host-avatar { display: grid; place-items: center; flex-shrink: 0; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--jds-default); font-size: .6875rem; }
 </style>

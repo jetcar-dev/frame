@@ -11,12 +11,12 @@
                 </x-jds::sheet.header>
                 <x-jds::sheet.body>
                     <div style="display:flex; flex-direction:column; gap:16px">
-                        <p style="margin:0; font-size:14px; line-height:20px; color:var(--muted)">
+                        <p style="margin:0; font-size:14px; line-height:20px; color:var(--jds-muted)">
                             This sheet opens at 148px and snaps again at 355px. Dragging past the last detent
                             reveals the full sheet, and the backdrop fades in after that point.
                         </p>
                         @for ($index = 1; $index <= 6; $index++)
-                            <p style="margin:0; font-size:14px; line-height:20px; color:var(--muted)">
+                            <p style="margin:0; font-size:14px; line-height:20px; color:var(--jds-muted)">
                                 {{ $index === 1 ? 'Swipe up to reveal more content and fade the backdrop in.' : 'More content at this level ('.$index.').' }}
                             </p>
                         @endfor

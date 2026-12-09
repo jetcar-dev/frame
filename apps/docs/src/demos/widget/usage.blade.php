@@ -24,11 +24,11 @@
                 @php
                     $y = $floor - ($floor - 8) * $loop->index / 4;
                 @endphp
-                <line x1="{{ $plotStart }}" x2="{{ $plotEnd }}" y1="{{ $y }}" y2="{{ $y }}" stroke="var(--separator)" stroke-dasharray="3 3" />
-                <text x="{{ $plotStart - 8 }}" y="{{ $y + 4 }}" text-anchor="end" fill="var(--muted)" font-size="11">{{ $label }}</text>
+                <line x1="{{ $plotStart }}" x2="{{ $plotEnd }}" y1="{{ $y }}" y2="{{ $y }}" stroke="var(--jds-separator)" stroke-dasharray="3 3" />
+                <text x="{{ $plotStart - 8 }}" y="{{ $y + 4 }}" text-anchor="end" fill="var(--jds-muted)" font-size="11">{{ $label }}</text>
             @endforeach
             @foreach ($axisLabels as $label)
-                <text x="{{ min(461, $plotStart + (2 + 3 * $loop->index) * ($plotEnd - $plotStart) / 29) }}" y="{{ $height - 16 }}" text-anchor="middle" fill="var(--muted)" font-size="11">{{ $label }}</text>
+                <text x="{{ min(461, $plotStart + (2 + 3 * $loop->index) * ($plotEnd - $plotStart) / 29) }}" y="{{ $height - 16 }}" text-anchor="middle" fill="var(--jds-muted)" font-size="11">{{ $label }}</text>
             @endforeach
             @foreach ($series as $index => $values)
                 @php

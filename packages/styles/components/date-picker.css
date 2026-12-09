@@ -3,7 +3,7 @@
 :is(.jds-date-picker, .jds-date-range-picker) {
   display: inline-flex;
   flex-direction: column;
-  gap: var(--spacing);
+  gap: var(--jds-spacing);
   min-width: 0;
   font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
 }
@@ -19,29 +19,29 @@
   display: inline-flex;
   width: 100%;
   align-items: center;
-  padding: var(--spacing);
+  padding: var(--jds-spacing);
   border: 0;
-  border-radius: var(--field-radius);
+  border-radius: var(--jds-field-radius);
   background: transparent;
   color: inherit;
   font: inherit;
   font-size: .875rem;
   line-height: calc(1.25 / .875);
   outline: none;
-  cursor: var(--cursor-interactive);
+  cursor: var(--jds-cursor-interactive);
   -webkit-tap-highlight-color: transparent;
-  transition: box-shadow 150ms var(--ease-out);
+  transition: box-shadow 150ms var(--jds-ease-out);
 }
 
 :is(.jds-date-picker__trigger, .jds-date-range-picker__trigger):is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
   box-shadow:
-    0 0 0 var(--ring-offset-width) var(--background),
-    0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus);
+    0 0 0 var(--jds-ring-offset-width) var(--jds-background),
+    0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
 }
 
 :is(.jds-date-picker__trigger, .jds-date-range-picker__trigger):is(:disabled, [data-disabled="true"], [aria-disabled="true"]) {
-  opacity: var(--disabled-opacity);
-  cursor: var(--cursor-disabled);
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
   pointer-events: none;
 }
 
@@ -51,7 +51,7 @@
   height: 1rem;
   align-items: center;
   justify-content: center;
-  color: var(--field-placeholder);
+  color: var(--jds-field-placeholder);
 }
 
 :is(.jds-date-picker__popover, .jds-date-range-picker__popover) {
@@ -61,15 +61,15 @@
   box-sizing: border-box;
   width: fit-content;
   margin: 0;
-  padding: calc(var(--spacing) * 3);
+  padding: calc(var(--jds-spacing) * 3);
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
   border: 0;
-  border-radius: min(32px, calc(var(--radius) * 2.5));
-  background-color: var(--overlay);
-  color: var(--overlay-foreground);
-  box-shadow: var(--overlay-shadow);
+  border-radius: min(32px, calc(var(--jds-radius) * 2.5));
+  background-color: var(--jds-overlay);
+  color: var(--jds-overlay-foreground);
+  box-shadow: var(--jds-overlay-shadow);
   transform-origin: var(--trigger-anchor-point);
 }
 
@@ -84,9 +84,9 @@
 :is(.jds-date-picker__popover, .jds-date-range-picker__popover)[data-placement^="left"] { --date-picker-enter-x: .25rem; }
 :is(.jds-date-picker__popover, .jds-date-range-picker__popover)[data-placement^="right"] { --date-picker-enter-x: -.25rem; }
 
-:is(.jds-date-picker__popover, .jds-date-range-picker__popover)[data-entering="true"] { animation: jds-date-picker-enter 150ms var(--ease-smooth); }
+:is(.jds-date-picker__popover, .jds-date-range-picker__popover)[data-entering="true"] { animation: jds-date-picker-enter 150ms var(--jds-ease-smooth); }
 :is(.jds-date-picker__popover, .jds-date-range-picker__popover)[data-exiting="true"] {
-  animation: jds-date-picker-exit 100ms var(--ease-smooth);
+  animation: jds-date-picker-exit 100ms var(--jds-ease-smooth);
   pointer-events: none;
 }
 

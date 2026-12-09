@@ -3,7 +3,7 @@
 :is(.jds-time-field, .jds-date-field) {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing);
+  gap: var(--jds-spacing);
   min-width: 0;
   font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
 }
@@ -15,36 +15,36 @@
 :is(.jds-time-field, .jds-date-field) > [data-slot="field-error"]:empty { display: none; }
 
 :is(.jds-time-field, .jds-date-field):not([data-disabled="true"]):has(> input:disabled) > [data-slot="label"] {
-  opacity: var(--disabled-opacity);
+  opacity: var(--jds-disabled-opacity);
 }
 
 .jds-date-input-group {
-  --date-input-group-bg: var(--field-background);
-  --date-input-group-bg-hover: var(--field-hover);
-  --date-input-group-invalid-bg: var(--field-focus);
-  --date-input-group-shadow: var(--field-shadow);
+  --date-input-group-bg: var(--jds-field-background);
+  --date-input-group-bg-hover: var(--jds-field-hover);
+  --date-input-group-invalid-bg: var(--jds-field-focus);
+  --date-input-group-shadow: var(--jds-field-shadow);
   --date-input-group-ring: 0 0 0 0 transparent;
 
   display: inline-flex;
   box-sizing: border-box;
-  height: calc(var(--spacing) * 9);
+  height: calc(var(--jds-spacing) * 9);
   align-items: center;
   overflow: hidden;
-  border: var(--field-border-width, var(--border-width)) solid var(--field-border);
-  border-radius: var(--field-radius);
+  border: var(--jds-field-border-width, var(--jds-border-width)) solid var(--jds-field-border);
+  border-radius: var(--jds-field-radius);
   background-color: var(--date-input-group-bg);
-  color: var(--field-foreground);
+  color: var(--jds-field-foreground);
   font-size: .875rem;
   line-height: calc(1.25 / .875);
   box-shadow: var(--date-input-group-ring), var(--date-input-group-shadow);
   outline: none;
-  transition: background-color 150ms var(--ease-smooth), border-color 150ms var(--ease-smooth), box-shadow 150ms var(--ease-out);
+  transition: background-color 150ms var(--jds-ease-smooth), border-color 150ms var(--jds-ease-smooth), box-shadow 150ms var(--jds-ease-out);
 }
 
 .jds-date-input-group--secondary {
-  --date-input-group-bg: var(--default);
-  --date-input-group-bg-hover: var(--default-hover);
-  --date-input-group-invalid-bg: var(--default);
+  --date-input-group-bg: var(--jds-default);
+  --date-input-group-bg-hover: var(--jds-default-hover);
+  --date-input-group-invalid-bg: var(--jds-default);
   --date-input-group-shadow: 0 0 0 0 transparent;
 }
 
@@ -53,14 +53,14 @@
 @media (hover: hover) {
   .jds-date-input-group:is(:hover:not(:focus-within), [data-hovered="true"]:not([data-focus-within="true"])) {
     background-color: var(--date-input-group-bg-hover);
-    border-color: var(--field-border-hover);
+    border-color: var(--jds-field-border-hover);
   }
 }
 
 .jds-date-input-group:is(:focus-within, [data-focus-within="true"]):not(:has(
   :is([data-slot="date-picker-trigger"], [data-slot="date-range-picker-trigger"]):is(:focus, [data-focused="true"])
 )) {
-  --date-input-group-ring: 0 0 0 2px var(--focus);
+  --date-input-group-ring: 0 0 0 2px var(--jds-focus);
   background-color: var(--date-input-group-bg);
   outline: none;
 }
@@ -68,16 +68,16 @@
 .jds-date-input-group[data-invalid="true"] {
   background-color: var(--date-input-group-invalid-bg);
   border-color: var(--field-border-invalid, currentColor);
-  outline: 1px solid var(--danger);
+  outline: 1px solid var(--jds-danger);
 }
 
 .jds-date-input-group[data-invalid="true"]:is(:focus-within, [data-focus-within="true"]) {
-  --date-input-group-ring: 0 0 0 2px var(--danger);
+  --date-input-group-ring: 0 0 0 2px var(--jds-danger);
 }
 
 .jds-date-input-group:is([data-disabled="true"], [aria-disabled="true"]) {
-  opacity: var(--disabled-opacity);
-  cursor: var(--cursor-disabled);
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
   pointer-events: none;
 }
 
@@ -87,7 +87,7 @@
   align-items: center;
   gap: 1px;
   min-width: 0;
-  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  padding: calc(var(--jds-spacing) * 2) calc(var(--jds-spacing) * 3);
   font-size: 1rem;
   line-height: 1.5;
   cursor: text;
@@ -100,11 +100,11 @@
 }
 
 .jds-date-input-group:has([data-slot="date-input-group-prefix"]) .jds-date-input-group__input {
-  padding-inline-start: calc(var(--spacing) * 2);
+  padding-inline-start: calc(var(--jds-spacing) * 2);
 }
 
 .jds-date-input-group:has([data-slot="date-input-group-suffix"]) .jds-date-input-group__input {
-  padding-inline-end: calc(var(--spacing) * 2);
+  padding-inline-end: calc(var(--jds-spacing) * 2);
 }
 
 .jds-date-input-group__input-container {
@@ -119,37 +119,37 @@
 
 .jds-date-input-group__segment {
   display: inline-block;
-  padding-inline: calc(var(--spacing) * .5);
-  border-radius: calc(var(--radius) * .75);
+  padding-inline: calc(var(--jds-spacing) * .5);
+  border-radius: calc(var(--jds-radius) * .75);
   text-align: end;
   white-space: nowrap;
   outline: none;
   caret-color: transparent;
 }
 
-.jds-date-input-group__segment[data-type="literal"] { padding: 0; color: var(--muted); }
-.jds-date-input-group__segment[data-placeholder="true"] { color: var(--field-placeholder); }
+.jds-date-input-group__segment[data-type="literal"] { padding: 0; color: var(--jds-muted); }
+.jds-date-input-group__segment[data-placeholder="true"] { color: var(--jds-field-placeholder); }
 .jds-date-input-group__segment:is(:focus, [data-focused="true"]) {
-  background-color: var(--accent-soft);
-  color: var(--accent-soft-foreground);
+  background-color: var(--jds-accent-soft);
+  color: var(--jds-accent-soft-foreground);
 }
 .jds-date-input-group__segment[data-disabled="true"] { opacity: .5; }
-.jds-date-input-group__segment[data-invalid="true"] { color: var(--danger); }
+.jds-date-input-group__segment[data-invalid="true"] { color: var(--jds-danger); }
 .jds-date-input-group__segment[data-invalid="true"]:is(:focus, [data-focused="true"]) {
-  background-color: var(--danger-soft);
-  color: var(--danger-soft-foreground);
+  background-color: var(--jds-danger-soft);
+  color: var(--jds-danger-soft-foreground);
 }
 
 :is(.jds-date-input-group__prefix, .jds-date-input-group__suffix) {
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  color: var(--field-placeholder);
+  color: var(--jds-field-placeholder);
   pointer-events: none;
 }
 
-.jds-date-input-group__prefix { margin-inline-start: calc(var(--spacing) * 3); }
-.jds-date-input-group__suffix { margin-inline-end: calc(var(--spacing) * 3); }
+.jds-date-input-group__prefix { margin-inline-start: calc(var(--jds-spacing) * 3); }
+.jds-date-input-group__suffix { margin-inline-end: calc(var(--jds-spacing) * 3); }
 
 @media (prefers-reduced-motion: reduce) {
   .jds-date-input-group { transition-property: none; }

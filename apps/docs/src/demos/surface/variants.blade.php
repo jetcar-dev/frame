@@ -33,9 +33,9 @@
         border-radius: 24px;
     }
 
-    .surface-variant-panel[data-surface-variant="transparent"] { border: 1px solid var(--border); }
+    .surface-variant-panel[data-surface-variant="transparent"] { border: 1px solid var(--jds-border); }
     .surface-variant-panel h3 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
-    .surface-variants p { margin: 0; font-size: .875rem; line-height: 1.25rem; color: var(--muted); }
+    .surface-variants p { margin: 0; font-size: .875rem; line-height: 1.25rem; color: var(--jds-muted); }
     .surface-variant-label { font-weight: 500; }
 
 </style>

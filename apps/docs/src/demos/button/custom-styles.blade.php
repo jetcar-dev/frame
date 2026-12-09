@@ -28,7 +28,7 @@
         mask-composite: exclude;
         pointer-events: none;
     }
-    [data-theme="dark"] .upgrade-button {
+    [data-jds-theme="dark"] .upgrade-button {
         --upgrade-from: #171717;
         --upgrade-to: #262626;
         --upgrade-border: linear-gradient(315deg, #404040, #262626 50%, #525252);

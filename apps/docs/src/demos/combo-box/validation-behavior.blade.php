@@ -20,7 +20,7 @@
             <x-jds::field-error />
         </x-jds::combo-box>
         <x-jds::button type="submit" style="justify-self: start;">Submit</x-jds::button>
-        <output style="font-size: .875rem; color: var(--muted);" hidden></output>
+        <output style="font-size: .875rem; color: var(--jds-muted);" hidden></output>
     </form>
     <form data-validation="aria" style="display: grid; gap: 1rem; width: min(100%, 16rem);">
         <x-jds::combo-box name="animal-aria" is-required validation-behavior="aria" full-width>
@@ -43,7 +43,7 @@
             <x-jds::field-error />
         </x-jds::combo-box>
         <x-jds::button type="submit" style="justify-self: start;">Submit</x-jds::button>
-        <output style="font-size: .875rem; color: var(--muted);" hidden></output>
+        <output style="font-size: .875rem; color: var(--jds-muted);" hidden></output>
     </form>
 </div>
 

@@ -5,7 +5,7 @@
             <x-jds::popover.arrow />
             <x-jds::popover.dialog>
                 <x-jds::popover.heading>Popover with Arrow</x-jds::popover.heading>
-                <p style="margin:8px 0 0; color:var(--muted)">The arrow shows which element triggered the popover.</p>
+                <p style="margin:8px 0 0; color:var(--jds-muted)">The arrow shows which element triggered the popover.</p>
             </x-jds::popover.dialog>
         </x-jds::popover.content>
     </x-jds::popover>
@@ -16,7 +16,7 @@
             <x-jds::popover.arrow />
             <x-jds::popover.dialog>
                 <x-jds::popover.heading>Popover with Arrow</x-jds::popover.heading>
-                <p style="margin:8px 0 0; color:var(--muted)">The arrow shows which element triggered the popover.</p>
+                <p style="margin:8px 0 0; color:var(--jds-muted)">The arrow shows which element triggered the popover.</p>
             </x-jds::popover.dialog>
         </x-jds::popover.content>
     </x-jds::popover>

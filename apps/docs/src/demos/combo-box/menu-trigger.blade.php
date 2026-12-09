@@ -5,7 +5,7 @@
         'manual' => ['Manual', 'Popover only opens when the trigger button is pressed or arrow keys are used'],
     ] as $mode => [$heading, $description])
         <div style="display: grid; gap: .5rem;">
-            <p style="margin: 0; font-size: .875rem; font-weight: 500; color: var(--muted);">{{ $heading }}</p>
+            <p style="margin: 0; font-size: .875rem; font-weight: 500; color: var(--jds-muted);">{{ $heading }}</p>
             <x-jds::combo-box :menu-trigger="$mode" full-width>
                 <x-jds::label>Favorite Animal</x-jds::label>
                 <x-jds::combo-box.input-group>

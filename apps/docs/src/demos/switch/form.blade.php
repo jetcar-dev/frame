@@ -5,7 +5,7 @@
         <x-jds::switch name="marketing" value="on">Receive marketing updates</x-jds::switch>
     </fieldset>
     <x-jds::button size="sm" type="submit" style="margin-top: 1rem;">Submit</x-jds::button>
-    <output hidden aria-live="polite" style="color: var(--muted); font-size: .875rem; line-height: 1.25rem;"></output>
+    <output hidden aria-live="polite" style="color: var(--jds-muted); font-size: .875rem; line-height: 1.25rem;"></output>
 </form>
 
 <script>

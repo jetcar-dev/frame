@@ -15,9 +15,9 @@
             </x-jds::range-calendar.grid-body>
         </x-jds::range-calendar.grid>
     </x-jds::range-calendar>
-    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:16px; color:var(--muted); font-size:.75rem;">
-        <span><span class="booking-dot" style="background:var(--muted);" aria-hidden="true"></span> Blocked dates</span>
-        <span><span class="booking-dot" style="background:var(--default);" aria-hidden="true"></span> Weekend/Unavailable</span>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:16px; color:var(--jds-muted); font-size:.75rem;">
+        <span><span class="booking-dot" style="background:var(--jds-muted);" aria-hidden="true"></span> Blocked dates</span>
+        <span><span class="booking-dot" style="background:var(--jds-default);" aria-hidden="true"></span> Weekend/Unavailable</span>
     </div>
     <div id="booking-range-action" hidden>
         <x-jds::button type="submit" size="sm" id="booking-range-submit">Book dates</x-jds::button>

@@ -5,9 +5,9 @@
   min-width: 0;
   max-width: 100%;
   overflow: clip;
-  border-radius: calc(var(--radius, 8px) * 2);
-  color: var(--surface-secondary-foreground, var(--foreground));
-  background: var(--surface-secondary);
+  border-radius: calc(var(--jds-radius, 8px) * 2);
+  color: var(--jds-surface-secondary-foreground, var(--jds-foreground));
+  background: var(--jds-surface-secondary);
 }
 .jds-code-block__header {
   display: flex;
@@ -18,7 +18,7 @@
   padding: 8px 12px 0;
 }
 .jds-code-block__language {
-  color: var(--muted);
+  color: var(--jds-muted);
   font-size: .75rem;
   line-height: 1rem;
   font-weight: 400;
@@ -39,7 +39,7 @@
   color: var(--code-foreground);
 }
 .jds-code-block__code[data-code-theme="github-dark"],
-:is(.dark, [data-theme="dark"]) .jds-code-block__code[data-code-theme="auto"] {
+[data-jds-theme="dark"] .jds-code-block__code[data-code-theme="auto"] {
   --code-foreground: #e1e4e8;
   --code-keyword: #f97583;
   --code-string: #9ecbff;
@@ -78,26 +78,26 @@
   border: 0;
   border-radius: 24px;
   background: transparent;
-  color: var(--muted);
-  cursor: var(--cursor-interactive, pointer);
+  color: var(--jds-muted);
+  cursor: var(--jds-cursor-interactive, pointer);
   transform: translateZ(0);
-  transition: transform 250ms ease, background-color 100ms var(--ease-out), box-shadow 100ms var(--ease-out);
+  transition: transform 250ms ease, background-color 100ms var(--jds-ease-out), box-shadow 100ms var(--jds-ease-out);
 }
 @media (hover: hover) {
   .jds-code-block__copy-button:enabled:not([aria-disabled="true"]):hover {
-    background: var(--default);
-    color: var(--default-foreground);
+    background: var(--jds-default);
+    color: var(--jds-default-foreground);
   }
 }
 .jds-code-block__copy-button:enabled:not([aria-disabled="true"]):active {
-  background: var(--default);
-  color: var(--default-foreground);
+  background: var(--jds-default);
+  color: var(--jds-default-foreground);
   transform: scale(.98);
 }
 .jds-code-block__copy-button:disabled,
-.jds-code-block__copy-button[aria-disabled="true"] { opacity: var(--disabled-opacity); cursor: not-allowed; }
-.jds-code-block__copy-button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.jds-code-block__code:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.jds-code-block__copy-button[aria-disabled="true"] { opacity: var(--jds-disabled-opacity); cursor: not-allowed; }
+.jds-code-block__copy-button:focus-visible { outline: 2px solid var(--jds-focus); outline-offset: 2px; }
+.jds-code-block__code:focus-visible { outline: 2px solid var(--jds-focus); outline-offset: -2px; }
 .jds-code-block__copy-icon { display: grid; place-items: center; }
 .jds-code-block__copy-icon > svg {
   grid-area: 1 / 1;

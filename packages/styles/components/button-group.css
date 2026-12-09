@@ -16,7 +16,7 @@
 .jds-button-group--full-width { width: 100%; }
 
 .jds-button-group > .jds-button {
-  --button-group-radius: var(--radius-3xl, calc(var(--radius) * 3));
+  --button-group-radius: var(--radius-3xl, calc(var(--jds-radius) * 3));
 
   border-radius: 0;
 }
@@ -51,11 +51,11 @@
 
 .jds-button-group__separator {
   position: absolute;
-  border-radius: calc(var(--radius) * 0.5);
+  border-radius: calc(var(--jds-radius) * 0.5);
   background-color: currentColor;
   opacity: 0.15;
   pointer-events: none;
-  transition: opacity 150ms var(--ease-smooth);
+  transition: opacity 150ms var(--jds-ease-smooth);
 }
 
 .jds-button-group--horizontal > .jds-button .jds-button-group__separator {

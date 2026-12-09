@@ -85,11 +85,11 @@
 
 <style>
     .purchase-options {
-        --accent: #006fee;
-        --accent-hover: var(--accent);
-        --accent-foreground: var(--white);
-        --focus: var(--accent);
-        --field-border-width: 2px;
+        --jds-accent: #006fee;
+        --jds-accent-hover: var(--jds-accent);
+        --jds-accent-foreground: var(--jds-white);
+        --jds-focus: var(--jds-accent);
+        --jds-field-border-width: 2px;
         display: grid;
         gap: 2.5rem;
         width: min(100%, 32rem);
@@ -101,12 +101,12 @@
         padding: 1rem 1.25rem;
         border: 1px solid transparent;
         border-radius: .75rem;
-        background: var(--surface);
-        transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+        background: var(--jds-surface);
+        transition: background-color 150ms var(--jds-ease-out), border-color 150ms var(--jds-ease-out);
     }
     .purchase-option:has(:checked), .delivery-option[data-focus-visible="true"] {
-        border-color: var(--accent);
-        background: color-mix(in oklab, var(--accent) 10%, transparent);
+        border-color: var(--jds-accent);
+        background: color-mix(in oklab, var(--jds-accent) 10%, transparent);
     }
     .purchase-option .purchase-control {
         position: absolute; inset-block-start: .75rem; inset-inline-end: 1rem; width: 1.25rem; height: 1.25rem;

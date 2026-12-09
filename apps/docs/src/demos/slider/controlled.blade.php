@@ -7,7 +7,7 @@
             <x-jds::slider.thumb />
         </x-jds::slider.track>
     </x-jds::slider>
-    <p style="margin: 0; font-size: 0.875rem; line-height: 1.25rem; color: var(--muted);">
+    <p style="margin: 0; font-size: 0.875rem; line-height: 1.25rem; color: var(--jds-muted);">
         현재 값: <span id="volume-value">25</span>
     </p>
 </div>

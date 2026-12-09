@@ -29,7 +29,7 @@
             </x-jds::autocomplete.filter>
         </x-jds::autocomplete.popover>
     </x-jds::autocomplete>
-    <output id="selected-single" style="font-size:14px; color:var(--muted)">Selected: California</output>
+    <output id="selected-single" style="font-size:14px; color:var(--jds-muted)">Selected: California</output>
 </div>
 
 <script>

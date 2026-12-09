@@ -1,7 +1,7 @@
 <div style="display: grid; gap: 1.5rem; width: 100%;">
 @foreach (['sm', 'md', 'lg'] as $size)
     <div style="display: grid; gap: .5rem;">
-        <span style="font-size: .75rem; color: var(--muted);">{{ strtoupper($size) }}</span>
+        <span style="font-size: .75rem; color: var(--jds-muted);">{{ strtoupper($size) }}</span>
         <x-jds::pagination :total-pages="3" style="justify-content: center;" :size="$size" :aria-label="$size">
             <x-jds::pagination.content>
                 <x-jds::pagination.item>

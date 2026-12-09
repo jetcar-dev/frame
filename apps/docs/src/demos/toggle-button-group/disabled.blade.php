@@ -1,7 +1,7 @@
 {{-- Icons from @gravity-ui/icons (MIT). See ../button-group/LICENSE. --}}
 <div style="display: grid; justify-items: start; gap: 1.5rem;">
     <div style="display: grid; justify-items: start; gap: .5rem;">
-        <span style="color: var(--muted); font-size: .875rem; line-height: 1.25rem;">All buttons disabled</span>
+        <span style="color: var(--jds-muted); font-size: .875rem; line-height: 1.25rem;">All buttons disabled</span>
         <x-jds::toggle-button-group aria-label="All buttons disabled" selection-mode="multiple" is-disabled>
             <x-jds::toggle-button id="all-bold" is-icon-only aria-label="Bold">
                 <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M4.25 2.25A.75.75 0 0 0 3.5 3v10c0 .414.336.75.75.75H9.5a3.25 3.25 0 0 0 1.477-6.146A3.25 3.25 0 0 0 8.5 2.25zm3.5 5a1.75 1.75 0 1 0 0-3.5h-2v3.5zm-2 1.5v3.5h3a1.75 1.75 0 1 0 0-3.5z" /></svg>
@@ -18,7 +18,7 @@
     </div>
 
     <div style="display: grid; justify-items: start; gap: .5rem;">
-        <span style="color: var(--muted); font-size: .875rem; line-height: 1.25rem;">Individual button disabled</span>
+        <span style="color: var(--jds-muted); font-size: .875rem; line-height: 1.25rem;">Individual button disabled</span>
         <x-jds::toggle-button-group aria-label="Individual button disabled" selection-mode="multiple">
             <x-jds::toggle-button id="individual-bold" is-icon-only aria-label="Bold">
                 <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M4.25 2.25A.75.75 0 0 0 3.5 3v10c0 .414.336.75.75.75H9.5a3.25 3.25 0 0 0 1.477-6.146A3.25 3.25 0 0 0 8.5 2.25zm3.5 5a1.75 1.75 0 1 0 0-3.5h-2v3.5zm-2 1.5v3.5h3a1.75 1.75 0 1 0 0-3.5z" /></svg>

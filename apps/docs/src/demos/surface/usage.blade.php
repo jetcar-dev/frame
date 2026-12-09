@@ -14,6 +14,6 @@
     }
 
     .example-surface h3 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
-    .example-surface p { font-size: .875rem; line-height: 1.25rem; color: var(--muted); }
+    .example-surface p { font-size: .875rem; line-height: 1.25rem; color: var(--jds-muted); }
 
 </style>

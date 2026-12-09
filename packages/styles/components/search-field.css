@@ -1,13 +1,13 @@
 /* Adapted from HeroUI v3. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
-.jds-search-field { display: flex; flex-direction: column; gap: var(--spacing); }
+.jds-search-field { display: flex; flex-direction: column; gap: var(--jds-spacing); }
 .jds-search-field :where([data-slot="label"]) { width: fit-content; }
 .jds-search-field--full-width,
 .jds-search-field__group--full-width { width: 100%; }
 .jds-search-field__group {
-  --search-field-group-bg: var(--field-background);
-  --search-field-group-bg-hover: var(--field-hover);
-  --search-field-group-bg-focus: var(--field-focus, var(--field-background));
-  --search-field-group-shadow: var(--field-shadow);
+  --search-field-group-bg: var(--jds-field-background);
+  --search-field-group-bg-hover: var(--jds-field-hover);
+  --search-field-group-bg-focus: var(--jds-field-focus, var(--jds-field-background));
+  --search-field-group-shadow: var(--jds-field-shadow);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -15,19 +15,19 @@
   height: 2.25rem;
   min-width: 0;
   overflow: hidden;
-  border: var(--field-border-width) solid var(--field-border);
-  border-radius: var(--field-radius);
+  border: var(--jds-field-border-width) solid var(--jds-field-border);
+  border-radius: var(--jds-field-radius);
   background: var(--search-field-group-bg);
-  color: var(--field-foreground);
+  color: var(--jds-field-foreground);
   font-size: .875rem;
   line-height: 1.25rem;
   box-shadow: var(--search-field-group-shadow);
-  transition: background-color 150ms var(--ease-smooth), border-color 150ms var(--ease-smooth), box-shadow 150ms var(--ease-out);
+  transition: background-color 150ms var(--jds-ease-smooth), border-color 150ms var(--jds-ease-smooth), box-shadow 150ms var(--jds-ease-out);
 }
 .jds-search-field--secondary .jds-search-field__group {
-  --search-field-group-bg: var(--default);
-  --search-field-group-bg-hover: var(--default-hover);
-  --search-field-group-bg-focus: var(--default);
+  --search-field-group-bg: var(--jds-default);
+  --search-field-group-bg-hover: var(--jds-default-hover);
+  --search-field-group-bg-focus: var(--jds-default);
   --search-field-group-shadow: 0 0 0 0 transparent;
   box-shadow: none;
 }
@@ -35,12 +35,12 @@
   .jds-search-field__group:hover:not(:focus-within),
   .jds-search-field__group[data-hovered="true"]:not([data-focus-within="true"]) {
     --search-field-group-bg: var(--search-field-group-bg-hover);
-    border-color: var(--field-border-hover);
+    border-color: var(--jds-field-border-hover);
   }
 }
 .jds-search-field .jds-search-field__group:is(:focus-within, [data-focus-within="true"]) {
   --search-field-group-bg: var(--search-field-group-bg-focus);
-  box-shadow: 0 0 0 2px var(--focus), var(--search-field-group-shadow);
+  box-shadow: 0 0 0 2px var(--jds-focus), var(--search-field-group-shadow);
 }
 .jds-search-field[data-invalid="true"] > [data-slot="description"],
 .jds-search-field:not([data-invalid="true"]) > [data-slot="field-error"] { display: none; }
@@ -48,16 +48,16 @@
 .jds-search-field__group[data-invalid="true"] {
   --search-field-group-bg: var(--search-field-group-bg-focus);
   border-color: var(--field-border-invalid, currentColor);
-  outline: 1px solid var(--danger);
+  outline: 1px solid var(--jds-danger);
 }
 .jds-search-field .jds-search-field__group[data-invalid="true"]:is(:focus-within, [data-focus-within="true"]) {
   outline: none;
-  box-shadow: 0 0 0 2px var(--danger), var(--search-field-group-shadow);
+  box-shadow: 0 0 0 2px var(--jds-danger), var(--search-field-group-shadow);
 }
 .jds-search-field[data-disabled="true"] .jds-search-field__group,
 .jds-search-field__group:is([data-disabled="true"], [aria-disabled="true"]) {
-  opacity: var(--disabled-opacity);
-  cursor: var(--cursor-disabled);
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
   pointer-events: none;
 }
 .jds-search-field__input {
@@ -79,12 +79,12 @@
 .jds-search-field__input::-webkit-search-decoration { appearance: none; }
 .jds-search-field__input:is(:autofill, :-webkit-autofill) {
   box-shadow: 0 0 0 1000px var(--search-field-group-bg) inset;
-  -webkit-text-fill-color: var(--field-foreground);
-  caret-color: var(--field-foreground);
+  -webkit-text-fill-color: var(--jds-field-foreground);
+  caret-color: var(--jds-field-foreground);
   transition: background-color 9999s ease-in-out;
 }
-.jds-search-field__input::placeholder { color: var(--field-placeholder); opacity: 1; }
-.jds-search-field__search-icon { flex: none; width: 1rem; height: 1rem; margin-inline-start: .75rem; color: var(--field-placeholder); pointer-events: none; }
+.jds-search-field__input::placeholder { color: var(--jds-field-placeholder); opacity: 1; }
+.jds-search-field__search-icon { flex: none; width: 1rem; height: 1rem; margin-inline-start: .75rem; color: var(--jds-field-placeholder); pointer-events: none; }
 .jds-search-field__search-icon > svg { display: block; width: 100%; height: 100%; }
 .jds-search-field__group:has(.jds-search-field__search-icon) .jds-search-field__input { padding-inline-start: .5rem; }
 .jds-search-field__group:has([slot="clear"]) .jds-search-field__input { padding-inline-end: .5rem; }

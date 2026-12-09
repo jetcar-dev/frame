@@ -1,5 +1,5 @@
 <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem; min-width: min(24rem, 100%);">
-    <p style="font-size: 0.875rem; color: var(--muted);">Dropdown is: <strong id="dropdown-status">closed</strong></p>
+    <p style="font-size: 0.875rem; color: var(--jds-muted);">Dropdown is: <strong id="dropdown-status">closed</strong></p>
     <x-jds::dropdown id="controlled-dropdown" :is-open="false">
         <x-jds::button aria-label="Menu" variant="secondary">Actions</x-jds::button>
         <x-jds::dropdown.popover>

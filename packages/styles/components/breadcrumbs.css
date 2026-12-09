@@ -2,7 +2,7 @@
 .jds-breadcrumbs {
   display: flex;
   align-items: center;
-  gap: calc(var(--spacing) * 1.5);
+  gap: calc(var(--jds-spacing) * 1.5);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -10,7 +10,7 @@
 
 .jds-breadcrumbs .jds-breadcrumbs__link {
   position: relative;
-  color: var(--muted);
+  color: var(--jds-muted);
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.25rem;
@@ -23,7 +23,7 @@
 }
 
 .jds-breadcrumbs .jds-breadcrumbs__link[data-current="true"] {
-  color: var(--link, var(--foreground));
+  color: var(--jds-link, var(--jds-foreground));
 }
 
 .jds-breadcrumbs__item {
@@ -31,7 +31,7 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing);
+  gap: var(--jds-spacing);
 }
 
 .jds-breadcrumbs__separator {
@@ -40,7 +40,7 @@
   height: 0.75rem;
   align-items: center;
   justify-content: center;
-  color: var(--muted);
+  color: var(--jds-muted);
 }
 
 .jds-breadcrumbs__separator > svg { width: 100%; height: 100%; }

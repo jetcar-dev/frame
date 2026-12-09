@@ -7,39 +7,39 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: calc(var(--spacing) * 6);
-  height: calc(var(--spacing) * 6);
+  width: calc(var(--jds-spacing) * 6);
+  height: calc(var(--jds-spacing) * 6);
   margin: 0;
-  padding: var(--spacing);
+  padding: var(--jds-spacing);
   border: 0 solid;
-  border-radius: calc(var(--radius) * 1.5);
+  border-radius: calc(var(--jds-radius) * 1.5);
   background: transparent;
   font: inherit;
   font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  cursor: var(--cursor-interactive);
+  cursor: var(--jds-cursor-interactive);
   transform: translateZ(0);
   transform-origin: center;
   transition:
-    transform 250ms var(--ease-out-quart),
-    color 150ms var(--ease-out),
-    background-color 100ms var(--ease-out),
-    box-shadow 150ms var(--ease-out);
+    transform 250ms var(--jds-ease-out-quart),
+    color 150ms var(--jds-ease-out),
+    background-color 100ms var(--jds-ease-out),
+    box-shadow 150ms var(--jds-ease-out);
 }
 
 .jds-close-button:focus-visible:not([data-focused]),
 .jds-close-button[data-focus-visible="true"] {
   outline: none;
   box-shadow:
-    0 0 0 var(--ring-offset-width) var(--background),
-    0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus);
+    0 0 0 var(--jds-ring-offset-width) var(--jds-background),
+    0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
 }
 
 .jds-close-button:disabled,
 .jds-close-button[aria-disabled="true"] {
-  opacity: var(--disabled-opacity);
-  cursor: var(--cursor-disabled);
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
   pointer-events: none;
 }
 
@@ -50,21 +50,21 @@
 .jds-close-button svg {
   flex-shrink: 0;
   align-self: center;
-  width: calc(var(--spacing) * 4);
-  height: calc(var(--spacing) * 4);
-  margin: calc(var(--spacing) * 0.5) calc(var(--spacing) * -0.5);
+  width: calc(var(--jds-spacing) * 4);
+  height: calc(var(--jds-spacing) * 4);
+  margin: calc(var(--jds-spacing) * 0.5) calc(var(--jds-spacing) * -0.5);
   pointer-events: none;
 }
 
 .jds-close-button--default {
-  background-color: var(--default);
-  color: var(--muted);
+  background-color: var(--jds-default);
+  color: var(--jds-muted);
 }
 
 @media (hover: hover) {
   .jds-close-button--default:hover,
   .jds-close-button--default[data-hovered="true"] {
-    background-color: var(--default-hover);
+    background-color: var(--jds-default-hover);
   }
 }
 

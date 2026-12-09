@@ -1,7 +1,7 @@
 /* Adapted from HeroUI. Copyright 2025 NextUI Inc. Apache-2.0. See ../LICENSE. */
 .jds-surface {
   position: relative;
-  color: var(--foreground);
+  color: var(--jds-foreground);
 }
 
 .jds-surface--transparent {
@@ -9,16 +9,16 @@
 }
 
 .jds-surface--default {
-  background-color: var(--surface);
-  color: var(--surface-foreground);
+  background-color: var(--jds-surface);
+  color: var(--jds-surface-foreground);
 }
 
 .jds-surface--secondary {
-  background-color: var(--surface-secondary);
-  color: var(--surface-secondary-foreground);
+  background-color: var(--jds-surface-secondary);
+  color: var(--jds-surface-secondary-foreground);
 }
 
 .jds-surface--tertiary {
-  background-color: var(--surface-tertiary);
-  color: var(--surface-tertiary-foreground);
+  background-color: var(--jds-surface-tertiary);
+  color: var(--jds-surface-tertiary-foreground);
 }

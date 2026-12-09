@@ -16,7 +16,7 @@
             </x-jds::list-box>
         </x-jds::combo-box.popover>
     </x-jds::combo-box>
-    <output id="animal-result" style="font-size: .875rem; color: var(--muted);">Selected: Cat</output>
+    <output id="animal-result" style="font-size: .875rem; color: var(--jds-muted);">Selected: Cat</output>
 </div>
 
 <script>

@@ -1,7 +1,7 @@
 .jds-cell-switch {
-  --cell-switch-bg: var(--field-background, var(--default));
-  --cell-switch-focus-bg: var(--field-focus);
-  --cell-switch-shadow: var(--field-shadow);
+  --cell-switch-bg: var(--jds-field-background, var(--jds-default));
+  --cell-switch-focus-bg: var(--jds-field-focus);
+  --cell-switch-shadow: var(--jds-field-shadow);
 
   width: 100%;
   gap: 0;
@@ -14,19 +14,19 @@
   min-height: 2.25rem;
   gap: .75rem;
   padding: 0 .75rem;
-  border: var(--field-border-width, var(--border-width)) solid var(--field-border);
-  border-radius: var(--field-radius, calc(var(--radius) * 1.5));
+  border: var(--jds-field-border-width, var(--jds-border-width)) solid var(--jds-field-border);
+  border-radius: var(--jds-field-radius, calc(var(--jds-radius) * 1.5));
   background-color: var(--cell-switch-bg);
-  color: var(--field-foreground, var(--foreground));
+  color: var(--jds-field-foreground, var(--jds-foreground));
   box-shadow: var(--cell-switch-shadow);
   transition:
-    background-color 150ms var(--ease-smooth),
-    border-color 150ms var(--ease-smooth),
-    box-shadow 150ms var(--ease-out);
+    background-color 150ms var(--jds-ease-smooth),
+    border-color 150ms var(--jds-ease-smooth),
+    box-shadow 150ms var(--jds-ease-out);
 }
 
 .jds-cell-switch__trigger:is([data-disabled="true"], :has(> .jds-switch__input:disabled)) {
-  opacity: var(--disabled-opacity);
+  opacity: var(--jds-disabled-opacity);
 }
 
 .jds-cell-switch__text {
@@ -44,7 +44,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   text-align: start;
-  color: var(--foreground);
+  color: var(--jds-foreground);
   font-size: .875rem;
   font-weight: 500;
   line-height: 1.25rem;
@@ -57,31 +57,31 @@
 }
 
 .jds-cell-switch--secondary {
-  --cell-switch-bg: var(--default);
-  --cell-switch-focus-bg: var(--default);
+  --cell-switch-bg: var(--jds-default);
+  --cell-switch-focus-bg: var(--jds-default);
   --cell-switch-shadow: 0 0 0 0 transparent;
-  --switch-control-bg: color-mix(in oklab, var(--muted) 20%, transparent);
+  --switch-control-bg: color-mix(in oklab, var(--jds-muted) 20%, transparent);
   --switch-control-bg-hover: var(--switch-control-bg);
-  --switch-control-bg-pressed: color-mix(in oklab, var(--muted) 30%, transparent);
+  --switch-control-bg-pressed: color-mix(in oklab, var(--jds-muted) 30%, transparent);
 }
 
 @media (hover: hover) {
   .jds-cell-switch .jds-cell-switch__trigger:is(:hover, [data-hovered="true"]) {
-    background-color: var(--field-hover);
-    border-color: var(--field-border-hover);
+    background-color: var(--jds-field-hover);
+    border-color: var(--jds-field-border-hover);
   }
 
   .jds-cell-switch .jds-cell-switch__trigger--secondary:is(:hover, [data-hovered="true"]) {
-    background-color: var(--default-hover);
+    background-color: var(--jds-default-hover);
   }
 }
 
 .jds-cell-switch .jds-cell-switch__trigger:is(:has(> .jds-switch__input:focus-visible), [data-focus-visible="true"]) {
   background-color: var(--cell-switch-focus-bg);
-  border-color: var(--field-border-focus);
+  border-color: var(--jds-field-border-focus);
   box-shadow:
-    0 0 0 var(--ring-offset-width) var(--background),
-    0 0 0 calc(2px + var(--ring-offset-width)) var(--focus),
+    0 0 0 var(--jds-ring-offset-width) var(--jds-background),
+    0 0 0 calc(2px + var(--jds-ring-offset-width)) var(--jds-focus),
     var(--cell-switch-shadow);
 }
 

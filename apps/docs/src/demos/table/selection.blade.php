@@ -37,7 +37,7 @@
         </x-jds::table.scroll-container>
     </x-jds::table>
 
-    <p aria-live="polite" style="margin: 0; font-size: .875rem; color: var(--muted);">
+    <p aria-live="polite" style="margin: 0; font-size: .875rem; color: var(--jds-muted);">
         Selected: <strong id="table-selection-summary">None</strong>
     </p>
 </div>

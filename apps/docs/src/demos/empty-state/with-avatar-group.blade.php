@@ -5,7 +5,7 @@
                 @foreach ([['John Doe', 'portrait-1.webp', 'JD'], ['Kate Wilson', 'portrait-2.webp', 'KW'], ['Emily Chen', 'portrait-3.webp', 'EC']] as [$name, $image, $initials])
                     <x-jds::avatar>
                         <x-jds::avatar.image :src="'/images/avatar/'.$image" :alt="$name" />
-                        <x-jds::avatar.fallback style="--avatar-fallback-foreground:var(--foreground)">{{ $initials }}</x-jds::avatar.fallback>
+                        <x-jds::avatar.fallback style="--avatar-fallback-foreground:var(--jds-foreground)">{{ $initials }}</x-jds::avatar.fallback>
                     </x-jds::avatar>
                 @endforeach
             </x-jds::avatar-group>

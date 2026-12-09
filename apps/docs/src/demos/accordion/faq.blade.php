@@ -17,11 +17,11 @@
 <div style="display: grid; gap: 1.5rem; width: 100%;">
     <header>
         <h2 style="margin: 0; font-size: 1.5rem; font-weight: 700;">자주 묻는 질문</h2>
-        <p style="margin: .25rem 0 1rem; color: var(--muted); font-size: 1.125rem; font-weight: 500;">주문, 라이선스, 지원에 관한 안내입니다.</p>
+        <p style="margin: .25rem 0 1rem; color: var(--jds-muted); font-size: 1.125rem; font-weight: 500;">주문, 라이선스, 지원에 관한 안내입니다.</p>
     </header>
     @foreach ($categories as $category => $items)
         <section>
-            <h3 style="margin: 0 0 .5rem; color: var(--muted); font-weight: 500;">{{ $category }}</h3>
+            <h3 style="margin: 0 0 .5rem; color: var(--jds-muted); font-weight: 500;">{{ $category }}</h3>
             <x-jds::accordion variant="surface" :aria-label="$category">
                 @foreach ($items as $title => $body)
                     <x-jds::accordion.item>

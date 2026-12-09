@@ -4,7 +4,7 @@
   --jds-button-bg-hover: var(--jds-button-bg);
   --jds-button-bg-pressed: var(--jds-button-bg-hover);
   --jds-button-fg: currentColor;
-  --jds-button-height: calc(var(--spacing) * 10);
+  --jds-button-height: calc(var(--jds-spacing) * 10);
   --jds-button-press-scale: 0.97;
 
   position: relative;
@@ -12,14 +12,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--spacing) * 2);
+  gap: calc(var(--jds-spacing) * 2);
   box-sizing: border-box;
   width: fit-content;
   height: var(--jds-button-height);
   margin: 0;
-  padding: 0 calc(var(--spacing) * 4);
+  padding: 0 calc(var(--jds-spacing) * 4);
   border: 0 solid;
-  border-radius: calc(var(--radius) * 3);
+  border-radius: calc(var(--jds-radius) * 3);
   appearance: none;
   background-color: var(--jds-button-bg);
   color: var(--jds-button-fg);
@@ -34,26 +34,26 @@
   outline-offset: 2px;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  cursor: var(--cursor-interactive);
+  cursor: var(--jds-cursor-interactive);
   transform: translateZ(0);
   transform-origin: center;
   transition:
-    transform 250ms var(--ease-smooth),
-    background-color 100ms var(--ease-out),
-    box-shadow 100ms var(--ease-out);
+    transform 250ms var(--jds-ease-smooth),
+    background-color 100ms var(--jds-ease-out),
+    box-shadow 100ms var(--jds-ease-out);
 }
 
 .jds-button:focus-visible:not([data-focused]),
 .jds-button[data-focus-visible="true"] {
   box-shadow:
-    0 0 0 var(--ring-offset-width) var(--background),
-    0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus);
+    0 0 0 var(--jds-ring-offset-width) var(--jds-background),
+    0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
 }
 
 .jds-button:disabled,
 .jds-button[aria-disabled="true"] {
-  opacity: var(--disabled-opacity);
-  cursor: var(--cursor-disabled);
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
   pointer-events: none;
 }
 
@@ -76,9 +76,9 @@
 }
 
 .jds-button svg:not([data-slot="spinner"] svg, [data-slot="link-icon"] svg) {
-  width: calc(var(--spacing) * 5);
-  height: calc(var(--spacing) * 5);
-  margin: calc(var(--spacing) * 0.5) calc(var(--spacing) * -0.5);
+  width: calc(var(--jds-spacing) * 5);
+  height: calc(var(--jds-spacing) * 5);
+  margin: calc(var(--jds-spacing) * 0.5) calc(var(--jds-spacing) * -0.5);
   flex-shrink: 0;
   align-self: center;
   pointer-events: none;
@@ -86,25 +86,25 @@
 
 @media (width >= 40rem) {
   .jds-button svg:not([data-slot="spinner"] svg, [data-slot="link-icon"] svg) {
-    width: calc(var(--spacing) * 4);
-    height: calc(var(--spacing) * 4);
-    margin-block: var(--spacing);
+    width: calc(var(--jds-spacing) * 4);
+    height: calc(var(--jds-spacing) * 4);
+    margin-block: var(--jds-spacing);
   }
 }
 
 .jds-button--sm {
-  --jds-button-height: calc(var(--spacing) * 9);
+  --jds-button-height: calc(var(--jds-spacing) * 9);
   --jds-button-press-scale: 0.98;
-  padding-inline: calc(var(--spacing) * 3);
+  padding-inline: calc(var(--jds-spacing) * 3);
 }
 
 .jds-button--sm svg:not([data-slot="spinner"] svg, [data-slot="link-icon"] svg) {
-  width: calc(var(--spacing) * 4);
-  height: calc(var(--spacing) * 4);
+  width: calc(var(--jds-spacing) * 4);
+  height: calc(var(--jds-spacing) * 4);
 }
 
 .jds-button--lg {
-  --jds-button-height: calc(var(--spacing) * 11);
+  --jds-button-height: calc(var(--jds-spacing) * 11);
   --jds-button-press-scale: 0.96;
   font-size: 1rem;
   line-height: 1.5;
@@ -112,57 +112,57 @@
 
 @media (width >= 48rem) {
   .jds-button {
-    --jds-button-height: calc(var(--spacing) * 9);
+    --jds-button-height: calc(var(--jds-spacing) * 9);
   }
 
   .jds-button--sm {
-    --jds-button-height: calc(var(--spacing) * 8);
+    --jds-button-height: calc(var(--jds-spacing) * 8);
   }
 
   .jds-button--lg {
-    --jds-button-height: calc(var(--spacing) * 10);
+    --jds-button-height: calc(var(--jds-spacing) * 10);
   }
 }
 
 .jds-button--primary {
-  --jds-button-bg: var(--accent);
-  --jds-button-bg-hover: var(--accent-hover);
-  --jds-button-fg: var(--accent-foreground);
+  --jds-button-bg: var(--jds-accent);
+  --jds-button-bg-hover: var(--jds-accent-hover);
+  --jds-button-fg: var(--jds-accent-foreground);
 }
 
 .jds-button--secondary,
 .jds-button--tertiary {
-  --jds-button-bg: var(--default);
-  --jds-button-bg-hover: var(--default-hover);
+  --jds-button-bg: var(--jds-default);
+  --jds-button-bg-hover: var(--jds-default-hover);
 }
 
 .jds-button--secondary {
-  --jds-button-fg: var(--accent-soft-foreground);
+  --jds-button-fg: var(--jds-accent-soft-foreground);
 }
 
 .jds-button--ghost,
 .jds-button--outline {
-  --jds-button-bg-hover: var(--default);
-  --jds-button-bg-pressed: var(--default);
-  --jds-button-fg: var(--default-foreground);
+  --jds-button-bg-hover: var(--jds-default);
+  --jds-button-bg-pressed: var(--jds-default);
+  --jds-button-fg: var(--jds-default-foreground);
 }
 
 .jds-button--outline {
-  --jds-button-bg-hover: color-mix(in srgb, var(--default) 60%, transparent);
+  --jds-button-bg-hover: color-mix(in srgb, var(--jds-default) 60%, transparent);
   border-width: 1px;
-  border-color: var(--border);
+  border-color: var(--jds-border);
 }
 
 .jds-button--danger {
-  --jds-button-bg: var(--danger);
-  --jds-button-bg-hover: var(--danger-hover);
-  --jds-button-fg: var(--danger-foreground);
+  --jds-button-bg: var(--jds-danger);
+  --jds-button-bg-hover: var(--jds-danger-hover);
+  --jds-button-fg: var(--jds-danger-foreground);
 }
 
 .jds-button--danger-soft {
-  --jds-button-bg: var(--danger-soft);
-  --jds-button-bg-hover: var(--danger-soft-hover);
-  --jds-button-fg: var(--danger-soft-foreground);
+  --jds-button-bg: var(--jds-danger-soft);
+  --jds-button-bg-hover: var(--jds-danger-soft-hover);
+  --jds-button-fg: var(--jds-danger-soft-foreground);
 }
 
 .jds-button--icon-only {

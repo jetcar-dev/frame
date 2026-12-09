@@ -1,15 +1,15 @@
 <style>
     .billing-tabs > .jds-tabs__list-container { border-radius: 0; background: transparent; }
     .billing-tabs .jds-tabs__list {
-        border: 1px solid color-mix(in oklab, var(--accent) 10%, transparent);
-        border-radius: calc(var(--radius) * 1.5);
-        background: color-mix(in oklab, var(--accent-soft) 30%, transparent);
+        border: 1px solid color-mix(in oklab, var(--jds-accent) 10%, transparent);
+        border-radius: calc(var(--jds-radius) * 1.5);
+        background: color-mix(in oklab, var(--jds-accent-soft) 30%, transparent);
     }
-    .billing-tabs .jds-tabs__tab { border-radius: var(--radius); opacity: 1; }
-    .billing-tabs .jds-tabs__tab:is(:hover, [data-hovered="true"]):not([data-selected="true"]) { background: var(--accent-soft); color: var(--accent-soft-foreground); }
-    .billing-tabs .jds-tabs__tab:is(:active, [data-pressed="true"]):not([data-selected="true"]) { background: var(--accent-soft-hover); }
-    .billing-tabs .jds-tabs__tab[data-selected="true"] { color: var(--accent-foreground); }
-    .billing-tabs .jds-tabs__indicator { border-radius: var(--radius); background: var(--accent); box-shadow: none; }
+    .billing-tabs .jds-tabs__tab { border-radius: var(--jds-radius); opacity: 1; }
+    .billing-tabs .jds-tabs__tab:is(:hover, [data-hovered="true"]):not([data-selected="true"]) { background: var(--jds-accent-soft); color: var(--jds-accent-soft-foreground); }
+    .billing-tabs .jds-tabs__tab:is(:active, [data-pressed="true"]):not([data-selected="true"]) { background: var(--jds-accent-soft-hover); }
+    .billing-tabs .jds-tabs__tab[data-selected="true"] { color: var(--jds-accent-foreground); }
+    .billing-tabs .jds-tabs__indicator { border-radius: var(--jds-radius); background: var(--jds-accent); box-shadow: none; }
 </style>
 
 @php
@@ -32,6 +32,6 @@
     </x-jds::tabs.list-container>
 
     @foreach ($items as [$key, $label, $body])
-        <x-jds::tabs.panel :tab-key="$key" style="padding-top: .75rem; font-size: .875rem; color: var(--muted);">{{ $body }}</x-jds::tabs.panel>
+        <x-jds::tabs.panel :tab-key="$key" style="padding-top: .75rem; font-size: .875rem; color: var(--jds-muted);">{{ $body }}</x-jds::tabs.panel>
     @endforeach
 </x-jds::tabs>

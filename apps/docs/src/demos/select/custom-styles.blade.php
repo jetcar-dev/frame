@@ -1,27 +1,27 @@
 <style>
     .plan-label {
-        color: var(--foreground);
+        color: var(--jds-foreground);
         font-weight: 500;
     }
     .plan-trigger {
-        border-radius: calc(var(--radius) * 1.5);
-        background: var(--default);
+        border-radius: calc(var(--jds-radius) * 1.5);
+        background: var(--jds-default);
     }
     .plan-popover {
         padding: .25rem;
-        border: 1px solid var(--border);
-        border-radius: var(--field-radius);
-        background: var(--surface);
+        border: 1px solid var(--jds-border);
+        border-radius: var(--jds-field-radius);
+        background: var(--jds-surface);
         box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
     }
     .plan-popover .jds-list-box-item {
-        border-radius: var(--radius);
+        border-radius: var(--jds-radius);
     }
     .plan-popover .jds-list-box-item[data-focused="true"] {
-        background: color-mix(in oklab, var(--accent) 10%, transparent);
+        background: color-mix(in oklab, var(--jds-accent) 10%, transparent);
     }
     .plan-popover .jds-list-box-item[data-selected="true"] {
-        color: var(--foreground);
+        color: var(--jds-foreground);
     }
 </style>
 

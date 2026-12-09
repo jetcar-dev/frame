@@ -50,17 +50,17 @@
     .demo-alert-controlled { display: grid; gap: 32px; width: min(100%, 28rem); }
     .demo-alert-controlled > section { display: grid; gap: 12px; }
     .demo-alert-controlled h3 { margin: 0; font-size: 18px; font-weight: 600; line-height: 28px; }
-    .demo-alert-controlled > section > p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.625; }
+    .demo-alert-controlled > section > p { margin: 0; color: var(--jds-muted); font-size: 14px; line-height: 1.625; }
     .demo-alert-controls {
         display: grid;
         gap: 12px;
         padding: 16px;
         border-radius: 16px;
-        background: var(--surface);
+        background: var(--jds-surface);
         box-shadow: 0 1px 3px rgb(0 0 0 / 10%), 0 1px 2px -1px rgb(0 0 0 / 10%);
     }
-    .demo-alert-controls p { margin: 0; color: var(--muted); font-size: 12px; line-height: 16px; }
-    .demo-alert-controls code { color: var(--foreground); font-weight: 500; }
+    .demo-alert-controls p { margin: 0; color: var(--jds-muted); font-size: 12px; line-height: 16px; }
+    .demo-alert-controls code { color: var(--jds-foreground); font-weight: 500; }
 </style>
 
 <script>

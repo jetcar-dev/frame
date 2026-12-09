@@ -21,6 +21,6 @@
     </x-jds::tabs.list-container>
 
     @foreach ($items as [$key, $label, $body])
-        <x-jds::tabs.panel :tab-key="$key" style="padding-inline: 1rem; font-size: .875rem; color: var(--muted);">{{ $body }}</x-jds::tabs.panel>
+        <x-jds::tabs.panel :tab-key="$key" style="padding-inline: 1rem; font-size: .875rem; color: var(--jds-muted);">{{ $body }}</x-jds::tabs.panel>
     @endforeach
 </x-jds::tabs>

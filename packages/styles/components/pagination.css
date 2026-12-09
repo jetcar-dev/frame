@@ -22,7 +22,7 @@
 
 .jds-pagination__summary {
   gap: .5rem;
-  color: var(--muted);
+  color: var(--jds-muted);
 }
 
 .jds-pagination__content {
@@ -53,40 +53,40 @@
   user-select: none;
 }
 
-.jds-pagination__ellipsis { color: var(--muted); }
+.jds-pagination__ellipsis { color: var(--jds-muted); }
 
 .jds-pagination__link {
   --pagination-link-bg: transparent;
-  --pagination-link-bg-hover: var(--default-hover);
-  --pagination-link-bg-pressed: var(--default-hover);
-  --pagination-link-fg: var(--default-foreground);
+  --pagination-link-bg-hover: var(--jds-default-hover);
+  --pagination-link-bg-pressed: var(--jds-default-hover);
+  --pagination-link-fg: var(--jds-default-foreground);
   position: relative;
   isolation: isolate;
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: calc(var(--radius) * 3);
+  border-radius: calc(var(--jds-radius) * 3);
   outline: none;
   font-family: inherit;
   font-weight: 500;
   white-space: nowrap;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
-  cursor: var(--cursor-interactive);
+  cursor: var(--jds-cursor-interactive);
   background-color: var(--pagination-link-bg);
   color: var(--pagination-link-fg);
   transform: translateZ(0);
-  transition: transform 250ms var(--ease-smooth), background-color 100ms var(--ease-out), box-shadow 100ms var(--ease-out);
+  transition: transform 250ms var(--jds-ease-smooth), background-color 100ms var(--jds-ease-out), box-shadow 100ms var(--jds-ease-out);
 }
 
 .jds-pagination__link:is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
-  box-shadow: 0 0 0 var(--ring-offset-width) var(--background),
-    0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus);
+  box-shadow: 0 0 0 var(--jds-ring-offset-width) var(--jds-background),
+    0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
 }
 
 .jds-pagination__link:is(:disabled, [aria-disabled="true"]) {
-  opacity: var(--disabled-opacity);
-  cursor: var(--cursor-disabled);
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
   pointer-events: none;
 }
 
@@ -101,7 +101,7 @@
   transform: scale(var(--jds-pagination-pressed-scale));
 }
 
-.jds-pagination__link:is([data-active="true"], [aria-current="page"]) { --pagination-link-bg: var(--default); }
+.jds-pagination__link:is([data-active="true"], [aria-current="page"]) { --pagination-link-bg: var(--jds-default); }
 
 .jds-pagination__link--nav {
   width: auto;

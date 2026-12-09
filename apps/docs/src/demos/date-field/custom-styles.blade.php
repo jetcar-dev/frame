@@ -1,8 +1,8 @@
 <style>
     .due-date .jds-date-input-group {
-        border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+        border: 1px solid color-mix(in oklab, var(--jds-border) 80%, transparent);
         border-radius: 12px;
-        background-color: var(--default);
+        background-color: var(--jds-default);
         box-shadow: var(--shadow-sm);
     }
 </style>

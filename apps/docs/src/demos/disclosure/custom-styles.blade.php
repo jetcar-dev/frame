@@ -2,7 +2,7 @@
     .custom-disclosure {
         --demo-neutral-50: oklch(0.985 0 0);
         --demo-neutral-900: oklch(0.205 0 0);
-        --demo-border: color-mix(in oklab, var(--border) 70%, transparent);
+        --demo-border: color-mix(in oklab, var(--jds-border) 70%, transparent);
         width: 100%;
         max-width: 24rem;
     }
@@ -10,35 +10,35 @@
         width: 100%;
         justify-content: space-between;
         border: 1px solid var(--demo-border);
-        border-radius: calc(var(--radius) * 1.5);
+        border-radius: calc(var(--jds-radius) * 1.5);
         background-image: linear-gradient(to bottom, color-mix(in oklab, var(--demo-neutral-50) 90%, transparent), white);
-        color: var(--foreground);
+        color: var(--jds-foreground);
         box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 0 0 1px rgb(0 0 0 / .05);
-        --jds-button-bg-hover: color-mix(in oklab, var(--muted) 30%, transparent);
+        --jds-button-bg-hover: color-mix(in oklab, var(--jds-muted) 30%, transparent);
     }
     .custom-disclosure .custom-trigger:is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
-        box-shadow: 0 0 0 var(--ring-offset-width) var(--background),
-            0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus);
+        box-shadow: 0 0 0 var(--jds-ring-offset-width) var(--jds-background),
+            0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
     }
     .custom-disclosure .custom-trigger-label { display: inline-flex; align-items: center; gap: .5rem; }
-    .custom-disclosure .custom-trigger svg { width: 1rem; height: 1rem; color: var(--muted); }
+    .custom-disclosure .custom-trigger svg { width: 1rem; height: 1rem; color: var(--jds-muted); }
     .custom-disclosure .custom-body {
         margin-top: .5rem;
         padding: 1rem;
         border: 1px solid var(--demo-border);
-        border-radius: calc(var(--radius) * 1.5);
-        background: color-mix(in oklab, var(--surface) 50%, transparent);
-        color: var(--muted);
+        border-radius: calc(var(--jds-radius) * 1.5);
+        background: color-mix(in oklab, var(--jds-surface) 50%, transparent);
+        color: var(--jds-muted);
         font-size: .875rem;
         line-height: 1.625;
     }
-    :is([data-theme="dark"], .dark) .custom-disclosure .custom-trigger {
+    :is([data-jds-theme="dark"], .dark) .custom-disclosure .custom-trigger {
         background-image: linear-gradient(to bottom, color-mix(in oklab, var(--demo-neutral-900) 80%, transparent), var(--demo-neutral-900));
     }
-    :is([data-theme="dark"], .dark) .custom-disclosure .custom-trigger:not(:focus-visible, [data-focus-visible="true"]) {
+    :is([data-jds-theme="dark"], .dark) .custom-disclosure .custom-trigger:not(:focus-visible, [data-focus-visible="true"]) {
         box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 0 0 1px rgb(255 255 255 / .10);
     }
-    :is([data-theme="dark"], .dark) .custom-disclosure .custom-body { background: color-mix(in oklab, var(--demo-neutral-900) 50%, transparent); }
+    :is([data-jds-theme="dark"], .dark) .custom-disclosure .custom-body { background: color-mix(in oklab, var(--demo-neutral-900) 50%, transparent); }
 </style>
 
 <x-jds::disclosure class="custom-disclosure">

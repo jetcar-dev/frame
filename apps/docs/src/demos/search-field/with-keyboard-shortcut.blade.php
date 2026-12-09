@@ -8,7 +8,7 @@
         </x-jds::search-field.group>
         <x-jds::description>Use keyboard shortcut to quickly focus this field</x-jds::description>
     </x-jds::search-field>
-    <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px; font-size:.875rem; color:var(--muted)">
+    <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px; font-size:.875rem; color:var(--jds-muted)">
         <span>Press</span>
         <x-jds::kbd>
             <x-jds::kbd.abbr key-value="shift" />

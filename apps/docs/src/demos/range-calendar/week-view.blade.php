@@ -7,13 +7,13 @@
         height: 2.25rem;
         margin-top: .25rem;
         padding-inline: .75rem 1.75rem;
-        border: var(--border-width-field) solid var(--field-border);
-        border-radius: var(--field-radius);
-        background: var(--field-background);
-        color: var(--field-foreground);
+        border: var(--border-width-field) solid var(--jds-field-border);
+        border-radius: var(--jds-field-radius);
+        background: var(--jds-field-background);
+        color: var(--jds-field-foreground);
         font: inherit;
         font-size: .875rem;
-        box-shadow: var(--field-shadow);
+        box-shadow: var(--jds-field-shadow);
     }
 </style>
 
@@ -29,7 +29,7 @@
             <option value="6">6 weeks</option>
             <option value="8">8 weeks</option>
         </select>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="position: absolute; inset: auto 8px 10px auto; color: var(--muted); pointer-events: none;">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="position: absolute; inset: auto 8px 10px auto; color: var(--jds-muted); pointer-events: none;">
             <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
     </div>

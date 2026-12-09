@@ -35,7 +35,7 @@
         </x-jds::select.popover>
     </x-jds::select>
     <x-jds::button id="toggle-select" aria-controls="open-select" aria-expanded="false">Open Select</x-jds::button>
-    <output id="open-select-result" style="color: var(--muted); font-size: .875rem;">Select is closed</output>
+    <output id="open-select-result" style="color: var(--jds-muted); font-size: .875rem;">Select is closed</output>
 </div>
 
 <script>

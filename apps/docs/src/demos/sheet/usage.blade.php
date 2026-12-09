@@ -11,7 +11,7 @@
                     <x-jds::sheet.heading>Sheet Title</x-jds::sheet.heading>
                 </x-jds::sheet.header>
                 <x-jds::sheet.body>
-                    <p style="margin:0; font-size:14px; line-height:20px; color:var(--muted)">
+                    <p style="margin:0; font-size:14px; line-height:20px; color:var(--jds-muted)">
                         This is a bottom sheet built with smooth drag-to-dismiss animations. Try dragging
                         the handle down to close, or use the close button.
                     </p>

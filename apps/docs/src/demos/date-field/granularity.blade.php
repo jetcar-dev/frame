@@ -46,11 +46,11 @@
         padding-inline: 12px 8px;
         border: 0;
         border-radius: 12px;
-        color: var(--default-foreground);
-        background: var(--default);
+        color: var(--jds-default-foreground);
+        background: var(--jds-default);
         font: inherit;
         font-size: .875rem;
     }
-    .date-granularity-select:hover { background: var(--default-hover); }
-    .date-granularity-info { color: var(--muted); vertical-align: middle; }
+    .date-granularity-select:hover { background: var(--jds-default-hover); }
+    .date-granularity-info { color: var(--jds-muted); vertical-align: middle; }
 </style>

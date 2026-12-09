@@ -3,7 +3,7 @@
         --gradient-base: black;
         background: linear-gradient(to top, color-mix(in oklab, var(--gradient-base) 80%, transparent), color-mix(in oklab, var(--gradient-base) 40%, transparent), transparent);
     }
-    [data-theme="dark"] .gradient-modal-backdrop { --gradient-base: var(--surface-tertiary); }
+    [data-jds-theme="dark"] .gradient-modal-backdrop { --gradient-base: var(--jds-surface-tertiary); }
     @media (min-width: 40rem) {
         .gradient-modal-dialog { max-width: 360px; }
     }
@@ -15,7 +15,7 @@
         <x-jds::modal.container>
             <x-jds::modal.dialog class="gradient-modal-dialog">
                 <x-jds::modal.header style="align-items: center; text-align: center;">
-                    <x-jds::modal.icon aria-hidden="true" style="background: var(--accent-soft); color: var(--accent-soft-foreground);">
+                    <x-jds::modal.icon aria-hidden="true" style="background: var(--jds-accent-soft); color: var(--jds-accent-soft-foreground);">
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
                             <path d="M10 2l1.8 5.8L18 10l-6.2 2.2L10 18l-1.8-5.8L2 10l6.2-2.2L10 2Z" />
                         </svg>

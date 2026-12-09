@@ -8,21 +8,23 @@ JET의 테마는 CSS 변수와 BEM 클래스로 색상부터 컴포넌트 스타
 
 ## 동작 방식
 
-기본 테마는 `:root`에 정의하고, `data-theme`으로 모드별 값을 지정합니다. Blade가 출력하는 BEM 클래스는 해당 영역의 CSS 변수를 참조합니다. 기본 스타일, 테마, 컴포넌트, 앱 재정의의 우선순위는 CSS 레이어로 정합니다.
+기본 테마는 `:root`에 정의하고, `data-jds-theme`으로 모드별 값을 지정합니다. Blade가 출력하는 BEM 클래스는 해당 영역의 CSS 변수를 참조합니다. 기본 스타일, 테마, 컴포넌트, 앱 재정의의 우선순위는 CSS 레이어로 정합니다.
 
-- `--accent`, `--surface`처럼 접미사가 없는 색상 변수는 배경에 사용합니다.
-- `--accent-foreground`, `--surface-foreground`처럼 `-foreground`로 끝나는 변수는 해당 배경 위의 텍스트와 아이콘에 사용합니다.
+기존 테마를 가져올 때는 `data-theme="dark"` 또는 `.dark` 대신 `data-jds-theme="dark"`를 사용하고, `--accent`처럼 공통 테마 값을 재정의하던 CSS는 `--jds-accent`로 바꿉니다. `data-scrollbar`와 `data-vibrant-palette`도 각각 `data-jds-scrollbar`, `data-jds-vibrant-palette`로 바꿉니다. 공개 `data-slot`은 바뀌지 않습니다.
+
+- `--jds-accent`, `--jds-surface`처럼 접미사가 없는 색상 변수는 배경에 사용합니다.
+- `--jds-accent-foreground`, `--jds-surface-foreground`처럼 `-foreground`로 끝나는 변수는 해당 배경 위의 텍스트와 아이콘에 사용합니다.
 - `-hover`와 `-soft` 등 상태와 강조 강도는 테마의 기본 색상에서 파생할 수 있습니다.
 
 ## 빠른 시작
 
 **테마 적용하기**
 
-Blade 레이아웃의 `<html>`에 `data-theme`를 지정합니다. 다음은 서버에서 전달한 값이 `dark`인 경우 다크 테마를 적용하는 예입니다.
+Blade 레이아웃의 `<html>`에 `data-jds-theme`를 지정합니다. 다음은 서버에서 전달한 값이 `dark`인 경우 다크 테마를 적용하는 예입니다.
 
 ```blade
 <!doctype html>
-<html lang="ko" data-theme="{{ ($theme ?? 'light') === 'dark' ? 'dark' : 'light' }}">
+<html lang="ko" data-jds-theme="{{ ($theme ?? 'light') === 'dark' ? 'dark' : 'light' }}">
     <body class="app-shell">
         {{ $slot }}
     </body>
@@ -31,8 +33,8 @@ Blade 레이아웃의 `<html>`에 `data-theme`를 지정합니다. 다음은 서
 
 ```css
 .app-shell {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--jds-background);
+  color: var(--jds-foreground);
 }
 ```
 
@@ -40,15 +42,15 @@ Blade 레이아웃의 `<html>`에 `data-theme`를 지정합니다. 다음은 서
 
 ```html
 <!-- Light -->
-<html lang="ko" data-theme="light">
+<html lang="ko" data-jds-theme="light">
 
 <!-- Dark -->
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-jds-theme="dark">
 ```
 
 **브라우저에서 전환하기**
 
-앱에서 제공하는 전환 버튼을 클릭하면 루트의 `data-theme`를 바꿀 수 있습니다. 서버에서 선택값을 관리한다면 다음 렌더링에도 같은 값이 전달되게 합니다.
+앱에서 제공하는 전환 버튼을 클릭하면 루트의 `data-jds-theme`를 바꿀 수 있습니다. 서버에서 선택값을 관리한다면 다음 렌더링에도 같은 값이 전달되게 합니다.
 
 ```html
 <button type="button" id="theme-toggle">Light / Dark 전환</button>
@@ -58,7 +60,7 @@ Blade 레이아웃의 `<html>`에 `data-theme`를 지정합니다. 다음은 서
 const root = document.documentElement;
 
 document.querySelector('#theme-toggle')?.addEventListener('click', () => {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  root.dataset.jdsTheme = root.dataset.jdsTheme === 'dark' ? 'light' : 'dark';
 });
 ```
 
@@ -68,8 +70,8 @@ document.querySelector('#theme-toggle')?.addEventListener('click', () => {
 
 ```css
 :root {
-  --accent: oklch(0.7 0.25 260);
-  --success: oklch(0.65 0.15 155);
+  --jds-accent: oklch(0.7 0.25 260);
+  --jds-success: oklch(0.65 0.15 155);
 }
 ```
 
@@ -82,57 +84,57 @@ document.querySelector('#theme-toggle')?.addEventListener('click', () => {
 
 ```css
 /* themes/ocean.css */
-[data-theme="ocean"] {
-  color-scheme: light;
-  --background: oklch(0.985 0.015 225);
-  --foreground: var(--eclipse);
-  --surface: var(--white);
-  --surface-foreground: var(--foreground);
-  --overlay: var(--white);
-  --overlay-foreground: var(--foreground);
-  --muted: oklch(0.5517 0.0138 285.94);
-  --default: oklch(94% 0.001 286.375);
-  --default-foreground: var(--eclipse);
-  --accent: oklch(0.45 0.15 230);
-  --accent-foreground: var(--snow);
-  --field-background: var(--white);
-  --field-foreground: var(--eclipse);
-  --warning: oklch(0.7819 0.1585 72.33);
-  --danger: oklch(0.6532 0.2328 25.74);
-  --border: oklch(0.5 0.06 230 / 22%);
-  --separator: oklch(92% 0.004 286.32);
+[data-jds-theme="ocean"] {
+  --jds-color-scheme: light;
+  --jds-background: oklch(0.985 0.015 225);
+  --jds-foreground: var(--jds-eclipse);
+  --jds-surface: var(--jds-white);
+  --jds-surface-foreground: var(--jds-foreground);
+  --jds-overlay: var(--jds-white);
+  --jds-overlay-foreground: var(--jds-foreground);
+  --jds-muted: oklch(0.5517 0.0138 285.94);
+  --jds-default: oklch(94% 0.001 286.375);
+  --jds-default-foreground: var(--jds-eclipse);
+  --jds-accent: oklch(0.45 0.15 230);
+  --jds-accent-foreground: var(--jds-snow);
+  --jds-field-background: var(--jds-white);
+  --jds-field-foreground: var(--jds-eclipse);
+  --jds-warning: oklch(0.7819 0.1585 72.33);
+  --jds-danger: oklch(0.6532 0.2328 25.74);
+  --jds-border: oklch(0.5 0.06 230 / 22%);
+  --jds-separator: oklch(92% 0.004 286.32);
 }
 
-[data-theme="ocean-dark"] {
-  color-scheme: dark;
-  --background: oklch(0.14 0.02 230);
-  --foreground: var(--snow);
-  --surface: var(--eclipse);
-  --surface-foreground: var(--foreground);
-  --overlay: oklch(0.22 0.0059 285.89);
-  --overlay-foreground: var(--foreground);
-  --muted: oklch(70.5% 0.015 286.067);
-  --default: oklch(27.4% 0.006 286.033);
-  --default-foreground: var(--snow);
-  --accent: oklch(0.86 0.08 230);
-  --accent-foreground: var(--eclipse);
-  --field-background: var(--default);
-  --field-foreground: var(--foreground);
-  --warning: oklch(0.8203 0.1388 76.34);
-  --danger: oklch(0.594 0.1967 24.63);
-  --border: oklch(22% 0.006 286.033);
-  --separator: oklch(22% 0.006 286.033);
+[data-jds-theme="ocean-dark"] {
+  --jds-color-scheme: dark;
+  --jds-background: oklch(0.14 0.02 230);
+  --jds-foreground: var(--jds-snow);
+  --jds-surface: var(--jds-eclipse);
+  --jds-surface-foreground: var(--jds-foreground);
+  --jds-overlay: oklch(0.22 0.0059 285.89);
+  --jds-overlay-foreground: var(--jds-foreground);
+  --jds-muted: oklch(70.5% 0.015 286.067);
+  --jds-default: oklch(27.4% 0.006 286.033);
+  --jds-default-foreground: var(--jds-snow);
+  --jds-accent: oklch(0.86 0.08 230);
+  --jds-accent-foreground: var(--jds-eclipse);
+  --jds-field-background: var(--jds-default);
+  --jds-field-foreground: var(--jds-foreground);
+  --jds-warning: oklch(0.8203 0.1388 76.34);
+  --jds-danger: oklch(0.594 0.1967 24.63);
+  --jds-border: oklch(22% 0.006 286.033);
+  --jds-separator: oklch(22% 0.006 286.033);
 }
 
-[data-theme="ocean"],
-[data-theme="ocean-dark"] {
-  --field-placeholder: var(--muted);
-  --success: oklch(0.7329 0.1935 150.81);
-  --success-foreground: var(--eclipse);
-  --warning-foreground: var(--eclipse);
-  --danger-foreground: var(--snow);
-  --focus: var(--accent);
-  --link: var(--accent);
+[data-jds-theme="ocean"],
+[data-jds-theme="ocean-dark"] {
+  --jds-field-placeholder: var(--jds-muted);
+  --jds-success: oklch(0.7329 0.1935 150.81);
+  --jds-success-foreground: var(--jds-eclipse);
+  --jds-warning-foreground: var(--jds-eclipse);
+  --jds-danger-foreground: var(--jds-snow);
+  --jds-focus: var(--jds-accent);
+  --jds-link: var(--jds-accent);
 }
 ```
 
@@ -151,13 +153,13 @@ document.querySelector('#theme-toggle')?.addEventListener('click', () => {
 
 ```html
 <!-- Ocean Light -->
-<html lang="ko" data-theme="ocean">
+<html lang="ko" data-jds-theme="ocean">
 
 <!-- Ocean Dark -->
-<html lang="ko" data-theme="ocean-dark">
+<html lang="ko" data-jds-theme="ocean-dark">
 ```
 
-`color-scheme`에 따라 브라우저 기본 폼 컨트롤과 스크롤바도 각 모드에 맞게 표시됩니다.
+`--jds-color-scheme`은 Frame 내부 브라우저 기본 컨트롤과 스크롤바에 적용됩니다. 기존 앱의 `color-scheme`은 바꾸지 않습니다.
 
 ## 컴포넌트 사용자 정의
 
@@ -170,12 +172,12 @@ document.querySelector('#theme-toggle')?.addEventListener('click', () => {
   }
 
   .jds-button--primary {
-    background-color: var(--accent);
-    color: var(--accent-foreground);
+    background-color: var(--jds-accent);
+    color: var(--jds-accent-foreground);
   }
 
   .jds-button--primary:hover {
-    background-color: var(--accent-hover);
+    background-color: var(--jds-accent-hover);
   }
 
   .jds-accordion__trigger {
@@ -221,9 +223,9 @@ document.querySelector('#theme-toggle')?.addEventListener('click', () => {
 
 @layer components {
   .jds-button {
-    border-radius: var(--radius);
-    background-color: var(--default);
-    color: var(--default-foreground);
+    border-radius: var(--jds-radius);
+    background-color: var(--jds-default);
+    color: var(--jds-default-foreground);
   }
 }
 ```
@@ -234,12 +236,12 @@ document.querySelector('#theme-toggle')?.addEventListener('click', () => {
 
 ```css
 :root,
-[data-theme="light"] {
+[data-jds-theme="light"] {
   --info: oklch(0.6 0.15 210);
   --info-foreground: oklch(0.98 0 0);
 }
 
-[data-theme="dark"] {
+[data-jds-theme="dark"] {
   --info: oklch(0.7 0.12 210);
   --info-foreground: oklch(0.15 0 0);
 }
@@ -258,45 +260,45 @@ document.querySelector('#theme-toggle')?.addEventListener('click', () => {
 
 | 구분 | 예시 | 역할 |
 | --- | --- | --- |
-| 기본 변수 | `--white`, `--black`, `--spacing`, `--radius` | 공통 색상과 스타일 단위 |
-| 테마 변수 | `--background`, `--surface`, `--field-background`, `--scrollbar-thumb` | 모드별 배경, 컨테이너, 입력 필드, 스크롤바 |
-| 파생 변수 | `--accent-hover`, `--accent-soft`, `--separator-secondary` | 기본 토큰을 조합해 만든 상태와 대비 단계 |
+| 기본 변수 | `--jds-white`, `--black`, `--jds-spacing`, `--jds-radius` | 공통 색상과 스타일 단위 |
+| 테마 변수 | `--jds-background`, `--jds-surface`, `--jds-field-background`, `--jds-scrollbar-thumb` | 모드별 배경, 컨테이너, 입력 필드, 스크롤바 |
+| 파생 변수 | `--jds-accent-hover`, `--jds-accent-soft`, `--jds-separator-secondary` | 기본 토큰을 조합해 만든 상태와 대비 단계 |
 
 <details className="docs-code-details">
 <summary>CSS 변수 연결 예제 보기</summary>
 
 ```css
-[data-theme="light"] {
-  --field-background: var(--white);
-  --field-foreground: var(--foreground);
-  --field-border: transparent;
-  --field-hover: color-mix(in oklab, var(--field-background) 90%, var(--field-foreground));
-  --field-focus: var(--field-background);
+[data-jds-theme="light"] {
+  --jds-field-background: var(--jds-white);
+  --jds-field-foreground: var(--jds-foreground);
+  --jds-field-border: transparent;
+  --jds-field-hover: color-mix(in oklab, var(--jds-field-background) 90%, var(--jds-field-foreground));
+  --jds-field-focus: var(--jds-field-background);
 }
 
 .jds-input {
-  background-color: var(--field-background);
-  color: var(--field-foreground);
-  border-color: var(--field-border);
+  background-color: var(--jds-field-background);
+  color: var(--jds-field-foreground);
+  border-color: var(--jds-field-border);
 }
 
 .jds-input:hover {
-  background-color: var(--field-hover);
+  background-color: var(--jds-field-hover);
 }
 
 .jds-input:focus-visible {
-  background-color: var(--field-focus);
-  outline: 2px solid var(--focus);
+  background-color: var(--jds-field-focus);
+  outline: 2px solid var(--jds-focus);
 }
 ```
 
 </details>
 
-입력 필드의 배경, 테두리, hover, focus를 조정할 때는 `--field-*` 변수를 사용합니다. 카드 같은 컨테이너는 `--surface`를 참조합니다. 토큰의 이름과 역할은 [색상](/docs/getting-started/colors)에 정리되어 있습니다.
+입력 필드의 배경, 테두리, hover, focus를 조정할 때는 `--field-*` 변수를 사용합니다. 카드 같은 컨테이너는 `--jds-surface`를 참조합니다. 토큰의 이름과 역할은 [색상](/docs/getting-started/colors)에 정리되어 있습니다.
 
 ## 스크롤바
 
-테이블, 팝오버, 드로어의 스크롤 영역에 같은 스타일을 적용할 수 있습니다. `data-scrollbar`는 문서 루트, 컴포넌트 루트, 개별 스크롤 영역에 지정할 수 있습니다. CSS 변수를 상속받는 스크롤 영역에 해당 설정이 적용됩니다.
+테이블, 팝오버, 드로어의 스크롤 영역에 같은 스타일을 적용할 수 있습니다. `data-jds-scrollbar`는 문서 루트, 컴포넌트 루트, 개별 스크롤 영역에 지정할 수 있습니다. CSS 변수를 상속받는 스크롤 영역에 해당 설정이 적용됩니다.
 
 | 값 | 동작 |
 | --- | --- |
@@ -305,11 +307,11 @@ document.querySelector('#theme-toggle')?.addEventListener('click', () => {
 | `none` | 스크롤바를 숨기고 스크롤 동작은 유지 |
 
 ```html
-<html data-scrollbar="default">
+<html data-jds-scrollbar="default">
   <body>
-    <main data-scrollbar="thin">
+    <main data-jds-scrollbar="thin">
       <div class="scroll-area">...</div>
-      <div class="scroll-area" data-scrollbar="none">...</div>
+      <div class="scroll-area" data-jds-scrollbar="none">...</div>
     </main>
   </body>
 </html>
@@ -319,11 +321,11 @@ document.querySelector('#theme-toggle')?.addEventListener('click', () => {
 
 | 변수 | 역할과 기본값 |
 | --- | --- |
-| `--scrollbar-thumb` | 손잡이 색상. `--foreground`를 투명색에 15% 섞은 값 |
-| `--scrollbar-track` | 트랙 색상. 기본값은 `transparent` |
-| `--scrollbar-gutter` | 스크롤바 공간. 기본값은 `auto` |
-| `--scrollbar-width` | 스크롤바 너비. 기본값은 `thin` |
-| `--scrollbar-color` | 손잡이와 트랙 색상 쌍 |
+| `--jds-scrollbar-thumb` | 손잡이 색상. `--jds-foreground`를 투명색에 15% 섞은 값 |
+| `--jds-scrollbar-track` | 트랙 색상. 기본값은 `transparent` |
+| `--jds-scrollbar-gutter` | 스크롤바 공간. 기본값은 `auto` |
+| `--jds-scrollbar-width` | 스크롤바 너비. 기본값은 `thin` |
+| `--jds-scrollbar-color` | 손잡이와 트랙 색상 쌍 |
 
 **전역 설정과 개별 스크롤 영역**
 
@@ -331,57 +333,57 @@ document.querySelector('#theme-toggle')?.addEventListener('click', () => {
 
 ```css
 :root {
-  --scrollbar-thumb: color-mix(in oklch, var(--foreground) 15%, transparent);
-  --scrollbar-track: transparent;
-  --scrollbar-width: thin;
-  --scrollbar-gutter: auto;
-  --scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  --jds-scrollbar-thumb: color-mix(in oklch, var(--jds-foreground) 15%, transparent);
+  --jds-scrollbar-track: transparent;
+  --jds-scrollbar-width: thin;
+  --jds-scrollbar-gutter: auto;
+  --jds-scrollbar-color: var(--jds-scrollbar-thumb) var(--jds-scrollbar-track);
 }
 
 .scroll-area {
   overflow: auto;
-  scrollbar-width: var(--scrollbar-width);
-  scrollbar-color: var(--scrollbar-color);
-  scrollbar-gutter: var(--scrollbar-gutter);
+  scrollbar-width: var(--jds-scrollbar-width);
+  scrollbar-color: var(--jds-scrollbar-color);
+  scrollbar-gutter: var(--jds-scrollbar-gutter);
 }
 
-[data-scrollbar="thin"] {
-  --scrollbar-width: thin;
-  --scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-  --scrollbar-gutter: auto;
+[data-jds-scrollbar="thin"] {
+  --jds-scrollbar-width: thin;
+  --jds-scrollbar-color: var(--jds-scrollbar-thumb) var(--jds-scrollbar-track);
+  --jds-scrollbar-gutter: auto;
 }
 
-[data-scrollbar="default"],
-[data-scrollbar="none"] {
-  --scrollbar-color: auto;
-  --scrollbar-gutter: auto;
+[data-jds-scrollbar="default"],
+[data-jds-scrollbar="none"] {
+  --jds-scrollbar-color: auto;
+  --jds-scrollbar-gutter: auto;
 }
 
-[data-scrollbar="default"] {
-  --scrollbar-width: auto;
+[data-jds-scrollbar="default"] {
+  --jds-scrollbar-width: auto;
 }
 
-[data-scrollbar="none"] {
-  --scrollbar-width: none;
+[data-jds-scrollbar="none"] {
+  --jds-scrollbar-width: none;
 }
 ```
 
-`none`을 선택할 때는 키보드와 터치로 내용을 계속 탐색할 수 있는지 확인합니다. 레이아웃이 스크롤바 등장으로 흔들릴 때는 `--scrollbar-gutter: stable`을 적용할 수 있습니다.
+`none`을 선택할 때는 키보드와 터치로 내용을 계속 탐색할 수 있는지 확인합니다. 레이아웃이 스크롤바 등장으로 흔들릴 때는 `--jds-scrollbar-gutter: stable`을 적용할 수 있습니다.
 
 ## Vibrant Palette
 
-기본 Soft 전경은 상태색과 기본 전경색을 섞어 대비를 높입니다. 문서 루트에 `data-vibrant-palette="true"`를 지정하면 아래 CSS가 Accent, Success, Warning, Danger의 Soft 전경에 상태색을 92%씩 적용합니다.
+기본 Soft 전경은 상태색과 기본 전경색을 섞어 대비를 높입니다. 문서 루트에 `data-jds-vibrant-palette="true"`를 지정하면 아래 CSS가 Accent, Success, Warning, Danger의 Soft 전경에 상태색을 92%씩 적용합니다.
 
 ```html
-<html lang="ko" data-vibrant-palette="true">
+<html lang="ko" data-jds-vibrant-palette="true">
 ```
 
 ```css
-[data-vibrant-palette="true"] {
-  --accent-soft-foreground: color-mix(in oklab, var(--accent) 92%, var(--foreground));
-  --success-soft-foreground: color-mix(in oklab, var(--success) 92%, var(--foreground));
-  --warning-soft-foreground: color-mix(in oklab, var(--warning) 92%, var(--foreground));
-  --danger-soft-foreground: color-mix(in oklab, var(--danger) 92%, var(--foreground));
+[data-jds-vibrant-palette="true"] {
+  --jds-accent-soft-foreground: color-mix(in oklab, var(--jds-accent) 92%, var(--jds-foreground));
+  --jds-success-soft-foreground: color-mix(in oklab, var(--jds-success) 92%, var(--jds-foreground));
+  --jds-warning-soft-foreground: color-mix(in oklab, var(--jds-warning) 92%, var(--jds-foreground));
+  --jds-danger-soft-foreground: color-mix(in oklab, var(--jds-danger) 92%, var(--jds-foreground));
 }
 ```
 

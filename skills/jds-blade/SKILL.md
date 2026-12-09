@@ -108,28 +108,28 @@ Button의 v3 기본 변형은 `primary`, 크기는 `md`다. 버튼은 명령 실
 
 ## 테마
 
-라이트와 다크에 같은 토큰 이름을 사용한다. `--accent`와 `--surface`는 배경에, `--accent-foreground`와 `--surface-foreground`는 그 위의 텍스트나 아이콘에 적용한다.
+라이트와 다크에 같은 토큰 이름을 사용한다. `--jds-accent`와 `--jds-surface`는 배경에, `--jds-accent-foreground`와 `--jds-surface-foreground`는 그 위의 텍스트나 아이콘에 적용한다.
 
 ```css
 /* Frame 기본 라이트 테마의 일부 */
 :root {
-  --accent: oklch(0.6204 0.195 253.83);
-  --accent-foreground: var(--snow);
-  --background: oklch(0.9702 0 0);
-  --foreground: var(--eclipse);
+  --jds-accent: oklch(0.6204 0.195 253.83);
+  --jds-accent-foreground: var(--jds-snow);
+  --jds-background: oklch(0.9702 0 0);
+  --jds-foreground: var(--jds-eclipse);
 }
 
 .jds-button--primary {
-  background-color: var(--accent);
-  color: var(--accent-foreground);
+  background-color: var(--jds-accent);
+  color: var(--jds-accent-foreground);
 }
 ```
 
 ```html
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-jds-theme="dark">
 ```
 
-실제 값은 대상 v3 버전의 기본 테마를 확인한다. 앱이 테마를 바꿀 때는 `--background`와 `--foreground`처럼 함께 쓰는 배경·전경의 대비를 두 모드에서 검증한다.
+실제 값은 대상 v3 버전의 기본 테마를 확인한다. 앱이 테마를 바꿀 때는 `--jds-background`와 `--jds-foreground`처럼 함께 쓰는 배경·전경의 대비를 두 모드에서 검증한다.
 
 ## 구현과 검수
 

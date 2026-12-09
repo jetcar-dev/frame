@@ -3,7 +3,7 @@
     <button
         id="set-example-amount"
         type="button"
-        style="padding: .5rem .75rem; border: 0; border-radius: var(--field-radius); background: var(--default); color: var(--foreground); font: inherit; cursor: pointer;"
+        style="padding: .5rem .75rem; border: 0; border-radius: var(--jds-field-radius); background: var(--jds-default); color: var(--jds-foreground); font: inherit; cursor: pointer;"
     >예제 금액 입력</button>
     <output id="current-amount" for="controlled-amount">현재 값 없음</output>
 </div>

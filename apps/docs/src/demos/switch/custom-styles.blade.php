@@ -1,6 +1,6 @@
 <x-jds::switch id="autosave" aria-describedby="autosave-description">
     <x-slot:content>
-        <x-jds::switch.control style="--switch-control-bg-checked: var(--success); --switch-control-bg-checked-hover: var(--success);">
+        <x-jds::switch.control style="--switch-control-bg-checked: var(--jds-success); --switch-control-bg-checked-hover: var(--jds-success);">
             <x-jds::switch.thumb />
         </x-jds::switch.control>
         <span style="display: grid; gap: .125rem;">

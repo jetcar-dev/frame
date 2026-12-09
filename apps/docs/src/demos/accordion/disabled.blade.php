@@ -15,7 +15,7 @@
 <div style="display: grid; gap: 2rem; width: 100%; max-width: 28rem;">
     @foreach ($examples as [$heading, $groupDisabled, $items])
         <section>
-            <h3 style="margin: 0 0 .5rem; color: var(--muted); font-size: .875rem; font-weight: 500;">{{ $heading }}</h3>
+            <h3 style="margin: 0 0 .5rem; color: var(--jds-muted); font-size: .875rem; font-weight: 500;">{{ $heading }}</h3>
             <x-jds::accordion :is-disabled="$groupDisabled">
                 @foreach ($items as [$title, $body, $itemDisabled])
                     <x-jds::accordion.item :is-disabled="$itemDisabled">

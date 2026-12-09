@@ -13,19 +13,19 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  cursor: var(--cursor-interactive);
+  cursor: var(--jds-cursor-interactive);
   -webkit-tap-highlight-color: transparent;
 }
 
 .jds-disclosure__trigger:is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
   outline: none;
-  box-shadow: 0 0 0 var(--ring-offset-width) var(--background),
-    0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus);
+  box-shadow: 0 0 0 var(--jds-ring-offset-width) var(--jds-background),
+    0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
 }
 
 .jds-disclosure__trigger:is(:disabled, [aria-disabled="true"]) {
-  opacity: var(--disabled-opacity);
-  cursor: var(--cursor-disabled);
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
   pointer-events: none;
 }
 
@@ -47,7 +47,7 @@
   height: var(--disclosure-panel-height, 0px);
   overflow: clip;
   opacity: 0;
-  transition: height 200ms var(--ease-out-quad, cubic-bezier(0.25, 0.46, 0.45, 0.94)), opacity 200ms var(--ease-out);
+  transition: height 200ms var(--ease-out-quad, cubic-bezier(0.25, 0.46, 0.45, 0.94)), opacity 200ms var(--jds-ease-out);
 }
 
 .jds-disclosure__content[hidden]:not([hidden="until-found"]) { display: none; }

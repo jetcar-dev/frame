@@ -8,9 +8,9 @@
 
 <style>
     .work-email-group {
-        --field-radius: .75rem;
-        --field-border-width: 1px;
-        --field-border: color-mix(in oklab, var(--border) 80%, transparent);
-        --field-background: var(--default);
+        --jds-field-radius: .75rem;
+        --jds-field-border-width: 1px;
+        --jds-field-border: color-mix(in oklab, var(--jds-border) 80%, transparent);
+        --jds-field-background: var(--jds-default);
     }
 </style>

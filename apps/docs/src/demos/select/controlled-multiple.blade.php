@@ -34,7 +34,7 @@
             </x-jds::list-box>
         </x-jds::select.popover>
     </x-jds::select>
-    <output id="multiple-select-result" style="color: var(--muted); font-size: .875rem;">Selected: california, texas</output>
+    <output id="multiple-select-result" style="color: var(--jds-muted); font-size: .875rem;">Selected: california, texas</output>
 </div>
 
 <script>

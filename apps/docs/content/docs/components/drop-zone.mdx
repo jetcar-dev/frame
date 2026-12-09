@@ -1,0 +1,277 @@
+---
+title: Drop Zone
+description: 파일을 선택하거나 끌어다 놓고, 파일 목록과 업로드 상태를 표시합니다.
+---
+
+## Usage
+
+`<x-jds::drop-zone>`만으로 드롭 영역, 파일 선택 버튼, 숨김 파일 입력과 선택 목록을 표시합니다. `name`을 지정하면 선택한 파일이 일반 폼의 제출 값에 포함됩니다.
+
+```blade
+<x-jds::drop-zone id="attachments" name="attachments[]" multiple
+    accept="image/*,.pdf" :max-size="10 * 1024 * 1024"
+    label="파일을 끌어다 놓으세요" description="이미지·PDF, 파일당 최대 10 MB"
+    button-label="파일 선택" />
+```
+
+파일 선택과 목록 관리는 자동으로 동작합니다. 서버 전송은 아래 Controlled의 `upload()`로 연결합니다. 파일 선택 버튼은 선택 창을 열고, 드롭 영역은 파일 드래그와 붙여넣기를 받습니다. 미리보기의 진행률은 타이머 시연이며 실제 파일을 전송하지 않습니다.
+
+<DropZoneExample name="usage" label="기본 파일 선택과 드롭 영역" />
+
+## Anatomy
+
+내용이나 버튼을 바꾸려면 하위 태그를 조합합니다. `input`과 `file-list`를 생략하면 루트가 자동으로 추가합니다. 하나의 루트에 파일 입력은 하나만 사용합니다.
+
+```blade
+<x-jds::drop-zone name="attachments[]" multiple>
+    <x-jds::drop-zone.area>
+        <x-jds::drop-zone.icon />
+        <x-jds::drop-zone.label>파일을 끌어다 놓으세요</x-jds::drop-zone.label>
+        <x-jds::drop-zone.description>이미지 또는 PDF</x-jds::drop-zone.description>
+        <x-jds::drop-zone.trigger>파일 선택</x-jds::drop-zone.trigger>
+    </x-jds::drop-zone.area>
+    <x-jds::drop-zone.input accept="image/*,.pdf" />
+    <x-jds::drop-zone.file-list>
+        <x-jds::drop-zone.file-item status="uploading">
+            <x-jds::drop-zone.file-format-icon format="PDF" color="red" />
+            <x-jds::drop-zone.file-info>
+                <x-jds::drop-zone.file-name>Proposal.pdf</x-jds::drop-zone.file-name>
+                <x-jds::drop-zone.file-meta>2.4 MB</x-jds::drop-zone.file-meta>
+                <x-jds::drop-zone.file-progress :value="45">
+                    <x-jds::drop-zone.file-progress-track>
+                        <x-jds::drop-zone.file-progress-fill />
+                    </x-jds::drop-zone.file-progress-track>
+                </x-jds::drop-zone.file-progress>
+            </x-jds::drop-zone.file-info>
+            <x-jds::drop-zone.file-remove-trigger aria-label="Remove Proposal.pdf" />
+        </x-jds::drop-zone.file-item>
+    </x-jds::drop-zone.file-list>
+</x-jds::drop-zone>
+```
+
+## With File List
+
+파일 형식, 이름, 크기와 상태를 한 행에 표시합니다. 이 예제의 초기 파일은 화면을 보여 주는 샘플이며 실제 첨부 파일이 아닙니다. 새 파일 선택과 재시도는 타이머로 업로드 상태를 시연합니다. 실제 서버 요청은 실행하지 않습니다.
+
+<DropZoneExample name="with-file-list" label="완료·업로드 중·실패 상태의 파일 목록" />
+
+## Compact File List
+
+드롭 영역 없이 파일 목록만 배치할 수도 있습니다. 진행 바를 생략하고 메타 정보 안에 상태를 표시합니다.
+
+<DropZoneExample name="compact-file-list" label="진행 바를 생략한 파일 목록" />
+
+## Image Only
+
+`accept="image/*"`로 이미지 형식을 받습니다. `accept`는 파일 선택 창의 필터와 드롭 검증에 함께 적용됩니다.
+
+이 예제는 원본과 같이 선택 영역만 표시합니다. `:show-files="false"`여도 `files`와 폼 제출 값은 유지됩니다.
+
+<DropZoneExample name="image-only" label="이미지 파일 선택" />
+
+## Max Size Limit
+
+`max-size`의 단위는 바이트이며 파일 하나에 대한 제한입니다. 초과 파일은 선택 목록과 폼 값에서 제외하고 이유를 표시합니다. 허용된 파일은 유지됩니다.
+
+<DropZoneExample name="max-size-limit" label="파일당 5 MB 제한" />
+
+파일 형식과 크기의 브라우저 검사는 사용자 안내용입니다. 서버에서도 업로드 검증을 적용합니다.
+
+## Multiple Files
+
+`multiple`을 지정하면 파일을 추가로 골라 기존 선택에 더할 수 있습니다. 새 파일은 선택한 순서대로 목록 앞에 추가됩니다. 이름·크기·수정 시각·형식이 모두 같은 파일은 중복으로 추가하지 않습니다. `multiple`이 없으면 새 선택으로 교체하고, 여러 파일을 한 번에 드롭했을 때 첫 번째 허용 파일만 받습니다.
+
+<DropZoneExample name="multiple-files" label="여러 파일 추가" />
+
+## Disabled
+
+`disabled` 또는 `:is-disabled="true"`로 선택과 드롭을 막습니다. JavaScript에서는 `element.disabled = true`로 바꿉니다.
+
+<DropZoneExample name="disabled" label="비활성 파일 업로드" />
+
+## Custom Icon
+
+`icon` 내부에 원하는 SVG나 콘텐츠를 넣습니다. 기본 아이콘 영역은 32px입니다.
+
+<DropZoneExample name="custom-icon" label="프로필 사진용 아이콘" />
+
+## Custom Triggers
+
+직접 배치한 버튼에 `data-drop-zone-browse`를 붙이면 같은 루트의 파일 선택 창을 엽니다. 버튼의 variant·크기는 기존 Button API를 사용합니다. 예제의 너비·섹션 간격·버튼 여백과 텍스트 버튼 스타일은 복사 코드에 포함된 사용자 정의 배치입니다.
+
+<DropZoneExample name="custom-triggers" label="기본 버튼·텍스트 버튼·작은 버튼으로 파일 선택" />
+
+## Controlled
+
+ID로 루트를 찾으면 `files`에서 실제 `FileList`를 읽습니다. 파일이 선택되거나 제거되면 `change`가 발생합니다. 파일 목록을 따로 만들거나 CSS를 작성할 필요가 없습니다.
+
+<DropZoneExample name="controlled" label="파일·진행률·완료·실패 상태 제어" />
+
+```javascript
+const attachments = document.getElementById('attachments');
+
+attachments.onchange = () => {
+    console.log([...attachments.files]);
+};
+
+attachments.disabled = true;
+attachments.disabled = false;
+attachments.value = ''; // 선택과 목록 비우기
+```
+
+코드로 `files`·`value`를 대입할 때는 네이티브 입력처럼 `change`가 자동 발생하지 않습니다. 인라인 이벤트는 `onchange="console.log(this.files)"`처럼 루트에 지정할 수 있습니다.
+
+업로드 주소만 연결하면 진행률·완료·실패 표시와 재시도가 자동으로 동작합니다. 아래 `/uploads`는 애플리케이션이 구현할 주소입니다.
+
+```javascript
+attachments.onchange = () => attachments.upload('/uploads');
+```
+
+인라인으로도 연결할 수 있습니다.
+
+```blade
+<x-jds::drop-zone name="attachments[]" multiple
+    onchange="this.upload('/uploads')" />
+```
+
+파일이나 캡처 이미지를 복사한 뒤 영역의 빈 곳·아이콘·라벨을 클릭하고 **Ctrl+V**(macOS는 **Cmd+V**)를 누르면 첨부됩니다. 파일 선택 버튼에 포커스한 상태에서도 붙여넣을 수 있습니다. 위처럼 `onchange`에 `upload()`를 연결하면 붙여넣은 파일도 바로 전송되며, `accept`·`max-size`·`multiple` 설정이 동일하게 적용됩니다. 별도 `paste` 코드는 필요 없습니다.
+
+브라우저가 클립보드에 파일 또는 이미지 데이터를 제공하는 경우에 동작합니다. 일반 텍스트·URL·파일 경로 문자열은 첨부하지 않으며, 영역 안의 텍스트 입력이나 편집 중인 콘텐츠의 붙여넣기는 유지합니다.
+
+`upload()`는 파일마다 별도 `POST` 요청을 보냅니다. 필드 이름은 `name`을 사용하며 생략하면 `file`입니다. 같은 파일을 중복 전송하지 않고, 실패한 행의 Try again을 누르면 다시 전송합니다. 파일을 제거하거나 목록을 비우면 진행 중인 요청도 중단합니다. HTTP 2xx 응답을 완료로 처리하며, 실패 응답의 JSON `message`가 있으면 오류 문구로 표시합니다. 같은 출처의 요청은 페이지에 있는 `csrf-token` 메타 값을 자동으로 전달합니다.
+
+추가 필드나 헤더가 필요한 경우에만 옵션을 지정합니다. 반환된 배열에서 각 파일의 결과를 확인할 수 있습니다.
+
+```javascript
+const results = await attachments.upload('/uploads', {
+    data: { project_id: '42' },
+    headers: { Accept: 'application/json' },
+});
+console.log(results); // [{ file, status, response, statusCode, error }]
+```
+
+기존 업로드 코드가 있다면 `files`로 `FormData`를 만들고 각 행의 상태만 바꿔도 됩니다. `progress`는 0~100이고 `status`는 `uploading`, `complete`, `failed`입니다.
+
+```javascript
+const item = attachments.items[0];
+item.status = 'uploading';
+item.progress = 50;
+item.status = 'complete'; // 진행률도 100으로 바뀜
+
+attachments.onretry = event => {
+    event.preventDefault(); // upload()의 기본 재시도 대신 직접 처리할 때
+    const {file, item} = event.detail;
+    item.status = 'uploading';
+    item.progress = 0;
+    console.log('다시 전송할 파일:', file);
+};
+```
+
+## Form
+
+일반 `<form enctype="multipart/form-data">`에서 사용합니다. `name`, `required`, `multiple`은 실제 파일 입력에 전달됩니다. 폼 초기화는 선택한 파일과 오류를 비웁니다. 이 예제는 전송할 파일 이름과 크기만 표시합니다.
+
+<DropZoneExample name="form" label="폼 제출 값과 초기화" />
+
+## Styling Reference
+
+기본 영역의 여백은 위아래 32px·좌우 24px, 모서리는 16px, 테두리는 1px 점선입니다. 내부 간격은 8px, 루트의 영역·목록 사이 간격은 12px입니다. 파일 행은 12px 여백과 간격, 16px 모서리를 사용합니다. 글꼴은 Frame의 Pretendard 설정을 따릅니다.
+
+문서 예제의 420·480px 너비는 미리보기 배치입니다. 컴포넌트의 기본 너비는 부모 영역을 따릅니다.
+
+| 클래스 | 역할 |
+| --- | --- |
+| `.jds-drop-zone` | 루트 |
+| `.jds-drop-zone__area`, `__icon`, `__label`, `__description`, `__trigger`, `__input` | 선택 영역과 콘텐츠 |
+| `.jds-drop-zone__file-list`, `__file-item` | 파일 목록과 행 |
+| `.jds-drop-zone__file-format-icon`, `__file-format-icon-badge` | 형식 아이콘과 배지 |
+| `.jds-drop-zone__file-info`, `__file-name`, `__file-meta` | 파일 정보 |
+| `.jds-drop-zone__file-progress`, `__file-retry-trigger`, `__file-remove-trigger` | 진행률과 작업 |
+
+| 상태 | 표시 |
+| --- | --- |
+| Area의 `data-drop-target="true"` | Accent 테두리와 Soft 배경 |
+| Area의 `data-focus-visible="true"` | 키보드 포커스 링 |
+| Area의 `data-disabled="true"` | 비활성 투명도 |
+| FileItem의 `data-status` | 업로드 중·완료·실패 |
+| FileItem의 `data-exiting` | 제거 전환 중 |
+
+파일 추가 시 300ms 투명도와 위쪽 8px에서 시작하는 Spring 이동을 사용하고, 제거 시 200ms 동안 사라집니다. 목록 재배치는 400ms·bounce 0.15의 Spring 곡선을 사용합니다. 모션 감소 설정에서는 전환 없이 갱신합니다. `--drop-zone-border-style`로 기본 `dashed` 테두리를 바꿀 수 있습니다.
+
+## API Reference
+
+### DropZone
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `name` | `string \| null` | `null` | 파일 입력의 제출 이름 |
+| `accept` | `string \| null` | `null` | MIME·확장자 필터 |
+| `multiple` | `boolean` | `false` | 복수 파일·추가 선택 |
+| `disabled`, `is-disabled` | `boolean` | `false` | 파일 선택 비활성 |
+| `required` | `boolean` | `false` | 파일 선택 필수 |
+| `max-size` | `int \| null` | `null` | 파일당 최대 바이트. 양수만 지원 |
+| `show-files` | `boolean` | `true` | 자동 파일 목록 표시 |
+| `label` | `string` | `Drag files here or click to browse` | 기본 구성의 라벨 |
+| `description` | `string \| null` | `null` | 기본 구성의 설명 |
+| `button-label` | `string` | `Select files` | 기본 선택 버튼 텍스트 |
+| 기본 슬롯 | Blade 콘텐츠 | 기본 영역 | 하위 태그 조합 |
+| `file` 슬롯 | Blade 콘텐츠 | 기본 파일 행 | 자동 생성할 행의 템플릿. 이름·형식·메타·진행률은 각 `data-slot`에 채움 |
+| HTML 속성 | HTML 속성 | — | 루트 `div`에 전달. `id`·이벤트·ARIA·클래스 포함 |
+
+### 하위 요소
+
+| 태그 | 요소 | 주요 속성·내용 |
+| --- | --- | --- |
+| `drop-zone.area` | `div` | `disabled`·`is-disabled`, 영역 콘텐츠 |
+| `drop-zone.icon` | `span` | 생략 시 기본 업로드 SVG |
+| `drop-zone.label` | `span` | 기본 라벨 |
+| `drop-zone.description` | `span` | 보조 설명 |
+| `drop-zone.input` | `input[type=file]` | `name`·`accept`·`multiple`·`disabled`·`required`와 네이티브 입력 속성. 루트 설정을 상속 |
+| `drop-zone.trigger` | `button` | 기본 `Select files`. `disabled`와 버튼 HTML 속성 |
+| `drop-zone.file-list` | `div` | 파일 행. `progress-label=percent \| status \| none`, `show-progress=true`, `new-files=first \| last`. 자동 행의 상태 표시와 추가 위치 |
+| `drop-zone.file-item` | `div` | `status`: `uploading \| complete \| failed \| null` |
+| `drop-zone.file-format-icon` | `svg` | `format`, `color`: `red \| green \| blue \| orange \| purple \| gray` |
+| `drop-zone.file-info` | `div` | 파일명·메타·진행률 |
+| `drop-zone.file-name` | `span` | 파일 이름 |
+| `drop-zone.file-meta` | `span` | 크기·상태 |
+| `drop-zone.file-progress` | `div[role=progressbar]` | `value`, `size=sm`, `min-value=0`, `max-value=100`, `is-indeterminate=false`, `color=accent`, `value-label`. [ProgressBar](/docs/components/progress-bar) 기반 |
+| `drop-zone.file-progress-track` | `div` | 진행 바 트랙 |
+| `drop-zone.file-progress-fill` | `div` | 진행 바 채움 |
+| `drop-zone.file-retry-trigger` | `button` | 기본 `Try again`, `retry` 이벤트 |
+| `drop-zone.file-remove-trigger` | `button` | 기본 휴지통 아이콘, 파일 제거 |
+| `drop-zone.glyph` | `svg` | Frame 예제용 아이콘. `name`: `upload`, `image`, `paperclip`, `arrow-up`, `success`, `failed`, `trash`, `xmark` |
+
+하위 요소는 각각 같은 이름의 `data-slot`과 HTML 속성을 유지합니다. 기본 버튼의 `type`은 `button`입니다. 파일 제거 버튼에는 대상을 알 수 있는 `aria-label`을 지정합니다.
+
+### JavaScript
+
+| API | 의미 |
+| --- | --- |
+| `files` | 실제 `FileList`. `File[]`·`FileList` 대입으로 교체 가능 |
+| `value = ''` | 선택한 파일·목록·오류 비우기 |
+| `disabled`, `multiple`, `accept`, `required` | 파일 입력 설정 읽기·변경 |
+| `items` | 제거 중인 항목을 제외한 파일 행 배열 |
+| `items[i].file` | 자동 생성 행의 `File`. 서버 렌더링 샘플은 `null` |
+| `items[i].status`, `.progress`, `.error` | 업로드 상태·진행률·오류 문구 |
+| `rejections` | `{file, code, message}[]`. `file-type`, `file-size`, `file-count`, `file-directory` |
+| `showPicker()` | 사용자 클릭 처리 안에서 파일 선택 창 열기 |
+| `upload(url, options?)` | 선택한 파일 전송. 진행률·완료·실패·재시도 자동 처리. 결과 배열의 Promise 반환 |
+| `checkValidity()`, `reportValidity()` | 파일 입력의 유효성 확인 |
+| `onchange` | 선택·드롭·붙여넣기·파일 제거 후 호출 |
+| `onretry` / `retry` | `event.detail = {file, item}` |
+| `onreject` / `reject` | `event.detail = {rejections}` |
+| `onremove` / `remove` | `event.detail = {file, item}` |
+
+사용자 정의 이벤트는 `addEventListener('retry', handler)` 방식으로도 받을 수 있습니다. 폴더는 선택 목록에 추가하지 않고 오류를 표시합니다. `file-directory` 거부 항목의 `file`은 `null`입니다. 텍스트·URL 드롭은 파일 목록을 변경하지 않습니다. `showPicker()`는 브라우저 정책상 사용자 동작 안에서 호출합니다. 키보드로 파일 선택 버튼을 활성화하고, 영역에 포커스한 상태에서 파일을 붙여넣을 수 있습니다.
+
+`progress-label="percent"`는 완료 시 진행 바를 숨기고 100%를 표시합니다. `status`는 완료·실패 아이콘과 상태 문구를 표시하며 완료된 진행 바를 유지합니다. `none`은 파일 크기만 표시합니다. 파일 행을 직접 조합할 때는 원하는 진행 바와 버튼을 배치합니다.
+
+`new-files="last"`를 지정하면 새 파일을 기존 선택 뒤에 추가합니다. Max Size Limit 예제는 이 순서를 사용합니다.
+
+`upload()` 옵션은 `method`(기본 `POST`), `fieldName`(기본 `name` 또는 `file`), `data`(추가 필드 객체 또는 `FormData`), `headers`, `withCredentials`(기본 `false`), `timeout`(밀리초, 기본 `0`)입니다. Multipart 경계는 브라우저가 설정합니다. 결과의 `status`는 `complete`, `failed`, `aborted`이며 HTTP·네트워크 실패도 결과 배열로 반환합니다. `retry`에서 `preventDefault()`를 호출하면 기본 재전송을 막습니다.
+
+## Related Components
+
+- [Button](/docs/components/button)
+- [ProgressBar](/docs/components/progress-bar)
+- [FieldError](/docs/components/field-error)

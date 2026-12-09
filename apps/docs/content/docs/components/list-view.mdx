@@ -1,0 +1,94 @@
+---
+title: List View
+description: 파일이나 항목을 한 열로 배치하고 선택하거나 개별·일괄 작업을 실행합니다.
+---
+
+## Usage
+
+List View 안에 `item`을 넣고 항목을 구분하는 `item-key`와 목록의 `aria-label`을 지정합니다. 행이나 체크박스를 누르면 선택할 수 있습니다. 기본 `selection-mode`는 `none`이며 이 경우 체크박스가 나타나지 않습니다.
+
+<ListViewExample name="usage" label="파일과 폴더 복수 선택" />
+
+## Anatomy
+
+`item-content`의 `icon` 슬롯에는 제목 앞에 표시할 아이콘을, 항목의 `action` 슬롯에는 행과 별개로 실행할 버튼을 넣습니다. `item-description`과 `action`은 생략할 수 있습니다. 목록이 비었을 때만 `empty` 슬롯을 표시합니다.
+
+```blade
+<x-jds::list-view aria-label="파일 목록">
+    <x-jds::list-view.item item-key="reports" href="/files/reports">
+        <x-jds::list-view.item-content>
+            <x-jds::list-view.item-title>보고서</x-jds::list-view.item-title>
+            <x-jds::list-view.item-description>어제 수정</x-jds::list-view.item-description>
+        </x-jds::list-view.item-content>
+        <x-slot:action>
+            <x-jds::button href="/files/reports/download" variant="ghost" size="sm">
+                다운로드
+            </x-jds::button>
+        </x-slot:action>
+    </x-jds::list-view.item>
+    <x-slot:empty>파일이 없습니다.</x-slot:empty>
+</x-jds::list-view>
+```
+
+## With Action Bar
+
+Action Bar의 `for`에 목록의 ID를 지정하면 선택 개수를 표시합니다. 예제의 다운로드는 선택한 파일 이름을 텍스트로 내보내고, 삭제는 미리보기 화면에서만 항목을 제거합니다.
+
+<ListViewExample name="with-action-bar" label="선택한 파일을 다운로드하거나 삭제" />
+
+## Variants
+
+`primary`는 둥근 표면 안에 행을 묶습니다. `secondary`는 투명한 표면에 구분선을 표시하고 선택한 행과 체크박스에 강조 색상을 사용합니다.
+
+아래는 보조형 예제입니다. 기본형은 Usage에서 같은 너비로 볼 수 있습니다.
+
+<ListViewExample name="variants" label="보조형 파일 목록" />
+
+## Selection Modes
+
+`none`은 선택 없이 표시하고, `single`은 한 번에 하나, `multiple`은 여러 행을 선택합니다. 기본 `toggle`은 선택을 토글합니다. `replace`는 행을 누르면 해당 행만 선택하며, 체크박스나 Space로 개별 선택을 토글할 수 있습니다.
+
+<ListViewExample name="selection-modes" label="선택 안 함, 단일 선택, 복수 선택 비교" />
+
+폼 안에서 `name`을 지정하면 선택된 키를 전송합니다. 단일 선택은 같은 이름으로, 복수 선택은 `[]`를 붙인 배열 이름으로 전송합니다.
+
+## Disabled Items
+
+루트의 `disabled-keys`에 키를 넣거나 항목에 `is-disabled`를 지정합니다. 비활성 행은 선택할 수 없고 방향키로 이동할 때 건너뜁니다.
+
+<ListViewExample name="disabled" label="선택할 수 없는 공유 파일" />
+
+## Keyboard
+
+Tab으로 목록에 진입하고 ↑·↓, Home·End로 행을 이동합니다. Space로 선택하고, 복수 선택은 Shift와 방향키로 범위를 확장할 수 있습니다. 항목 이름을 입력하면 접두어로 행을 찾습니다. Enter로 행 링크나 동작을 실행하고, Tab으로 현재 행의 별도 작업 버튼에 접근할 수 있습니다.
+
+## API Reference
+
+### List View
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `variant` | `primary\|secondary` | `primary` | 배경과 행 상태 표현 |
+| `selection-mode` | `none\|single\|multiple` | `none` | 선택 개수 |
+| `selection-behavior` | `toggle\|replace` | `toggle` | 행을 선택할 때 기존 선택 유지 여부 |
+| `default-selected-keys` | `array` | `[]` | 처음 선택한 항목 키 |
+| `selected-keys` | `array\|null` | `null` | 지정하면 초기 선택에 우선 사용 |
+| `disabled-keys` | `array` | `[]` | 선택할 수 없는 항목 키 |
+| `name` | `string\|null` | `null` | 폼 전송 이름 |
+
+### Item
+
+| 속성 | 타입 | 설명 |
+| --- | --- | --- |
+| `item-key` | `string` | 목록에서 고유한 값. 생략하면 항목의 HTML `id` 사용 |
+| `text-value` | `string` | 빠른 탐색에 사용할 이름. 생략하면 제목 사용 |
+| `is-disabled` | `bool` | 선택, 포커스 이동, 동작 비활성화 |
+| `href` | `string` | 행의 이동 목적지. 작업 버튼은 `action`에 별도 배치 |
+
+브라우저에서 목록 요소의 `selectedKeys`를 읽거나 배열을 대입할 수 있습니다. 선택이 바뀌면 `change`가 발생합니다. `jds:list-view-action`의 `event.detail.key`로 실행한 행을 확인할 수 있고, `preventDefault()`로 링크 이동을 막을 수 있습니다.
+
+목록 항목은 서버에서 렌더링합니다. 대량 데이터를 위한 가상 스크롤은 지원하지 않습니다.
+
+## Styling Reference
+
+루트의 `.jds-list-view`, 행의 `.jds-list-view__item`, 제목·설명·작업 영역의 `.jds-list-view__item-title`, `.jds-list-view__item-description`, `.jds-list-view__item-action`을 사용해 스타일을 조정할 수 있습니다. 선택과 비활성 상태는 각각 `data-selected`, `data-disabled`에서 확인합니다.

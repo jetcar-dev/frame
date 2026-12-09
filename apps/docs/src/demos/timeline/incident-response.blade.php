@@ -41,13 +41,13 @@
             </x-jds::timeline.rail>
             <x-jds::timeline.content style="gap:10px;font-size:14px;line-height:20px">
                 <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:12px;line-height:20px">
-                    <span style="color:var(--muted)">Update from</span>
+                    <span style="color:var(--jds-muted)">Update from</span>
                     <x-jds::avatar size="sm" style="--avatar-size:16px" aria-hidden="true"><x-jds::avatar.fallback>NV</x-jds::avatar.fallback></x-jds::avatar>
                     <h4 style="margin:0;font:inherit;font-weight:500">Nora Vazquez</h4>
                     <x-jds::chip size="sm" variant="soft">On-call</x-jds::chip>
-                    <time datetime="02:28" style="margin-inline-start:auto;color:var(--muted)">2:28 AM</time>
+                    <time datetime="02:28" style="margin-inline-start:auto;color:var(--jds-muted)">2:28 AM</time>
                 </div>
-                <x-jds::card variant="transparent" style="border:1px solid var(--border);border-radius:calc(var(--radius) * 3);padding:12px;gap:12px">
+                <x-jds::card variant="transparent" style="border:1px solid var(--jds-border);border-radius:calc(var(--jds-radius) * 3);padding:12px;gap:12px">
                     <p style="margin:0;line-height:1.625">Only scheduled exports are delayed. The team is monitoring the backlog; API and dashboard traffic are healthy.</p>
                     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
                         <x-jds::chip size="sm" variant="secondary">worker-trace.har · 42 KB</x-jds::chip>
@@ -70,7 +70,7 @@
                                 </span>
                             @endif
                         </div>
-                        <time datetime="{{ $time }}" style="color:var(--muted)">{{ ltrim($time, '0') }} AM</time>
+                        <time datetime="{{ $time }}" style="color:var(--jds-muted)">{{ ltrim($time, '0') }} AM</time>
                     </div>
                 </x-jds::timeline.content>
             </x-jds::timeline.item>

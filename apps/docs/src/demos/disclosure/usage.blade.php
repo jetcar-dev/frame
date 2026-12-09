@@ -1,9 +1,9 @@
 <style>
     .native-preview { box-sizing: border-box; width: 100%; max-width: 28rem; text-align: center; }
     .native-preview p { margin: 0; }
-    .native-preview-details { display: flex; flex-direction: column; align-items: center; padding: 1rem; color: var(--muted); font-size: .875rem; line-height: 1.25rem; }
+    .native-preview-details { display: flex; flex-direction: column; align-items: center; padding: 1rem; color: var(--jds-muted); font-size: .875rem; line-height: 1.25rem; }
     .native-preview-action { margin-top: 1rem; text-decoration: none; }
-    .native-preview-details { border-radius: calc(var(--radius) * 3); background: var(--surface); box-shadow: var(--surface-shadow); }
+    .native-preview-details { border-radius: calc(var(--jds-radius) * 3); background: var(--jds-surface); box-shadow: var(--jds-surface-shadow); }
 </style>
 
 <x-jds::disclosure default-expanded class="native-preview">

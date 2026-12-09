@@ -35,6 +35,8 @@ function applyPreviewBreakpoints(styles: string) {
     .replaceAll(`@media ${previewLargeViewport} {`, ':where(:root[data-preview-lg]) {');
 }
 
+const dropZonePreviewHeights: Record<string, number> = {usage:360,'with-file-list':630,'compact-file-list':360,'image-only':360,'max-size-limit':360,'multiple-files':360,disabled:360,'custom-icon':360,'custom-triggers':760,controlled:450,form:450};
+
 async function BladeExample<Component extends BladeExampleComponent>({
   component, name, label,
 }: ExampleProps<Component> & {component: Component}) {
@@ -55,8 +57,11 @@ async function BladeExample<Component extends BladeExampleComponent>({
     || component === 'checkbox-group' || component === 'number-field' || component === 'list-box' || hasPickerPopover || (component === 'textarea' && name === 'rows')
     || ((component === 'calendar' || component === 'date-field' || component === 'radio-group' || component === 'time-field') && !hasPlayground)
     || (component === 'switch' && name === 'form') || component === 'slider' || component === 'range-calendar'
-    || component === 'tag-group' || component === 'search-field';
+    || component === 'drop-zone' || component === 'stepper'
+    || component === 'tag-group' || component === 'search-field'
+    || (component === 'list-view' && name !== 'with-action-bar');
   const hasForm = (hasOverlay && name === 'with-form') || (component === 'card' && name === 'with-form') || (component === 'input' && name === 'action-types')
+    || (component === 'drop-zone' && name === 'form')
     || (hasPickerPopover && (name === 'required' || name === 'on-surface'))
     || (component === 'combo-box' && (name === 'allows-custom-value' || name === 'form-value' || name === 'validation-behavior' || name === 'custom-validation'))
     || (component === 'range-calendar' && name === 'booking-calendar')
@@ -86,6 +91,8 @@ async function BladeExample<Component extends BladeExampleComponent>({
   const previewMinHeight = component === 'accordion' && name === 'usage' ? 464
     : component === 'disclosure' && ['usage', 'custom-attributes'].includes(name) ? 480
     : component === 'disclosure-group' && ['usage', 'controlled'].includes(name) ? (name === 'controlled' ? 590 : 530)
+    : component === 'stepper' ? ({'package-tracking': 640, sizes: 400, 'custom-color': 540} as Record<string, number>)[name] ?? 360
+    : component === 'drop-zone' ? dropZonePreviewHeights[name] ?? 360
     : hasDropdown ? (name === 'with-section-level-selection' ? 560 : hasSubmenu ? 448 : name === 'usage' ? 400 : 360)
     : hasPickerPopover
     ? (component === 'autocomplete' ? (name === 'scrolling' ? 480 : 420) : 360)
@@ -144,6 +151,7 @@ async function BladeExample<Component extends BladeExampleComponent>({
       @layer jds-base { ${base} }
       @layer jds-components { ${componentStyles} }
       :root {
+        color-scheme: var(--jds-color-scheme);
         font-synthesis: none;
         text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
@@ -160,14 +168,19 @@ async function BladeExample<Component extends BladeExampleComponent>({
         min-height: 100vh;
         margin: 0;
         padding: 16px;
-        color: var(--foreground);
+        color: var(--jds-foreground);
         font-family: "Pretendard Variable", "Pretendard", system-ui, sans-serif;
       }
       body:is([data-component="card"], [data-component="surface"]) { line-height: 1.5; }
       body:is([data-component="calendar"], [data-component="range-calendar"]) :is(.jds-calendar, .jds-range-calendar) {
-        color: color-mix(in oklab, var(--foreground) 90%, transparent);
+        color: color-mix(in oklab, var(--jds-foreground) 90%, transparent);
       }
-      body:is([data-component="accordion"], [data-component="slider"]) { padding: 32px; color: color-mix(in oklab, var(--foreground) 90%, transparent); }
+      body:is([data-component="accordion"], [data-component="slider"]) { padding: 32px; color: color-mix(in oklab, var(--jds-foreground) 90%, transparent); }
+      body[data-component="drop-zone"] { min-height: ${previewMinHeight}px; padding: 24px; background-color: var(--jds-background); }
+      body[data-component="stepper"] { min-height: ${previewMinHeight}px; padding: 40px; line-height: 1.5; background-color: var(--jds-background); }
+      body[data-component="stepper"] #resizable-preview { overflow-x: auto; justify-content: safe center !important; }
+      body[data-component="stepper"] #resizable-preview > * { flex-shrink: 0; }
+      @media (width >= 40rem) { body[data-component="drop-zone"] { padding: 40px; } }
       :where(:root[data-preview-sm]) body:is([data-component="calendar"], [data-component="range-calendar"], [data-component="select"], [data-component="autocomplete"], [data-component="combo-box"]):not([data-playground]) { padding: 32px; }
       body:is([data-component="select"], [data-component="autocomplete"], [data-component="combo-box"]) { align-content: start; padding-block-start: 32px; }
       body:is([data-component="date-picker"], [data-component="date-range-picker"]) { min-height: ${previewMinHeight}px; }
@@ -178,10 +191,12 @@ async function BladeExample<Component extends BladeExampleComponent>({
         padding-block-start: 24px;
       }
       body[data-component="link"] { line-height: 1.75; }
+      body[data-component="segment"] > div { max-inline-size: 100%; }
+      body[data-component="list-view"][data-example="with-action-bar"] { align-content: start; }
       @media (width < 20rem) { body[data-component="pagination"] { padding-inline: 4px; } }
       body:is([data-component="alert"], [data-component="button-group"]) { padding-inline: 20px; }
       :where(:root[data-preview-sm]) body:is([data-component="alert"], [data-component="button-group"], [data-component="toggle-button-group"]):not([data-playground]) { padding: 32px; }
-      body:is([data-component="button-group"], [data-component="meter"], [data-component="progress-bar"], [data-component="toggle-button"], [data-component="toggle-button-group"]) { color: color-mix(in oklab, var(--foreground) 90%, transparent); }
+      body:is([data-component="button-group"], [data-component="meter"], [data-component="progress-bar"], [data-component="toggle-button"], [data-component="toggle-button-group"]) { color: color-mix(in oklab, var(--jds-foreground) 90%, transparent); }
       :where(:root[data-preview-sm]) body[data-component="avatar"][data-example="variants"] { padding: 32px; }
       :where(:root[data-preview-sm]) body[data-component="badge"][data-example="variants"] { padding: 32px; }
       :where(:root[data-preview-sm]) body[data-component="chip"][data-example="variants"] { padding: 32px; }
@@ -228,7 +243,7 @@ async function BladeExample<Component extends BladeExampleComponent>({
       let previewTheme;
       let hasPageViewport = false;
       const syncTheme = () => {
-        previewRoot.dataset.theme = previewTheme ?? (colorMode.matches ? 'dark' : 'light');
+        previewRoot.dataset.jdsTheme = previewTheme ?? (colorMode.matches ? 'dark' : 'light');
       };
       const syncViewport = (small, medium, large) => {
         previewRoot.toggleAttribute('data-preview-sm', small);
@@ -268,14 +283,19 @@ async function BladeExample<Component extends BladeExampleComponent>({
     className: isTallUsage ? 'jds-demo-stage jds-demo-stage--usage' : 'jds-demo-stage',
     'data-example': `${component}.${name}`,
     loading: name === 'usage' ? 'eager' : 'lazy',
-    sandbox: component === 'action-bar' ? 'allow-scripts allow-forms allow-downloads'
+    sandbox: component === 'action-bar' || (component === 'list-view' && name === 'with-action-bar') ? 'allow-scripts allow-forms allow-downloads'
       : hasForm ? 'allow-scripts allow-forms' : 'allow-scripts',
     srcDoc,
     style: datePickerPreviewHeight ? {height: datePickerPreviewHeight}
       : component === 'popover' ? {minHeight: name === 'interactive' ? 400 : 340}
+      : component === 'context-menu' ? {height: 520}
+      : component === 'segment' ? {height: 360}
       : component === 'action-bar' ? {height: 540}
       : component === 'cell-select' ? {height: name === 'font-family' ? 430 : 360}
       : component === 'cell-switch' ? {height: 360}
+        : component === 'drop-zone' ? {height: dropZonePreviewHeights[name] ?? 360}
+        : component === 'list-view' ? {height: ({usage: 417, 'with-action-bar': 615, variants: 346, 'selection-modes': 382, disabled: 309} as Record<string, number>)[name] ?? 417}
+        : component === 'item-card-group' ? {height: ({usage: 660, 'linked-accounts': 360, 'wallet-list': 460, variants: 560, list: 360, grid: 360, 'grid-three-columns': 360, 'with-header': 400, 'multiple-sections': 490, pressable: 400, 'notification-preferences': 400, 'permission-levels': 400} as Record<string, number>)[name] ?? 400}
       : component === 'item-card' ? {minHeight: ['variants', 'wallet-card'].includes(name) ? 420 : ['with-select', 'with-multi-select', 'email-setting'].includes(name) ? 280 : ['device-list', 'vertical-stack'].includes(name) ? 280 : 180}
       : component === 'table' ? {minHeight: ({usage: 320, 'secondary-variant': 320, 'empty-state': 300,
           'expandable-rows': 420, pagination: 400, 'column-resizing': 420, 'tanstack-table': 420, 'custom-cells': 420} as Record<string, number>)[name] ?? 380}
@@ -415,6 +435,14 @@ export function DropdownExample(props: ExampleProps<'dropdown'>) {
   return <BladeExample component="dropdown" {...props} />;
 }
 
+export function ContextMenuExample(props: ExampleProps<'context-menu'>) {
+  return <BladeExample component="context-menu" {...props} />;
+}
+
+export function SegmentExample(props: ExampleProps<'segment'>) {
+  return <BladeExample component="segment" {...props} />;
+}
+
 export function ToggleButtonExample(props: ExampleProps<'toggle-button'>) {
   return <BladeExample component="toggle-button" {...props} />;
 }
@@ -547,6 +575,10 @@ export function ItemCardExample(props: ExampleProps<'item-card'>) {
   return <BladeExample component="item-card" {...props} />;
 }
 
+export function ItemCardGroupExample(props: ExampleProps<'item-card-group'>) {
+  return <BladeExample component="item-card-group" {...props} />;
+}
+
 export function SurfaceExample(props: ExampleProps<'surface'>) {
   return <BladeExample component="surface" {...props} />;
 }
@@ -591,6 +623,10 @@ export function ListBoxExample(props: ExampleProps<'list-box'>) {
   return <BladeExample component="list-box" {...props} />;
 }
 
+export function ListViewExample(props: ExampleProps<'list-view'>) {
+  return <BladeExample component="list-view" {...props} />;
+}
+
 export function AutocompleteExample(props: ExampleProps<'autocomplete'>) {
   return <BladeExample component="autocomplete" {...props} />;
 }
@@ -601,4 +637,12 @@ export function ComboBoxExample(props: ExampleProps<'combo-box'>) {
 
 export function TimeFieldExample(props: ExampleProps<'time-field'>) {
   return <BladeExample component="time-field" {...props} />;
+}
+
+export function DropZoneExample(props: ExampleProps<'drop-zone'>) {
+  return <BladeExample component="drop-zone" {...props} />;
+}
+
+export function StepperExample(props: ExampleProps<'stepper'>) {
+  return <BladeExample component="stepper" {...props} />;
 }

@@ -23,9 +23,9 @@
             <x-jds::timeline.content style="gap:4px;font-size:12px;line-height:15px">
                 <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 12px">
                     <h3 style="font:inherit;font-weight:500;margin:0">{{ $title }}</h3>
-                    <time datetime="2026-03-06T{{ $time }}" style="color:var(--muted);font-size:12px">Mar 6, {{ $time }} AM</time>
+                    <time datetime="2026-03-06T{{ $time }}" style="color:var(--jds-muted);font-size:12px">Mar 6, {{ $time }} AM</time>
                 </div>
-                @if ($description)<p style="margin:0;color:var(--muted);line-height:1.375">{{ $description }}</p>@endif
+                @if ($description)<p style="margin:0;color:var(--jds-muted);line-height:1.375">{{ $description }}</p>@endif
             </x-jds::timeline.content>
         </x-jds::timeline.item>
     @endforeach

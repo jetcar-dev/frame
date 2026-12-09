@@ -15,7 +15,7 @@
     </x-jds::input-otp>
     <x-jds::description id="controlled-code-description" aria-live="polite">
         <span id="controlled-code-value">Enter a 6-digit code</span>
-        <button type="button" id="controlled-code-clear" hidden style="color: var(--foreground); font: inherit; font-weight: 500; text-decoration: underline;">Clear</button>
+        <button type="button" id="controlled-code-clear" hidden style="color: var(--jds-foreground); font: inherit; font-weight: 500; text-decoration: underline;">Clear</button>
     </x-jds::description>
 </form>
 

@@ -2,7 +2,7 @@
 .jds-slider {
   display: grid;
   width: 100%;
-  gap: var(--spacing);
+  gap: var(--jds-spacing);
   grid-template: "label output" "track track" / 1fr auto;
   font-family: var(--jds-font-sans, "Pretendard Variable", "Pretendard", system-ui, sans-serif);
 }
@@ -23,13 +23,13 @@
   position: relative;
   box-sizing: border-box;
   grid-area: track;
-  border-radius: calc(var(--radius) * 1.5);
-  background-color: var(--default);
+  border-radius: calc(var(--jds-radius) * 1.5);
+  background-color: var(--jds-default);
 }
 
 .jds-slider__fill {
   position: absolute;
-  background-color: var(--accent);
+  background-color: var(--jds-accent);
   pointer-events: none;
 }
 
@@ -45,11 +45,11 @@
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background-color: color-mix(in oklab, var(--muted) 25%, transparent);
+  background-color: color-mix(in oklab, var(--jds-muted) 25%, transparent);
 }
 
 .jds-slider__step[data-filled="true"] {
-  background-color: color-mix(in oklab, var(--accent-foreground) 25%, transparent);
+  background-color: color-mix(in oklab, var(--jds-accent-foreground) 25%, transparent);
 }
 
 .jds-slider__marks {
@@ -63,14 +63,14 @@
   width: max-content;
   grid-area: 1 / 1;
   justify-self: start;
-  color: var(--muted);
+  color: var(--jds-muted);
   font-size: 0.75rem;
   line-height: 1rem;
   font-variant-numeric: tabular-nums;
-  transition: color 200ms var(--ease-smooth);
+  transition: color 200ms var(--jds-ease-smooth);
 }
 
-.jds-slider__mark[data-filled="true"] { color: var(--foreground); }
+.jds-slider__mark[data-filled="true"] { color: var(--jds-foreground); }
 
 .jds-slider__thumb {
   position: absolute;
@@ -78,21 +78,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: calc(var(--radius) * 1.5);
-  background-color: var(--accent);
+  border-radius: calc(var(--jds-radius) * 1.5);
+  background-color: var(--jds-accent);
   cursor: grab;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 250ms var(--ease-smooth), transform 250ms var(--ease-out), box-shadow 150ms var(--ease-out);
+  transition: background-color 250ms var(--jds-ease-smooth), transform 250ms var(--jds-ease-out), box-shadow 150ms var(--jds-ease-out);
 }
 
 .jds-slider__thumb::after {
   position: relative;
   z-index: 10;
-  border-radius: var(--radius);
-  background-color: var(--accent-foreground);
+  border-radius: var(--jds-radius);
+  background-color: var(--jds-accent-foreground);
   color: black;
-  box-shadow: var(--field-shadow);
+  box-shadow: var(--jds-field-shadow);
   content: "";
   transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -103,8 +103,8 @@
 
 .jds-slider__thumb[data-focus-visible="true"] {
   z-index: 10;
-  box-shadow: 0 0 0 var(--ring-offset-width) var(--background),
-    0 0 0 calc(var(--ring-offset-width) + 2px) var(--focus);
+  box-shadow: 0 0 0 var(--jds-ring-offset-width) var(--jds-background),
+    0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
 }
 
 .jds-slider__input {
@@ -119,8 +119,8 @@
 }
 
 .jds-slider:is([data-disabled="true"], [aria-disabled="true"]) {
-  opacity: var(--disabled-opacity);
-  cursor: var(--cursor-disabled);
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
   pointer-events: none;
 }
 
@@ -139,8 +139,8 @@
     touch-action: pan-y;
   }
 
-  .jds-slider__track[data-fill-start="true"] { border-inline-start-color: var(--accent); }
-  .jds-slider__track[data-fill-end="true"] { border-inline-end-color: var(--accent); }
+  .jds-slider__track[data-fill-start="true"] { border-inline-start-color: var(--jds-accent); }
+  .jds-slider__track[data-fill-end="true"] { border-inline-end-color: var(--jds-accent); }
   .jds-slider__fill, .jds-slider__thumb { height: 100%; }
   .jds-slider__fill { inset-inline-start: var(--jds-slider-start); width: var(--jds-slider-length); }
 
@@ -164,7 +164,7 @@
 
 .jds-slider[data-orientation="vertical"] {
   height: 100%;
-  gap: calc(var(--spacing) * 2);
+  gap: calc(var(--jds-spacing) * 2);
   grid-template: "output" auto "track" 1fr "label" auto / 1fr;
 
   &:has(> .jds-slider__marks) {
@@ -182,8 +182,8 @@
     touch-action: pan-x;
   }
 
-  .jds-slider__track[data-fill-start="true"] { border-bottom-color: var(--accent); }
-  .jds-slider__track[data-fill-end="true"] { border-top-color: var(--accent); }
+  .jds-slider__track[data-fill-start="true"] { border-bottom-color: var(--jds-accent); }
+  .jds-slider__track[data-fill-end="true"] { border-top-color: var(--jds-accent); }
   .jds-slider__fill, .jds-slider__thumb { width: 100%; }
   .jds-slider__fill { bottom: var(--jds-slider-start); height: var(--jds-slider-length); }
   .jds-slider__thumb {

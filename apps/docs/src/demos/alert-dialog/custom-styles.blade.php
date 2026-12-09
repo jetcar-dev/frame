@@ -24,23 +24,23 @@
 <style>
     .demo-alert-styled-backdrop {
         --demo-alert-backdrop-opacity: 50%;
-        background: color-mix(in oklab, var(--overlay) var(--demo-alert-backdrop-opacity), transparent);
+        background: color-mix(in oklab, var(--jds-overlay) var(--demo-alert-backdrop-opacity), transparent);
     }
     .demo-alert-styled-panel {
         --demo-alert-border-opacity: 80%;
         --demo-alert-ring-opacity: 10%;
         --demo-alert-wash-opacity: 6%;
         --demo-alert-line-opacity: 35%;
-        border: 1px solid color-mix(in oklab, var(--border) var(--demo-alert-border-opacity), transparent);
-        background: var(--surface);
-        box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) var(--demo-alert-ring-opacity), transparent),
+        border: 1px solid color-mix(in oklab, var(--jds-border) var(--demo-alert-border-opacity), transparent);
+        background: var(--jds-surface);
+        box-shadow: 0 0 0 1px color-mix(in oklab, var(--jds-accent) var(--demo-alert-ring-opacity), transparent),
             0 25px 50px -12px rgb(0 0 0 / 25%);
     }
     @media (min-width: 40rem) {
         .demo-alert-styled-panel { max-width: 400px; }
     }
-    [data-theme="dark"] .demo-alert-styled-backdrop { --demo-alert-backdrop-opacity: 60%; }
-    [data-theme="dark"] .demo-alert-styled-panel {
+    [data-jds-theme="dark"] .demo-alert-styled-backdrop { --demo-alert-backdrop-opacity: 60%; }
+    [data-jds-theme="dark"] .demo-alert-styled-panel {
         --demo-alert-border-opacity: 90%;
         --demo-alert-ring-opacity: 15%;
         --demo-alert-wash-opacity: 10%;
@@ -51,14 +51,14 @@
         inset-inline: 0;
         height: 96px;
         background: linear-gradient(to bottom,
-            color-mix(in oklab, var(--accent) var(--demo-alert-wash-opacity), transparent), transparent);
+            color-mix(in oklab, var(--jds-accent) var(--demo-alert-wash-opacity), transparent), transparent);
     }
     .demo-alert-line {
         inset-inline: 32px;
         height: 1px;
         background: linear-gradient(to right, transparent,
-            color-mix(in oklab, var(--accent) var(--demo-alert-line-opacity), transparent), transparent);
+            color-mix(in oklab, var(--jds-accent) var(--demo-alert-line-opacity), transparent), transparent);
     }
     .demo-alert-styled-panel :is(.jds-alert-dialog__header, .jds-alert-dialog__body) { position: relative; }
-    .demo-alert-styled-panel strong { color: var(--foreground); }
+    .demo-alert-styled-panel strong { color: var(--jds-foreground); }
 </style>

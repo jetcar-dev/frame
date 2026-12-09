@@ -1,7 +1,7 @@
 <div style="width: min(100%, 20rem);">
     <x-jds::cell-switch id="new-sidebar" name="new-sidebar" value="1"
         aria-label="Try the new sidebar" aria-describedby="sidebar-description"
-        style="box-sizing: border-box; border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.5);">
+        style="box-sizing: border-box; border: 1px solid var(--jds-border); border-radius: calc(var(--jds-radius) * 1.5);">
         <x-jds::cell-switch.trigger style="--cell-switch-bg: transparent; --cell-switch-shadow: 0 0 0 0 transparent;">
             <span class="jds-cell-switch__text" style="gap: .125rem;">
                 <x-jds::cell-switch.label style="display: flex; align-items: center; gap: .25rem; font-weight: 600;">

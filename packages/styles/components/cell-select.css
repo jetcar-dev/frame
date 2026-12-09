@@ -1,24 +1,24 @@
 .jds-cell-select { min-width: 0; }
 
 .jds-cell-select .jds-cell-select__trigger {
-  --select-trigger-bg: var(--surface);
-  --select-trigger-hover: var(--surface-secondary);
-  --select-trigger-focus: var(--surface);
-  --select-trigger-shadow: var(--field-shadow);
+  --select-trigger-bg: var(--jds-surface);
+  --select-trigger-hover: var(--jds-surface-secondary);
+  --select-trigger-focus: var(--jds-surface);
+  --select-trigger-shadow: var(--jds-field-shadow);
   display: flex;
   width: 100%;
   min-height: 2.25rem;
   gap: .75rem;
   padding: .5rem .75rem;
   border: 0;
-  border-radius: calc(var(--radius) * 1.5);
-  color: var(--foreground);
+  border-radius: calc(var(--jds-radius) * 1.5);
+  color: var(--jds-foreground);
 }
 
 .jds-cell-select--secondary .jds-cell-select__trigger {
-  --select-trigger-bg: var(--default);
-  --select-trigger-hover: var(--default-hover);
-  --select-trigger-focus: var(--default);
+  --select-trigger-bg: var(--jds-default);
+  --select-trigger-hover: var(--jds-default-hover);
+  --select-trigger-focus: var(--jds-default);
   --select-trigger-shadow: none;
 }
 
@@ -36,7 +36,7 @@
   text-align: end;
   font-size: .875rem;
   line-height: 1.25rem;
-  color: var(--muted);
+  color: var(--jds-muted);
 }
 
 .jds-cell-select .jds-cell-select__indicator {

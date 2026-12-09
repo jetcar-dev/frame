@@ -44,62 +44,62 @@ function role(token: string, base: ColorPair, ink: ColorPair, soft = true) {
 }
 
 const rolePalettes = {
-  accent: role('--accent', [accent, accent], [snow, snow]),
-  default: role('--default', ['oklch(94% 0.001 286.375)', 'oklch(27.4% 0.006 286.033)'], foreground, false),
-  success: role('--success', [success, success], [eclipse, eclipse]),
-  warning: role('--warning', ['oklch(0.7819 0.1585 72.33)', 'oklch(0.8203 0.1388 76.34)'], [eclipse, eclipse]),
-  danger: role('--danger', ['oklch(0.6532 0.2328 25.74)', 'oklch(0.594 0.1967 24.63)'], [snow, snow]),
+  accent: role('--jds-accent', [accent, accent], [snow, snow]),
+  default: role('--jds-default', ['oklch(94% 0.001 286.375)', 'oklch(27.4% 0.006 286.033)'], foreground, false),
+  success: role('--jds-success', [success, success], [eclipse, eclipse]),
+  warning: role('--jds-warning', ['oklch(0.7819 0.1585 72.33)', 'oklch(0.8203 0.1388 76.34)'], [eclipse, eclipse]),
+  danger: role('--jds-danger', ['oklch(0.6532 0.2328 25.74)', 'oklch(0.594 0.1967 24.63)'], [snow, snow]),
 };
 
 const stackedPalettes = {
   foreground: [
-    {token: '--foreground', label: 'Foreground', colors: foreground},
-    {token: '--muted', label: 'Muted', colors: muted},
-    {token: '--segment', label: 'Segment', colors: segment},
-    {token: '--overlay', label: 'Overlay', colors: surface},
-    {token: '--link', label: 'Link', colors: foreground},
+    {token: '--jds-foreground', label: 'Foreground', colors: foreground},
+    {token: '--jds-muted', label: 'Muted', colors: muted},
+    {token: '--jds-segment', label: 'Segment', colors: segment},
+    {token: '--jds-overlay', label: 'Overlay', colors: surface},
+    {token: '--jds-link', label: 'Link', colors: foreground},
   ],
   background: [
-    {token: '--background', label: 'Background', colors: background},
+    {token: '--jds-background', label: 'Background', colors: background},
     {token: '--background-secondary', label: 'Secondary', colors: mix(background, 96, foreground)},
     {token: '--background-tertiary', label: 'Tertiary', colors: mix(background, 92, foreground)},
     {token: '--background-inverse', label: 'Inverse', colors: foreground},
   ],
   surface: [
-    {token: '--surface', label: 'Surface', colors: surface},
-    {token: '--surface-secondary', label: 'Secondary', colors: ['oklch(0.9524 0.0013 286.37)', 'oklch(0.257 0.0037 286.14)']},
-    {token: '--surface-tertiary', label: 'Tertiary', colors: ['oklch(0.9373 0.0013 286.37)', 'oklch(0.2721 0.0024 247.91)']},
+    {token: '--jds-surface', label: 'Surface', colors: surface},
+    {token: '--jds-surface-secondary', label: 'Secondary', colors: ['oklch(0.9524 0.0013 286.37)', 'oklch(0.257 0.0037 286.14)']},
+    {token: '--jds-surface-tertiary', label: 'Tertiary', colors: ['oklch(0.9373 0.0013 286.37)', 'oklch(0.2721 0.0024 247.91)']},
   ],
   separator: [
-    {token: '--separator', label: 'Separator', colors: ['oklch(92% 0.004 286.32)', 'oklch(25% 0.006 286.033)'], outline: true},
-    {token: '--separator-secondary', label: 'Secondary', colors: mix(surface, 85, foreground), outline: true},
-    {token: '--separator-tertiary', label: 'Tertiary', colors: mix(surface, 81, foreground), outline: true},
+    {token: '--jds-separator', label: 'Separator', colors: ['oklch(92% 0.004 286.32)', 'oklch(25% 0.006 286.033)'], outline: true},
+    {token: '--jds-separator-secondary', label: 'Secondary', colors: mix(surface, 85, foreground), outline: true},
+    {token: '--jds-separator-tertiary', label: 'Tertiary', colors: mix(surface, 81, foreground), outline: true},
   ],
   other: [
-    {token: '--border', label: 'Border', colors: border},
-    {token: '--backdrop', label: 'Backdrop', colors: ['rgb(0 0 0 / 50%)', 'rgb(0 0 0 / 60%)'], ink: ['#999999', '#a1a1aa']},
-    {token: '--overlay', label: 'Overlay', colors: surface, outline: true},
-    {token: '--segment', label: 'Segment', colors: segment, outline: true},
+    {token: '--jds-border', label: 'Border', colors: border},
+    {token: '--jds-backdrop', label: 'Backdrop', colors: ['rgb(0 0 0 / 50%)', 'rgb(0 0 0 / 60%)'], ink: ['#999999', '#a1a1aa']},
+    {token: '--jds-overlay', label: 'Overlay', colors: surface, outline: true},
+    {token: '--jds-segment', label: 'Segment', colors: segment, outline: true},
   ],
 } satisfies Record<string, Swatch[]>;
 
 const field = {
-  base: {token: '--field-background', label: 'Bg', colors: surface},
+  base: {token: '--jds-field-background', label: 'Bg', colors: surface},
   hover: {
-    token: '--field-hover',
+    token: '--jds-field-hover',
     label: 'Hover',
     colors: mix(surface, 90, foreground),
   },
-  focus: {token: '--field-focus', label: 'Focus', colors: surface},
-  placeholder: {token: '--field-placeholder', label: 'Placeholder', colors: muted},
-  foreground: {token: '--field-foreground', label: 'Foreground', colors: foreground},
+  focus: {token: '--jds-field-focus', label: 'Focus', colors: surface},
+  placeholder: {token: '--jds-field-placeholder', label: 'Placeholder', colors: muted},
+  foreground: {token: '--jds-field-foreground', label: 'Foreground', colors: foreground},
 } satisfies Record<string, Swatch>;
 
 const primitives: Swatch[] = [
-  {token: '--white', label: 'White', colors: [white, white], outline: true},
+  {token: '--jds-white', label: 'White', colors: [white, white], outline: true},
   {token: '--black', label: 'Black', colors: [black, black]},
-  {token: '--snow', label: 'Snow', colors: [snow, snow], outline: true},
-  {token: '--eclipse', label: 'Eclipse', colors: [eclipse, eclipse]},
+  {token: '--jds-snow', label: 'Snow', colors: [snow, snow], outline: true},
+  {token: '--jds-eclipse', label: 'Eclipse', colors: [eclipse, eclipse]},
 ];
 
 const modes = [{label: 'Light', index: 0, theme: 'light'}, {label: 'Dark', index: 1, theme: 'dark'}] as const;

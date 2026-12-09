@@ -4,12 +4,12 @@
         max-width: 24rem;
         margin-inline: auto;
         padding: .5rem;
-        border-radius: calc(var(--radius) * 1.5);
-        background: var(--default-soft);
+        border-radius: calc(var(--jds-radius) * 1.5);
+        background: var(--jds-default-soft);
     }
     .help-disclosures .jds-button { justify-content: space-between; }
     .help-disclosures .jds-disclosure__indicator,
-    .help-disclosures .jds-disclosure__body { color: var(--muted); }
+    .help-disclosures .jds-disclosure__body { color: var(--jds-muted); }
     .help-disclosures .jds-disclosure__body { font-size: .875rem; line-height: 1.25rem; }
     .help-disclosures .jds-separator { margin-block: .25rem; }
 </style>
