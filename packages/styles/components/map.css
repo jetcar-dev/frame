@@ -1,0 +1,76 @@
+.jds-map {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  overflow: hidden;
+  inline-size: 100%;
+  block-size: var(--jds-map-height, 26.25rem);
+  border: 1px solid var(--jds-border);
+  border-radius: var(--jds-radius);
+  background: var(--jds-surface-secondary);
+  color: var(--jds-foreground);
+}
+.jds-map:fullscreen { block-size: 100%; border: 0; border-radius: 0; }
+.jds-map__viewport, .jds-map__status { position: absolute; inset: 0; }
+.jds-map__canvas { inline-size: 100%; block-size: 100%; }
+.jds-map__status:not([hidden]) { display: grid; place-items: center; padding: 1rem; text-align: center; color: var(--jds-muted); font-size: .875rem; }
+.jds-map__status[hidden], .jds-map__controls[hidden] { display: none; }
+.jds-map__marker { display: inline-grid; place-items: center; }
+.jds-map__marker[role="button"] { cursor: pointer; }
+.jds-map__marker:has(.jds-map__marker-dot) { border-radius: 50%; }
+.jds-map__marker-label { position: absolute; bottom: calc(100% + .25rem); left: 50%; translate: -50% 0; color: var(--jds-foreground); font-size: .75rem; font-weight: 500; line-height: 1.25rem; white-space: nowrap; pointer-events: none; text-shadow: 0 0 3px var(--jds-surface); }
+.jds-map__marker-dot {
+  box-sizing: border-box;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border: 2px solid var(--jds-map-marker-ring, #fff);
+  border-radius: 50%;
+  background: var(--jds-map-marker-color, var(--jds-accent));
+  box-shadow: var(--jds-surface-shadow);
+}
+.jds-map__marker--success { --jds-map-marker-color: var(--jds-success); }
+.jds-map__marker--warning { --jds-map-marker-color: var(--jds-warning); }
+.jds-map__marker--danger { --jds-map-marker-color: var(--jds-danger); }
+.jds-map__marker--default { --jds-map-marker-color: var(--jds-foreground); }
+/* MapLibre loads an unlayered stylesheet; keep its default shell out of Frame popups. */
+.jds-map .maplibregl-popup-content:has(.jds-map__popup) { padding: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.jds-map .maplibregl-ctrl-attrib.maplibregl-compact-show { border-radius: 0 !important; background-color: rgb(255 255 255 / .82) !important; }
+.jds-map .maplibregl-popup:has(.jds-map__popup) .maplibregl-popup-tip { visibility: hidden; }
+.jds-map__popup { box-sizing: border-box; position: relative; display: grid; gap: .25rem; min-inline-size: 9.5rem; padding: 1rem 2.5rem 1rem 1rem; border-radius: calc(var(--jds-radius) * 3); background: var(--jds-overlay); box-shadow: var(--jds-overlay-shadow); font-family: var(--jds-font-sans, inherit); font-size: .75rem; line-height: 1rem; color: var(--jds-foreground); }
+.jds-map__popup-title { color: var(--jds-foreground); font-weight: 500; }
+.jds-map__controls { position: absolute; z-index: 3; display: grid; gap: .375rem; }
+.jds-map__controls--top-left { top: .5rem; left: .5rem; }
+.jds-map__controls--top-right { top: .5rem; right: .5rem; }
+.jds-map__controls--bottom-left { bottom: 3.5rem; left: .5rem; }
+.jds-map__controls--bottom-right { bottom: 3.5rem; right: .5rem; }
+.jds-map__controls-group { border-radius: 1.5rem; }
+.jds-map__controls-group > button + button { position: relative; }
+.jds-map__controls-group > button + button::before { content: ''; position: absolute; top: 0; inset-inline: .5rem; block-size: 1px; background: var(--jds-border); }
+.jds-map__control-button { inline-size: 2rem; block-size: 2rem; }
+.jds-map__controls-group > button:first-child { border-radius: 1.5rem 1.5rem 0 0; }
+.jds-map__controls-group > button:last-child { border-radius: 0 0 1.5rem 1.5rem; }
+.jds-map__popup-close { position: absolute; top: .5rem; inset-inline-end: .5rem; inline-size: 1.25rem; block-size: 1.25rem; }
+@media (hover: hover) {
+  .jds-map__controls button:enabled:hover, .jds-map__popup-close:hover { background: var(--jds-default-hover); }
+}
+.jds-map__controls button:disabled { color: var(--jds-muted); cursor: var(--jds-cursor-disabled, not-allowed); }
+.jds-map :is(.jds-map__marker, .jds-map__controls button, .jds-map__popup-close):focus-visible { outline: 2px solid var(--jds-focus); outline-offset: 2px; }
+.jds-map__overlay { position: absolute; z-index: 2; inset: .75rem auto auto .75rem; max-inline-size: calc(100% - 1.5rem); }
+@media (prefers-reduced-motion: reduce) {
+  .jds-map__controls button, .jds-map__popup-close { transition: none; }
+}
+[data-reduce-motion="true"] .jds-map :is(.jds-map__controls button, .jds-map__popup-close), .jds-map[data-reduce-motion="true"] :is(.jds-map__controls button, .jds-map__popup-close) { transition: none; }
+
+.jds-map__marker-content { display:inline-flex; align-items:center; justify-content:center; }
+.jds-map .maplibregl-map { font-family:var(--jds-font-sans,inherit); }
+
+.jds-map .maplibregl-popup:has(.jds-map__popup) { z-index:4; }
+
+.jds-map__control-icon { width:1rem; height:1rem; }
+.jds-map .jds-map__control-button > svg.jds-map__compass-icon { width:1.25rem; height:1.25rem; transform-style:preserve-3d; transition:transform .2s; }
+.jds-map__compass-icon [data-needle="north-right"] { fill:#fb2c36; }
+.jds-map__compass-icon [data-needle="north-left"] { fill:#ff6568; }
+.jds-map__compass-icon [data-needle="south-right"] { fill:color-mix(in oklch,var(--jds-muted) 70%,transparent); }
+.jds-map__compass-icon [data-needle="south-left"] { fill:color-mix(in oklch,var(--jds-muted) 38%,transparent); }
+@media(prefers-reduced-motion:reduce){.jds-map .jds-map__control-button > svg.jds-map__compass-icon{transition:none}}
+[data-reduce-motion="true"] .jds-map .jds-map__control-button > svg.jds-map__compass-icon{transition:none}

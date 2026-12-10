@@ -1,0 +1,139 @@
+---
+title: Reasoning
+description: AI가 작업 중에 전달하는 생각과 진행 내용을 접고 펼쳐 표시합니다.
+---
+
+## Usage
+
+`status`와 본문을 갱신하면 로딩 표시와 제목이 함께 바뀝니다. 첫 내용이 들어오면 펼쳐지고, 완료 후 1초가 지나면 접힙니다. 사용자가 직접 접거나 펼친 경우에는 그 선택을 유지합니다.
+
+<ReasoningExample name="usage" />
+
+## Anatomy
+
+```blade
+<x-jds::reasoning duration="3s">
+    <x-jds::reasoning.trigger />
+    <x-jds::reasoning.content>
+        <x-jds::reasoning.text>작업 중 전달받은 내용</x-jds::reasoning.text>
+    </x-jds::reasoning.content>
+</x-jds::reasoning>
+```
+
+## Status
+
+`streaming`, `complete`, `stopped`, `error`를 지원합니다. 중단이나 오류는 완료와 다른 제목으로 표시하며 본문을 보존합니다.
+
+<ReasoningExample name="status" />
+
+## With AI SDK
+
+아래 예제는 원본과 같이 응답을 재생하는 데모입니다. 실제 모델 호출은 포함하지 않습니다. 서버에서 받은 텍스트와 상태를 DOM 속성에 연결하세요. React 훅은 필요하지 않습니다.
+
+<ReasoningExample name="with-ai-sdk" />
+
+## Controlled
+
+```blade
+<x-jds::reasoning id="thinking" status="streaming" duration="3s">
+    <x-jds::reasoning.trigger />
+    <x-jds::reasoning.content>
+        <x-jds::reasoning.text id="thinking-text" />
+    </x-jds::reasoning.content>
+</x-jds::reasoning>
+```
+
+```javascript
+const thinking = document.getElementById('thinking');
+thinking.text += '서버에서 받은 텍스트';
+thinking.duration = '5s';
+thinking.status = 'complete';
+
+// 직접 펼치거나 접을 수도 있습니다.
+thinking.isExpanded = true;
+thinking.onchange = () => console.log(thinking.isExpanded);
+```
+
+`is-expanded`는 서버의 초기 값이며, 렌더링 이후에는 `.isExpanded`를 사용합니다. React의 제어 콜백 대신 실제 DOM 상태가 갱신되고 `change` 이벤트가 발생합니다. 포커스가 내부에 있으면 자동 접기를 미룹니다. `collapse-delay="Infinity"`로 자동 접기를 끌 수 있습니다.
+
+## Duration
+
+`duration`은 직접 전달하는 문자열입니다. 컴포넌트가 모델의 처리 시간을 측정하지 않습니다. 완료와 중단 상태에서 제목에 강조하여 표시합니다.
+
+## Custom Loader
+
+`reasoning.loader`에 Loader의 `variant`를 지정하거나 Spinner 같은 요소를 넣습니다. 상태는 제목에서 설명하므로 로더 안에는 별도 라벨을 넣지 않습니다.
+
+<ReasoningExample name="custom-loader" />
+
+## Localization
+
+내용이 없는 `reasoning.label`의 기본 문구는 `Thinking`, `Thought for …`, `Stopped after …`, `Couldn't finish thinking`입니다. 번역하거나 다른 문구를 표시하려면 슬롯을 채우세요. 기간은 `reasoning.duration`으로 강조할 수 있습니다.
+
+```blade
+<x-jds::reasoning.trigger>
+    <x-jds::reasoning.loader />
+    <x-jds::reasoning.label>처리 중</x-jds::reasoning.label>
+    <x-jds::reasoning.indicator />
+</x-jds::reasoning.trigger>
+```
+
+## Styling Reference
+
+| 클래스 | 용도 |
+| --- | --- |
+| `.jds-reasoning` | 배경 없는 전체 너비의 루트 |
+| `.jds-reasoning__heading` / `__trigger` | 제목과 펼침 버튼 |
+| `.jds-reasoning__loader` / `__label` / `__duration` / `__indicator` | 로딩, 제목, 기간, 화살표 |
+| `.jds-reasoning__content` / `__body` / `__text` | 접히는 패널과 본문 |
+
+`data-status`, `data-streaming`, `data-expanded`는 현재 상태를 나타냅니다. 로더의 `data-exiting`은 사라지는 전환에 사용됩니다. 버튼은 hover·pressed·focus-visible 상태를 지원합니다. 패널과 화살표는 Disclosure의 전환을 따르고 모션 감소 설정에서는 전환을 생략합니다.
+
+| CSS 변수 | 기본값 | 용도 |
+| --- | --- | --- |
+| `--reasoning-duration` | `150ms` | 로더, 제목과 버튼 색상 전환 |
+| `--reasoning-ease` | `cubic-bezier(.23, 1, .32, 1)` | 전환 곡선 |
+| `--reasoning-trigger-inset` | `calc(var(--jds-spacing) * 2)` | 버튼 안쪽 여백 |
+| `--reasoning-trigger-gap` | `calc(var(--jds-spacing) * 2)` | 버튼 요소 사이 간격 |
+
+## API Reference
+
+### Reasoning
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `status` | `streaming \| complete \| stopped \| error` | `complete` | 실행 상태 |
+| `duration` | `string` | — | 표시할 기간 |
+| `auto-expand` | `boolean` | `true` | 첫 내용이 들어올 때 펼침 |
+| `collapse-delay` | `number \| Infinity` | `1000` | 완료 후 접기까지 밀리초 |
+| `default-expanded` | `boolean` | `false` | 초기 펼침 |
+| `is-expanded` | `boolean` | — | 서버에서 지정하는 초기 펼침 |
+| `is-disabled` | `boolean` | `false` | 펼침 버튼 비활성화 |
+| `id`, `class`, `aria-*`, `data-*` | HTML 속성 | — | 루트에 전달 |
+
+### Composition Components
+
+| 태그 | 속성 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `reasoning.trigger` | `level` | `3` | 버튼을 감싸는 제목 레벨 1–6. 슬롯을 생략하면 로더·제목·화살표 자동 구성 |
+| `reasoning.loader` | `variant`, `size` | `grid`, `sm` | Loader 변형과 16·20·24px 크기. 슬롯으로 교체 가능 |
+| `reasoning.label` | HTML span 속성 | — | 슬롯 생략 시 상태별 제목 |
+| `reasoning.duration` | HTML span 속성 | — | 슬롯 생략 시 루트의 기간 |
+| `reasoning.indicator` | HTML svg 속성 | — | 펼침 화살표 |
+| `reasoning.content` | HTML div 속성 | — | 접히는 패널 |
+| `reasoning.text` | HTML div 속성 | — | 생각 본문 |
+
+모든 태그는 `<x-jds::…>`로 사용합니다.
+
+### JavaScript
+
+| 속성·이벤트 | 타입 | 설명 |
+| --- | --- | --- |
+| `.status` | 위 상태 문자열 | 제목·로더·자식 Chain Of Thought 갱신 |
+| `.duration` | `string` | 기간 갱신 |
+| `.text` | `string` | 본문 읽기·변경. 새 내용이 생기면 자동 펼침 |
+| `.label` | `string \| null` | 제목 변경. 진행 중 반짝임 자동 적용. `null`로 기본 제목 복원 |
+| `.isExpanded` | `boolean` | 펼침 상태 읽기·변경 |
+| `.autoExpand` | `boolean` | 자동 펼침 변경 |
+| `.collapseDelay` | `number` | 접기 지연. `Infinity` 지원 |
+| `change` | `Event` | 직접 또는 자동 펼침 상태가 바뀔 때 발생 |

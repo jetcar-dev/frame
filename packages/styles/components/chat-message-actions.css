@@ -1,0 +1,104 @@
+.jds-chat-message-actions {
+  display: flex;
+  align-items: flex-start;
+  opacity: 0.5;
+  transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.jds-chat-message--assistant:hover .jds-chat-message-actions,
+.jds-chat-message--user:hover .jds-chat-message-actions,
+.jds-chat-message-actions:focus-within {
+  opacity: 1;
+}
+
+.jds-chat-message__action {
+  --jds-button-fg: var(--jds-muted);
+}
+
+.jds-chat-message-actions > .jds-tooltip-root {
+  display: inline-flex;
+}
+
+.jds-chat-message-actions > .jds-tooltip-root:has(
+  > .jds-chat-message__action:is(:focus-visible:not([data-focused]), [data-focus-visible="true"])
+) {
+  box-shadow:
+    0 0 0 var(--jds-ring-offset-width) var(--jds-background),
+    0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
+}
+
+.jds-chat-message-actions > .jds-tooltip-root
+  > .jds-chat-message__action:is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
+  box-shadow: none;
+}
+
+.jds-chat-message__action .jds-chat-message-actions__icon,
+.jds-chat-message__action .jds-chat-message-actions__icon > svg {
+  width: calc(var(--jds-spacing) * 4);
+  height: calc(var(--jds-spacing) * 4);
+}
+
+.jds-chat-message-actions__icon:not(svg) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jds-chat-message-actions__copy-icon-motion {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--jds-spacing) * 4);
+  height: calc(var(--jds-spacing) * 4);
+}
+
+.jds-chat-message-actions__copy-icon-motion > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    filter 300ms var(--jds-ease-out),
+    opacity 300ms var(--jds-ease-out),
+    scale 300ms var(--jds-ease-out);
+}
+
+.jds-chat-message__action[data-copied="true"] [data-copy-icon],
+.jds-chat-message__action:not([data-copied="true"]) [data-copied-icon] {
+  filter: blur(4px);
+  opacity: 0;
+  scale: 0.25;
+}
+
+.jds-chat-message-actions__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:is(.jds-chat-message-actions, .jds-chat-message__action):is([data-reduce-motion="true"], [data-reduce-motion="true"] *) {
+  transition: none;
+}
+
+:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) .jds-chat-message-actions__copy-icon-motion > span,
+.jds-chat-message-actions__copy-icon-motion:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) > span {
+  filter: none;
+  scale: 1;
+  transition: opacity 120ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-chat-message-actions { transition: none; }
+
+  .jds-chat-message__action .jds-chat-message-actions__copy-icon-motion > span {
+    filter: none;
+    scale: 1;
+    transition: opacity 120ms ease-out;
+  }
+}

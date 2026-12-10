@@ -1,6 +1,59 @@
 (() => {
   const buttons = new WeakMap();
+  const highlights = new WeakMap();
   const buttonSelector = '[data-slot="code-block-copy-button"]';
+  const regionSelector = '[data-slot="code-block-code"][data-language]';
+
+  function highlight(region) {
+    const code = region.querySelector(':scope > pre > code');
+    const engine = globalThis.JdsCodeHighlighter;
+    if (!code || !engine) return;
+
+    const language = region.dataset.language;
+    const source = code.textContent;
+    const previous = highlights.get(code);
+    if (previous?.language === language && previous.source === source && previous.firstChild === code.firstChild) return;
+
+    const lines = engine.highlight(source, language);
+    if (lines) {
+      const fragment = document.createDocumentFragment();
+      const separators = source.match(/\r\n|\r|\n/g) ?? [];
+      lines.forEach((tokens, index) => {
+        for (const token of tokens) {
+          const span = document.createElement('span');
+          span.className = 'jds-code-block__token';
+          span.textContent = token.content;
+          for (const [property, value] of Object.entries(token.htmlStyle)) span.style.setProperty(property, value);
+          fragment.append(span);
+        }
+        if (separators[index]) fragment.append(separators[index]);
+      });
+      if (fragment.textContent === source) code.replaceChildren(fragment);
+    } else if (code.firstElementChild?.classList.contains('jds-code-block__token')) {
+      code.textContent = source;
+    }
+    highlights.set(code, {language, source, firstChild: code.firstChild});
+  }
+
+  function findRegions(node, regions) {
+    const element = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    if (!element) return;
+    const region = element.closest(regionSelector);
+    if (region) regions.add(region);
+    else for (const child of element.querySelectorAll(regionSelector)) regions.add(child);
+  }
+
+  document.querySelectorAll(regionSelector).forEach(highlight);
+  new MutationObserver(records => {
+    const regions = new Set();
+    for (const record of records) {
+      const element = record.target.nodeType === Node.ELEMENT_NODE ? record.target : record.target.parentElement;
+      const region = element?.closest(regionSelector);
+      if (region) regions.add(region);
+      for (const node of record.addedNodes) findRegions(node, regions);
+    }
+    for (const region of regions) if (region.isConnected) highlight(region);
+  }).observe(document.documentElement, {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['data-language']});
 
   function legacyCopy(button, text) {
     const input = document.createElement('textarea');

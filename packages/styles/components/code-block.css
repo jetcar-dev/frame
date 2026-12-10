@@ -2,6 +2,8 @@
 .jds-code-block {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  margin-block: calc(var(--jds-spacing) * 2);
   min-width: 0;
   max-width: 100%;
   overflow: clip;
@@ -30,9 +32,13 @@
   --code-string: #032f62;
   --code-call: #6f42c1;
   --code-constant: #005cc5;
+  --code-parameter: #e36209;
   --code-comment: #586069;
   min-width: 0;
   overflow: auto;
+  scrollbar-width: var(--jds-scrollbar-width);
+  scrollbar-color: var(--jds-scrollbar-color);
+  scrollbar-gutter: var(--jds-scrollbar-gutter);
   font-family: var(--jds-font-mono, var(--font-mono, "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace));
   font-size: .8125rem;
   line-height: 1.625;
@@ -45,6 +51,7 @@
   --code-string: #9ecbff;
   --code-call: #b392f0;
   --code-constant: #79b8ff;
+  --code-parameter: #ffab70;
   --code-comment: #959da5;
 }
 .jds-code-block__code[data-code-theme="github-light"] { background: #f6f8fa; }
@@ -64,7 +71,24 @@
 .jds-code-block__code :is(.hljs-string, .hljs-regexp, .hljs-attr) { color: var(--code-string); }
 .jds-code-block__code :is(.hljs-title, .hljs-section, .hljs-name) { color: var(--code-call); }
 .jds-code-block__code :is(.hljs-number, .hljs-literal, .hljs-built_in, .hljs-type, .hljs-variable) { color: var(--code-constant); }
+.jds-code-block__code .hljs-params { color: var(--code-parameter); }
 .jds-code-block__code :is(.hljs-comment, .hljs-quote) { color: var(--code-comment); }
+
+.jds-code-block__code .jds-code-block__token {
+  color: var(--shiki-light, inherit);
+  background-color: var(--shiki-light-bg, transparent);
+  font-style: var(--shiki-light-font-style, inherit);
+  font-weight: var(--shiki-light-font-weight, inherit);
+  text-decoration: var(--shiki-light-text-decoration, none);
+}
+
+:is(.jds-code-block__code[data-code-theme="github-dark"], [data-jds-theme="dark"] .jds-code-block__code[data-code-theme="auto"]) .jds-code-block__token {
+  color: var(--shiki-dark, inherit);
+  background-color: var(--shiki-dark-bg, transparent);
+  font-style: var(--shiki-dark-font-style, inherit);
+  font-weight: var(--shiki-dark-font-weight, inherit);
+  text-decoration: var(--shiki-dark-text-decoration, none);
+}
 
 .jds-code-block__copy-button {
   display: inline-grid;
@@ -80,23 +104,31 @@
   background: transparent;
   color: var(--jds-muted);
   cursor: var(--jds-cursor-interactive, pointer);
+  -webkit-tap-highlight-color: transparent;
   transform: translateZ(0);
   transition: transform 250ms ease, background-color 100ms var(--jds-ease-out), box-shadow 100ms var(--jds-ease-out);
 }
 @media (hover: hover) {
-  .jds-code-block__copy-button:enabled:not([aria-disabled="true"]):hover {
+  .jds-code-block__copy-button:enabled:not([aria-disabled="true"]):is(:hover, [data-hovered="true"]) {
     background: var(--jds-default);
-    color: var(--jds-default-foreground);
+    color: var(--jds-foreground);
   }
 }
-.jds-code-block__copy-button:enabled:not([aria-disabled="true"]):active {
+.jds-code-block__copy-button:enabled:not([aria-disabled="true"]):is(:active, [data-pressed="true"]) {
   background: var(--jds-default);
-  color: var(--jds-default-foreground);
+  color: var(--jds-foreground);
   transform: scale(.98);
 }
 .jds-code-block__copy-button:disabled,
-.jds-code-block__copy-button[aria-disabled="true"] { opacity: var(--jds-disabled-opacity); cursor: not-allowed; }
-.jds-code-block__copy-button:focus-visible { outline: 2px solid var(--jds-focus); outline-offset: 2px; }
+.jds-code-block__copy-button[aria-disabled="true"] {
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled, not-allowed);
+  pointer-events: none;
+}
+.jds-code-block__copy-button:is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
+  outline: none;
+  box-shadow: 0 0 0 var(--jds-ring-offset-width) var(--jds-background), 0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
+}
 .jds-code-block__code:focus-visible { outline: 2px solid var(--jds-focus); outline-offset: -2px; }
 .jds-code-block__copy-icon { display: grid; place-items: center; }
 .jds-code-block__copy-icon > svg {
@@ -129,3 +161,5 @@
 @media (prefers-reduced-motion: reduce) {
   .jds-code-block__copy-button, .jds-code-block__copy-icon > svg { transition: none; }
 }
+
+[data-reduce-motion="true"] :is(.jds-code-block__copy-button, .jds-code-block__copy-icon > svg) { transition: none; }

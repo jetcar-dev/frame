@@ -6,7 +6,7 @@ on:
     paths: &docs_paths
       - 'apps/docs/**'
       - 'packages/**'
-      - 'skills/jds-blade/**'
+      - 'skills/frame/**'
       - '.github/workflows/docs.yml'
       - '.dockerignore'
       - 'AGENTS.md'
@@ -48,7 +48,9 @@ jobs:
           index=$(curl -fsS "$origin/api/search")
           [[ $index == *'/docs/components/button'* ]]
           llms=$(curl -fsS "$origin/llms.txt")
-          [[ $llms == *'https://frame.jetcar.co.kr/docs/components/button'* ]]
+          [[ $llms == *'https://frame.jetcar.co.kr/llms/components/button.md'* ]]
+          curl -fsS -o /dev/null "$origin/llms/components/button.md"
+          curl -fsS -o /dev/null "$origin/skills/frame/SKILL.md"
           curl -fsSI -o /dev/null "$origin/jet-logo.svg"
           curl -fsSI -o /dev/null "$origin/fonts/PretendardVariable.woff2"
           [[ $(curl -sS -o /dev/null -w '%{http_code}' "$origin/no-such-frame-page") == 404 ]]

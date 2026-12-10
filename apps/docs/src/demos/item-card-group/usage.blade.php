@@ -2,7 +2,7 @@
 <x-jds::item-card-group variant="transparent">
 <x-jds::item-card-group.header style="display: flex; align-items: center; justify-content: space-between; margin-bottom: .25rem; padding-inline: .375rem;"><x-jds::item-card-group.title>Source Control</x-jds::item-card-group.title><x-jds::dropdown><x-jds::button size="sm" variant="outline" >Add Provider <x-jds::item-card.glyph name="chevron-down" size="12" /></x-jds::button><x-jds::dropdown.popover><x-jds::dropdown.menu aria-label="Providers"><x-jds::dropdown.item id="github-provider">GitHub</x-jds::dropdown.item><x-jds::dropdown.item id="gitlab-provider">GitLab</x-jds::dropdown.item></x-jds::dropdown.menu></x-jds::dropdown.popover></x-jds::dropdown></x-jds::item-card-group.header>
 <x-jds::item-card-group style="overflow: hidden;">
-<x-jds::item-card title="GitHub" description="Connected as @jrgarciadev to repositories in organizations: heroui-inc" icon-name="logo-github">
+<x-jds::item-card title="GitHub" description="Connected as @jrgarciadev to repositories in organizations: jetcar-dev" icon-name="logo-github">
     <x-slot:action><x-jds::button size="sm" variant="outline" >Manage <x-jds::item-card.glyph name="chevron-down" size="12" /></x-jds::button></x-slot:action>
 </x-jds::item-card>
 <x-jds::separator />

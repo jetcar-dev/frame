@@ -1,6 +1,6 @@
-<{{ $elementType }} {{ $attributes->class(['jds-card', "jds-card--{$variant}"])->merge([
+<{{ $elementType }} {{ $attributes->class($classes())->merge([
     'data-slot' => 'card',
-    'data-surface-variant' => $variant === 'transparent' ? null : $variant,
+    'data-surface-variant' => in_array($variant, ['transparent', 'outline'], true) ? null : $variant,
 ]) }}>
     {{ $slot }}
 </{{ $elementType }}>

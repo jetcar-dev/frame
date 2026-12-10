@@ -1,0 +1,46 @@
+---
+title: Chat List View
+description: 최근 대화의 제목, 미리보기와 시간 정보를 채팅 탐색 목록에 표시합니다.
+---
+
+## Usage
+
+`<x-jds::chat-list-view>`에 목록의 접근성 이름을 지정하고, 각 대화를 `.item`으로 추가하세요. `.item-content`에서 아이콘, 제목과 미리보기, 최근 수정 시간을 조합합니다.
+
+<ChatListViewExample name="usage" />
+
+## 압축 목록
+
+좁은 사이드바에는 `density="compact"`를 지정하세요. 제목과 아이콘이 표시되며 미리보기와 메타 정보는 숨겨집니다.
+
+<ChatListViewExample name="compact" />
+
+## Anatomy
+
+| 태그 | 속성 | 설명 |
+| --- | --- | --- |
+| `chat-list-view` | `density`, `value` | 기본 밀도는 `comfortable`입니다. `value`로 현재 대화의 값을 지정할 수 있습니다. |
+| `chat-list-view.item` | `text-value`, `value`, `href`, `disabled` | `text-value`는 행의 이름과 글자 검색에 쓰입니다. `href`가 있으면 링크가, `value`만 있으면 선택 버튼이 생깁니다. |
+| `chat-list-view.item-content` | | 아이콘, 텍스트, 메타 정보를 한 행에 놓습니다. |
+| `chat-list-view.icon` | | 16px 아이콘을 배치합니다. 장식 아이콘에는 `aria-hidden="true"`를 지정하세요. |
+| `chat-list-view.text`, `.title`, `.preview` | | 제목과 미리보기를 줄 단위로 정렬하며 긴 텍스트는 말줄임으로 표시합니다. |
+| `chat-list-view.meta` | | 마지막 메시지 시간이나 읽지 않은 항목 수를 행 끝에 둡니다. |
+
+Blade의 반복문으로 대화 데이터를 렌더링합니다. 방향키와 Home, End로 행을 탐색하고 이름의 첫 글자를 입력해 다음 행을 찾을 수 있습니다. 링크 열기와 선택 버튼 활성화에는 브라우저의 기본 조작을 사용합니다.
+
+## JavaScript
+
+선택 버튼을 누르면 목록의 `value`가 바뀌고 버블링되는 `change` 이벤트가 발생합니다. 코드에서 값을 대입하면 이벤트 없이 현재 대화 표시가 갱신됩니다.
+
+```blade
+<x-jds::chat-list-view id="thread-picker" aria-label="최근 대화">
+    <x-jds::chat-list-view.item value="launch">제품 출시 계획</x-jds::chat-list-view.item>
+    <x-jds::chat-list-view.item value="feedback">고객 의견 검토</x-jds::chat-list-view.item>
+</x-jds::chat-list-view>
+```
+
+```js
+const threads = document.getElementById('thread-picker');
+threads.value = 'feedback';
+threads.onchange = () => openThread(threads.value);
+```

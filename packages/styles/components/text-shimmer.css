@@ -1,0 +1,68 @@
+.jds-text-shimmer {
+  --spread: 4ch;
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+}
+
+.jds-text-shimmer__text,
+.jds-text-shimmer__highlight {
+  display: inherit;
+  align-items: inherit;
+  gap: inherit;
+}
+
+.jds-text-shimmer__text {
+  color: oklch(from currentColor l c h / calc(alpha * 0.45));
+}
+
+.jds-text-shimmer__highlight {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  contain: strict;
+  -webkit-text-fill-color: transparent;
+  pointer-events: none;
+}
+
+@supports (-webkit-mask-clip: text) {
+  .jds-text-shimmer__highlight {
+    mask-image: linear-gradient(white, white);
+    -webkit-mask-clip: text;
+  }
+}
+
+@supports (mask-image: -moz-element(#text)) {
+  .jds-text-shimmer__highlight {
+    mask-image: var(--jds-text-shimmer-mask);
+  }
+}
+
+.jds-text-shimmer__highlight::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, transparent calc(50% - var(--spread)), currentColor 50%, transparent calc(50% + var(--spread)));
+  pointer-events: none;
+  will-change: transform;
+  animation: jds-text-shimmer 2.5s infinite;
+}
+
+@keyframes jds-text-shimmer {
+  from { translate: -100%; }
+  to { translate: 100%; }
+}
+
+.jds-text-shimmer__highlight:is([data-reduce-motion="true"] *),
+.jds-text-shimmer__highlight[hidden] {
+  display: none;
+}
+
+.jds-text-shimmer__text:is([data-reduce-motion="true"] *) {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-text-shimmer__highlight { display: none; }
+  .jds-text-shimmer__text { color: inherit; }
+}

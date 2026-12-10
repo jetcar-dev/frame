@@ -4,6 +4,7 @@
 @import url("./themes/default/variables.css") layer(jds-theme);
 @import url("./base/content.css") layer(jds-base);
 @import url("./base/scrollbar.css") layer(jds-base);
+@import url("./base/visual-options.css") layer(jds-base);
 @import url("./components/accordion.css") layer(jds-components);
 @import url("./components/disclosure.css") layer(jds-components);
 @import url("./components/disclosure-group.css") layer(jds-components);
@@ -11,6 +12,8 @@
 @import url("./components/tabs.css") layer(jds-components);
 @import url("./components/segment.css") layer(jds-components);
 @import url("./components/stepper.css") layer(jds-components);
+@import url("./components/chain-of-thought.css") layer(jds-components);
+@import url("./components/reasoning.css") layer(jds-components);
 @import url("./components/overlay.css") layer(jds-components);
 @import url("./components/popover.css") layer(jds-components);
 @import url("./components/sheet.css") layer(jds-components);
@@ -66,6 +69,15 @@
 @import url("./components/loader.css") layer(jds-components);
 @import url("./components/code-block.css") layer(jds-components);
 @import url("./components/empty-state.css") layer(jds-components);
+@import url("./components/approval-card.css") layer(jds-components);
+@import url("./components/chat-attachment.css") layer(jds-components);
+@import url("./components/resizable.css") layer(jds-components);
+@import url("./components/inline-select.css") layer(jds-components);
+@import url("./components/number-stepper.css") layer(jds-components);
+@import url("./components/cell-slider.css") layer(jds-components);
+@import url("./components/choice-button-group.css") layer(jds-components);
+@import url("./components/rating.css") layer(jds-components);
+@import url("./components/pressable-feedback.css") layer(jds-components);
 @import url("./components/timeline.css") layer(jds-components);
 @import url("./components/widget.css") layer(jds-components);
 @import url("./components/item-card.css") layer(jds-components);
@@ -78,9 +90,37 @@
 @import url("./components/tag-group.css") layer(jds-components);
 @import url("./components/toolbar.css") layer(jds-components);
 @import url("./components/action-bar.css") layer(jds-components);
+@import url("./components/chart-tooltip.css") layer(jds-components);
+@import url("./components/cartesian-chart.css") layer(jds-components);
+@import url("./components/polar-chart.css") layer(jds-components);
+@import url("./components/trend-chip.css") layer(jds-components);
+@import url("./components/number-value.css") layer(jds-components);
+@import url("./components/kpi.css") layer(jds-components);
+@import url("./components/kpi-group.css") layer(jds-components);
 @import url("./components/textarea.css") layer(jds-components);
 @import url("./components/textfield.css") layer(jds-components);
 @import url("./components/dropdown.css") layer(jds-components);
 @import url("./components/context-menu.css") layer(jds-components);
 
 @import url("./components/drop-zone.css") layer(jds-components);
+@import url("./components/floating-toc.css") layer(jds-components);
+@import url("./components/hover-card.css") layer(jds-components);
+@import url("./components/file-tree.css") layer(jds-components);
+@import url("./components/carousel.css") layer(jds-components);
+@import url("./components/kanban.css") layer(jds-components);
+@import url("./components/data-grid.css") layer(jds-components);
+@import url("./components/map.css") layer(jds-components);
+
+@import url("./components/prompt-suggestion.css") layer(jds-components);
+@import url("./components/text-shimmer.css") layer(jds-components);
+@import url("./components/chat-loader.css") layer(jds-components);
+@import url("./components/chat-message-actions.css") layer(jds-components);
+@import url("./components/chat-list-view.css") layer(jds-components);
+@import url("./components/chat-message.css") layer(jds-components);
+
+@import url("./components/markdown.css") layer(jds-components);
+@import url("./components/chat-source.css") layer(jds-components);
+@import url("./components/chat-tool.css") layer(jds-components);
+@import url("./components/chat-conversation.css") layer(jds-components);
+@import url("./components/model-selector.css") layer(jds-components);
+@import url("./components/prompt-input.css") layer(jds-components);

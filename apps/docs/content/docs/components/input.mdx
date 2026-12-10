@@ -19,8 +19,16 @@ Label, Description, FieldError를 Input과 묶을 때는 [필드 구성 예제](
 
 - **`primary`** — 기본 필드 배경과 그림자를 적용합니다.
 - **`secondary`** — 그림자 없이 `--jds-default` 배경을 적용합니다. Surface 위에 배치할 때 사용합니다.
+- **`outline`** — 기본 배경은 투명하고 테마의 테두리를 표시합니다.
+- **`bordered`** — 기본 필드 배경을 채우고 `outline`과 같은 테두리를 표시합니다.
 
-<InputExample name="variants" label="Primary와 Secondary 입력 필드" />
+<InputExample name="variants" label="Primary, Secondary, Outline, Bordered 입력 필드 비교" />
+
+### Size and Radius
+
+`size`는 필드 여백을, `radius`는 모서리만 바꿉니다. `radius`의 기본값은 `md`입니다. 기본 테마에서 `none`, `sm`, `md`, `lg`는 각각 0px, 6px, 12px, 18px입니다.
+
+<InputExample name="visual-options" label="아웃라인 입력의 크기와 모서리 비교" />
 
 ### In Surface
 
@@ -152,6 +160,8 @@ Label, Description, FieldError를 Input과 묶을 때는 [필드 구성 예제](
 - `.jds-input` — 네이티브 `input` 요소의 기본 스타일
 - `.jds-input--primary` — 기본 필드 스타일
 - `.jds-input--secondary` — 그림자 없는 보조 필드 스타일
+- `.jds-input--outline` — 투명 배경과 테두리
+- `.jds-input--bordered` — 기본 필드 배경과 테두리
 - `.jds-input--full-width` — 컨테이너 전체 너비
 
 ### Interactive States
@@ -189,7 +199,9 @@ Label, Description, FieldError를 Input과 묶을 때는 [필드 구성 예제](
 | `max` | `number \| string` | — | 숫자나 날짜 등 지원하는 유형의 최댓값입니다. |
 | `step` | `number \| string` | — | 숫자 입력 등의 증감 단위를 정합니다. |
 | `full-width` | `boolean` | `false` | 컨테이너 전체 너비를 사용합니다. |
-| `variant` | `primary \| secondary` | `primary` | 필드 배경과 그림자를 정합니다. |
+| `variant` | `primary`, `secondary`, `outline`, `bordered` | `primary` | 필드 배경과 테두리를 정합니다. |
+| `size` | `sm`, `md`, `lg` | `md` | 필드 안쪽 여백을 정합니다. |
+| `radius` | `none`, `sm`, `md`, `lg` | `md` | 필드 모서리 반경 |
 
 Blade에서 조건에 따라 불리언 속성을 전달하려면 `:disabled="$locked"`, `:required="$required"`처럼 바인딩합니다. 서버 검증 상태는 `:aria-invalid="$errors->has('email')"`로 전달할 수 있습니다.
 

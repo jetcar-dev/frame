@@ -1,0 +1,44 @@
+---
+title: Chat Loader
+description: 불러오는 중인 메시지의 아바타와 본문 자리를 표시합니다.
+---
+
+## Usage
+
+어시스턴트 응답이나 대화 내역을 불러올 때 `<x-jds::chat-loader.skeleton>`을 사용합니다. 기본 구성은 아바타 한 개와 본문 세 줄입니다.
+
+<ChatLoaderExample name="usage" label="채팅 로더와 메시지 자리 표시자" />
+
+## Anatomy
+
+기본 슬롯을 채우면 필요한 부분을 직접 조합할 수 있습니다. 아래처럼 본문만 표시하거나 `skeleton-avatar`를 함께 넣으세요.
+
+```blade
+<x-jds::chat-loader.skeleton size="sm" label="응답 불러오는 중">
+    <x-jds::chat-loader.skeleton-block>
+        <x-jds::chat-loader.skeleton-line />
+        <x-jds::chat-loader.skeleton-line />
+    </x-jds::chat-loader.skeleton-block>
+</x-jds::chat-loader.skeleton>
+```
+
+## API Reference
+
+| 태그 | 속성 또는 슬롯 | 설명 |
+| --- | --- | --- |
+| `x-jds::chat-loader.skeleton` | `size`, `label`, 기본 슬롯 | `size`는 `sm`, `md`, `lg`이며 기본값은 `md`입니다. `label`은 접근 가능한 상태 이름을 지정합니다. |
+| `x-jds::chat-loader.skeleton-avatar` | HTML 속성 | 아바타 자리입니다. 상위 Skeleton의 크기를 상속합니다. |
+| `x-jds::chat-loader.skeleton-block` | 기본 슬롯 | 본문 줄을 세로로 배치합니다. |
+| `x-jds::chat-loader.skeleton-line` | HTML 속성 | 본문 자리입니다. 상위 Skeleton의 크기를 상속하며 두 번째와 세 번째 줄은 너비가 줄어듭니다. |
+
+각 요소는 `div`를 렌더링하며 `id`, 클래스와 접근성 속성을 전달할 수 있습니다. Skeleton에는 `aria-busy="true"`가 적용되고, 상태 이름이 지정되면 `role="status"`를 부여합니다.
+
+## 기존 인디케이터
+
+| 태그 | 새 코드에서 사용할 Loader |
+| --- | --- |
+| `x-jds::chat-loader.dots` | `x-jds::loader variant="dots"` |
+| `x-jds::chat-loader.pulse` | `x-jds::loader variant="pulse"` |
+| `x-jds::chat-loader.spinner` | `x-jds::loader variant="ring"` |
+
+기존 인디케이터는 `size`와 `label`을 받습니다. `label`은 화면 읽기 도구용으로만 표시합니다. 기존 Spinner의 `md`는 24px로, [Loader](/docs/components/loader)의 `lg`와 높이가 같습니다. 모션 감소가 적용되면 각 인디케이터는 정지합니다.

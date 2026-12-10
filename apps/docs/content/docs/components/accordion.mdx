@@ -3,7 +3,7 @@ title: Accordion
 description: 관련 내용을 항목별로 접고 펼쳐 필요한 정보만 보여줍니다.
 ---
 
-## 기본 사용법
+## Usage
 
 Accordion 안에 Item을 넣습니다. Item마다 Heading에 Trigger와 선택적인 Indicator를 놓고, Panel의 Body에 펼쳐질 내용을 작성합니다. 기본값은 한 번에 한 항목을 펼칩니다.
 
@@ -25,13 +25,13 @@ Accordion 안에 Item을 넣습니다. Item마다 Heading에 Trigger와 선택�
 
 <AccordionExample name="multiple" label="복수 항목 펼치기" />
 
-## 비활성화
+## Disabled
 
 `is-disabled`를 Accordion이나 Item에 지정합니다. 특정 Trigger만 비활성화할 수도 있습니다.
 
 <AccordionExample name="disabled" label="전체 또는 개별 항목 비활성화" />
 
-## 앱에서 펼침 상태 제어
+## Controlled
 
 `expanded-keys`를 전달하면 앱이 펼침 상태를 관리합니다. 브라우저에서 `jds:accordion-change`로 변경 요청을 받고, `jds:accordion-set-expanded` 이벤트로 수락한 값을 적용합니다.
 
@@ -55,13 +55,13 @@ Indicator 슬롯에 SVG를 넣으면 지정한 아이콘을 사용합니다. 펼
 
 <AccordionExample name="faq" label="자주 묻는 질문에 Accordion 사용" />
 
-## 스타일 수정
+## Customization
 
 공개 BEM 클래스에 앱의 스타일을 적용합니다. Body의 사용자 클래스는 실제 텍스트 여백을 관리하는 내부 요소에 붙습니다.
 
 <AccordionExample name="custom-styles" label="트리거 색상과 본문 여백 변경" />
 
-## API
+## API Reference
 
 | 항목 | 속성 | 기본값 |
 | --- | --- | --- |
@@ -78,7 +78,7 @@ Indicator 슬롯에 SVG를 넣으면 지정한 아이콘을 사용합니다. 펼
 
 각 부분은 `<x-jds::accordion.item>`, `<x-jds::accordion.heading>`, `<x-jds::accordion.trigger>`, `<x-jds::accordion.indicator>`, `<x-jds::accordion.panel>`, `<x-jds::accordion.body>`로 배치합니다.
 
-### 이벤트와 접근성
+### Events and Accessibility
 
 - Tab으로 제목과 열린 패널의 링크를 이동합니다. Enter 또는 Space로 버튼을 활성화합니다. 닫힌 패널은 탭 순서에서 제외됩니다.
 - Trigger의 `aria-expanded`와 `aria-controls`는 패널의 상태 및 ID를 가리킵니다. Panel은 Trigger의 이름을 참조합니다.

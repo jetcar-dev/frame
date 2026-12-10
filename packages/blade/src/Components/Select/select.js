@@ -53,7 +53,7 @@
     const originalName = control.getAttribute('aria-label') || list.getAttribute('aria-label');
     const labelId = label?.id || list.getAttribute('aria-labelledby');
     const defaultValues = JSON.parse(root.dataset.jdsDefaultValue || '[]');
-    const preferred = popover.dataset.preferredPlacement || popover.dataset.placement || 'bottom';
+    popover.dataset.preferredPlacement ||= popover.dataset.placement || 'bottom';
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const reduceMotion = () => motion.matches || popover.closest('[data-reduce-motion="true"]');
     const emit = (name, detail) => root.dispatchEvent(new CustomEvent(name, {bubbles: true, detail}));
@@ -340,18 +340,37 @@
       const bottom = top + height;
       const below = bottom - anchor.bottom - gap - margin;
       const above = anchor.top - top - gap - margin;
+      const inline = root.classList.contains('jds-inline-select');
+      popover.style.setProperty('--trigger-width', Math.min(anchor.width, width - 2 * margin) + 'px');
+      if (inline) popover.style.removeProperty('--jds-inline-select-available-width');
       const natural = filter
         ? Math.min(320, list.scrollHeight) + (searchField?.offsetHeight ?? 0) + parseFloat(getComputedStyle(popover).paddingTop)
           + (emptyState?.hidden === false ? emptyState.offsetHeight : 0)
         : list.scrollHeight;
-      const [side, align] = preferred.split(' ');
+      const [side, align] = popover.dataset.preferredPlacement.split(' ');
       let placement = side === 'top' ? 'top' : 'bottom';
       if (placement === 'top' && natural > above && below > above) placement = 'bottom';
       if (placement === 'bottom' && natural > below && above > below) placement = 'top';
-      const horizontal = side === 'left' || side === 'right';
-      if (horizontal) placement = side;
+      let horizontal = side === 'left' || side === 'right';
+      if (horizontal) {
+        placement = side;
+        if (inline) {
+          const before = anchor.left - left - gap - margin;
+          const after = right - anchor.right - gap - margin;
+          const desired = popover.offsetWidth;
+          const shouldFlip = side === 'left' ? desired > before && after > before : desired > after && before > after;
+          if (shouldFlip) placement = side === 'left' ? 'right' : 'left';
+          const space = placement === 'left' ? before : after;
+          const minimum = Math.min(desired, 8 * parseFloat(getComputedStyle(document.documentElement).fontSize));
+          if (space < minimum) {
+            placement = above > below ? 'top' : 'bottom';
+            horizontal = false;
+          } else {
+            popover.style.setProperty('--jds-inline-select-available-width', space + 'px');
+          }
+        }
+      }
       const maxHeight = horizontal ? height - 2 * margin : placement === 'bottom' ? below : above;
-      popover.style.setProperty('--trigger-width', Math.min(anchor.width, width - 2 * margin) + 'px');
       popover.style.maxHeight = Math.max(0, maxHeight) + 'px';
       popover.dataset.placement = placement;
       const {offsetWidth, offsetHeight} = popover;
@@ -362,7 +381,8 @@
       let y = placement === 'top' ? anchor.top - gap - offsetHeight : anchor.bottom + gap;
       if (horizontal) {
         x = placement === 'left' ? anchor.left - gap - offsetWidth : anchor.right + gap;
-        y = align === 'start' ? anchor.top : align === 'end' ? anchor.bottom - offsetHeight : anchor.top + (anchor.height - offsetHeight) / 2;
+        y = align === 'start' || align === 'top' ? anchor.top
+          : align === 'end' || align === 'bottom' ? anchor.bottom - offsetHeight : anchor.top + (anchor.height - offsetHeight) / 2;
       }
       x = Math.max(left + margin, Math.min(x, right - margin - offsetWidth));
       y = Math.max(top + margin, Math.min(y, bottom - margin - offsetHeight));
@@ -663,6 +683,17 @@
       },
       isOpen: {configurable: true, get: () => open, set: value => setOpen(Boolean(value), {restore: !value && root.contains(document.activeElement)})},
     });
+    if (root.classList.contains('jds-inline-select')) {
+      Object.defineProperty(root, 'placement', {
+        configurable: true,
+        get: () => popover.dataset.preferredPlacement,
+        set: value => {
+          if (typeof value !== 'string' || !/^(?:(?:top|bottom)(?: (?:start|end))?|(?:left|right)(?: (?:top|bottom|start|end))?)$/.test(value)) return;
+          popover.dataset.preferredPlacement = value;
+          if (open) position();
+        },
+      });
+    }
     if (combo) Object.defineProperty(root, 'inputValue', {
       configurable: true,
       get: () => comboInput.value,
@@ -690,8 +721,10 @@
           comboInput.readOnly = root.dataset.readonly === 'true' || comboInput.hasAttribute('readonly');
           if (open && readOnly()) setOpen(false);
         }
-        root.classList.toggle('jds-' + kind + '--secondary', root.dataset.variant === 'secondary');
-        root.classList.toggle('jds-' + kind + '--primary', root.dataset.variant !== 'secondary');
+        const variant = ['secondary', ...(combo ? [] : ['outline'])].includes(root.dataset.variant) ? root.dataset.variant : 'primary';
+        for (const name of ['primary', 'secondary', 'outline']) {
+          root.classList.toggle('jds-' + kind + '--' + name, name === variant);
+        }
         refreshOptions();
       },
       reset() {

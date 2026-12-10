@@ -5,7 +5,7 @@ description: 관련 콘텐츠와 동작을 한 영역에 묶는 Blade 카드입�
 
 ## Usage
 
-Frame 스타일시트를 불러오면 기본 Card의 배경, 여백, 모서리, 그림자가 적용됩니다.
+Card에는 Frame 기본 테마의 배경, 여백, 모서리와 그림자가 적용됩니다.
 
 <CardExample name="usage" label="Acme Creator 안내 카드" />
 
@@ -112,7 +112,9 @@ Frame 스타일시트를 불러오면 기본 Card의 배경, 여백, 모서리, 
 
 | 속성 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `variant` | 문자열 | `default` | 카드의 표면 변형 |
+| `variant` | `default`, `secondary`, `tertiary`, `transparent`, `outline` | `default` | 카드의 표면 변형. `outline`은 배경 없이 테두리만 표시합니다. |
+| `size` | `sm`, `md`, `lg` | `md` | 카드 자체의 안쪽 여백과 요소 사이 간격 |
+| `radius` | `none`, `sm`, `md`, `lg` | `md` | 카드의 모서리 반경 |
 | `element-type` | 문자열 | `div` | 카드의 HTML 태그 |
 | `class` | 문자열 | — | 추가 CSS 클래스 |
 | 기본 슬롯 | Blade | — | 카드 안의 내용 |

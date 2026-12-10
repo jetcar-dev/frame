@@ -10,6 +10,7 @@ use Illuminate\View\ComponentAttributeBag;
 use Illuminate\View\ComponentSlot;
 use InvalidArgumentException;
 use Jetcar\Jds\Support\FieldAttributes;
+use Jetcar\Jds\Support\VisualOptions;
 
 class Select extends Component
 {
@@ -42,10 +43,13 @@ class Select extends Component
         public ?bool $isOpen = null,
         public bool $autoFocus = false,
         public bool $allowsEmptyCollection = false,
+        public string $size = 'md',
+        public ?string $radius = null,
     ) {
+        VisualOptions::validate($this->radius, $this->size);
         $initial = $value ?? $defaultValue;
         if (! in_array($selectionMode, ['single', 'multiple'], true)
-            || ! in_array($variant, ['primary', 'secondary'], true)
+            || ! in_array($variant, static::COMPONENT === 'combo-box' ? ['primary', 'secondary'] : ['primary', 'secondary', 'outline'], true)
             || ! in_array($validationBehavior, ['native', 'aria'], true)
             || ($initial !== null && is_array($initial) !== ($selectionMode === 'multiple'))) {
             throw new InvalidArgumentException('Invalid JED '.static::COMPONENT.' options.');
@@ -109,7 +113,12 @@ class Select extends Component
         }
         $aria['aria-describedby'] = FieldAttributes::idReferences($aria['aria-describedby'] ?? null, $this->uid.'-messages');
 
-        return $attributes->class(['jds-'.static::COMPONENT.'__trigger', 'jds-'.static::COMPONENT.'__trigger--full-width' => $fullWidth])->merge($aria + [
+        return $attributes->class([
+            'jds-'.static::COMPONENT.'__trigger',
+            'jds-'.static::COMPONENT.'__trigger--'.$this->size => $this->size !== 'md',
+            VisualOptions::radiusClass($this->radius),
+            'jds-'.static::COMPONENT.'__trigger--full-width' => $fullWidth,
+        ])->merge($aria + [
             'type' => 'button', 'id' => $this->uid.'-trigger', 'data-slot' => static::COMPONENT.'-trigger',
             'aria-haspopup' => static::COMPONENT === 'select' ? 'listbox' : 'dialog', 'aria-expanded' => 'false',
             'aria-invalid' => $this->invalid() ? 'true' : null, 'disabled' => $this->disabled(),

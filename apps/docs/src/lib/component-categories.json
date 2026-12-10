@@ -1,0 +1,18 @@
+[
+  {"id":"buttons","title":"버튼"},
+  {"id":"forms","title":"폼"},
+  {"id":"date-and-time","title":"날짜와 시간"},
+  {"id":"navigation","title":"탐색"},
+  {"id":"overlays","title":"오버레이"},
+  {"id":"collections","title":"컬렉션"},
+  {"id":"controls","title":"컨트롤"},
+  {"id":"feedback","title":"피드백"},
+  {"id":"layout","title":"레이아웃"},
+  {"id":"media","title":"미디어"},
+  {"id":"pickers","title":"선택기"},
+  {"id":"typography","title":"타이포그래피"},
+  {"id":"charts","title":"차트"},
+  {"id":"data-display","title":"데이터 표시"},
+  {"id":"ai","title":"AI"},
+  {"id":"utilities","title":"유틸리티"}
+]

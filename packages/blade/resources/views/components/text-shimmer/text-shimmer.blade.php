@@ -1,0 +1,2 @@
+@php($textId = 'jds-text-shimmer-'.\Illuminate\Support\Str::uuid())
+<span {{ $attributes->class('jds-text-shimmer')->merge(['data-slot' => 'text-shimmer']) }}><span id="{{ $textId }}" class="jds-text-shimmer__text" data-slot="text-shimmer-text">{{ $slot }}</span><span inert aria-hidden="true" class="jds-text-shimmer__highlight" data-slot="text-shimmer-highlight" style="--jds-text-shimmer-mask: -moz-element(#{{ $textId }})">{{ $slot }}</span></span>

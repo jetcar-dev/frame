@@ -10,3 +10,52 @@ Frame translates the source styles and motion into scoped CSS for Blade and nati
 Stepper visual reference: https://heroui.pro/docs/react/components/stepper
 Observed public deployment 2026-12-09, HeroUI Pro / NextUI Inc.
 Frame reproduces the visual states and motion using scoped CSS variables and BEM classes.
+
+Chain Of Thought and Reasoning visual reference:
+https://heroui.pro/docs/react/components/chain-of-thought
+https://heroui.pro/docs/react/components/reasoning
+Observed public deployment 2026-12-10, HeroUI Pro / NextUI Inc.
+Frame implements the documented structure, status mapping, preview layouts and
+motion using Laravel Blade, scoped CSS and browser JavaScript.
+Demo FileText, FilePlus, PencilToSquare, Terminal and Magnifier glyphs: Gravity UI
+Icons, MIT license; attribution and license text above apply.
+
+AI component reference (observed 2026-12-10)
+https://heroui.pro/docs/react/components/approval-card
+https://heroui.pro/docs/react/components/chain-of-thought
+https://heroui.pro/docs/react/components/chat-attachment
+https://heroui.pro/docs/react/components/chat-conversation
+https://heroui.pro/docs/react/components/chat-list-view
+https://heroui.pro/docs/react/components/chat-loader
+https://heroui.pro/docs/react/components/chat-message
+https://heroui.pro/docs/react/components/chat-message-actions
+https://heroui.pro/docs/react/components/chat-source
+https://heroui.pro/docs/react/components/chat-tool
+https://heroui.pro/docs/react/components/code-block
+https://heroui.pro/docs/react/components/loader
+https://heroui.pro/docs/react/components/markdown
+https://heroui.pro/docs/react/components/model-selector
+https://heroui.pro/docs/react/components/prompt-input
+https://heroui.pro/docs/react/components/prompt-suggestion
+https://heroui.pro/docs/react/components/reasoning
+https://heroui.pro/docs/react/components/text-shimmer
+Public demo markup, SVG drawings, styles and interactions were used as references.
+HeroUI Pro is a commercial product; upstream names and copyright remain with their owners.
+Frame exposes independently integrated Laravel Blade APIs and browser controllers.
+
+Additional public visual and interaction references (observed 2026-12-10):
+https://heroui.pro/docs/react/components/floating-toc
+https://heroui.pro/docs/react/components/hover-card
+https://heroui.pro/docs/react/components/file-tree
+https://heroui.pro/docs/react/components/carousel
+https://heroui.pro/docs/react/components/kanban
+https://heroui.pro/docs/react/components/data-grid
+https://heroui.pro/docs/react/components/map
+Demo images remain remote references to the public HeroUI asset CDN URLs.
+Frame provides Blade composition and plain CSS/browser JavaScript APIs.
+
+Frame theme documentation and agent theming guidance reference:
+https://heroui.com/react/DESIGN.md
+https://heroui.com/en/docs/react/getting-started/design-principles
+https://heroui.com/en/docs/react/getting-started/theming-for-agents
+https://github.com/heroui-inc/heroui/blob/v3/skills/heroui-theming/SKILL.md

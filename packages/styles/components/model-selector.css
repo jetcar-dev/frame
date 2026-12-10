@@ -1,0 +1,907 @@
+.jds-model-selector,
+.jds-model-selector__popover {
+  --model-selector-duration: 150ms;
+  --model-selector-exit-duration: 100ms;
+  --model-selector-crossfade-duration: 120ms;
+  --model-selector-ease: cubic-bezier(.23, 1, .32, 1);
+}
+
+.jds-model-selector {
+  --model-selector-name-max-width: 160px;
+  display: inline-flex;
+  min-width: 0;
+}
+
+:where(.jds-model-selector, .jds-model-selector *) { box-sizing: border-box; }
+
+.jds-model-selector__overlay { display: inline-flex; min-width: 0; }
+
+.jds-model-selector__trigger.jds-button {
+  min-width: 0;
+  height: 2.25rem;
+  gap: .375rem;
+  padding-inline: .5rem .375rem;
+  font-weight: 500;
+}
+
+.jds-model-selector__trigger.jds-button--sm { height: 2rem; }
+.jds-model-selector__trigger[aria-expanded="true"] {
+  background-color: var(--jds-button-bg-pressed, var(--jds-default));
+  transform: none;
+}
+
+.jds-model-selector__trigger-icon,
+.jds-model-selector__item-icon,
+.jds-model-selector__detail-icon {
+  display: inline-flex;
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+:is(.jds-model-selector__trigger-icon, .jds-model-selector__item-icon, .jds-model-selector__detail-icon) > :is(svg, img) {
+  width: 100%;
+  height: 100%;
+}
+
+.jds-model-selector__trigger-name {
+  overflow: hidden;
+  min-width: 0;
+  max-width: var(--model-selector-name-max-width);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jds-model-selector__trigger .jds-model-selector__trigger-indicator {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  margin: 0;
+  color: var(--jds-muted);
+  transition: rotate var(--model-selector-duration) var(--model-selector-ease);
+}
+
+.jds-model-selector__trigger[aria-expanded="true"] .jds-model-selector__trigger-indicator { rotate: 180deg; }
+
+.jds-popover.jds-model-selector__popover {
+  --model-selector-popover-width: 15rem;
+  --model-selector-list-max-height: 20.875rem;
+  --model-selector-popover-radius: calc(var(--jds-radius) * 2);
+  --model-selector-popover-padding: .375rem;
+  --model-selector-row-radius: max(0px, calc(var(--model-selector-popover-radius) - var(--model-selector-popover-padding)));
+  width: var(--model-selector-popover-width);
+  min-width: 0;
+  padding: var(--model-selector-popover-padding);
+  border-radius: var(--model-selector-popover-radius);
+}
+
+.jds-model-selector__popover[data-entering="true"][data-placement] { animation-name: jds-model-selector-enter; }
+.jds-model-selector__popover[data-entering="true"][data-placement="top"] { animation-name: jds-model-selector-enter-top; }
+.jds-model-selector__popover[data-entering="true"][data-placement="bottom"] { animation-name: jds-model-selector-enter-bottom; }
+.jds-model-selector__popover[data-entering="true"][data-placement="left"] { animation-name: jds-model-selector-enter-left; }
+.jds-model-selector__popover[data-entering="true"][data-placement="right"] { animation-name: jds-model-selector-enter-right; }
+@keyframes jds-model-selector-enter { from { opacity: 0; transform: scale(.95); } }
+@keyframes jds-model-selector-enter-top { from { opacity: 0; transform: translateY(4px) scale(.95); } }
+@keyframes jds-model-selector-enter-bottom { from { opacity: 0; transform: translateY(-4px) scale(.95); } }
+@keyframes jds-model-selector-enter-left { from { opacity: 0; transform: translateX(4px) scale(.95); } }
+@keyframes jds-model-selector-enter-right { from { opacity: 0; transform: translateX(-4px) scale(.95); } }
+
+.jds-model-selector__dialog {
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  max-height: calc(var(--jds-popover-available-height, 100dvh) - var(--model-selector-popover-padding) * 2);
+  flex-direction: column;
+  outline: none;
+}
+
+.jds-model-selector__title {
+  flex: none;
+  padding: .375rem .5rem .125rem;
+  color: var(--jds-muted);
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1rem;
+}
+
+.jds-model-selector__search ~ .jds-model-selector__title { padding-block-start: .625rem; }
+
+.jds-model-selector__list {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: var(--model-selector-list-max-height);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-block-end: .25rem;
+  overscroll-behavior: contain;
+  scroll-padding-block: 1.875rem 1rem;
+  scrollbar-width: none;
+}
+
+.jds-model-selector__list[data-searchable] {
+  height: var(--model-selector-list-max-height);
+}
+
+.jds-model-selector__list[data-scroll-start] { --model-selector-mask-start: transparent; }
+.jds-model-selector__list[data-scroll-end] { --model-selector-mask-end: transparent; }
+.jds-model-selector__list:is([data-scroll-start], [data-scroll-end]) {
+  mask-image: linear-gradient(to bottom, var(--model-selector-mask-start, black), black 12px,
+    black calc(100% - 12px), var(--model-selector-mask-end, black));
+}
+
+.jds-model-selector__group-title {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
+  padding: .625rem .5rem .25rem;
+  background-color: var(--jds-overlay);
+  color: var(--jds-muted);
+  font-size: .75rem;
+  line-height: 1rem;
+}
+
+.jds-model-selector__item {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  height: 2.25rem;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: .625rem;
+  padding: 0 1.75rem 0 .5rem;
+  border: 0;
+  border-radius: var(--model-selector-row-radius);
+  background-color: transparent;
+  color: var(--jds-foreground);
+  font: inherit;
+  text-align: start;
+  cursor: var(--jds-cursor-interactive);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.jds-model-selector__item:dir(rtl) { padding-inline: .5rem 1.75rem; }
+
+@media (hover: hover) {
+  .jds-model-selector__item:enabled:is(:hover, [data-hovered="true"]) { background: var(--jds-default); }
+}
+
+.jds-model-selector__item:is(:focus-visible, [data-focus-visible="true"]) {
+  outline: none;
+  background: var(--jds-default);
+  box-shadow: inset 0 0 0 2px var(--jds-focus);
+}
+
+.jds-model-selector__item:disabled { cursor: var(--jds-cursor-disabled); opacity: var(--jds-disabled-opacity); }
+.jds-model-selector__item-name { overflow: hidden; min-width: 0; flex: 1; text-overflow: ellipsis; white-space: nowrap; }
+.jds-model-selector__item[data-selected="true"] .jds-model-selector__item-name { font-weight: 500; }
+
+.jds-model-selector__item-description { display: contents; }
+.jds-model-selector__item-meta { flex: none; color: var(--jds-muted); font-size: .75rem; line-height: 1rem; }
+
+.jds-model-selector__item-check {
+  position: absolute;
+  inset-inline-end: .5rem;
+  width: .75rem;
+  height: .75rem;
+  opacity: 0;
+}
+
+.jds-model-selector__item[data-selected="true"] .jds-model-selector__item-check { opacity: 1; }
+
+.jds-model-selector__search {
+  display: flex;
+  box-sizing: border-box;
+  height: 2.25rem;
+  flex: none;
+  align-items: center;
+  gap: .375rem;
+  padding-inline: .5rem;
+  border-radius: var(--model-selector-row-radius);
+  background: var(--jds-default);
+  color: var(--jds-muted);
+}
+
+.jds-model-selector__search:focus-within {
+  outline: var(--jds-focus-ring-width, 2px) solid var(--jds-focus);
+  outline-offset: var(--jds-focus-ring-offset, 2px);
+}
+.jds-model-selector__search svg { width: 1rem; height: 1rem; flex: none; }
+
+.jds-model-selector__search input {
+  min-width: 0;
+  flex: 1;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--jds-foreground);
+  font: inherit;
+}
+
+.jds-model-selector__search input::placeholder { color: var(--jds-muted); }
+.jds-model-selector__search input::-webkit-search-cancel-button { appearance: none; }
+
+.jds-model-selector__search button {
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.jds-model-selector__search button:hover { background: var(--jds-default-hover); }
+
+.jds-model-selector__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .25rem;
+  padding: 1.5rem 1rem 1.25rem;
+  font-size: .75rem;
+  line-height: 1rem;
+  text-align: center;
+  color: var(--jds-muted);
+}
+
+.jds-model-selector__empty-title { color: var(--jds-foreground); font-size: .875rem; line-height: 1.25rem; font-weight: 500; }
+
+.jds-model-selector__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.jds-model-selector [hidden] { display: none; }
+
+.jds-model-selector__detail {
+  --model-selector-detail-width: 12rem;
+  --model-selector-detail-gap: 8px;
+  --model-selector-detail-nudge: 5px;
+  --model-selector-detail-margin: 8px;
+  --model-selector-dot-size: .375rem;
+  --model-selector-dot-gap: .1875rem;
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0;
+  inset-inline-start: calc(100% + var(--model-selector-detail-gap));
+  display: flex;
+  box-sizing: border-box;
+  width: var(--model-selector-detail-width);
+  max-height: calc(100dvh - var(--model-selector-detail-margin) * 2);
+  flex-direction: column;
+  padding: .75rem;
+  border-radius: var(--model-selector-popover-radius);
+  background-color: var(--jds-overlay);
+  box-shadow: var(--jds-overlay-shadow);
+  color: var(--jds-foreground);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(var(--model-selector-detail-y, 0px));
+  transition: opacity var(--model-selector-exit-duration) var(--model-selector-ease),
+    visibility 0s linear var(--model-selector-exit-duration);
+}
+
+.jds-model-selector__detail[data-visible] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--model-selector-duration) var(--model-selector-ease);
+}
+
+.jds-model-selector__detail[data-visible][data-glide] {
+  transition: opacity var(--model-selector-duration) var(--model-selector-ease),
+    transform var(--model-selector-duration) var(--model-selector-ease);
+}
+
+.jds-model-selector__detail[data-side="start"] { inset-inline: auto calc(100% + var(--model-selector-detail-gap)); }
+.jds-model-selector__detail[data-side="none"] { visibility: hidden; opacity: 0; pointer-events: none; }
+
+.jds-model-selector__detail[data-visible]::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 100%;
+  width: var(--model-selector-detail-gap);
+  content: "";
+}
+
+.jds-model-selector__detail[data-side="start"]::before { inset-inline: 100% auto; }
+
+.jds-model-selector__detail-body {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.jds-model-selector__detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.jds-model-selector__detail[data-glide] .jds-model-selector__detail-content {
+  animation: jds-model-selector-fade-in var(--model-selector-crossfade-duration) var(--model-selector-ease);
+}
+
+.jds-model-selector__detail-header { display: flex; flex-direction: column; gap: .25rem; }
+.jds-model-selector__detail-title { display: flex; align-items: center; gap: .5rem; }
+.jds-model-selector__detail-name { min-width: 0; font-weight: 600; }
+.jds-model-selector__detail-description { margin: 0; color: var(--jds-muted); font-size: .75rem; line-height: 1rem; text-wrap: pretty; }
+
+.jds-model-selector__detail-ratings {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding-block-start: .75rem;
+  border-block-start: 1px solid var(--jds-separator);
+}
+
+.jds-model-selector__detail-rating {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  color: var(--jds-muted);
+  font-size: .75rem;
+  line-height: 1rem;
+}
+
+.jds-model-selector__detail-dots { display: flex; gap: var(--model-selector-dot-gap); }
+.jds-model-selector__detail-dot {
+  width: var(--model-selector-dot-size);
+  height: var(--model-selector-dot-size);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--jds-foreground) 15%, transparent);
+}
+.jds-model-selector__detail-dot[data-filled] { background: var(--jds-foreground); }
+.jds-model-selector__detail-context { margin-block-start: .25rem; color: var(--jds-muted); font-size: .75rem; line-height: 1rem; }
+.jds-model-selector__detail-context strong { color: var(--jds-foreground); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.jds-model-selector__effort {
+  --model-selector-effort-height: 1rem;
+  --model-selector-effort-radius: calc(var(--jds-radius) * .75);
+  --model-selector-effort-inset: .125rem;
+  --model-selector-effort-thumb-width: .625rem;
+  --model-selector-effort-edge: calc(var(--model-selector-effort-inset) + var(--model-selector-effort-thumb-width) / 2);
+  --model-selector-effort-thumb-radius: max(0px, calc(var(--model-selector-effort-radius) - var(--model-selector-effort-inset)));
+  --model-selector-effort-hit-size: 1.5rem;
+  --model-selector-effort-step-duration: 200ms;
+  --model-selector-effort-sheen-duration: 8s;
+  --model-selector-effort-glow-duration: 10s;
+  --model-selector-effort-accent: var(--jds-accent);
+  --model-selector-effort-on-accent: var(--jds-accent-foreground);
+  --model-selector-effort-fill-color: color-mix(in oklab, var(--jds-foreground) 22%, transparent);
+  --model-selector-effort-thumb-color: var(--jds-surface);
+  --model-selector-effort-glow: color-mix(in oklab, var(--jds-accent) 30%, transparent);
+  --model-selector-effort-thumb-glow: color-mix(in oklab, var(--jds-accent) 22%, transparent);
+  --model-selector-effort-spark-color: color-mix(in oklab, var(--jds-accent) 88%, black);
+  --model-selector-effort-star-color: color-mix(in oklab, var(--jds-accent) 96%, black);
+  --model-selector-effort-sheen-color: var(--model-selector-effort-on-accent);
+  flex: none;
+  padding: .75rem .5rem .5rem;
+  border-block-start: 1px solid var(--jds-separator);
+}
+
+
+[data-jds-theme="dark"] :is(.jds-model-selector__effort-glow, .jds-model-selector__effort-sheen, .jds-model-selector__effort-sparks) { mix-blend-mode: plus-lighter; }
+
+.jds-model-selector__effort:is([data-tone="max"], [data-tone="ultra"]) {
+  --model-selector-effort-fill-color: var(--model-selector-effort-accent);
+  --model-selector-effort-thumb-color: var(--model-selector-effort-on-accent);
+}
+
+.jds-model-selector__effort-header { display: flex; align-items: baseline; gap: .25rem; color: var(--jds-muted); font-size: .75rem; line-height: 1rem; }
+.jds-model-selector__effort-value { color: var(--jds-foreground); font-weight: 500; }
+.jds-model-selector__effort-body { display: flex; flex-direction: column; gap: .375rem; margin-block-start: .625rem; }
+.jds-model-selector__effort-control { position: relative; height: var(--model-selector-effort-height); }
+.jds-model-selector__effort-track {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  border-radius: var(--model-selector-effort-radius);
+  background-color: var(--model-selector-effort-track);
+  box-shadow: inset 0 0 0 1px var(--model-selector-effort-ring);
+  container-type: inline-size;
+}
+
+.jds-model-selector__effort-rail { position: absolute; inset-block: 0; inset-inline: var(--model-selector-effort-edge); }
+
+.jds-model-selector__effort-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  isolation: isolate;
+  width: calc((100% - var(--model-selector-effort-edge) * 2) * var(--model-selector-effort-progress) + var(--model-selector-effort-edge) * 2);
+  overflow: hidden;
+  border-radius: inherit;
+  background-color: var(--model-selector-effort-fill);
+  transition: width var(--model-selector-effort-step-duration) var(--model-selector-ease),
+    background-color var(--model-selector-duration) ease;
+}
+
+.jds-model-selector__effort:is([data-tone="max"], [data-tone="ultra"]) .jds-model-selector__effort-fill {
+  background-color: var(--model-selector-effort-accent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--jds-black, #000) 6%, transparent);
+  background-image:
+    linear-gradient(in oklab 90deg, color-mix(in oklab, var(--jds-surface) 55%, transparent), color-mix(in oklab, var(--jds-surface) 15%, transparent) 60%, transparent),
+    linear-gradient(in oklab 90deg, transparent 45%, color-mix(in oklab, var(--jds-foreground) 32%, transparent)),
+    linear-gradient(in oklab 115deg, transparent 30%, color-mix(in oklab, var(--jds-foreground) 16%, transparent) 50%, transparent 70%);
+}
+
+.jds-model-selector__effort:dir(rtl) .jds-model-selector__effort-fill {
+  transform-origin: right;
+}
+
+.jds-model-selector__effort-ticks {
+  position: absolute;
+  inset: 0 -1px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.jds-model-selector__effort-ticks > i {
+  width: 2px;
+  height: 4px;
+  border-radius: 1px;
+  background-color: color-mix(in oklab, var(--jds-foreground) 20%, transparent);
+}
+
+.jds-model-selector__effort-ticks > [data-filled] { background-color: color-mix(in oklab, var(--model-selector-effort-thumb-color) 85%, transparent); }
+
+.jds-model-selector__effort-thumb {
+  position: absolute;
+  inset-block: var(--model-selector-effort-inset);
+  inset-inline-start: calc(100% * var(--model-selector-effort-progress) - var(--model-selector-effort-thumb-width) / 2);
+  width: var(--model-selector-effort-thumb-width);
+  border-radius: var(--model-selector-effort-thumb-radius);
+  background: var(--model-selector-effort-thumb);
+  box-shadow: 0 0 0 .5px color-mix(in oklab, var(--jds-foreground) 16%, transparent),
+    0 1px 2px color-mix(in oklab, var(--jds-foreground) 18%, transparent);
+  transition: inset-inline-start var(--model-selector-effort-step-duration) var(--model-selector-ease),
+    background-color var(--model-selector-duration) ease;
+}
+
+.jds-model-selector__effort[data-dragging] :is(.jds-model-selector__effort-fill, .jds-model-selector__effort-thumb) { transition: none; }
+.jds-model-selector__effort[data-dragging] .jds-model-selector__effort-sheen { opacity: 0; }
+.jds-model-selector__effort:is([data-tone="max"], [data-tone="ultra"]) { --model-selector-effort-thumb: var(--model-selector-effort-on-accent); }
+@media (hover: hover) {
+  .jds-model-selector__effort:not([data-disabled]) .jds-model-selector__effort-control:has(input:hover) {
+    --model-selector-effort-track: var(--jds-default-hover);
+    --model-selector-effort-fill: color-mix(in oklab, var(--jds-foreground) 26%, transparent);
+    --model-selector-effort-ring: color-mix(in oklab, var(--jds-foreground) 7%, transparent);
+  }
+}
+.jds-model-selector__effort-control:has(input:focus-visible) .jds-model-selector__effort-thumb { outline: 2px solid var(--jds-focus); outline-offset: 2px; }
+
+.jds-model-selector__effort-input {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: 50%;
+  inset-inline: var(--model-selector-effort-inset);
+  width: calc(100% - var(--model-selector-effort-inset) * 2);
+  height: var(--model-selector-effort-hit-size);
+  margin: 0;
+  opacity: 0;
+  transform: translateY(-50%);
+  cursor: var(--jds-cursor-interactive);
+  appearance: none;
+  touch-action: pan-y;
+}
+
+.jds-model-selector__effort-input::-webkit-slider-thumb { width: var(--model-selector-effort-thumb-width); appearance: none; }
+.jds-model-selector__effort-input::-moz-range-thumb { width: var(--model-selector-effort-thumb-width); border: 0; }
+.jds-model-selector__effort-ends { display: flex; justify-content: space-between; color: var(--jds-muted); font-size: .75rem; line-height: 1rem; }
+
+.jds-model-selector__effort-hint {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows var(--model-selector-effort-step-duration) var(--model-selector-ease),
+    opacity var(--model-selector-effort-step-duration) var(--model-selector-ease);
+}
+
+.jds-model-selector__effort-hint[data-empty] { grid-template-rows: 0fr; opacity: 0; }
+.jds-model-selector__effort-hint-content { min-height: 0; overflow: clip; }
+.jds-model-selector__effort-hint-body { display: flex; align-items: flex-start; gap: .375rem; padding-block-start: .75rem; color: var(--jds-muted); font-size: .75rem; line-height: 1rem; }
+.jds-model-selector__effort-hint-icon { width: .875rem; height: .875rem; flex: none; margin-block-start: .0625rem; }
+
+/* Effect values from the shipped model selector; see ../NOTICE. */
+
+.jds-model-selector__effort{
+  --model-selector-effort-height:calc(var(--jds-spacing) * 4);
+  --model-selector-effort-radius:calc(var(--jds-radius) * .75);
+  --model-selector-effort-inset:calc(var(--jds-spacing) * .5);
+  --model-selector-effort-thumb-width:calc(var(--jds-spacing) * 2.5);
+  --model-selector-effort-thumb-radius:max(0px, var(--model-selector-effort-radius) - var(--model-selector-effort-inset));
+  --model-selector-effort-edge:calc(var(--model-selector-effort-inset) + var(--model-selector-effort-thumb-width) / 2);
+  --model-selector-effort-hit-size:calc(var(--jds-spacing) * 6);
+  --model-selector-effort-tick-width:2px;
+  --model-selector-effort-tick-height:4px;
+  --model-selector-effort-step-duration:.2s;
+  --model-selector-effort-sheen-duration:8s;
+  --model-selector-effort-sheen-strength:18%;
+  --model-selector-effort-sheen-ultra-opacity:.25;
+  --model-selector-effort-direction:1;
+  --model-selector-effort-track:var(--jds-default);
+  --model-selector-effort-ring:var(--jds-foreground)
+}
+@supports (color:color-mix(in lab, red, red)){
+.jds-model-selector__effort{
+  --model-selector-effort-ring:color-mix(in oklab, var(--jds-foreground) 5%, transparent)
+}
+}
+.jds-model-selector__effort{
+  --model-selector-effort-fill:var(--jds-foreground)
+}
+@supports (color:color-mix(in lab, red, red)){
+.jds-model-selector__effort{
+  --model-selector-effort-fill:color-mix(in oklab, var(--jds-foreground) 22%, transparent)
+}
+}
+.jds-model-selector__effort{
+  --model-selector-effort-thumb:var(--jds-surface);
+  --model-selector-effort-thumb-shadow:0 0 0 .5px var(--jds-foreground), 0 1px 2px var(--jds-foreground)
+}
+@supports (color:color-mix(in lab, red, red)){
+.jds-model-selector__effort{
+  --model-selector-effort-thumb-shadow:0 0 0 .5px color-mix(in oklab, var(--jds-foreground) 16%, transparent), 0 1px 2px color-mix(in oklab, var(--jds-foreground) 18%, transparent)
+}
+}
+.jds-model-selector__effort{
+  --model-selector-effort-tick-filled:var(--jds-surface)
+}
+@supports (color:color-mix(in lab, red, red)){
+.jds-model-selector__effort{
+  --model-selector-effort-tick-filled:color-mix(in oklab, var(--jds-surface) 85%, transparent)
+}
+}
+.jds-model-selector__effort{
+  --model-selector-effort-tick-empty:var(--jds-foreground)
+}
+@supports (color:color-mix(in lab, red, red)){
+.jds-model-selector__effort{
+  --model-selector-effort-tick-empty:color-mix(in oklab, var(--jds-foreground) 20%, transparent)
+}
+}
+.jds-model-selector__effort{
+  --model-selector-effort-accent:var(--jds-accent);
+  --model-selector-effort-on-accent:var(--jds-accent-foreground);
+  --model-selector-effort-sheen-color:var(--model-selector-effort-on-accent);
+  --model-selector-effort-glow:var(--jds-accent)
+}
+@supports (color:color-mix(in lab, red, red)){
+.jds-model-selector__effort{
+  --model-selector-effort-glow:color-mix(in oklab, var(--jds-accent) 30%, transparent)
+}
+}
+.jds-model-selector__effort{
+  --model-selector-effort-thumb-glow:var(--jds-accent)
+}
+@supports (color:color-mix(in lab, red, red)){
+.jds-model-selector__effort{
+  --model-selector-effort-thumb-glow:color-mix(in oklab, var(--jds-accent) 22%, transparent)
+}
+}
+.jds-model-selector__effort{
+  --model-selector-effort-glow-spread:var(--model-selector-effort-spark-reach-end);
+  --model-selector-effort-glow-duration:10s;
+  --model-selector-effort-glow-rest:.75;
+  --model-selector-effort-glow-enter-scale:.96;
+  --model-selector-effort-spark-color:var(--jds-accent)
+}
+@supports (color:color-mix(in lab, red, red)){
+.jds-model-selector__effort{
+  --model-selector-effort-spark-color:color-mix(in oklab, var(--jds-accent) 88%, var(--jds-black, #000))
+}
+}
+.jds-model-selector__effort{
+  --model-selector-effort-star-color:var(--jds-accent)
+}
+@supports (color:color-mix(in lab, red, red)){
+.jds-model-selector__effort{
+  --model-selector-effort-star-color:color-mix(in oklab, var(--jds-accent) 96%, var(--jds-black, #000))
+}
+}
+.jds-model-selector__effort{
+  --model-selector-effort-star-center:var(--model-selector-effort-star-color);
+  --model-selector-effort-spark-size:4px;
+  --model-selector-effort-glint-size:7px;
+  --model-selector-effort-star-size:9px;
+  --model-selector-effort-spark-speed:3.5px;
+  --model-selector-effort-spark-drift:1.2px;
+  --model-selector-effort-spark-rise:2px;
+  --model-selector-effort-spark-floor:.45;
+  --model-selector-effort-spark-reach-start:calc(var(--jds-spacing) * 2.5);
+  --model-selector-effort-spark-reach-end:calc(var(--jds-spacing) * 1.5)
+}
+:is(.dark,.glass-dark,.mouve-dark,.brutalism-dark,[data-jds-theme=dark],[data-jds-theme$=-dark]) .jds-model-selector__effort{
+  --model-selector-effort-ring:var(--jds-foreground)
+}
+@supports (color:color-mix(in lab, red, red)){
+:is(.dark,.glass-dark,.mouve-dark,.brutalism-dark,[data-jds-theme=dark],[data-jds-theme$=-dark]) .jds-model-selector__effort{
+  --model-selector-effort-ring:color-mix(in oklab, var(--jds-foreground) 6%, transparent)
+}
+}
+:is(.dark,.glass-dark,.mouve-dark,.brutalism-dark,[data-jds-theme=dark],[data-jds-theme$=-dark]) .jds-model-selector__effort{
+  --model-selector-effort-thumb:var(--jds-foreground);
+  --model-selector-effort-thumb-shadow:0 0 0 .5px var(--jds-black, #000), 0 1px 2px var(--jds-black, #000)
+}
+@supports (color:color-mix(in lab, red, red)){
+:is(.dark,.glass-dark,.mouve-dark,.brutalism-dark,[data-jds-theme=dark],[data-jds-theme$=-dark]) .jds-model-selector__effort{
+  --model-selector-effort-thumb-shadow:0 0 0 .5px color-mix(in oklab, var(--jds-black, #000) 35%, transparent), 0 1px 2px color-mix(in oklab, var(--jds-black, #000) 45%, transparent)
+}
+}
+:is(.dark,.glass-dark,.mouve-dark,.brutalism-dark,[data-jds-theme=dark],[data-jds-theme$=-dark]) .jds-model-selector__effort{
+  --model-selector-effort-sheen-color:var(--model-selector-effort-spark-color);
+  --model-selector-effort-glow:var(--jds-accent)
+}
+@supports (color:color-mix(in lab, red, red)){
+:is(.dark,.glass-dark,.mouve-dark,.brutalism-dark,[data-jds-theme=dark],[data-jds-theme$=-dark]) .jds-model-selector__effort{
+  --model-selector-effort-glow:color-mix(in oklab, var(--jds-accent) 45%, transparent)
+}
+}
+:is(.dark,.glass-dark,.mouve-dark,.brutalism-dark,[data-jds-theme=dark],[data-jds-theme$=-dark]) .jds-model-selector__effort{
+  --model-selector-effort-thumb-glow:var(--jds-accent)
+}
+@supports (color:color-mix(in lab, red, red)){
+:is(.dark,.glass-dark,.mouve-dark,.brutalism-dark,[data-jds-theme=dark],[data-jds-theme$=-dark]) .jds-model-selector__effort{
+  --model-selector-effort-thumb-glow:color-mix(in oklab, var(--jds-accent) 32%, transparent)
+}
+}
+:is(.dark,.glass-dark,.mouve-dark,.brutalism-dark,[data-jds-theme=dark],[data-jds-theme$=-dark]) .jds-model-selector__effort{
+  --model-selector-effort-spark-color:var(--jds-accent)
+}
+@supports (color:color-mix(in lab, red, red)){
+:is(.dark,.glass-dark,.mouve-dark,.brutalism-dark,[data-jds-theme=dark],[data-jds-theme$=-dark]) .jds-model-selector__effort{
+  --model-selector-effort-spark-color:color-mix(in oklab, var(--jds-accent) 45%, var(--jds-white))
+}
+}
+:is(.dark,.glass-dark,.mouve-dark,.brutalism-dark,[data-jds-theme=dark],[data-jds-theme$=-dark]) .jds-model-selector__effort{
+  --model-selector-effort-star-color:var(--jds-accent)
+}
+@supports (color:color-mix(in lab, red, red)){
+:is(.dark,.glass-dark,.mouve-dark,.brutalism-dark,[data-jds-theme=dark],[data-jds-theme$=-dark]) .jds-model-selector__effort{
+  --model-selector-effort-star-color:color-mix(in oklab, var(--jds-accent) 30%, var(--jds-white))
+}
+}
+:is(.dark,.glass-dark,.mouve-dark,.brutalism-dark,[data-jds-theme=dark],[data-jds-theme$=-dark]) .jds-model-selector__effort{
+  --model-selector-effort-star-center:var(--jds-accent)
+}
+@supports (color:color-mix(in lab, red, red)){
+:is(.dark,.glass-dark,.mouve-dark,.brutalism-dark,[data-jds-theme=dark],[data-jds-theme$=-dark]) .jds-model-selector__effort{
+  --model-selector-effort-star-center:color-mix(in oklab, var(--jds-accent) 6%, var(--jds-white))
+}
+}
+@supports (color:oklch(from red l c h)){
+.jds-model-selector__effort{
+  --model-selector-effort-spark-color:oklch(from var(--jds-accent) min(l, .57) c h);
+  --model-selector-effort-star-color:oklch(from var(--jds-accent) min(l, .6) c h)
+}
+:is(.dark,.glass-dark,.mouve-dark,.brutalism-dark,[data-jds-theme=dark],[data-jds-theme$=-dark]) .jds-model-selector__effort{
+  --model-selector-effort-spark-color:oklch(from var(--jds-accent) max(l, .84) calc(c * .45) h);
+  --model-selector-effort-star-color:oklch(from var(--jds-accent) max(l, .9) calc(c * .36) h)
+}
+}
+:is(.dark,.glass-dark,.mouve-dark,.brutalism-dark,[data-jds-theme=dark],[data-jds-theme$=-dark]) :is(.jds-model-selector__effort-glow,.jds-model-selector__effort-sheen,.jds-model-selector__effort-sparks){
+  mix-blend-mode:plus-lighter
+}
+.jds-model-selector__effort-sheen{
+  --_band:var(--model-selector-effort-sheen-color)
+}
+@supports (color:color-mix(in lab, red, red)){
+.jds-model-selector__effort-sheen{
+  --_band:color-mix(in oklab, var(--model-selector-effort-sheen-color) var(--model-selector-effort-sheen-strength), transparent)
+}
+}
+.jds-model-selector__effort-sheen{
+  --_band-edge:var(--_band)
+}
+@supports (color:color-mix(in lab, red, red)){
+.jds-model-selector__effort-sheen{
+  --_band-edge:color-mix(in oklab, var(--_band) 40%, transparent)
+}
+}
+.jds-model-selector__effort-sheen{
+  pointer-events:none;
+  opacity:0;
+  background-image:linear-gradient(in oklab 115deg, transparent 42%, var(--_band-edge) 47%, var(--_band) 50%, var(--_band-edge) 53%, transparent 58%);
+  scale:var(--model-selector-effort-direction) 1;
+  translate:calc(var(--model-selector-effort-direction) * -100%) 0;
+  transition:opacity var(--model-selector-duration) ease;
+  animation:jds-model-selector-effort-sheen var(--model-selector-effort-sheen-duration) ease-in-out infinite;
+  position:absolute;
+  inset:0
+}
+.jds-model-selector__effort[data-tone=max] .jds-model-selector__effort-sheen{
+  opacity:1
+}
+.jds-model-selector__effort[data-tone=ultra] .jds-model-selector__effort-sheen{
+  opacity:var(--model-selector-effort-sheen-ultra-opacity)
+}
+.jds-model-selector__effort:has(.jds-model-selector__effort-thumb[data-dragging]) .jds-model-selector__effort-sheen{
+  opacity:0
+}
+.jds-model-selector__effort:not([data-tone]) .jds-model-selector__effort-sheen,.jds-model-selector__popover[data-exiting=true] .jds-model-selector__effort-sheen{
+  animation-play-state:paused
+}
+.jds-model-selector__effort[data-disabled] .jds-model-selector__effort-sheen{
+  animation:none
+}
+@keyframes jds-model-selector-effort-sheen{
+60%,to{
+  translate:calc(var(--model-selector-effort-direction) * 100%) 0
+}
+}
+.jds-model-selector__effort-glow,.jds-model-selector__effort-sparks{
+  pointer-events:none;
+  visibility:hidden;
+  opacity:0;
+  transition:opacity var(--model-selector-effort-step-duration) ease, scale var(--model-selector-effort-step-duration) var(--model-selector-ease), visibility var(--model-selector-effort-step-duration);
+  position:absolute
+}
+.jds-model-selector__effort[data-tone=ultra]:not([data-disabled]) :is(.jds-model-selector__effort-glow,.jds-model-selector__effort-sparks){
+  visibility:visible;
+  opacity:1
+}
+.jds-model-selector__effort:is(:not([data-tone=ultra]),[data-disabled]) :is(.jds-model-selector__effort-glow,.jds-model-selector__effort-sparks),.jds-model-selector__popover[data-exiting=true] :is(.jds-model-selector__effort-glow,.jds-model-selector__effort-sparks){
+  animation-play-state:paused
+}
+.jds-model-selector__effort-glow{
+  --_halo-offset:calc(var(--model-selector-effort-edge) + var(--model-selector-effort-glow-spread));
+  inset:calc(var(--model-selector-effort-glow-spread) * -1);
+  background-image:radial-gradient(circle var(--_halo-offset) at calc(50% + var(--model-selector-effort-direction) * (50% - var(--_halo-offset))) 50%, var(--model-selector-effort-thumb-glow), var(--model-selector-effort-thumb-glow) 50%, transparent)
+}
+@supports (color:color-mix(in lab, red, red)){
+.jds-model-selector__effort-glow{
+  background-image:radial-gradient(circle var(--_halo-offset) at calc(50% + var(--model-selector-effort-direction) * (50% - var(--_halo-offset))) 50%, var(--model-selector-effort-thumb-glow), color-mix(in oklab, var(--model-selector-effort-thumb-glow) 35%, transparent) 50%, transparent)
+}
+}
+.jds-model-selector__effort-glow{
+  scale:var(--model-selector-effort-glow-enter-scale)
+}
+.jds-model-selector__effort[data-tone=ultra]:not([data-disabled]) .jds-model-selector__effort-glow{
+  scale:1
+}
+.jds-model-selector__effort-glow:before{
+  content:"";
+  inset:var(--model-selector-effort-glow-spread);
+  border-radius:var(--model-selector-effort-radius);
+  box-shadow:0 0 calc(var(--model-selector-effort-glow-spread) * 2) var(--model-selector-effort-glow);
+  animation:jds-model-selector-effort-glow var(--model-selector-effort-glow-duration) ease-in-out infinite;
+  animation-play-state:inherit;
+  position:absolute
+}
+@keyframes jds-model-selector-effort-glow{
+50%{
+  opacity:var(--model-selector-effort-glow-rest)
+}
+}
+.jds-model-selector__effort-sparks[data-layer=inner]{
+  --_color:var(--model-selector-effort-on-accent);
+  --_star-color:var(--model-selector-effort-on-accent);
+  --_star-center:var(--model-selector-effort-on-accent);
+  --_star-size:var(--model-selector-effort-glint-size);
+  --_speed:var(--model-selector-effort-spark-speed);
+  --_dy:0px;
+  inset-block:var(--model-selector-effort-inset);
+  inline-size:100cqi;
+  inset-inline-start:0
+}
+.jds-model-selector__effort-sparks[data-layer=inner]>*{
+  inset-block-start:calc(var(--_v) * 100% - var(--_size) / 2)
+}
+.jds-model-selector__effort-sparks[data-layer=outer]{
+  --_color:var(--model-selector-effort-spark-color);
+  --_star-color:var(--model-selector-effort-star-color);
+  --_star-center:var(--model-selector-effort-star-center);
+  --_star-size:var(--model-selector-effort-star-size);
+  --_speed:var(--model-selector-effort-spark-drift);
+  --_above:var(--model-selector-effort-spark-reach-start);
+  --_below:var(--model-selector-effort-spark-reach-end);
+  inset:0
+}
+.jds-model-selector__effort-sparks[data-layer=outer]>*{
+  --_reach:calc(((1 - var(--_side)) * var(--_above) + (1 + var(--_side)) * var(--_below)) / 2);
+  --_room:max(0px, var(--_reach) - var(--model-selector-effort-spark-rise) - var(--_size) / 2);
+  --_dy:calc(var(--_side) * var(--model-selector-effort-spark-rise));
+  inset-block-start:calc(50% + var(--_side) * (50% + var(--_v) * var(--_room)) - var(--_size) / 2)
+}
+.jds-model-selector__effort-spark{
+  --_size:var(--model-selector-effort-spark-size);
+  --_dx:calc(var(--_life) * var(--_speed) * var(--model-selector-effort-direction));
+  --_peak:calc(var(--model-selector-effort-spark-floor) + (1 - var(--model-selector-effort-spark-floor)) * var(--_x));
+  opacity:0;
+  inline-size:var(--_size);
+  block-size:var(--_size);
+  background-image:radial-gradient(closest-side, var(--_color) 35%, var(--_color) 65%, transparent);
+  border-radius:2147483647px;
+  position:absolute;
+  inset-inline-start:calc(var(--_x) * 100% - var(--_size) / 2)
+}
+@supports (color:color-mix(in lab, red, red)){
+.jds-model-selector__effort-spark{
+  background-image:radial-gradient(closest-side, var(--_color) 35%, color-mix(in oklab, var(--_color) 30%, transparent) 65%, transparent)
+}
+}
+.jds-model-selector__effort-spark{
+  animation:jds-model-selector-effort-drift calc(var(--_life) * 1s) linear calc(var(--_delay) * 1s) infinite;
+  animation-play-state:inherit
+}
+.jds-model-selector__effort-spark[data-star]{
+  --_size:var(--_star-size);
+  background-image:radial-gradient(closest-side, var(--_star-center) 20%, var(--_star-color) 60%);
+  border-radius:0;
+  animation-name:jds-model-selector-effort-twinkle;
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\"><path d=\"M5 0C5.25 3.75 6.25 4.75 10 5C6.25 5.25 5.25 6.25 5 10C4.75 6.25 3.75 5.25 0 5C3.75 4.75 4.75 3.75 5 0Z\"/></svg>") 50%/contain no-repeat;
+  mask:url("data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\"><path d=\"M5 0C5.25 3.75 6.25 4.75 10 5C6.25 5.25 5.25 6.25 5 10C4.75 6.25 3.75 5.25 0 5C3.75 4.75 4.75 3.75 5 0Z\"/></svg>") 50%/contain no-repeat
+}
+@keyframes jds-model-selector-effort-drift{
+0%{
+  opacity:0;
+  scale:1;
+  translate:calc(var(--_dx) * -.5) 0
+}
+20%,70%{
+  opacity:var(--_peak)
+}
+to{
+  opacity:0;
+  scale:.5;
+  translate:calc(var(--_dx) * .5) var(--_dy)
+}
+}
+@keyframes jds-model-selector-effort-twinkle{
+0%,to{
+  opacity:0;
+  scale:.4
+}
+50%{
+  opacity:var(--_peak);
+  scale:1
+}
+}
+@media (prefers-reduced-motion:reduce){
+.jds-model-selector__effort-sheen,.jds-model-selector__effort-sparks{
+  display:none
+}
+.jds-model-selector__effort-glow{
+  scale:none
+}
+.jds-model-selector__effort-glow:before{
+  animation:none
+}
+}
+@media (forced-colors:active){
+.jds-model-selector__effort-glow,.jds-model-selector__effort-sparks{
+  display:none
+}
+}
+@keyframes jds-model-selector-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes jds-model-selector-fade-out { from { opacity: 1; } to { opacity: 0; } }
+.jds-model-selector:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) :is(.jds-model-selector__effort-sheen, .jds-model-selector__effort-sparks) { display: none; }
+.jds-model-selector:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) .jds-model-selector__effort[data-tone="ultra"] .jds-model-selector__effort-glow::before { animation: none; }
+.jds-model-selector:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) :is(
+  .jds-model-selector__trigger-indicator, .jds-model-selector__effort-fill, .jds-model-selector__effort-thumb, .jds-model-selector__effort-hint
+) { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-model-selector .jds-model-selector__popover[data-entering="true"] { animation: jds-model-selector-fade-in 150ms var(--model-selector-ease); }
+  .jds-model-selector .jds-model-selector__popover[data-exiting="true"] { animation: jds-model-selector-fade-out 100ms var(--model-selector-ease); }
+  .jds-model-selector__detail[data-visible][data-glide] { transition-property: opacity; }
+  :is(.jds-model-selector__effort-sheen, .jds-model-selector__effort-sparks) { display: none; }
+  .jds-model-selector__effort[data-tone="ultra"]:not([data-disabled]) .jds-model-selector__effort-glow::before { animation: none; }
+  :is(.jds-model-selector__trigger-indicator, .jds-model-selector__effort-fill, .jds-model-selector__effort-thumb, .jds-model-selector__effort-hint) { transition: none; }
+}

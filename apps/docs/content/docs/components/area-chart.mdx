@@ -1,0 +1,95 @@
+---
+title: Area Chart
+description: 값의 변화와 누적 규모를 그라데이션 영역으로 표시합니다.
+---
+
+## Usage
+
+`data`에 범주와 숫자 값을 전달합니다. 한 차트에 영역을 여러 개 그릴 때는 `series`에 각 데이터 키와 표시 이름을 적습니다.
+
+<AreaChartExample name="usage" label="Monthly Revenue" />
+
+## Anatomy
+
+```blade
+<x-jds::area-chart :data="$rows" :series="[
+    ['dataKey' => 'visits', 'label' => '방문', 'gradient' => true],
+]" aria-label="월별 방문 수">
+    <x-slot:tooltip>
+        <x-jds::chart-tooltip value-suffix="회" />
+    </x-slot:tooltip>
+</x-jds::area-chart>
+```
+
+## Multi Area
+
+같은 시간축에서 여러 값의 움직임을 비교합니다. 영역의 색상은 `series` 순서대로 배정합니다.
+
+<AreaChartExample name="multi-area" label="기기별 방문 수" />
+
+## Stacked
+
+누적할 영역에 같은 `stackId`를 지정합니다. 툴팁은 누적 합계가 아닌 각 영역의 값을 표시합니다.
+
+<AreaChartExample name="stacked" label="유입 경로별 방문 수" />
+
+## Sparkline
+
+`:sparkline="true"`로 눈금과 격자선을 숨기고, 작은 `height`로 추이만 보여 줍니다.
+
+<AreaChartExample name="sparkline" label="최근 6일 방문 추이" />
+
+## KPI With Area Chart
+
+[`KPI`](/docs/components/kpi)의 `kpi.value`와 `kpi.trend`로 수치와 증감을 보여 줍니다. `kpi.chart placement="inline"`에 영역 차트를 넣어 옆에 배치합니다.
+
+<AreaChartExample name="kpi" label="매출·이탈률·활성 사용자 지표와 영역 차트" />
+
+## Custom Tooltip
+
+`tooltip` 슬롯에 Chart Tooltip을 넣어 값 옆 표시자의 모양이나 단위를 바꿉니다.
+
+<AreaChartExample name="custom-tooltip" label="월별 매출" />
+
+## Accessibility
+
+차트가 무엇을 보여 주는지 `aria-label`로 설명합니다. 각 범주에는 계열 이름과 값이 함께 제공됩니다. Tab으로 차트에 진입한 뒤 방향키로 값을 읽고 Home / End로 처음과 마지막 범주로 이동합니다. Escape는 열린 툴팁을 닫습니다. 차트 밖으로 이동하려면 Tab을 사용합니다.
+
+## API Reference
+
+### `x-jds::area-chart`
+
+| 이름 | 유형 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `data` | `array` | `[]` | 한 항목이 한 범주인 연관 배열 목록입니다. |
+| `series` | `array` | `['value']` | 데이터 키 문자열 또는 아래 계열 옵션의 배열입니다. |
+| `x-key` | `string` | `label` | 범주 이름이 담긴 `data`의 키입니다. 빠진 이름은 1부터 매깁니다. |
+| `height` | `int` | `300` | 차트 영역의 높이(px)입니다. 24~1600px 범위로 제한합니다. |
+| `width` | `int` 또는 `string` | `100%` | 숫자는 px이며 `px`, `%` 단위 문자열도 받습니다. 부모보다 넓어지지 않습니다. |
+| `margin` | `array` | `[]` | `top`, `right`, `bottom`, `left` 방향의 여백을 각각 조정합니다. 생략한 방향은 축의 종류에 맞는 기본 여백을 사용합니다. |
+| `show-grid`, `show-x-axis`, `show-y-axis` | `bool` | `true` | 격자와 각 축의 레이블을 각각 표시합니다. |
+| `sparkline` | `bool` | `false` | 작은 추이 그래프를 위해 격자와 양쪽 축 레이블을 모두 숨깁니다. |
+| `show-tooltip` | `bool` | `true` | 차트에서 Frame의 값 말풍선을 표시합니다. |
+| `animated` | `bool` | `true` | 첫 표시 때 도형이 나타나는 동작을 적용합니다. 모션 감소 환경에서는 동작 없이 표시합니다. |
+| `left-axis` | `array` | `[]` | 기본 수치 축의 범위, 눈금 값과 표기 방식을 설정합니다. |
+
+### Series Options
+
+| 옵션 | 유형 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `dataKey` | `string` | 필수 | 표시할 숫자 데이터의 키입니다. |
+| `label` | `string` | `dataKey` | 툴팁과 접근성 이름에 표시할 계열 이름입니다. |
+| `color` | `string` | `var(--jds-chart-1)`부터 순환 | CSS 색상 또는 CSS 변수입니다. |
+| `valuePrefix`, `valueSuffix` | `string` | — | 이 계열의 툴팁 값에만 단위를 붙입니다. |
+| `stackId` | `string` | — | 같은 ID의 영역끼리 같은 값 축에서 누적합니다. 양수와 음수는 따로 누적합니다. |
+| `gradient` | `bool` | `true` | `false`면 투명도가 일정한 면으로 채웁니다. |
+| `curve` | `monotone`, `linear`, `step` | `monotone` | 곡선, 직선 또는 계단 모양을 고릅니다. |
+| `dots`, `dashed` | `bool` | `false` | 데이터 점과 외곽선의 점선을 각각 켭니다. |
+
+유효한 숫자가 없는 영역은 그리지 않습니다. 중간의 값이 비어 있으면 그 지점에서 영역이 끊깁니다.
+
+수치 축 설정에서 `domain: [최솟값, 최댓값]`으로 범위를 지정하고 `ticks`에 표시할 눈금 값의 배열을 넘깁니다. `prefix` 및 `suffix`는 눈금 레이블 앞뒤에 붙이고, `divisor`는 표시할 값만 나눕니다. `compact: false`로 천 단위 축약을 끌 수 있습니다. 축 설정은 도형과 툴팁의 원래 값을 바꾸지 않습니다.
+
+`tooltip` 슬롯은 기본 [Chart Tooltip](/docs/components/chart-tooltip)을 대체하고, `empty` 슬롯은 표시할 값이 없을 때의 메시지를 대체합니다. 기본 슬롯은 그래프 아래에 렌더링됩니다. HTML 속성은 `data-slot="area-chart"` 루트로 전달합니다.
+
+Frame은 서버에서 SVG를 그립니다. React, Recharts와 개별 축 태그 없이 Blade 속성으로 계열과 축을 구성합니다.

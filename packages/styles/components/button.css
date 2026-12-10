@@ -19,7 +19,7 @@
   margin: 0;
   padding: 0 calc(var(--jds-spacing) * 4);
   border: 0 solid;
-  border-radius: calc(var(--jds-radius) * 3);
+  border-radius: calc(var(--jds-radius) * 3 * var(--jds-radius-scale, 1));
   appearance: none;
   background-color: var(--jds-button-bg);
   color: var(--jds-button-fg);

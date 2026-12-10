@@ -19,6 +19,12 @@ description: 클릭이나 키보드로 동작을 실행하는 Blade 버튼입니
 
 <ButtonExample name="sizes" label="버튼 크기 3가지" />
 
+### Radius
+
+`radius="none|sm|md|lg"`로 모서리를 바꿉니다. 기본값은 `lg`로, `radius`를 생략한 버튼과 같은 캡슐형입니다. 버튼 크기 `size`와는 별개입니다.
+
+<ButtonExample name="radius" label="아웃라인 버튼의 모서리 비교" />
+
 ### With Icons
 
 SVG 아이콘을 버튼 텍스트 앞이나 뒤에 넣으세요. 크기와 간격은 Button이 맞춥니다.
@@ -47,7 +53,7 @@ SVG 아이콘을 버튼 텍스트 앞이나 뒤에 넣으세요. 크기와 간�
 
 <ButtonExample name="full-width" label="전체 너비 버튼" />
 
-### Disabled State
+### Disabled
 
 `is-disabled`는 HTML `disabled`를 적용해 클릭과 키보드 포커스를 차단합니다.
 
@@ -75,7 +81,7 @@ SVG 아이콘을 버튼 텍스트 앞이나 뒤에 넣으세요. 크기와 간�
 
 버튼 하나의 스타일을 바꿀 때는 `class`를 추가하고, 여러 버튼에 같은 변경을 적용할 때는 CSS 레이어를 사용하세요.
 
-### Adding custom variants
+### Adding Custom Variants
 
 앱에서 Button을 감싸고 확장 속성을 추가 클래스에 매핑할 수 있습니다. 예제의 반경은 기존 Button의 `variant`와 함께 사용할 수 있습니다.
 
@@ -148,6 +154,7 @@ Frame 스타일보다 뒤에 선언되는 CSS 레이어에서 공개 클래스�
 | --- | --- | --- | --- |
 | `variant` | 문자열 | `primary` | 스타일 변형 |
 | `size` | 문자열 | `md` | 버튼 크기 |
+| `radius` | `none`, `sm`, `md`, `lg` | `lg` | 모서리 반경 |
 | `full-width` | 불리언 | `false` | 영역 너비 채움 |
 | `is-disabled` | 불리언 | `false` | 버튼 비활성화 |
 | `is-pending` | 불리언 | `false` | 로딩 상태 |
@@ -188,7 +195,7 @@ Blade의 추가 속성은 렌더링된 `<button>`에 적용됩니다. `class`는
 
 ### JavaScript
 
-앱의 JavaScript 번들에 `vendor/jetcar/jds-blade/index.js`를 한 번 포함합니다.
+Frame의 브라우저 모듈이 연결되면 Button 요소에서 `isPending`을 사용할 수 있습니다. [자동 자산 연결](/docs/getting-started/installation#첫-컴포넌트-사용하기)
 
 #### `button.isPending`
 

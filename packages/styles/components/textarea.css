@@ -3,3 +3,5 @@
   min-height: 38px;
   resize: vertical;
 }
+.jds-textarea--sm { min-height: 2rem; }
+.jds-textarea--lg { min-height: 2.75rem; }

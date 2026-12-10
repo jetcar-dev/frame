@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "97f75cd5e08cb7ff846ba1b70ad394f9",
+    "content-hash": "d4a43b0d68a206f9e816e70fa92644bd",
     "packages": [
         {
             "name": "brick/math",
@@ -1075,17 +1075,19 @@
             "published-time": "2026-08-24T17:13:22+00:00"
         },
         {
-            "name": "jetcar/jds-blade",
+            "name": "jetcar/frame",
             "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "../../../packages/blade",
-                "reference": "e5914244ef87c742dff666333f6ef19a922db459"
+                "reference": "eb1ae09aa6368e4837aa5f19a0f26b8699f07c53"
             },
             "require": {
                 "ext-dom": "*",
+                "illuminate/routing": "^12.0 || ^13.0",
                 "illuminate/support": "^12.0 || ^13.0",
                 "illuminate/view": "^12.0 || ^13.0",
+                "league/commonmark": "^2.8",
                 "php": "^8.2",
                 "scrivo/highlight.php": "^9.18"
             },
@@ -6230,7 +6232,7 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "jetcar/jds-blade": 20
+        "jetcar/frame": 20
     },
     "prefer-stable": false,
     "prefer-lowest": false,

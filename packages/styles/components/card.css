@@ -7,8 +7,15 @@
   overflow: visible;
   box-sizing: border-box;
   padding: calc(var(--jds-spacing) * 4);
-  border-radius: min(32px, var(--radius-3xl, calc(var(--jds-radius) * 3)));
+  border-radius: calc(min(32px, var(--radius-3xl, calc(var(--jds-radius) * 3))) * var(--jds-radius-scale, 1));
   box-shadow: var(--jds-surface-shadow);
+}
+
+.jds-card--sm { padding: calc(var(--jds-spacing) * 3); gap: calc(var(--jds-spacing) * 2); }
+.jds-card--lg { padding: calc(var(--jds-spacing) * 6); gap: calc(var(--jds-spacing) * 4); }
+.jds-card--outline {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 var(--jds-border-width) var(--jds-border);
 }
 
 a.jds-card {

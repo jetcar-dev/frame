@@ -16,7 +16,7 @@
 .jds-button-group--full-width { width: 100%; }
 
 .jds-button-group > .jds-button {
-  --button-group-radius: var(--radius-3xl, calc(var(--jds-radius) * 3));
+  --button-group-radius: calc(var(--radius-3xl, var(--jds-radius) * 3) * var(--jds-radius-scale, 1));
 
   border-radius: 0;
 }
@@ -72,12 +72,12 @@
   height: 1px;
 }
 
-.jds-button-group--horizontal > .jds-button--outline:first-child { border-inline-end-width: 0; }
-.jds-button-group--horizontal > .jds-button--outline:last-child { border-inline-start-width: 0; }
+.jds-button-group--horizontal > .jds-button--outline:first-child:not(:last-child) { border-inline-end-width: 0; }
+.jds-button-group--horizontal > .jds-button--outline:last-child:not(:first-child) { border-inline-start-width: 0; }
 .jds-button-group--horizontal > .jds-button--outline:not(:first-child, :last-child) { border-inline-width: 0; }
 
-.jds-button-group--vertical > .jds-button--outline:first-child { border-bottom-width: 0; }
-.jds-button-group--vertical > .jds-button--outline:last-child { border-top-width: 0; }
+.jds-button-group--vertical > .jds-button--outline:first-child:not(:last-child) { border-bottom-width: 0; }
+.jds-button-group--vertical > .jds-button--outline:last-child:not(:first-child) { border-top-width: 0; }
 .jds-button-group--vertical > .jds-button--outline:not(:first-child, :last-child) { border-block-width: 0; }
 
 .jds-button-group__separator:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) {

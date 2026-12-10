@@ -1,0 +1,91 @@
+---
+title: Resizable
+description: 패널 사이의 구분선을 드래그하거나 키보드로 조절합니다.
+---
+
+## Usage
+
+Resizable 안에 패널을 넣고, 패널 사이에 손잡이를 둡니다.
+
+<ResizableExample name="usage" />
+
+## Anatomy
+
+두 패널 사이에 손잡이를 두고 필요한 만큼 반복합니다. 위아래로 나누려면 `orientation="vertical"`과 패널이 들어갈 높이를 지정합니다.
+
+## Size Units
+
+숫자는 비율입니다. 고정 폭이 필요하면 `280px`이나 `18rem`처럼 단위를 함께 적습니다.
+
+```blade
+<x-jds::resizable>
+    <x-jds::resizable.panel default-size="280px" min-size="220px" max-size="420px"
+        group-resize-behavior="preserve-pixel-size">Sidebar</x-jds::resizable.panel>
+    <x-jds::resizable.handle />
+    <x-jds::resizable.panel min-size="30">Main content</x-jds::resizable.panel>
+</x-jds::resizable>
+```
+
+## Vertical
+
+<ResizableExample name="vertical" />
+
+## Handle Types
+
+<ResizableExample name="handle-types" />
+
+## Variants
+
+<ResizableExample name="variants" />
+
+## With Indicator
+
+<ResizableExample name="with-indicator" />
+
+## Nested Groups
+
+<ResizableExample name="nested-groups" />
+
+## Collapsible Panels
+
+<ResizableExample name="collapsible-panels" />
+
+버튼의 `data-resizable-toggle`에 `collapsible` 패널의 ID를 적으면 별도 JS 없이 접고 펼칠 수 있습니다. 버튼에 `aria-expanded`와 `aria-controls`가 자동으로 연결됩니다. 문구도 바꾸려면 예제처럼 `data-resizable-label`을 사용합니다.
+
+## Persisted Sizes
+
+루트에 `auto-save-id="sidebar-layout"`을 지정하면 브라우저 저장소에 크기를 보존합니다. 저장 키는 같은 페이지의 다른 패널 그룹과 중복되지 않게 지정합니다.
+
+## Styling Reference
+
+구분선은 1px이고, 양쪽에 잡을 수 있는 영역을 추가합니다. `--jds-resizable-handle-size`, `--jds-resizable-handle-hit-area`, `--jds-resizable-handle-color`를 루트에서 재정의할 수 있습니다. 예제의 테두리와 12px 반경은 컴포넌트 기본값이 아니라 배치 예제의 스타일입니다.
+
+## API Reference
+
+| 태그 | 속성 | 기본값과 동작 |
+| --- | --- | --- |
+| `x-jds::resizable` | `orientation`, `auto-save-id` | `horizontal`; 저장 키를 지정하면 브라우저에 크기를 저장합니다. |
+| `x-jds::resizable.panel` | `default-size`, `min-size`, `max-size` | 숫자는 %, 단위가 있으면 `%`, `px`, `rem`, `em`, `vw`, `vh`, `dvw`, `dvh`를 지원합니다. |
+| `x-jds::resizable.panel` | `collapsible`, `collapsed-size` | 접을 수 있게 하며 기본 접힘 크기는 0입니다. |
+| `x-jds::resizable.panel` | `group-resize-behavior` | 기본 `preserve-relative-size`; `preserve-pixel-size`로 픽셀 크기를 우선 보존합니다. |
+| `x-jds::resizable.handle` | `type`, `variant` | `line` / `primary`; 각각 `drag`, `pill`, `handle`과 `secondary`, `tertiary`를 지원합니다. |
+| `x-jds::resizable.handle` | `with-indicator`, `disabled` | 기본 손잡이 추가, 크기 조절 비활성화. |
+| `x-jds::resizable.indicator` | `type` | `pill` 또는 `drag`; 슬롯으로 손잡이를 직접 구성할 수 있습니다. |
+
+## JavaScript
+
+버튼이나 드래그로만 조절한다면 JavaScript를 작성할 필요가 없습니다. 외부에서 크기를 읽거나 변경할 때는 패널 순서의 백분율 배열을 사용합니다.
+
+```js
+const group = document.querySelector('#my-layout');
+group.setLayout([30, 70]);
+group.addEventListener('resizable:layout', (event) => {
+  console.log(event.detail.sizes);
+});
+```
+
+현재 크기는 `group.getLayout()`으로 읽고, 접을 수 있는 패널은 `group.togglePanel('sidebar')`로 열고 닫습니다. 패널에서 `resizable:resize`, `resizable:collapse`, `resizable:expand`를, 손잡이에서 `resizable:dragging`을 받을 수 있습니다.
+
+## Accessibility
+
+Tab으로 구분선에 이동합니다. 방향키는 전체 크기의 5% 단위로 움직이고 Home·End는 허용 범위의 양 끝으로 이동합니다. 접을 수 있는 패널은 구분선에서 Enter 또는 더블 클릭으로 접고 펼칩니다.

@@ -1,5 +1,5 @@
 (() => {
-  const groupSelector = '[data-slot="checkbox-group"].jds-checkbox-group';
+  const groupSelector = '.jds-checkbox-group:is([data-slot="checkbox-group"], [data-slot="checkbox-button-group"])';
   const inputSelector = 'input[data-jds-checkbox-group-item]';
   const nativeErrors = new WeakMap();
   const invalidBeforeGroup = new WeakMap();

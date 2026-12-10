@@ -91,7 +91,7 @@ description: 검색으로 옵션을 찾고 단일 또는 복수 값을 선택합
 
 <AutocompleteExample name="with-sections" label="Autocomplete With Sections" />
 
-### Multiple Select
+### Multiple Selection
 
 `selection-mode="multiple"`로 값을 여러 개 선택합니다. 트리거에 `clear` 슬롯을 추가하면 선택값 전체를 지울 수 있습니다.
 
@@ -197,7 +197,9 @@ Surface 위에서는 `variant="secondary"`를 사용할 수 있습니다.
 | `validation-behavior` | `native`, `aria` | `native` | 필수 값 누락 시 폼 제출을 막거나 ARIA 상태만 표시합니다. |
 | `validation-errors` | `string[]` | `[]` | 서버에서 오류 상태를 표시할 때 전달하는 오류 목록입니다. |
 | `name`, `form` | `string` | — | 폼 필드 이름과 연결할 외부 폼 ID입니다. 복수 값은 `name[]`로 제출됩니다. |
-| `variant` | `primary`, `secondary` | `primary` | 트리거의 배경과 그림자를 지정합니다. |
+| `variant` | `primary`, `secondary`, `outline` | `primary` | 트리거의 배경과 테두리를 지정합니다. |
+| `size` | `sm`, `md`, `lg` | `md` | 트리거의 크기 |
+| `radius` | `none`, `sm`, `md`, `lg` | `md` | 트리거의 모서리 반경. 메뉴는 영향을 받지 않습니다. |
 | `full-width` | `boolean` | `false` | 부모 너비를 채웁니다. |
 | `auto-focus` | `boolean` | `false` | 처음에 필드에 포커스를 둡니다. |
 

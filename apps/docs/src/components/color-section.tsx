@@ -7,7 +7,6 @@ type ColorPair = readonly [light: string, dark: string];
 type Swatch = {token: string; label: string; colors: ColorPair; ink?: ColorPair; outline?: boolean};
 
 const white = 'oklch(100% 0 0)';
-const black = 'oklch(0% 0 0)';
 const snow = 'oklch(0.9911 0 0)';
 const eclipse = 'oklch(0.2103 0.0059 285.89)';
 const accent = 'oklch(0.6204 0.195 253.83)';
@@ -19,36 +18,61 @@ const muted: ColorPair = ['oklch(0.5517 0.0138 285.94)', 'oklch(70.5% 0.015 286.
 const segment: ColorPair = [white, 'oklch(0.3964 0.01 285.93)'];
 const border: ColorPair = ['oklch(90% 0.004 286.32)', 'oklch(28% 0.006 286.033)'];
 
-function mix(base: ColorPair, weight: number, withColor: ColorPair): ColorPair {
+function mix(base: ColorPair, weights: readonly [number, number], withColor: ColorPair, withWeight?: number): ColorPair {
+  const percentage = withWeight === undefined ? '' : ` ${withWeight}%`;
   return [
-    `color-mix(in oklab, ${base[0]} ${weight}%, ${withColor[0]})`,
-    `color-mix(in oklab, ${base[1]} ${weight}%, ${withColor[1]})`,
+    `color-mix(in oklab, ${base[0]} ${weights[0]}%, ${withColor[0]}${percentage})`,
+    `color-mix(in oklab, ${base[1]} ${weights[1]}%, ${withColor[1]}${percentage})`,
   ];
 }
 
-function role(token: string, base: ColorPair, ink: ColorPair, soft = true) {
+type ModeWeights = readonly [number, number];
+type SoftRole = {
+  background: ModeWeights;
+  foreground: ModeWeights;
+  neutral: ModeWeights;
+  hover?: ModeWeights;
+};
+
+function role(token: string, base: ColorPair, ink: ColorPair, hover?: number, soft?: SoftRole) {
+  const transparent: ColorPair = ['transparent', 'transparent'];
   const solid = {
     base: {token, label: 'Base', colors: base},
-    hover: {token: `${token}-hover`, label: 'Hover', colors: mix(base, soft ? 90 : 96, ink)},
+    hover: hover === undefined ? undefined : {token: `${token}-hover`, label: 'Hover', colors: mix(base, [hover, hover], ink)},
     foreground: {token: `${token}-foreground`, label: 'Foreground', colors: ink},
   };
 
   return {
     solid,
     soft: soft ? {
-      base: {token: `${token}-soft`, label: 'Soft', colors: mix(base, 15, ['transparent', 'transparent'])},
-      hover: {token: `${token}-soft-hover`, label: 'Hover', colors: mix(base, 20, ['transparent', 'transparent'])},
-      foreground: {token: `${token}-soft-foreground`, label: 'Foreground', colors: base},
+      base: {token: `${token}-soft`, label: 'Soft', colors: mix(base, soft.background, transparent)},
+      hover: soft.hover ? {token: `${token}-soft-hover`, label: 'Hover', colors: mix(base, soft.hover, transparent)} : undefined,
+      foreground: {
+        token: `${token}-soft-foreground`,
+        label: 'Foreground',
+        colors: [
+          `color-mix(in oklab, ${base[0]} ${soft.foreground[0]}%, ${foreground[0]} ${soft.neutral[0]}%)`,
+          `color-mix(in oklab, ${base[1]} ${soft.foreground[1]}%, ${foreground[1]} ${soft.neutral[1]}%)`,
+        ] as const,
+      },
     } : undefined,
   };
 }
 
 const rolePalettes = {
-  accent: role('--jds-accent', [accent, accent], [snow, snow]),
-  default: role('--jds-default', ['oklch(94% 0.001 286.375)', 'oklch(27.4% 0.006 286.033)'], foreground, false),
-  success: role('--jds-success', [success, success], [eclipse, eclipse]),
-  warning: role('--jds-warning', ['oklch(0.7819 0.1585 72.33)', 'oklch(0.8203 0.1388 76.34)'], [eclipse, eclipse]),
-  danger: role('--jds-danger', ['oklch(0.6532 0.2328 25.74)', 'oklch(0.594 0.1967 24.63)'], [snow, snow]),
+  accent: role('--jds-accent', [accent, accent], [snow, snow], 90, {
+    background: [15, 12], foreground: [70, 80], neutral: [30, 30], hover: [20, 16],
+  }),
+  default: role('--jds-default', ['oklch(94% 0.001 286.375)', 'oklch(27.4% 0.006 286.033)'], foreground, 96),
+  success: role('--jds-success', [success, success], [eclipse, eclipse], 90, {
+    background: [15, 12], foreground: [80, 80], neutral: [60, 60], hover: [20, 16],
+  }),
+  warning: role('--jds-warning', ['oklch(0.7819 0.1585 72.33)', 'oklch(0.8203 0.1388 76.34)'], [eclipse, eclipse], undefined, {
+    background: [15, 12], foreground: [80, 80], neutral: [70, 70],
+  }),
+  danger: role('--jds-danger', ['oklch(0.6532 0.2328 25.74)', 'oklch(0.594 0.1967 24.63)'], [snow, snow], 90, {
+    background: [15, 15], foreground: [70, 80], neutral: [40, 30], hover: [20, 20],
+  }),
 };
 
 const stackedPalettes = {
@@ -61,9 +85,6 @@ const stackedPalettes = {
   ],
   background: [
     {token: '--jds-background', label: 'Background', colors: background},
-    {token: '--background-secondary', label: 'Secondary', colors: mix(background, 96, foreground)},
-    {token: '--background-tertiary', label: 'Tertiary', colors: mix(background, 92, foreground)},
-    {token: '--background-inverse', label: 'Inverse', colors: foreground},
   ],
   surface: [
     {token: '--jds-surface', label: 'Surface', colors: surface},
@@ -72,8 +93,8 @@ const stackedPalettes = {
   ],
   separator: [
     {token: '--jds-separator', label: 'Separator', colors: ['oklch(92% 0.004 286.32)', 'oklch(25% 0.006 286.033)'], outline: true},
-    {token: '--jds-separator-secondary', label: 'Secondary', colors: mix(surface, 85, foreground), outline: true},
-    {token: '--jds-separator-tertiary', label: 'Tertiary', colors: mix(surface, 81, foreground), outline: true},
+    {token: '--jds-separator-secondary', label: 'Secondary', colors: mix(surface, [85, 85], foreground), outline: true},
+    {token: '--jds-separator-tertiary', label: 'Tertiary', colors: mix(surface, [81, 81], foreground), outline: true},
   ],
   other: [
     {token: '--jds-border', label: 'Border', colors: border},
@@ -84,20 +105,19 @@ const stackedPalettes = {
 } satisfies Record<string, Swatch[]>;
 
 const field = {
-  base: {token: '--jds-field-background', label: 'Bg', colors: surface},
+  base: {token: '--jds-field-background', label: 'Bg', colors: [white, eclipse]},
   hover: {
     token: '--jds-field-hover',
     label: 'Hover',
-    colors: mix(surface, 90, foreground),
+    colors: mix([white, eclipse], [90, 90], foreground, 2),
   },
-  focus: {token: '--jds-field-focus', label: 'Focus', colors: surface},
+  focus: {token: '--jds-field-focus', label: 'Focus', colors: [white, eclipse]},
   placeholder: {token: '--jds-field-placeholder', label: 'Placeholder', colors: muted},
   foreground: {token: '--jds-field-foreground', label: 'Foreground', colors: foreground},
 } satisfies Record<string, Swatch>;
 
 const primitives: Swatch[] = [
   {token: '--jds-white', label: 'White', colors: [white, white], outline: true},
-  {token: '--black', label: 'Black', colors: [black, black]},
   {token: '--jds-snow', label: 'Snow', colors: [snow, snow], outline: true},
   {token: '--jds-eclipse', label: 'Eclipse', colors: [eclipse, eclipse]},
 ];
@@ -190,7 +210,7 @@ export function ColorSectionSideBySide({palette, label}: {palette: keyof typeof 
               style={{backgroundColor: solid.base.colors[mode.index], color: solid.foreground.colors[mode.index]}}
             >
               <span className="color-section__group-name">{label}</span>
-              <ColorSwatch swatch={solid.hover} mode={mode} ink={solid.foreground.colors[mode.index]} />
+              {solid.hover && <ColorSwatch swatch={solid.hover} mode={mode} ink={solid.foreground.colors[mode.index]} />}
               <ColorSwatch swatch={solid.foreground} mode={mode} />
             </div>
             {soft && (
@@ -202,7 +222,7 @@ export function ColorSectionSideBySide({palette, label}: {palette: keyof typeof 
                 }}
               >
                 <ColorSwatch swatch={soft.base} mode={mode} label={`${label} Soft`} variant="label" ink={foreground[mode.index]} />
-                <ColorSwatch swatch={soft.hover} mode={mode} ink={foreground[mode.index]} />
+                {soft.hover && <ColorSwatch swatch={soft.hover} mode={mode} ink={foreground[mode.index]} />}
                 <ColorSwatch swatch={soft.foreground} mode={mode} />
               </div>
             )}

@@ -1,0 +1,1 @@
+<span {{ $attributes->class(['jds-kanban__column-indicator', 'jds-kanban__column-indicator--dot' => $slot->isEmpty()])->merge(['data-slot' => 'kanban-column-indicator', 'aria-hidden' => 'true']) }}>{{ $slot }}</span>

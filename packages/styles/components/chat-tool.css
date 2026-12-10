@@ -1,0 +1,203 @@
+.jds-chat-tool,
+.jds-chat-tool-group {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--jds-default);
+  border-radius: calc(var(--jds-radius) * 1.5);
+}
+
+.jds-chat-tool[data-state="output-error"] { border-color: color-mix(in oklab, var(--jds-danger) 30%, transparent); }
+.jds-chat-tool[data-state="requires-action"] { border-color: color-mix(in oklab, var(--jds-warning) 40%, transparent); }
+
+.jds-chat-tool__trigger,
+.jds-chat-tool-group__trigger {
+  display: inline-flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .5rem .75rem;
+  list-style: none;
+  color: var(--jds-foreground);
+  font-size: .75rem;
+  font-weight: 400;
+  line-height: 1rem;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+
+summary:is(.jds-chat-tool__trigger, .jds-chat-tool-group__trigger) { cursor: var(--jds-cursor-interactive); }
+summary:is(.jds-chat-tool__trigger, .jds-chat-tool-group__trigger)::-webkit-details-marker { display: none; }
+
+@media (hover: hover) {
+  summary:is(.jds-chat-tool__trigger, .jds-chat-tool-group__trigger):is(:hover, [data-hovered="true"]) {
+    background-color: var(--jds-default);
+  }
+}
+
+summary:is(.jds-chat-tool__trigger, .jds-chat-tool-group__trigger):is(:active, [data-pressed="true"]) {
+  background-color: var(--jds-default);
+}
+
+:is(.jds-chat-tool, .jds-chat-tool-group):has(
+  > summary:is(:focus-visible:not([data-focused]), [data-focus-visible="true"])
+) {
+  box-shadow: 0 0 0 var(--jds-ring-offset-width) var(--jds-background),
+    0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
+}
+
+summary:is(.jds-chat-tool__trigger, .jds-chat-tool-group__trigger):is(
+  :focus-visible:not([data-focused]),
+  [data-focus-visible="true"]
+) {
+  outline: none;
+  box-shadow: 0 0 0 var(--jds-ring-offset-width) var(--jds-background);
+}
+.jds-chat-tool[data-disabled="true"] > .jds-chat-tool__trigger {
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
+  pointer-events: none;
+}
+
+.jds-chat-tool__trigger-label,
+.jds-chat-tool-group__trigger-label,
+.jds-chat-tool__trigger-label > .jds-chat-tool__shimmer {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: .5rem;
+}
+
+.jds-chat-tool__trigger-name { font-weight: 500; }
+
+.jds-chat-tool:not([data-active="true"]) > .jds-chat-tool__trigger .jds-text-shimmer__text { color: inherit; }
+.jds-chat-tool:not([data-active="true"]) > .jds-chat-tool__trigger .jds-text-shimmer__highlight { display: none; }
+
+.jds-chat-tool__indicator,
+.jds-chat-tool-group__indicator {
+  width: .875rem;
+  height: .875rem;
+  flex: none;
+  color: var(--jds-muted);
+  transition: rotate 250ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.jds-chat-tool[open] > summary > .jds-chat-tool__indicator,
+.jds-chat-tool-group[open] > summary > .jds-chat-tool-group__indicator { rotate: -180deg; }
+
+@supports selector(details::details-content) {
+  details:is(.jds-chat-tool, .jds-chat-tool-group)::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    interpolate-size: allow-keywords;
+    transition: block-size 200ms cubic-bezier(.25, .46, .45, .94),
+      opacity 200ms var(--jds-ease-out),
+      content-visibility 200ms allow-discrete;
+  }
+
+  details:is(.jds-chat-tool, .jds-chat-tool-group)[open]::details-content { block-size: auto; opacity: 1; }
+}
+
+.jds-chat-tool__content,
+.jds-chat-tool-group__content { padding: .5rem; }
+
+.jds-chat-tool__content-body,
+.jds-chat-tool-group__content-body {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: .25rem;
+}
+
+.jds-chat-tool-group__content-body { gap: .375rem; }
+
+.jds-chat-tool__args,
+.jds-chat-tool__result,
+.jds-chat-tool__error { font-size: .75rem; line-height: 1rem; }
+
+.jds-chat-tool__args-label,
+.jds-chat-tool__result-label,
+.jds-chat-tool__error-label {
+  margin-block-end: .25rem;
+  color: var(--jds-muted);
+  font-size: .625rem;
+  font-weight: 500;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+
+:is(.jds-chat-tool__args, .jds-chat-tool__result) .jds-code-block {
+  margin-block: .25rem;
+  border-radius: calc(var(--jds-radius) * 1.5);
+}
+
+:is(.jds-chat-tool__args, .jds-chat-tool__result) .jds-code-block__code { font-size: .6875rem; line-height: 1.25rem; }
+:is(.jds-chat-tool__args, .jds-chat-tool__result) .jds-code-block__code pre { padding: .375rem .625rem; }
+
+:is(.jds-chat-tool__args, .jds-chat-tool__result) .jds-code-block__code .hljs-attr {
+  color: var(--code-constant);
+}
+
+.jds-chat-tool__error { color: var(--jds-danger); }
+
+.jds-chat-tool__approval {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding-block-start: .75rem;
+}
+
+.jds-chat-tool__approval-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .5rem;
+}
+
+.jds-chat-tool:not([data-state="requires-action"]) > .jds-chat-tool__content > .jds-chat-tool__content-body > .jds-chat-tool__approval,
+.jds-chat-tool:not([data-state="output-error"]) > .jds-chat-tool__content > .jds-chat-tool__content-body > .jds-chat-tool__error { display: none; }
+
+.jds-chat-tool__meta {
+  padding-block-start: .5rem;
+  border-block-start: 1px solid var(--jds-default);
+  color: var(--jds-muted);
+  font-family: var(--jds-font-mono, ui-monospace, monospace);
+  font-size: .75rem;
+  line-height: 1rem;
+}
+
+.jds-chat-tool__status {
+  display: inline-flex;
+  width: .875rem;
+  height: .875rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--jds-muted);
+}
+
+.jds-chat-tool__status > svg { width: 100%; height: 100%; }
+.jds-chat-tool__status-icon { display: none; }
+.jds-chat-tool__status-icon--complete { color: var(--jds-success); }
+.jds-chat-tool__status-icon--error { color: var(--jds-danger); }
+.jds-chat-tool__status-icon--requires-action { color: var(--jds-warning); }
+
+.jds-chat-tool[data-active="true"] > .jds-chat-tool__trigger .jds-chat-tool__status-icon--active,
+.jds-chat-tool[data-state="output-available"] > .jds-chat-tool__trigger .jds-chat-tool__status-icon--complete,
+.jds-chat-tool[data-state="output-error"] > .jds-chat-tool__trigger .jds-chat-tool__status-icon--error,
+.jds-chat-tool[data-state="requires-action"] > .jds-chat-tool__trigger .jds-chat-tool__status-icon--requires-action { display: block; }
+
+details:is(.jds-chat-tool, .jds-chat-tool-group):is([data-reduce-motion="true"], [data-reduce-motion="true"] *)::details-content,
+:is(.jds-chat-tool__indicator, .jds-chat-tool-group__indicator):is([data-reduce-motion="true"], [data-reduce-motion="true"] *) {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  details:is(.jds-chat-tool, .jds-chat-tool-group)::details-content { transition: none; }
+  :is(.jds-chat-tool__indicator, .jds-chat-tool-group__indicator) { transition: none; }
+}

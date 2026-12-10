@@ -1,0 +1,87 @@
+---
+title: Number Value
+description: 숫자를 통화, 백분율이나 단위로 표시하고 자릿수를 지정합니다.
+---
+
+## Usage
+
+`value`에 원본 숫자를 전달하세요. `format`과 `locale`을 지정하면 숫자에 해당 지역의 구분 기호와 표기법을 적용합니다.
+
+<NumberValueExample name="usage" label="같은 숫자를 여러 통화로 표시" />
+
+## Anatomy
+
+```blade
+<x-jds::number-value :value="99900" format="currency" currency="KRW" locale="ko-KR">
+    <x-slot:suffix>/월</x-slot:suffix>
+</x-jds::number-value>
+```
+
+## 통화
+
+`format="currency"`와 ISO 4217 통화 코드 `currency`를 함께 지정합니다. 소수 자릿수는 통화에 맞게 적용되며, `maximum-fraction-digits`나 `minimum-fraction-digits`로 조정할 수 있습니다.
+
+<NumberValueExample name="currency" label="달러, 유로, 엔, 파운드" />
+
+## 백분율
+
+`format="percent"`에는 백분율로 바꾸기 전의 값을 전달합니다. 예를 들어 `0.033`은 `3.3%`입니다.
+
+<NumberValueExample name="percent" label="양수와 음수의 백분율" />
+
+## 축약 표기
+
+`notation="compact"`는 큰 수를 짧게 표시합니다. 예를 들어 `1,200,000`은 `en-US`에서 `1.2M`으로 표시됩니다.
+
+<NumberValueExample name="compact" label="천, 만, 백만, 십억 단위 수의 축약" />
+
+## 부호 표기
+
+`sign-display`를 지정하면 양수, 0, 음수의 부호 표시를 제어할 수 있습니다.
+
+<NumberValueExample name="sign-display" label="표기 설정에 따른 양수, 0, 음수" />
+
+## Format Options
+
+개별 속성에 없는 [Intl.NumberFormat](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat) 옵션은 `format-options` 배열로 전달합니다. 배열에서 같은 옵션을 지정하면 개별 속성보다 우선합니다.
+
+<NumberValueExample name="format-options" label="통화 축약 표기와 회계식 음수" />
+
+## Prefix and Suffix
+
+숫자의 앞뒤에 추가할 문구는 `prefix`와 `suffix` 이름 슬롯에 넣습니다. 숫자와 문구 사이의 여백이 필요하면 슬롯의 `class`나 `style`로 추가하세요.
+
+<NumberValueExample name="with-prefix-suffix" label="매출, 사용자 수, 월 요금" />
+
+## Tabular Numbers
+
+기본으로 `tabular-nums`가 적용됩니다. 연속된 값을 오른쪽에 맞추면 자릿수를 비교하기 쉽습니다. 비례 폭 숫자가 필요하면 `:tabular-nums="false"`를 전달합니다.
+
+<NumberValueExample name="tabular-nums" label="오른쪽에 정렬한 통화 값" />
+
+## API Reference
+
+| 속성·슬롯 | 기본값 | 설명 |
+| --- | --- | --- |
+| `value` | 필수 | 유한한 숫자. Blade에서 `:value`로 전달합니다. |
+| `format` | `decimal` | `decimal`, `currency`, `percent`, `unit`. HTML `style` 속성과 별개입니다. |
+| `currency`, `unit` | — | 각각 `currency`, `unit` 형식에서 필요합니다. 예: `KRW`, `minute` |
+| `notation` | `standard` | `standard`, `compact`, `scientific`, `engineering` |
+| `sign-display` | `auto` | `auto`, `always`, `exceptZero`, `never` |
+| `minimum-fraction-digits`, `maximum-fraction-digits` | — | 소수점 이하 최소·최대 자릿수 |
+| `locale` | 앱의 로케일 | `ko-KR` 등 BCP 47 언어 태그. 앱에 로케일이 없으면 `en-US`를 사용합니다. |
+| `format-options` | `[]` | 브라우저 `Intl.NumberFormat` 옵션 배열 |
+| `tabular-nums` | `true` | 숫자 폭을 고정합니다. |
+| `prefix`, `suffix` | — | 서식 적용 숫자 앞뒤의 이름 슬롯 |
+
+HTML 속성은 루트 `span`으로 전달됩니다. `jds-number-value`와 `jds-number-value__prefix`, `jds-number-value__value`, `jds-number-value__suffix`를 사용해 스타일을 조정할 수 있습니다.
+
+서버는 스크립트 없이도 텍스트를 표시하고, 브라우저는 전체 `Intl.NumberFormat` 옵션을 적용합니다. 서버의 `intl` 확장이 없거나 서버와 브라우저의 서식 지원이 다르면 최초 표기가 다를 수 있습니다.
+
+## JavaScript에서 값 바꾸기
+
+Number Value에 `id`를 지정한 뒤 Frame 모듈이 초기화되면 루트 요소의 `value`에 유한한 숫자를 대입하세요. 기존 서식과 슬롯을 유지하고 이벤트는 발생시키지 않습니다.
+
+```js
+document.getElementById('monthly-total').value = 124900;
+```

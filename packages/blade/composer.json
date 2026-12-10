@@ -1,14 +1,16 @@
 {
-    "name": "jetcar/jds-blade",
+    "name": "jetcar/frame",
     "description": "Frame v3 components for Laravel Blade",
     "type": "library",
     "license": "proprietary",
     "require": {
         "php": "^8.2",
         "ext-dom": "*",
+        "illuminate/routing": "^12.0 || ^13.0",
         "illuminate/support": "^12.0 || ^13.0",
         "illuminate/view": "^12.0 || ^13.0",
-        "scrivo/highlight.php": "^9.18"
+        "scrivo/highlight.php": "^9.18",
+        "league/commonmark": "^2.8"
     },
     "autoload": {
         "psr-4": {

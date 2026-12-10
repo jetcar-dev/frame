@@ -1,0 +1,57 @@
+---
+title: Chat Message Actions
+description: 채팅 메시지에 복사, 응답 평가, 다시 생성 같은 동작을 배치합니다.
+---
+
+## Usage
+
+메시지 본문 아래에 사용자에게 필요한 동작을 배치합니다. 복사 버튼에는 복사할 텍스트나 본문 요소의 ID를 연결하세요.
+
+<ChatMessageActionsExample name="usage" label="채팅 메시지의 기본 동작" />
+
+## Anatomy
+
+```blade
+<p id="assistant-response">내 지점의 영업 시간은 오전 9시부터 오후 6시까지입니다.</p>
+<x-jds::chat-message-actions aria-label="응답 작업">
+    <x-jds::chat-message-actions.copy copy-target="assistant-response" tooltip="복사" />
+    <x-jds::chat-message-actions.regenerate id="regenerate-response" tooltip="다시 생성" />
+</x-jds::chat-message-actions>
+```
+
+## 간결한 구성
+
+사용자에게 필요한 작업만 골라 배치할 수 있습니다.
+
+<ChatMessageActionsExample name="minimal" label="복사와 추가 작업" />
+
+## 아이콘
+
+아이콘 태그에 클래스나 스타일을 전달하거나 기본 슬롯에 자체 SVG를 넣을 수 있습니다.
+
+<ChatMessageActionsExample name="custom-icons" label="색상을 바꾼 기본 아이콘" />
+
+## API Reference
+
+| 태그 | 역할 |
+| --- | --- |
+| `x-jds::chat-message-actions` | 버튼을 가로 방향으로 배치하는 `div` |
+| `x-jds::chat-message-actions.action` | 슬롯에 아이콘을 받는 사용자 정의 버튼 |
+| `x-jds::chat-message-actions.copy` | 복사 버튼과 완료 표시 |
+| `x-jds::chat-message-actions.thumbs-up`, `.thumbs-down` | 응답 평가 버튼 |
+| `x-jds::chat-message-actions.regenerate` | 다시 생성 버튼 |
+| `x-jds::chat-message-actions.menu` | 추가 작업 버튼 |
+
+모든 버튼은 [Button](/docs/components/button)의 속성과 HTML 이벤트를 지원합니다. 기본값은 `size="sm"`, `variant="ghost"`, `is-icon-only`입니다. `tooltip`은 포인터나 키보드 포커스로 표시됩니다. 사용자 정의 버튼에는 `aria-label` 또는 `tooltip`을 전달하세요. `id`, `aria-pressed`, `aria-haspopup` 등의 속성은 실제 버튼에 적용됩니다.
+
+기본 아이콘은 `copy-icon`, `copied-icon`, `thumbs-up-icon`, `thumbs-down-icon`, `regenerate-icon`, `menu-icon`으로 사용할 수 있습니다. 복사 완료 아이콘을 바꾸려면 Copy의 `copiedIcon` 이름 슬롯을 지정하세요.
+
+### 복사와 브라우저 이벤트
+
+Copy는 `copy-text` 문자열이나 `copy-target`에 지정한 요소의 텍스트를 클립보드에 씁니다. 복사 대상이 없으면 앱의 `click` 처리에서 직접 동작을 연결할 수 있습니다. 버튼은 기본적으로 2초 동안 체크 아이콘을 표시합니다. 완료 상태를 직접 제어하려면 `:is-copied="false"`를 전달하고 버튼의 `copied` 속성을 변경하세요.
+
+```js
+document.getElementById('regenerate-response').onclick = () => regenerateResponse();
+```
+
+평가와 다시 생성, 추가 작업은 각 버튼의 `click` 이벤트로 처리합니다. 원래 메시지 본문과 버튼이 연결되도록 ID를 지정하고, 사용자 선택을 유지하는 버튼의 상태는 `aria-pressed`에 반영하세요.

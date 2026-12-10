@@ -1,5 +1,5 @@
 (() => {
-  const groupSelector = '.jds-radio-group[data-slot="radio-group"]';
+  const groupSelector = '.jds-radio-group:is([data-slot="radio-group"], [data-slot="radio-button-group"])';
   const inputSelector = 'input.jds-radio__input[type="radio"]';
   const contentSelector = '.jds-radio__content';
   const nativeErrors = new WeakMap();

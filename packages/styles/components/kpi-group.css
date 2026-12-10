@@ -1,0 +1,23 @@
+.jds-kpi-group {
+  --jds-kpi-group-inset: calc(var(--jds-spacing) * 4);
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  border-radius: calc(var(--jds-radius) * 2 * var(--jds-radius-scale, 1));
+  background-color: var(--jds-surface);
+  box-shadow: var(--jds-surface-shadow);
+  color: var(--jds-surface-foreground);
+}
+
+.jds-kpi-group--vertical { flex-direction: column; }
+.jds-kpi-group > .jds-kpi { min-width: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.jds-kpi-group--horizontal > .jds-kpi { flex: 1 1 0; }
+.jds-kpi-group__separator { display: block; flex: none; background-color: var(--jds-separator); }
+.jds-kpi-group--horizontal > .jds-kpi-group__separator { width: var(--jds-border-width); margin-block: var(--jds-kpi-group-inset); }
+.jds-kpi-group--vertical > .jds-kpi-group__separator { height: var(--jds-border-width); }
+
+@media (max-width: 39.999rem) {
+  .jds-kpi-group--horizontal.jds-kpi-group--responsive { flex-direction: column; }
+  .jds-kpi-group--horizontal.jds-kpi-group--responsive > .jds-kpi { flex: auto; }
+  .jds-kpi-group--horizontal.jds-kpi-group--responsive > .jds-kpi-group__separator { width: auto; height: var(--jds-border-width); margin: 0 var(--jds-kpi-group-inset); }
+}

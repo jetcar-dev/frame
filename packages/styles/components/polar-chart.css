@@ -1,0 +1,157 @@
+.jds-polar-chart {
+  min-inline-size: 0;
+  font-family: var(--jds-font-sans), sans-serif;
+}
+
+.jds-polar-chart__plot {
+  position: relative;
+  inline-size: var(--jds-polar-chart-width, 100%);
+  max-inline-size: 100%;
+  block-size: var(--jds-polar-chart-height, 300px);
+  margin-inline: auto;
+}
+
+.jds-polar-chart__svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.jds-polar-chart__label {
+  fill: var(--jds-muted);
+  dominant-baseline: central;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.jds-polar-chart__center {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  justify-items: center;
+  min-inline-size: max-content;
+  color: var(--jds-foreground);
+  line-height: 1.15;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.jds-polar-chart__center:not(:has(:is(a, button, input, select, textarea, [tabindex]))) {
+  pointer-events: none;
+}
+
+.jds-polar-chart__center-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.jds-polar-chart__center-label {
+  color: var(--jds-muted);
+  font-size: .75rem;
+}
+
+.jds-polar-chart__anchor {
+  fill: none;
+  stroke: none;
+  pointer-events: none;
+}
+
+.jds-polar-chart__item:focus {
+  outline: none;
+}
+
+.jds-polar-chart__item:focus-visible {
+  filter: drop-shadow(0 0 2px var(--jds-focus)) drop-shadow(0 0 1px var(--jds-focus));
+}
+
+.jds-polar-chart__item[data-chart-active="true"] :is(.jds-pie-chart__slice, .jds-radial-chart__bar) {
+  filter: brightness(1.12);
+}
+
+.jds-pie-chart__label-line {
+  fill: none;
+  stroke: var(--jds-muted);
+  stroke-opacity: .3;
+  pointer-events: none;
+}
+
+.jds-radar-chart__grid {
+  fill: none;
+  stroke: var(--jds-muted);
+  stroke-opacity: .2;
+  pointer-events: none;
+}
+
+.jds-radar-chart__radius-label {
+  font-size: 10px;
+}
+
+.jds-radar-chart__series {
+  pointer-events: none;
+}
+
+.jds-radar-chart__point {
+  fill: transparent;
+  pointer-events: none;
+}
+
+.jds-radar-chart__item:is([data-chart-active="true"], :focus-visible) .jds-radar-chart__point {
+  fill: var(--jds-foreground);
+  stroke: var(--jds-background);
+  stroke-width: 1.5;
+}
+
+.jds-radial-chart__track {
+  stroke: var(--jds-separator);
+}
+
+.jds-radial-chart__track[data-visible="false"] {
+  stroke: transparent;
+}
+
+@property --jds-pie-sweep-progress {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 360deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jds-pie-chart[data-chart-animated="true"]:not([data-reduce-motion]) > .jds-chart__plot > .jds-polar-chart__svg {
+    mask-image: conic-gradient(from var(--jds-pie-sweep-start, 90deg), black var(--jds-pie-sweep-progress), transparent 0);
+    animation: jds-pie-sweep 1.5s ease both;
+  }
+
+  .jds-pie-chart[data-chart-animated="true"]:not([data-reduce-motion]) > .jds-chart__plot > .jds-polar-chart__svg[data-sweep-counterclockwise] {
+    mask-image: conic-gradient(from var(--jds-pie-sweep-start, 90deg), transparent calc(360deg - var(--jds-pie-sweep-progress)), black 0);
+  }
+
+  .jds-radar-chart[data-chart-animated="true"]:not([data-reduce-motion]) .jds-radar-chart__series {
+    transform-box: view-box;
+    transform-origin: center;
+    animation: jds-radar-expand 1.5s ease both;
+  }
+
+  .jds-radial-chart[data-chart-animated="true"]:not([data-reduce-motion]) .jds-radial-chart__bar {
+    stroke-dasharray: 100 100;
+    animation: jds-radial-sweep 1.5s ease both;
+  }
+}
+
+@keyframes jds-pie-sweep {
+  from { --jds-pie-sweep-progress: 0deg; }
+  to { --jds-pie-sweep-progress: 360deg; }
+}
+
+@keyframes jds-radar-expand {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+@keyframes jds-radial-sweep {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}

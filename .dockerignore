@@ -5,8 +5,8 @@
 !packages/
 !packages/**
 !skills/
-!skills/jds-blade/
-!skills/jds-blade/**
+!skills/frame/
+!skills/frame/**
 !AGENTS.md
 !package.json
 !package-lock.json

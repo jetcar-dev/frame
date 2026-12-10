@@ -1,0 +1,45 @@
+---
+title: 설치
+description: Laravel 앱에 Frame Blade를 설치하고 첫 컴포넌트를 렌더링합니다.
+icon: Download
+---
+
+Frame은 Laravel 12와 13을 지원합니다. Laravel 12는 PHP 8.2 이상, Laravel 13은 PHP 8.3 이상이 필요합니다. Composer와 PHP DOM 확장을 준비하세요.
+
+## 설치하기
+
+Packagist 등록 후 Laravel 앱 루트에서 실행하세요.
+
+```bash
+composer require jetcar/frame
+```
+
+## 첫 컴포넌트 사용하기
+
+Laravel 패키지 자동 발견이 `jds` Blade 네임스페이스를 등록합니다. 공통 레이아웃의 `<head>`가 있는 페이지에서 컴포넌트를 렌더링하세요.
+
+```blade
+<x-jds::button>저장</x-jds::button>
+```
+
+Frame은 `web` 미들웨어 그룹을 거치는 HTML 응답에서 Frame 컴포넌트가 렌더링된 경우 `</head>` 앞에 스타일시트와 JavaScript 모듈을 추가합니다. 자산은 Composer가 설치한 패키지의 파일을 사용합니다. 개발자 도구의 네트워크 패널에서 `/frame/assets/styles/index.css`와 `/frame/assets/blade/index.js`를 확인할 수 있습니다.
+
+## 페이지별 자동 연결 끄기
+
+특정 페이지에서 자동 자산 연결을 끄려면 해당 페이지의 Blade 뷰에 다음 지시문을 넣으세요.
+
+```blade
+@frameAssets(false)
+```
+
+## 업데이트하기
+
+Composer로 Frame 패키지를 갱신하세요.
+
+```bash
+composer update jetcar/frame
+```
+
+- [컴포넌트](/docs/components)에서 속성, 슬롯과 사용 예제를 확인하세요.
+- [테마](/docs/getting-started/theming)에서 앱의 라이트·다크 색상을 적용하세요.
+- [Frame 스킬](/docs/getting-started/agent-skills)에서 에이전트에 Frame 작업 지침을 추가하세요.

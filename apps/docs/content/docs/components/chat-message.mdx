@@ -1,0 +1,43 @@
+---
+title: Chat Message
+description: 사용자 메시지와 어시스턴트 답변의 본문, 미디어와 작업 버튼을 조합합니다.
+---
+
+## Usage
+
+사용자 메시지는 `<x-jds::chat-message.user>` 안에 `.bubble`과 `.content`를 배치하세요. 답변은 `.assistant`의 `.body`에 본문과 작업 버튼을 넣습니다. 복사할 본문에 `id`를 지정하면 [Chat Message Actions](/docs/components/chat-message-actions)의 복사 버튼에서 `copy-target`으로 연결할 수 있습니다.
+
+<ChatMessageExample name="usage" />
+
+## Markdown
+
+`.content`의 기본 슬롯에 [Markdown](/docs/components/markdown)을 넣으면 메시지에서 서식이 있는 텍스트와 코드 블록을 표시할 수 있습니다.
+
+<ChatMessageExample name="with-markdown" />
+
+## 카드
+
+`.assistant`에 `variant="card"`를 지정하면 작업 과정과 답변, 출처를 하나의 Card 표면에 배치할 수 있습니다. 아래 예제는 구분선 앞에 4px 여백을 추가합니다.
+
+<ChatMessageExample name="card" />
+
+## 로딩
+
+답변을 생성하는 동안 Text Shimmer 또는 Loader로 현재 작업을 표시하세요. 본문이 아직 없을 때는 [Chat Loader](/docs/components/chat-loader)의 Skeleton을 사용할 수 있습니다.
+
+<ChatMessageExample name="loading" />
+
+## Anatomy
+
+| 태그 | 속성 | 설명 |
+| --- | --- | --- |
+| `chat-message.user` | | 사용자 메시지를 인라인 끝에 배치합니다. |
+| `chat-message.assistant` | `variant` | `default`는 가로 행, `card`는 카드 표면을 적용합니다. |
+| `chat-message.avatar` | `src`, `alt`, `fallback`, `show` | 32px 아바타입니다. `show`의 기본값은 `true`입니다. `:show="false"`는 보조 기술에서 숨긴 같은 크기의 공간을 남깁니다. |
+| `chat-message.body` | | 답변 본문, 미디어와 동작을 세로로 배치합니다. |
+| `chat-message.bubble` | | 사용자 메시지의 말풍선입니다. |
+| `chat-message.content` | | 텍스트나 서식을 넣을 본문 슬롯입니다. |
+| `chat-message.media` | | 이미지, 차트 또는 파일 첨부 영역입니다. |
+| `chat-message.actions`, `.action` | | `chat-message-actions`와 `chat-message-actions.action`의 별칭입니다. |
+
+메시지 폭은 부모 영역에서 정하세요. 스레드의 새 메시지를 알리려면 [Chat Conversation](/docs/components/chat-conversation)에 메시지를 넣고, 답변이 생성되는 동안 해당 대화의 `aria-busy`를 갱신합니다.

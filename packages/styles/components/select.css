@@ -36,10 +36,10 @@
   box-sizing: border-box;
   align-items: center;
   min-width: 0;
-  min-height: 2.25rem;
-  padding: .5rem .75rem;
+  min-height: var(--select-trigger-height, 2.25rem);
+  padding: var(--select-trigger-padding-y, .5rem) var(--select-trigger-padding-x, .75rem);
   border: var(--jds-field-border-width, var(--jds-border-width)) solid var(--jds-field-border);
-  border-radius: var(--jds-field-radius);
+  border-radius: calc(var(--jds-field-radius) * var(--jds-radius-scale, 1));
   background: var(--select-trigger-bg);
   box-shadow: var(--select-trigger-shadow);
   color: var(--jds-field-foreground);
@@ -49,6 +49,29 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   transition: background-color 150ms var(--jds-ease-smooth), border-color 150ms var(--jds-ease-smooth), box-shadow 150ms var(--jds-ease-out);
+}
+
+:is(.jds-select__trigger--sm, .jds-autocomplete__trigger--sm) {
+  --select-trigger-height: 2rem;
+  --select-trigger-padding-y: .375rem;
+  --select-trigger-padding-x: .625rem;
+}
+
+:is(.jds-select__trigger--lg, .jds-autocomplete__trigger--lg) {
+  --select-trigger-height: 2.75rem;
+  --select-trigger-padding-y: .75rem;
+  --select-trigger-padding-x: 1rem;
+}
+
+:is(.jds-select--outline, .jds-autocomplete--outline) :is(.jds-select__trigger, .jds-autocomplete__trigger) {
+  --select-trigger-bg: transparent;
+  --select-trigger-hover: color-mix(in oklab, var(--jds-default) 60%, transparent);
+  --select-trigger-focus: transparent;
+  --select-trigger-shadow: none;
+  --jds-field-border: var(--jds-border);
+  --jds-field-border-width: var(--jds-border-width);
+  --jds-field-border-hover: color-mix(in oklab, var(--jds-border) 85%, var(--jds-field-foreground));
+  --jds-field-border-focus: var(--jds-border);
 }
 
 :is(.jds-select--secondary, .jds-autocomplete--secondary) :is(.jds-select__trigger, .jds-autocomplete__trigger) {

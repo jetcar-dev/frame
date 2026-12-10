@@ -1,0 +1,90 @@
+.jds-kpi {
+  --jds-kpi-padding: calc(var(--jds-spacing) * 4);
+  --jds-kpi-radius: calc(var(--jds-radius) * 2 * var(--jds-radius-scale, 1));
+  min-width: 0;
+  border-radius: var(--jds-kpi-radius);
+  color: var(--jds-surface-foreground);
+}
+
+.jds-kpi.jds-card--sm { --jds-kpi-padding: calc(var(--jds-spacing) * 3); }
+.jds-kpi.jds-card--lg { --jds-kpi-padding: calc(var(--jds-spacing) * 6); }
+.jds-kpi__header { display: flex; min-width: 0; align-items: center; gap: calc(var(--jds-spacing) * 2); margin-bottom: var(--jds-spacing); }
+.jds-kpi:has(.jds-kpi__actions) .jds-kpi__header { padding-inline-end: calc(var(--jds-spacing) * 7); }
+.jds-kpi__title { color: var(--jds-muted); font-size: .875rem; font-weight: 500; line-height: 1.25rem; overflow-wrap: anywhere; }
+.jds-kpi__content { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jds-spacing) calc(var(--jds-spacing) * 2); }
+.jds-kpi__content:has(> .jds-kpi__chart--inline) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.jds-kpi__content > .jds-kpi__value { flex: 1 1 auto; }
+.jds-kpi__content > :has(> .jds-kpi__value) { flex: 1 1 auto; min-width: 0; }
+.jds-kpi__value { min-width: 0; max-width: 100%; margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 2rem; letter-spacing: -.025em; }
+.jds-kpi__value .jds-number-value { display: inline-block; max-width: 100%; overflow: hidden; vertical-align: top; text-overflow: ellipsis; }
+.jds-kpi__content > .jds-kpi__trend { max-width: 100%; margin-inline-start: auto; }
+.jds-kpi__trend .jds-trend-chip__label { flex-wrap: wrap; }
+.jds-kpi__actions { position: absolute; inset-block-start: calc(var(--jds-spacing) * 2); inset-inline-end: calc(var(--jds-spacing) * 2); }
+
+.jds-kpi__icon {
+  --jds-kpi-icon-background: var(--jds-default);
+  --jds-kpi-icon-color: var(--jds-default-foreground);
+  display: inline-grid;
+  width: calc(var(--jds-spacing) * 8);
+  height: calc(var(--jds-spacing) * 8);
+  flex: none;
+  place-items: center;
+  border-radius: var(--jds-radius);
+  background: var(--jds-kpi-icon-background);
+  color: var(--jds-kpi-icon-color);
+}
+
+.jds-kpi__icon > svg { width: 50%; height: 50%; }
+.jds-kpi__icon[data-status] { --jds-kpi-icon-background: color-mix(in oklab, var(--jds-kpi-icon-color) 10%, transparent); }
+.jds-kpi__icon[data-status="success"] { --jds-kpi-icon-color: var(--jds-success); }
+.jds-kpi__icon[data-status="warning"] { --jds-kpi-icon-color: var(--jds-warning); }
+.jds-kpi__icon[data-status="danger"] { --jds-kpi-icon-color: var(--jds-danger); }
+
+.jds-kpi__progress {
+  grid-column: 1 / -1;
+  flex: 0 0 100%;
+}
+
+.jds-kpi__separator { height: var(--jds-border-width); flex: none; margin: 0 calc(-1 * var(--jds-kpi-padding)); border: 0; background-color: var(--jds-separator); }
+.jds-kpi__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--jds-spacing); margin-block-end: calc(var(--jds-spacing) * -1); font-size: .875rem; line-height: 1.5rem; color: var(--jds-muted); }
+
+.jds-kpi__chart {
+  --jds-kpi-chart-fade: 10%;
+  position: relative;
+  box-sizing: border-box;
+  height: var(--jds-kpi-chart-height, 80px);
+  margin: calc(var(--jds-spacing) * 2) calc(-1 * var(--jds-kpi-padding)) 0;
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+.jds-kpi__chart:last-child { margin-bottom: calc(-1 * var(--jds-kpi-padding)); }
+.jds-kpi__chart--inline, .jds-kpi__chart--inline:last-child { min-width: 0; margin: 0; border-radius: 0; }
+.jds-kpi__chart:focus-visible { outline: 2px solid var(--jds-focus); outline-offset: -2px; }
+
+.jds-kpi__plot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  mask-image: linear-gradient(to right, transparent, black var(--jds-kpi-chart-fade), black calc(100% - var(--jds-kpi-chart-fade)), transparent);
+}
+
+.jds-kpi__line { stroke: var(--jds-kpi-line-color, currentColor); }
+.jds-kpi__area-color { stop-color: var(--jds-kpi-fill-color, currentColor); }
+.jds-kpi__guide { stroke: var(--jds-muted); stroke-dasharray: 3 3; }
+
+.jds-kpi__chart-tooltip {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0;
+  left: var(--jds-kpi-chart-tip-position, 0px);
+  inline-size: max-content;
+  max-inline-size: min(18rem, 100%);
+  pointer-events: none;
+}
+
+.jds-kpi__chart-marker { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.jds-kpi__dot { fill: var(--jds-kpi-line-color, currentColor); stroke: var(--jds-surface); stroke-width: 1.5; }
+
+.jds-kpi__chart-tooltip[hidden] { display: none; }

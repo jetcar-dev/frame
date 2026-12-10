@@ -1,301 +1,112 @@
 ---
 title: 구성
-description: Blade와 BEM으로 기본 요소, 복합 컴포넌트, 슬롯을 조합하는 방법
-icon: Layers
+icon: Blocks
+description: Frame Blade 태그, 슬롯과 HTML 요소를 조합합니다.
 ---
 
-컴포넌트는 루트와 하위 요소에 스타일과 동작을 연결해 구성합니다. Frame은 BEM으로 구조와 상태를 표현하고, 공개 클래스에는 `jds-`를 붙입니다. 이 페이지의 앱 컴포넌트와 PHP 클래스는 사용 예제입니다.
+Frame의 Blade 태그는 표준 HTML과 함께 사용할 수 있습니다. Card처럼 영역이 나뉜 컴포넌트는 공개 하위 태그로 구성하고, 폼과 페이지 탐색에는 상황에 맞는 네이티브 요소를 사용하세요.
 
-## 프레임워크에 독립적인 스타일
+## 복합 컴포넌트 조합하기
 
-같은 CSS를 로드하면 Blade가 출력한 마크업과 일반 HTML에서 동일한 BEM 클래스로 스타일을 적용할 수 있습니다. Button의 기본 변형은 `primary`, 기본 크기는 `md`입니다.
-
-```html
-<button type="button" class="jds-button jds-button--primary jds-button--md">
-  저장
-</button>
-```
-
-스타일을 공유할 때는 [테마](/docs/getting-started/theming)의 레이어 순서로 불러옵니다. 컴포넌트의 키보드 동작과 접근성은 HTML 요소와 필요한 브라우저 로직으로 연결합니다.
-
-## 여러 요소에 스타일 적용하기
-
-**링크에 버튼 스타일 적용하기**
-
-페이지 이동에는 `href`가 있는 `a`를 사용하고, 폼 제출과 명령 실행에는 `button`을 사용합니다. 두 요소에 같은 버튼 클래스를 붙일 수 있습니다.
+Card의 헤더, 콘텐츠, 푸터는 각각 배치할 수 있습니다. 필요 없는 영역은 생략하세요. 아래 예제에서 Card는 영역을 묶고, Link는 예약 상세 화면으로 이동합니다.
 
 ```blade
-<a href="{{ url('/about') }}" class="jds-button jds-button--primary jds-button--md">
-    소개
-</a>
+<x-jds::card element-type="article">
+    <x-jds::card.header>
+        <x-jds::card.title>예약 내역</x-jds::card.title>
+        <x-jds::card.description>다음 이용 일정을 확인하세요.</x-jds::card.description>
+    </x-jds::card.header>
 
-<a href="{{ $externalUrl }}" class="jds-button jds-button--secondary jds-button--lg">
-    외부 링크
-</a>
+    <x-jds::card.content>
+        금요일 오전 10시 · 서울역
+    </x-jds::card.content>
+
+    <x-jds::card.footer>
+        <x-jds::link href="/reservations">예약 상세 보기</x-jds::link>
+    </x-jds::card.footer>
+</x-jds::card>
 ```
 
-**루트와 하위 요소 직접 조합하기**
+각 부분의 태그, 지원 속성과 슬롯은 [Card 레퍼런스](/docs/components/card)에 있습니다.
 
-링크 루트를 앱에서 직접 렌더링하면 루트의 `.jds-link`와 아이콘 슬롯의 `.jds-link__icon`을 각각 붙입니다. 아래 `$externalLinkIcon`은 앱에서 준비한 Blade 슬롯입니다.
+## 폼과 조합하기
+
+실행 동작은 Button으로 표시하고, 폼을 제출할 경우 `type="submit"`을 선언하세요.
 
 ```blade
-<a href="{{ $externalUrl }}" class="jds-link" data-slot="link">
-    외부 문서
-    <span class="jds-link__icon" data-slot="link-icon" aria-hidden="true">
-        {{ $externalLinkIcon }}
-    </span>
-</a>
+<form method="post" action="/preferences">
+    @csrf
+
+    <x-jds::checkbox name="notifications" value="1">
+        이메일 알림 받기
+    </x-jds::checkbox>
+
+    <x-jds::button type="submit">저장</x-jds::button>
+</form>
 ```
 
-## BEM 클래스 직접 적용하기
-
-하나의 스타일을 적용할 때는 필요한 클래스를 마크업에 직접 지정합니다. Button은 `.jds-button`에 변형, 크기와 상태에 맞는 modifier를 조합합니다.
-
-```blade
-<a href="{{ url('/') }}" class="jds-button jds-button--tertiary jds-button--md">
-    홈으로
-</a>
-
-<button type="submit" class="jds-button jds-button--primary jds-button--md">
-    저장
-</button>
-```
-
-| 구분 | 클래스 |
-| --- | --- |
-| 기본 | `.jds-button` |
-| 변형 | `.jds-button--primary`, `.jds-button--secondary`, `.jds-button--tertiary`, `.jds-button--danger`, `.jds-button--danger-soft`, `.jds-button--ghost`, `.jds-button--outline` |
-| 크기 | `.jds-button--sm`, `.jds-button--md`, `.jds-button--lg` |
-| 옵션 | `.jds-button--icon-only`, `.jds-button--full-width` |
-
-## 변형 값으로 클래스 선택하기
-
-변형과 크기를 여러 Blade 화면에서 전달받는다면 공개 BEM 이름으로 매핑하는 로직을 공유합니다. 아래는 앱에서 만드는 PHP 헬퍼 예제입니다. 기본 변형과 크기는 Frame Button의 기본값을 따릅니다.
-
-```php
-<?php
-
-namespace App\Support;
-
-final class ButtonClasses
-{
-    public static function make(
-        string $variant = 'primary',
-        string $size = 'md',
-        bool $iconOnly = false,
-        bool $fullWidth = false,
-    ): string {
-        $variants = ['primary', 'secondary', 'tertiary', 'danger', 'danger-soft', 'ghost', 'outline'];
-        $sizes = ['sm', 'md', 'lg'];
-
-        $variant = in_array($variant, $variants, true) ? $variant : 'primary';
-        $size = in_array($size, $sizes, true) ? $size : 'md';
-
-        return implode(' ', array_filter([
-            'jds-button',
-            'jds-button--'.$variant,
-            'jds-button--'.$size,
-            $iconOnly ? 'jds-button--icon-only' : null,
-            $fullWidth ? 'jds-button--full-width' : null,
-        ]));
-    }
-}
-```
-
-```blade
-<a href="{{ url('/dashboard') }}"
-   class="{{ \App\Support\ButtonClasses::make(variant: 'primary', size: 'md') }}">
-    대시보드
-</a>
-```
-
-Link의 슬롯은 별도 변형 값 없이 루트의 `.jds-link`와 아이콘의 `.jds-link__icon`을 사용합니다.
-
-## 복합 컴포넌트
-
-Frame Alert는 Root, Indicator, Content, Title, Description으로 구성됩니다. Title의 기본 HTML 요소는 `p`이고 Description은 `span`입니다. 앱에서는 이 구조를 익명 Blade 컴포넌트에 담고, 이름 있는 슬롯으로 일부를 교체할 수 있습니다.
-
-```blade
-{{-- resources/views/components/order-alert.blade.php --}}
-<div {{ $attributes->class(['jds-alert', 'jds-alert--success']) }} data-slot="alert-root">
-    @isset($indicator)
-        <div class="jds-alert__indicator" data-slot="alert-indicator" aria-hidden="true">
-            {{ $indicator }}
-        </div>
-    @endisset
-
-    <div class="jds-alert__content" data-slot="alert-content">
-        @isset($title)
-            <p class="jds-alert__title" data-slot="alert-title">{{ $title }}</p>
-        @endisset
-
-        <span class="jds-alert__description" data-slot="alert-description">{{ $slot }}</span>
-    </div>
-</div>
-```
-
-```blade
-<x-order-alert>
-    <x-slot:indicator>{{ $successIcon }}</x-slot:indicator>
-    <x-slot:title>저장 완료</x-slot:title>
-    변경 사항이 저장되었습니다.
-</x-order-alert>
-```
-
-앱에서 제목이나 표시 영역을 생략하면 예제는 해당 요소도 생략합니다. 루트는 출력을 담당하고, 전달한 속성은 루트 요소에 적용됩니다. Frame 패키지의 Blade 태그는 `x-jds::` 네임스페이스를 사용합니다. 아래는 Button의 태그 이름을 보여주는 예제입니다.
-
-```blade
-<x-jds::button>저장</x-jds::button>
-```
-
-## 여러 컴포넌트의 스타일 조합하기
-
-링크의 아이콘 슬롯과 버튼의 기본 클래스·크기를 한 요소에서 조합할 수 있습니다. 루트에서 `.jds-link`와 `.jds-button`을 함께 적용하면 두 블록이 설정한 배경, 색상, 크기가 CSS 레이어와 선택자 우선순위에 따라 결정됩니다.
-
-```blade
-<a href="{{ $externalUrl }}"
-   class="jds-link {{ \App\Support\ButtonClasses::make(variant: 'tertiary') }}"
-   data-slot="link">
-    외부 문서
-    <span class="jds-link__icon" data-slot="link-icon" aria-hidden="true">
-        {{ $externalLinkIcon }}
-    </span>
-</a>
-```
+배치에 따라 텍스트, 오류와 입력 필드를 독립적으로 구성할 수 있습니다. 폼 컨트롤별 이름, 값과 레이블 연결은 각 [컴포넌트 레퍼런스](/docs/components)에서 확인하세요.
 
 ## 앱 컴포넌트 만들기
 
-**링크 버튼**
-
-다음 앱 컴포넌트는 버튼 변형을 링크에 적용합니다. 호출자가 추가한 클래스·ID·ARIA 속성은 실제 링크에 전달됩니다.
+여러 화면에서 Card 구조를 반복하면 앱의 Blade 컴포넌트로 묶으세요. 아래 예제는 `resources/views/components/settings-card.blade.php`에서 제목, 기본 슬롯, 선택 푸터를 배치합니다. 호출자의 ID와 클래스는 Card로 전달합니다.
 
 ```blade
-{{-- resources/views/components/link-button.blade.php --}}
-@props(['variant' => 'primary', 'size' => 'md'])
+@props(['title'])
 
-<a {{ $attributes->class(\App\Support\ButtonClasses::make($variant, $size)) }}>
-    {{ $slot }}
-</a>
+<x-jds::card {{ $attributes }}>
+    <x-jds::card.header>
+        <x-jds::card.title>{{ $title }}</x-jds::card.title>
+    </x-jds::card.header>
+
+    <x-jds::card.content>{{ $slot }}</x-jds::card.content>
+
+    @isset($footer)
+        <x-jds::card.footer>{{ $footer }}</x-jds::card.footer>
+    @endisset
+</x-jds::card>
 ```
 
 ```blade
-<x-link-button href="{{ url('/dashboard') }}" variant="secondary" size="lg">
-    대시보드
-</x-link-button>
+<x-settings-card title="알림 설정" id="notifications">
+    <p>이메일 수신 설정을 관리하세요.</p>
+
+    <x-slot:footer>
+        <x-jds::link href="/notifications">알림 설정 열기</x-jds::link>
+    </x-slot:footer>
+</x-settings-card>
 ```
 
-**툴팁이 있는 아이콘 버튼**
+## 앱에 맞는 변형 만들기
 
-버튼의 접근성 이름은 `aria-label`로 제공합니다. 브라우저 컨트롤러가 hover와 키보드 포커스에 반응해 툴팁을 표시하고, 표시 중에는 트리거의 `aria-describedby`를 툴팁 ID에 연결합니다. Escape나 포커스 이동으로 닫히는 동작도 연결합니다. Frame 기본 테마의 포인터 지연은 `--jds-tooltip-delay: 1500ms`와 `--jds-tooltip-close-delay: 500ms`입니다.
-
-```blade
-<button type="button" aria-label="설정"
-        class="jds-tooltip__trigger {{ \App\Support\ButtonClasses::make(iconOnly: true) }}"
-        data-slot="tooltip-trigger" data-tooltip-id="{{ $tooltipId }}">
-    <span aria-hidden="true">{{ $settingsIcon }}</span>
-</button>
-
-<div id="{{ $tooltipId }}" class="jds-tooltip" data-slot="tooltip-root" role="tooltip" hidden>
-    설정
-</div>
-```
-
-예시의 `data-tooltip-id`는 앱 컨트롤러에 연결할 식별자입니다. 반복 렌더링할 때 `$tooltipId`는 문서 안에서 고유한 값을 사용합니다.
-
-## 사용자 정의 변형
-
-앱 전용 변형은 v3 Button 클래스 위에 추가합니다. 아래 예제는 원본 가이드처럼 기본 반경을 `full`로 지정하고 `sm`, `md`, `lg`, `xl`에 앱 전용 크기와 여백을 적용합니다. 실제 Button의 기본 크기와 색상은 v3 스타일을 따릅니다.
+컴포넌트가 제공하는 `variant`로 동작의 역할을 정한 뒤, 앱 클래스로 해당 인스턴스의 색상을 조정하세요. 아래 예제는 설정 화면의 보조 동작에 Frame의 옅은 강조색을 적용합니다.
 
 ```blade
-<button type="button"
-        class="jds-button jds-button--primary jds-button--md app-button app-button--radius-full app-button--size-md"
-        aria-busy="{{ $pending ? 'true' : 'false' }}"
-        @if($pending) data-pending="true" @endif>
-    저장
-</button>
+<x-jds::button variant="secondary" class="settings-action">
+    미리 보기
+</x-jds::button>
 ```
 
 ```css
-@layer overrides {
-  .app-button {
-    font-weight: 600;
-    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
-    text-shadow: 0 1px 2px rgb(0 0 0 / 10%), 0 3px 2px rgb(0 0 0 / 10%), 0 4px 8px rgb(0 0 0 / 10%);
-  }
-
-  .app-button--radius-sm { border-radius: 0.25rem; }
-  .app-button--radius-md { border-radius: 0.375rem; }
-  .app-button--radius-lg { border-radius: 0.5rem; }
-  .app-button--radius-full { border-radius: 9999px; }
-  .app-button--size-sm { height: 2.5rem; padding-inline: 1rem; }
-  .app-button--size-md { height: 2.75rem; padding-inline: 1.5rem; }
-  .app-button--size-lg { height: 3rem; padding-inline: 2rem; }
-  .app-button--size-xl { height: 3.25rem; padding-inline: 2.5rem; }
-
-  .app-button[data-pending="true"] {
-    opacity: 0.4;
-  }
-
-  .app-button.jds-button--primary {
-    color: var(--jds-white);
-  }
-
-  [data-jds-theme="dark"] .app-button.jds-button--primary {
-    --button-bg: color-mix(in oklab, var(--jds-white) 10%, transparent);
-    --button-bg-hover: color-mix(in oklab, var(--jds-white) 15%, transparent);
-  }
+.settings-action {
+  --jds-button-bg: var(--jds-accent-soft);
+  --jds-button-bg-hover: var(--jds-accent-soft-hover);
+  --jds-button-fg: var(--jds-accent-soft-foreground);
 }
 ```
 
-PHP 헬퍼나 Blade 속성에서 허용할 값과 기본값을 명시하면 앱 전용 변형이 기본 컴포넌트 전체로 퍼지는 것을 막을 수 있습니다. 예시의 `xl`은 앱에서 추가한 크기입니다.
+지원하는 `variant` 값과 재정의할 수 있는 변수는 [Button 레퍼런스](/docs/components/button)에서 확인하세요.
 
-## DOM 요소 직접 렌더링하기
+## HTML 요소에 Frame 스타일 적용하기
 
-루트 렌더링을 바꾸더라도 컴포넌트가 기대하는 HTML 요소, 단일 루트, 전달 속성을 유지합니다. 버튼에는 `button`, 이동 링크에는 `a`를 사용하고 `$attributes`를 실제 상호작용 요소에 합칩니다.
-
-```blade
-{{-- resources/views/components/press-preview.blade.php --}}
-<button {{ $attributes
-    ->class([\App\Support\ButtonClasses::make(), 'press-preview'])
-    ->merge(['type' => 'button']) }}>
-    {{ $slot }}
-</button>
-```
-
-```css
-@layer overrides {
-  .press-preview:not(:disabled, [aria-disabled="true"]):is(:active, [data-pressed="true"]) {
-    transform: scale(0.9);
-  }
-}
-```
-
-0.9배는 이 사용자 정의 예제의 값입니다. [기본 버튼 눌림과 모션 감소](/docs/getting-started/animation)는 애니메이션 문서에서 확인합니다.
-
-## Laravel에서 사용하기
-
-**이름 있는 라우트**
-
-Laravel 라우트가 URL을 만들고 Blade가 실제 `href`를 렌더링합니다. 라우트 이름은 앱에 등록한 값을 사용합니다.
+페이지로 이동하는 링크를 버튼처럼 보여야 하면 `<a href>`에 Button의 공개 BEM 클래스를 사용할 수 있습니다. `href`가 페이지 이동과 기본 키보드 동작을 제공합니다.
 
 ```blade
-<x-link-button :href="route('dashboard')" variant="primary">
-    대시보드
-</x-link-button>
-```
-
-**일반 HTML이나 다른 템플릿과 공유하기**
-
-같은 스타일시트를 사용하면 서버에서 어떤 템플릿으로 렌더링하더라도 같은 클래스가 적용됩니다.
-
-```html
-<a class="jds-button jds-button--primary jds-button--md" href="/dashboard">
-  대시보드
+<a href="/orders" class="jds-button jds-button--md jds-button--secondary">
+    주문 내역 보기
 </a>
 ```
 
-## 관련 문서
+여러 부분이 함께 동작하는 컴포넌트는 공개 Blade 태그로 구성하세요. 예를 들어 Tabs는 트리거와 패널을 연결하고 방향키로 이동할 수 있게 합니다. [Tabs 레퍼런스](/docs/components/tabs)에서 트리거, 패널과 상태를 확인하세요.
 
-- [스타일링](/docs/getting-started/styling)
-- [애니메이션](/docs/getting-started/animation)
-- [컴포넌트](/docs/components)
+앱 스타일을 추가할 때는 [스타일링](/docs/getting-started/styling)을 참고하세요.

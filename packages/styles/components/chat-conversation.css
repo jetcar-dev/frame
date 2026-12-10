@@ -1,0 +1,72 @@
+.jds-chat-conversation {
+  --jds-chat-conversation-shadow-size: 32px;
+  --jds-chat-conversation-scrollbar-mask-size: 10px;
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0%;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-anchor: none;
+  scrollbar-width: var(--jds-scrollbar-width);
+  scrollbar-color: var(--jds-scrollbar-color);
+  scrollbar-gutter: var(--jds-scrollbar-gutter);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  mask-image: linear-gradient(to bottom, transparent, black var(--jds-chat-conversation-shadow-size),
+    black calc(100% - var(--jds-chat-conversation-shadow-size)), transparent), linear-gradient(black, black);
+  mask-position: left top, right top;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%, var(--jds-chat-conversation-scrollbar-mask-size) 100%;
+}
+
+.jds-chat-conversation:dir(rtl) { mask-position: left top, left top; }
+:where(.jds-chat-conversation, .jds-chat-conversation *) { box-sizing: border-box; }
+.jds-chat-conversation[tabindex="-1"] { outline: none; }
+
+.jds-chat-conversation__content {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  flex-direction: column;
+  margin-inline: auto;
+}
+
+.jds-chat-conversation__scroll-anchor {
+  width: 100%;
+  height: 1px;
+  flex: none;
+  scroll-margin-block-start: 1rem;
+}
+
+.jds-chat-conversation__scroll-button-container {
+  position: sticky;
+  display: flex;
+  z-index: 10;
+  inset-block-end: 1rem;
+  width: max-content;
+  flex: none;
+  margin-inline: auto;
+}
+
+.jds-chat-conversation__scroll-button-container > .jds-tooltip-root { display: flex; }
+
+.jds-chat-conversation__scroll-button-container[data-state="hidden"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.jds-chat-conversation__scroll-button.jds-button {
+  --jds-button-bg: var(--jds-surface);
+  --jds-button-bg-hover: color-mix(in oklab, var(--jds-surface) 96%, var(--jds-surface-foreground) 4%);
+  --jds-button-fg: var(--jds-foreground);
+  border: 1px solid transparent;
+  box-shadow: var(--jds-surface-shadow);
+}
+
+[data-jds-theme="dark"] .jds-chat-conversation__scroll-button.jds-button { border-color: var(--jds-border); }
+
+.jds-chat-conversation__scroll-button.jds-button:focus-visible {
+  box-shadow: 0 0 0 var(--jds-ring-offset-width) var(--jds-background),
+    0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
+}

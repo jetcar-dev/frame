@@ -1,0 +1,55 @@
+---
+title: Chat Attachment
+description: 채팅 메시지와 작성 영역에 파일 미리보기를 표시합니다.
+---
+
+## Usage
+
+`name`과 `size`를 전달하면 파일 종류에 맞는 아이콘, 파일 이름과 크기가 표시됩니다. 이미지나 동영상의 `src`를 전달하면 썸네일이 표시됩니다.
+
+<ChatAttachmentExample name="usage" />
+
+## Anatomy
+
+`<x-jds::chat-attachment>`는 속성만으로 기본 미리보기를 그립니다. `preview` 슬롯은 썸네일이나 아이콘을, `info` 슬롯은 파일명·크기 영역을 교체합니다. 전체 마크업을 바꿀 때는 기본 슬롯을 사용합니다.
+
+### 메시지 작성 영역
+
+`<x-jds::chat-attachment-input>` 안에 선택 버튼과 목록을 둡니다. 구성 요소를 고른 뒤에는 선택과 삭제에 별도 JS를 연결할 필요가 없습니다.
+
+- `<x-jds::chat-attachment-input.trigger>`: 네이티브 파일 선택기를 엽니다.
+- `<x-jds::chat-attachment-input.dropzone>`: 파일을 드롭할 영역입니다. 기존 래퍼를 유지하려면 `data-chat-attachment-dropzone`을 대신 붙여도 됩니다.
+- `<x-jds::chat-attachment-input.list />`: 선택한 파일의 미리보기가 표시됩니다.
+
+`name="attachments[]"`을 주고 `multipart/form-data` 폼에 넣으면 드롭한 파일도 네이티브 폼 필드에 담깁니다. `accept`는 브라우저에서 파일을 고를 때 쓰는 필터입니다. 서버 전송 시에는 별도로 검증하세요. 아래 미리보기는 실제로 업로드하지 않습니다.
+
+<ChatAttachmentExample name="composer" />
+
+### 그룹
+
+`<x-jds::chat-attachment-group>`은 썸네일과 파일 카드를 같은 행에 배치하고 공간이 부족해지면 줄바꿈합니다. 긴 파일명은 말줄임으로 표시하지만 전체 이름은 유지됩니다.
+
+<ChatAttachmentExample name="grouped" />
+
+## API Reference
+
+| 구성 | 속성 | 설명 |
+| --- | --- | --- |
+| Chat Attachment | `name`, `size` | 이름과 바이트 단위의 크기입니다. 크기를 생략하면 표시하지 않습니다. |
+| Chat Attachment | `mime-type`, `media-type`, `src` | MIME과 확장자로 종류를 찾습니다. `media-type`은 `image`, `video`, `audio`, `document`, `unknown`으로 지정할 수 있습니다. |
+| Chat Attachment | `removable`, `remove-label` | 삭제 버튼을 표시하고 라벨을 바꿉니다. |
+| Chat Attachment Input | `name`, `accept`, `multiple`, `disabled` | 폼 필드 이름, 허용 형식, 다중 선택(기본값 `true`), 비활성 상태입니다. |
+| Chat Attachment Input | `label`, `remove-label` | 파일 입력과 자동 생성된 삭제 버튼의 접근성 이름입니다. |
+| Trigger | `label`, `variant`, `disabled` | 선택 버튼의 접근성 이름과 Button 변형, 비활성 상태입니다. 기본 아이콘은 슬롯으로 바꿀 수 있습니다. |
+
+## JavaScript
+
+선택·드롭·삭제와 일반 폼 제출에는 별도 JS가 필요 없습니다. 파일 목록을 읽으려면 ID로 입력을 찾고 `value`를 사용합니다.
+
+```js
+const attachments = document.getElementById('attachment-demo-input');
+
+attachments.onchange = () => renderFiles(attachments.value);
+```
+
+`value`에는 현재 `File` 배열이 들어 있습니다. `clear()`로 목록을 비우고, `change` 이벤트의 `detail.rejected`로 `accept`에서 제외된 파일을 확인할 수 있습니다. 미리보기 URL은 파일 삭제, 폼 초기화 또는 DOM 제거 시 해제됩니다. 작성 영역 밖의 `removable` 카드는 삭제 전에 `chat-attachment:remove`를 발생시키므로 `preventDefault()`로 삭제를 막을 수 있습니다.

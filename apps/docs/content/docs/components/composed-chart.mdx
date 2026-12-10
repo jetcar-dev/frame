@@ -1,0 +1,96 @@
+---
+title: Composed Chart
+description: 막대, 선, 영역을 같은 범주와 값 축에 겹쳐 표시합니다.
+---
+
+## Usage
+
+`series`의 `type`을 `bar`, `line`, `area` 중 하나로 지정합니다. 서로 단위가 같은 실적, 목표, 전망을 한 화면에서 비교할 때 사용합니다.
+
+<ComposedChartExample name="usage" label="Revenue and Orders" />
+
+## Anatomy
+
+```blade
+<x-jds::composed-chart :data="$rows" :series="[
+    ['dataKey' => 'actual', 'type' => 'bar', 'label' => '실적'],
+    ['dataKey' => 'target', 'type' => 'line', 'label' => '목표', 'dashed' => true],
+    ['dataKey' => 'forecast', 'type' => 'area', 'label' => '전망'],
+]" aria-label="실적과 목표 및 전망">
+    <x-slot:tooltip>
+        <x-jds::chart-tooltip value-suffix="건" />
+    </x-slot:tooltip>
+</x-jds::composed-chart>
+```
+
+## Stacked Bar With Line
+
+같은 `stackId`로 채널별 매출을 막대에 누적하고, 목표는 선으로 표시합니다.
+
+<ComposedChartExample name="stacked-bar-with-line" label="채널별 매출과 목표" />
+
+## Area With Line
+
+예상 범위를 영역으로 그리고, 실제 수치는 별도 선으로 표시합니다.
+
+<ComposedChartExample name="area-with-line" label="월별 예상 수요와 실제 수요" />
+
+## Bar With Area
+
+주문 수는 막대로, 예상 주문의 변화는 영역으로 표시합니다.
+
+<ComposedChartExample name="bar-with-area" label="월별 주문과 예상 주문" />
+
+## Multi Type
+
+하나의 차트에 여러 선, 막대와 영역을 조합합니다.
+
+<ComposedChartExample name="multi-type" label="월별 처리량, 목표와 범위" />
+
+## Accessibility
+
+차트가 무엇을 보여 주는지 `aria-label`로 설명합니다. 각 범주에는 계열 이름과 값이 함께 제공됩니다. Tab으로 차트에 진입한 뒤 방향키로 값을 읽고 Home / End로 처음과 마지막 범주로 이동합니다. Escape는 열린 툴팁을 닫습니다. 차트 밖으로 이동하려면 Tab을 사용합니다.
+
+## API Reference
+
+### `x-jds::composed-chart`
+
+| 이름 | 유형 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `data` | `array` | `[]` | 한 항목이 한 범주인 연관 배열 목록입니다. |
+| `series` | `array` | `['value']` | 데이터 키 문자열 또는 아래 계열 옵션의 배열입니다. |
+| `x-key` | `string` | `label` | 범주 이름이 담긴 `data`의 키입니다. 빠진 이름은 1부터 매깁니다. |
+| `height` | `int` | `300` | 차트 영역의 높이(px)입니다. 24~1600px 범위로 제한합니다. |
+| `width` | `int` 또는 `string` | `100%` | 숫자는 px이며 `px`, `%` 단위 문자열도 받습니다. 부모보다 넓어지지 않습니다. |
+| `margin` | `array` | `[]` | `top`, `right`, `bottom`, `left` 방향의 여백을 각각 조정합니다. 생략한 방향은 축의 종류에 맞는 기본 여백을 사용합니다. |
+| `show-grid`, `show-x-axis`, `show-y-axis` | `bool` | `true` | 격자와 각 축의 레이블을 각각 표시합니다. |
+| `sparkline` | `bool` | `false` | 작은 추이 그래프를 위해 격자와 양쪽 축 레이블을 모두 숨깁니다. |
+| `show-tooltip` | `bool` | `true` | 차트에서 Frame의 값 말풍선을 표시합니다. |
+| `animated` | `bool` | `true` | 첫 표시 때 도형이 나타나는 동작을 적용합니다. 모션 감소 환경에서는 동작 없이 표시합니다. |
+| `left-axis` | `array` | `[]` | 기본 수치 축의 범위, 눈금 값과 표기 방식을 설정합니다. |
+| `right-axis` | `array` | `[]` | 오른쪽 수치 축의 범위, 눈금 값과 표기 방식을 설정합니다. |
+
+### Series Options
+
+| 옵션 | 유형 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `dataKey` | `string` | 필수 | 표시할 숫자 데이터의 키입니다. |
+| `label` | `string` | `dataKey` | 툴팁과 접근성 이름에 표시할 계열 이름입니다. |
+| `color` | `string` | `var(--jds-chart-1)`부터 순환 | CSS 색상 또는 CSS 변수입니다. |
+| `valuePrefix`, `valueSuffix` | `string` | — | 이 계열의 툴팁 값에만 단위를 붙입니다. |
+| `type` | `bar`, `line`, `area` | `line` | 계열을 그릴 모양입니다. |
+| `axis` | `left`, `right` | `left` | 계열에 사용할 수치 축을 지정합니다. |
+| `stackId` | `string` | — | 같은 종류에 같은 ID를 준 막대 또는 영역을 누적합니다. |
+| `radius` | `number` 또는 `array` | `4` | 막대의 모서리 반경입니다. 배열은 왼쪽 위부터 시계 방향으로 지정합니다. |
+| `size` | `number` | 자동 | 각 막대의 최대 두께를 SVG 좌표 단위로 지정합니다. |
+| `gradient` | `bool` | `true` | `area`의 그라데이션을 사용합니다. |
+| `curve` | `monotone`, `linear`, `step` | `monotone` | `line`과 `area`의 경로 형태입니다. |
+| `dots`, `dashed` | `bool` | `false` | `line`과 `area`에서 데이터 점과 외곽선의 점선을 각각 켭니다. |
+
+면은 뒤에, 막대는 그 위에, 선은 앞에 표시합니다. 기본 예제처럼 단위가 서로 다른 두 계열을 조합할 때는 `axis`로 축을 나누고 툴팁이나 범례에 단위를 표시합니다.
+
+수치 축 설정에서 `domain: [최솟값, 최댓값]`으로 범위를 지정하고 `ticks`에 표시할 눈금 값의 배열을 넘깁니다. `prefix` 및 `suffix`는 눈금 레이블 앞뒤에 붙이고, `divisor`는 표시할 값만 나눕니다. `compact: false`로 천 단위 축약을 끌 수 있습니다. 축 설정은 도형과 툴팁의 원래 값을 바꾸지 않습니다.
+
+`tooltip` 슬롯은 기본 [Chart Tooltip](/docs/components/chart-tooltip)을 대체하고, `empty` 슬롯은 표시할 값이 없을 때의 메시지를 대체합니다. 기본 슬롯은 그래프 아래에 렌더링됩니다. HTML 속성은 `data-slot="composed-chart"` 루트로 전달합니다.
+
+Frame은 서버에서 SVG를 그립니다. React, Recharts와 개별 축 태그 없이 Blade 속성으로 계열과 축을 구성합니다.

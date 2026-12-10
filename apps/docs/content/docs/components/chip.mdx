@@ -23,7 +23,7 @@ description: 짧은 레이블, 상태, 분류를 표시합니다.
 
 <ChipExample name="variants" label="Chip 크기·변형·색상 비교표" />
 
-### Statuses
+### Status
 
 상태를 표시할 때는 색상과 함께 뜻을 알려 주는 레이블을 넣습니다.
 
@@ -76,8 +76,9 @@ description: 짧은 레이블, 상태, 분류를 표시합니다.
 | 속성 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `color` | `default \| accent \| success \| warning \| danger` | `default` | 테마 색상입니다. |
-| `variant` | `primary \| secondary \| tertiary \| soft` | `secondary` | 배경과 글자색의 조합입니다. |
+| `variant` | `primary`, `secondary`, `tertiary`, `soft`, `outline` | `secondary` | 배경과 글자색의 조합. `outline`은 배경 없이 테두리를 표시합니다. |
 | `size` | `sm \| md \| lg` | `md` | 글자 크기와 안쪽 여백입니다. |
+| `radius` | `none`, `sm`, `md`, `lg` | `lg` | Chip의 모서리 반경 |
 | `class` | `string` | — | 본체에 추가할 클래스입니다. |
 | 기본 슬롯 | `Blade slot` | — | 짧은 텍스트, 숫자 또는 Label과 아이콘 조합을 넣습니다. |
 

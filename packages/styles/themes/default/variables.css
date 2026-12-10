@@ -52,6 +52,12 @@
   --jds-danger-soft: color-mix(in oklab, var(--jds-danger) 15%, transparent);
   --jds-danger-soft-hover: color-mix(in oklab, var(--jds-danger) 20%, transparent);
   --jds-success-hover: color-mix(in oklab, var(--jds-success) 90%, var(--jds-success-foreground) 10%);
+  --jds-chart-1: var(--jds-accent);
+  --jds-chart-2: oklch(0.625 0.22 293);
+  --jds-chart-3: var(--jds-success);
+  --jds-chart-4: oklch(0.72 0.18 53);
+  --jds-chart-5: oklch(0.68 0.215 352);
+  --jds-chart-6: oklch(0.72 0.14 212);
   --jds-field-placeholder: var(--jds-muted);
   --jds-field-hover: color-mix(in oklab, var(--jds-field-background, var(--jds-default)) 90%, var(--jds-field-foreground, var(--jds-foreground)) 2%);
   --jds-field-focus: var(--jds-field-background, var(--jds-default));

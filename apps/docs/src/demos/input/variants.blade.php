@@ -1,4 +1,8 @@
-<div style="display: flex; flex-direction: column; gap: .5rem; width: min(100%, 15rem);">
-    <x-jds::input variant="primary" full-width aria-label="Primary" placeholder="Primary input" />
-    <x-jds::input variant="secondary" full-width aria-label="Secondary" placeholder="Secondary input" />
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 1rem; width: min(100%, 26rem);">
+    @foreach (['primary', 'secondary', 'outline', 'bordered'] as $variant)
+        <div style="display: grid; gap: .375rem; min-width: 0;">
+            <x-jds::label :for="'input-variant-'.$variant">{{ ucfirst($variant) }}</x-jds::label>
+            <x-jds::input :variant="$variant" :id="'input-variant-'.$variant" full-width placeholder="내용을 입력하세요" />
+        </div>
+    @endforeach
 </div>

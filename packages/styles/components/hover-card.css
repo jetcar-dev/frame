@@ -1,0 +1,49 @@
+.jds-hover-card__trigger { display: inline-flex; }
+.jds-hover-card__trigger:focus-visible {
+  outline: 2px solid var(--jds-focus);
+  outline-offset: var(--jds-ring-offset-width, 2px);
+}
+.jds-hover-card__content {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(24rem, var(--jds-anchored-preview-width, calc(100vw - 24px)));
+  max-height: var(--jds-anchored-preview-height, calc(100dvh - 24px));
+  margin: 0;
+  padding: 1rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: min(32px, calc(var(--jds-radius) * 2));
+  background: var(--jds-overlay);
+  color: var(--jds-overlay-foreground);
+  box-shadow: var(--jds-overlay-shadow);
+}
+.jds-hover-card__content:has(.jds-hover-card__arrow) { overflow: visible; }
+.jds-hover-card__content:focus { outline: none; }
+.jds-hover-card__content[data-placement="top"] { --jds-hover-card-enter-y: var(--jds-spacing); }
+.jds-hover-card__content[data-placement="bottom"] { --jds-hover-card-enter-y: calc(-1 * var(--jds-spacing)); }
+.jds-hover-card__content[data-placement="left"] { --jds-hover-card-enter-x: var(--jds-spacing); }
+.jds-hover-card__content[data-placement="right"] { --jds-hover-card-enter-x: calc(-1 * var(--jds-spacing)); }
+.jds-hover-card__content:is([data-entering="true"], [data-exiting="true"]) { will-change: opacity, transform; }
+.jds-hover-card__content[data-entering="true"] { animation: jds-hover-card-enter 150ms var(--jds-ease-out); }
+.jds-hover-card__content[data-exiting="true"] { animation: jds-hover-card-exit 100ms var(--jds-ease-out); pointer-events: none; }
+@keyframes jds-hover-card-enter {
+  from { opacity: 0; transform: translate3d(var(--jds-hover-card-enter-x, 0px), var(--jds-hover-card-enter-y, 0px), 0) scale(.97); }
+}
+@keyframes jds-hover-card-exit { to { opacity: 0; transform: scale(.97); } }
+
+.jds-hover-card__arrow { position: absolute; display: block; pointer-events: none; }
+.jds-hover-card__arrow > svg { display: block; fill: var(--jds-overlay); }
+.jds-hover-card__arrow[data-placement="top"] { top: 100%; translate: -50% 0; }
+.jds-hover-card__arrow[data-placement="bottom"] { bottom: 100%; translate: -50% 0; }
+.jds-hover-card__arrow[data-placement="left"] { left: 100%; translate: 0 -50%; }
+.jds-hover-card__arrow[data-placement="right"] { right: 100%; translate: 0 -50%; }
+.jds-hover-card__arrow[data-placement="bottom"] > svg { rotate: 180deg; }
+.jds-hover-card__arrow[data-placement="left"] > svg { rotate: -90deg; }
+.jds-hover-card__arrow[data-placement="right"] > svg { rotate: 90deg; }
+[data-reduce-motion="true"] .jds-hover-card__content { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .jds-hover-card__content:is([data-entering], [data-exiting]) { animation: none; }
+}

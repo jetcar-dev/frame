@@ -1,0 +1,92 @@
+.jds-rating {
+  --jds-rating-icon-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.jds-rating--sm { --jds-rating-icon-size: 1rem; gap: 4px; }
+.jds-rating--lg { --jds-rating-icon-size: 1.75rem; gap: 8px; }
+.jds-rating__label { margin-inline-end: .375rem; }
+
+.jds-rating__item {
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: var(--jds-cursor-interactive, pointer);
+  transition: transform .15s;
+}
+
+.jds-rating__input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.jds-rating__item:has(.jds-rating__input:focus-visible),
+.jds-rating__item[data-focus-visible="true"],
+.jds-rating[data-focus-visible="true"] {
+  border-radius: calc(var(--jds-radius, .5rem) * .5);
+  outline: 2px solid var(--jds-focus, currentColor);
+  outline-offset: var(--jds-ring-offset-width, 2px);
+}
+
+.jds-rating[data-disabled="true"],
+.jds-rating:not([data-disabled="true"]) .jds-rating__item[data-disabled="true"],
+.jds-rating:not([data-disabled="true"]) .jds-rating__item:has(.jds-rating__input:disabled) {
+  opacity: var(--jds-disabled-opacity, .5);
+  cursor: var(--jds-cursor-disabled, not-allowed);
+}
+
+.jds-rating__item[data-readonly="true"] { cursor: default; }
+.jds-rating__item:not([data-readonly="true"], [data-disabled="true"], :has(.jds-rating__input:disabled)):is(:active, [data-pressed="true"]) {
+  transform: scale(.8);
+}
+
+.jds-rating__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  inline-size: var(--jds-rating-icon-size);
+  block-size: var(--jds-rating-icon-size);
+  color: var(--jds-rating-inactive-color, var(--jds-surface-tertiary));
+  pointer-events: none;
+  transition: color .1s ease-out;
+}
+
+.jds-rating__item[data-active="true"] .jds-rating__icon,
+.jds-rating__icon-partial {
+  display: flex;
+  color: var(--jds-rating-active-color, var(--jds-warning));
+}
+
+.jds-rating__icon-partial svg { flex: none; }
+
+.jds-rating__icon svg { display: block; width: var(--jds-rating-icon-size); height: var(--jds-rating-icon-size); }
+.jds-rating__icon-partial {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--jds-rating-partial);
+  overflow: hidden;
+}
+
+.jds-rating__icon-active,
+.jds-rating__item[data-active="true"] .jds-rating__icon-inactive { display: none; }
+.jds-rating__item[data-active="true"] .jds-rating__icon-active { display: contents; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-rating__item, .jds-rating__icon { transition: none; }
+  .jds-rating__item:not([data-readonly="true"], [data-disabled="true"], :has(.jds-rating__input:disabled)):is(:active, [data-pressed="true"]) { transform: none; }
+}
+
+:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) :is(.jds-rating__item, .jds-rating__icon) { transition: none; }
+[data-reduce-motion="true"] .jds-rating__item:not([data-readonly="true"], [data-disabled="true"], :has(.jds-rating__input:disabled)):is(:active, [data-pressed="true"]) { transform: none; }

@@ -1,0 +1,110 @@
+---
+title: File Tree
+description: 파일과 폴더를 계층으로 표시하고, 항목을 탐색하거나 선택하고 옮깁니다.
+---
+
+## Usage
+
+`<x-jds::file-tree>`에 접근성 이름을 붙이고 `.item`을 중첩하세요. 자식이 있는 항목에는 펼침 버튼이 생깁니다. 처음에 열 폴더는 `expanded` 또는 루트의 `default-expanded-keys`로 지정합니다.
+
+<FileTreeExample name="usage" />
+
+## 변경 파일 검토
+
+Search Field에서 파일 이름을 검색하고 Dropdown에서 확장자를 고릅니다. 일치하는 파일까지의 폴더 경로를 유지하여 깊은 위치의 파일도 찾을 수 있습니다.
+
+<FileTreeExample name="pr-file-review" />
+
+## 아이콘
+
+`icon` 슬롯에 파일·폴더 아이콘을 넣습니다. 아이콘은 장식으로 처리되므로 파일 종류처럼 필요한 정보는 텍스트로도 제공하세요.
+
+<FileTreeExample name="with-icons" />
+
+## Sizes
+
+`size`는 행의 글자 크기, 여백과 계층 들여쓰기를 함께 바꿉니다. 기본값은 `md`입니다. 기본 테마의 한 줄 행 높이는 `sm` 24px, `md` 28px, `lg` 36px입니다.
+
+<FileTreeExample name="sizes" />
+
+## 들여쓰기 안내선
+
+안내선은 기본적으로 항상 표시됩니다. `show-guide-lines="hover"`는 포인터가 올라갔을 때만 표시하고, `:show-guide-lines="false"`는 숨깁니다.
+
+<FileTreeExample name="guide-lines" />
+
+## Multiple Selection
+
+`selection-mode="multiple"`에서 행을 클릭하거나 Space 또는 Enter로 선택을 바꿉니다. 선택한 항목의 키는 트리 아래에 표시됩니다. 펼침 버튼은 선택과 별개로 작동합니다. `disabled` 항목은 탐색과 선택에서 제외됩니다.
+
+<FileTreeExample name="selection" />
+
+## 끌어 놓기
+
+`draggable`을 켜면 같은 트리 안에서 행이나 손잡이를 끌어 항목을 옮길 수 있습니다. 행의 위·아래 가장자리에 삽입선이 보이면 그 사이에 놓고, 가운데에 테두리와 배경색이 보이면 해당 행의 하위에 놓습니다. 파일 행도 하위 항목을 받을 수 있습니다. 접힌 행의 가운데에서 800ms 동안 멈추면 펼쳐집니다.
+
+복수 선택에서 선택한 행을 끌면 선택한 항목이 함께 이동합니다. 항목을 자기 자신이나 자신의 하위 항목으로 옮길 수는 없습니다.
+
+키보드에서는 행에 포커스를 놓고 Ctrl+Shift+M(macOS는 Command+Shift+M)으로 이동을 시작합니다. 위·아래 방향키로 대상을 고르고, 접기 방향키로 대상 앞, 펼침 방향키로 폴더 안 또는 파일 뒤를 지정한 뒤 Enter로 확정합니다. Escape로 취소합니다.
+
+<FileTreeExample name="drag-and-drop" />
+
+이동은 현재 페이지의 트리만 변경합니다. 서버에 저장하려면 `jds:file-tree-move` 이벤트로 애플리케이션 로직을 연결하세요.
+
+## 데이터로 항목 만들기
+
+Blade의 `@foreach`로 데이터를 렌더링합니다. 선택, 펼침 또는 이동 상태를 데이터와 연결하려면 각 항목에 트리 안에서 고유한 `item-key`를 지정하세요.
+
+<FileTreeExample name="dynamic-collection" />
+
+## 펼침 표시 바꾸기
+
+`indicator` 슬롯에 `.indicator`를 넣으면 기본 화살표를 바꿀 수 있습니다. 펼침 상태에서는 지정한 표시도 회전합니다.
+
+<FileTreeExample name="custom-indicator" />
+
+## 모션 줄이기
+
+`reduce-motion`을 지정하면 자식 행이 펼쳐지고 접히는 높이·투명도 전환과 펼침 표시의 회전을 즉시 적용합니다. 이 속성이 없어도 시스템 설정을 따릅니다.
+
+<FileTreeExample name="reduced-motion" />
+
+## API Reference
+
+| `file-tree` 속성 | 기본값 | 설명 |
+| --- | --- | --- |
+| `size` | `md` | `sm`, `md`, `lg` 중에서 선택합니다. |
+| `selection-mode` | `none` | `none`, `single`, `multiple`. `none`에서는 폴더 행 자체로 펼침을 토글합니다. |
+| `show-guide-lines` | `true` | `true`, `false`, `hover` 중에서 선택합니다. |
+| `default-expanded-keys` | `[]` | 초기 펼침 키 배열 또는 모든 폴더를 여는 `all`입니다. |
+| `default-selected-keys` | `[]` | 초기에 선택할 키 배열입니다. |
+| `reduce-motion`, `draggable` | `false` | 각각 펼침 모션을 끄거나 트리 내 항목 이동을 허용합니다. |
+| `empty-text` | `표시할 파일이 없습니다.` | 항목이 없을 때 표시할 문구입니다. `empty` 슬롯으로 바꿀 수 있습니다. |
+
+| 하위 태그 | 속성·슬롯 | 설명 |
+| --- | --- | --- |
+| `file-tree.item` | `title`, `item-key`, `expanded`, `disabled`, `folder` | `title`은 필수입니다. `item-key`를 생략하면 행의 `id`를 키로 사용합니다. 나머지는 기본 `false`인 불리언입니다. 자식이 있는 행은 자동으로 폴더로 처리합니다. |
+| `file-tree.item` | 기본 슬롯, `icon`, `indicator`, `trailing` | 기본 슬롯에는 자식 항목을 놓습니다. 나머지는 행의 표시를 바꿉니다. |
+| `file-tree.indicator` | 기본 슬롯 | 펼침 상태에 따라 회전하는 장식 표시입니다. |
+| `file-tree.section`, `file-tree.header` | 기본 슬롯 | 항목 묶음과 선택적인 헤더를 렌더링합니다. |
+
+루트는 `treegrid`, 각 항목은 `row`입니다. 위·아래 방향키와 Home·End로 보이는 행을 탐색하고, 좌·우 방향키로 폴더를 펼치거나 접고 부모·자식으로 이동합니다. 행 이름의 앞글자를 입력해 항목을 찾을 수도 있습니다. 트리에는 `aria-label` 또는 `aria-labelledby`로 탐색 목적을 알려 주세요.
+
+### JavaScript
+
+| API | 설명 |
+| --- | --- |
+| `selectedKeys`, `expandedKeys` | 문자열 키 배열을 확인합니다. 배열이나 `Set`을 대입해 상태를 변경할 수 있습니다. 대입은 이벤트를 발생시키지 않습니다. |
+| `moveItem(key, targetKey, dropPosition)` | `draggable` 트리에서 `before`, `after`, `on` 위치로 이동을 시도합니다. 기본 위치는 `on`, 성공하면 `true`를 반환합니다. |
+| `change` | 사용자가 선택을 바꾸면 루트에서 발생하는 버블링 이벤트입니다. |
+| `jds:file-tree-expand` | 펼침을 조작하면 `detail`에 `{ key, expanded }`를 담아 전달합니다. |
+| `jds:file-tree-move` | 이동 전에 각 항목에 대해 `detail`에 `{ key, targetKey, dropPosition }`을 담아 전달합니다. `preventDefault()`로 이동을 취소할 수 있습니다. |
+
+들여쓰기와 안내선은 `--jds-file-tree-indent`, `--jds-file-tree-item-px`, `--jds-file-tree-guide-color`로 조정할 수 있습니다. React 컬렉션·드래그 훅 대신 Blade의 렌더링과 위 DOM API를 사용합니다.
+
+기존 펼침 상태를 유지하면서 폴더 하나를 열려면 다음처럼 루트의 DOM 속성을 사용하세요.
+
+```js
+const tree = document.getElementById('project-files');
+tree.expandedKeys = new Set([...tree.expandedKeys, 'src']);
+```

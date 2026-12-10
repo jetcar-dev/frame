@@ -1,0 +1,92 @@
+---
+title: Prompt Suggestion
+description: 대화를 시작할 질문을 버튼이나 카드로 제안합니다.
+---
+
+## Usage
+
+제안할 문구를 `item`에 넣습니다. 기본 `pill`은 두 열로 배치되며 좁은 화면에서는 한 열로 바뀝니다. 기본 스타일에는 별도 CSS가 필요하지 않습니다.
+
+<PromptSuggestionExample name="usage" />
+
+## Anatomy
+
+```blade
+<x-jds::prompt-suggestion id="suggestions">
+    <x-jds::prompt-suggestion.header>
+        <x-jds::prompt-suggestion.title>What can I help with?</x-jds::prompt-suggestion.title>
+        <x-jds::prompt-suggestion.description>Start from a suggested prompt.</x-jds::prompt-suggestion.description>
+    </x-jds::prompt-suggestion.header>
+    <x-jds::prompt-suggestion.items>
+        <x-jds::prompt-suggestion.item>Summarize this document</x-jds::prompt-suggestion.item>
+    </x-jds::prompt-suggestion.items>
+</x-jds::prompt-suggestion>
+```
+
+## Cards
+
+제목·설명·태그·푸터를 넣을 때 `variant="card"`를 사용합니다. 카드 자체가 버튼이나 링크이므로 내부에 다른 버튼과 링크를 넣지 마세요.
+
+<PromptSuggestionExample name="cards" />
+
+## Controlled
+
+항목을 선택하면 루트의 `value`에 문구가 들어가고 `change` 이벤트가 발생합니다. Prompt Input에 바로 연결할 수 있습니다.
+
+```javascript
+const suggestions = document.getElementById('suggestions');
+const prompt = document.getElementById('prompt');
+
+suggestions.onchange = () => {
+    prompt.value = suggestions.value;
+    prompt.querySelector('textarea').focus();
+};
+```
+
+각 버튼에 직접 `onclick`을 지정해도 됩니다. 항목의 `value`를 지정하면 화면에 보이는 제목 대신 그 값을 전달합니다.
+
+## Styling Reference
+
+공개 클래스는 `.jds-prompt-suggestion`, `__header`, `__title`, `__description`, `__group`, `__items`, `__item`, `__item-header`, `__item-title`, `__item-description`, `__item-meta`, `__item-tags`, `__item-footer`입니다. 변형에는 `--pill`, `--card`가 붙습니다.
+
+항목은 네이티브 hover·active·focus-visible과 `data-hovered`, `data-pressed`, `data-focus-visible` 상태를 지원합니다. 누를 때 배율은 `0.97`이며 시스템 모션 감소와 `data-reduce-motion`에서는 전환을 줄입니다.
+
+## API Reference
+
+### PromptSuggestion
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `pill \| card` | `pill` | 버튼 또는 카드 배치 |
+| 기본 슬롯 | Blade 콘텐츠 | — | 헤더, 그룹과 항목 |
+
+루트는 네이티브 속성을 받는 `div`입니다.
+
+### PromptSuggestion.Group
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — | `h3` 그룹 제목 |
+| `description` | `string` | — | 그룹 설명 |
+
+### PromptSuggestion.Item
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` | `string` | — | 지정하면 `a`, 생략하면 `button` |
+| `show-end-icon` | `boolean` | `true` | Pill에 마우스를 올릴 때 화살표 표시 |
+| `is-disabled` | `boolean` | `false` | 항목 비활성화 |
+| `value` | `string` | 제목 또는 본문 | 선택 시 전달할 문구 |
+
+### Parts
+
+`header`, `title`, `description`, `items`, `item-header`, `item-title`, `item-description`, `item-meta`, `item-tags`, `item-footer`는 같은 이름의 하위 태그로 조합합니다. `id`, `class`, `aria-*`, `data-*`를 해당 HTML 요소로 전달합니다.
+
+### JavaScript
+
+| 대상 | 속성 / 이벤트 | 설명 |
+| --- | --- | --- |
+| 루트 | `value` | 마지막으로 선택한 문구 읽기·변경 |
+| 루트 | `change` / `onchange` | 항목을 선택한 뒤 실행 |
+
+Enter·Space로 버튼을 실행하고 Tab으로 항목 사이를 이동합니다. 링크는 브라우저의 링크 동작을 유지합니다.

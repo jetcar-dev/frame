@@ -1,6 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {bladeExamples, readBladeExample, type BladeExampleComponent} from '@/lib/blade-examples';
+import {componentsCatalogMarkdown} from '@/lib/components-catalog';
 import type {source} from './source';
 
 type DocPage = NonNullable<ReturnType<typeof source.getPage>>;
@@ -11,6 +12,7 @@ export async function renderMarkdown(page: DocPage) {
     .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')
     .replace(/^<AgentFilePreview name="(?:AGENTS|DESIGN|SKILL)\.md"(?: collapsible)? \/>\r?\n(?:\r?\n)?/gm, '')
     .trim();
+  if (page.path === 'components.mdx') body = body.replace('<ComponentsCatalog />', await componentsCatalogMarkdown());
 
   const component = (Object.keys(bladeExamples) as BladeExampleComponent[])
     .find(name => {
@@ -20,9 +22,15 @@ export async function renderMarkdown(page: DocPage) {
     });
   if (component) {
     const {tag, names} = bladeExamples[component];
-    const examples = await Promise.all(names.map(async (name) => [name, await readBladeExample(component, name)] as const));
-    for (const [name, blade] of examples) {
-      body = body.replace(new RegExp(`^<${tag} name="${name}" label="[^"]+" />$`, 'm'), () => (
+    const references = names.map(name => ({
+      name,
+      pattern: new RegExp(`^<${tag} name="${name}"(?: label="[^"]+")? />$`, 'm'),
+    })).filter(({pattern}) => pattern.test(body));
+    const examples = await Promise.all(references.map(async ({name, pattern}) => ({
+      pattern, blade: await readBladeExample(component, name),
+    })));
+    for (const {pattern, blade} of examples) {
+      body = body.replace(pattern, () => (
         `\`\`\`blade\n${blade.trim()}\n\`\`\``
       ));
     }

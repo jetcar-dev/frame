@@ -1,0 +1,138 @@
+.jds-pressable-feedback {
+  -webkit-tap-highlight-color: transparent;
+  display: inline-flex;
+  position: relative;
+  overflow: hidden;
+  cursor: var(--jds-cursor-interactive, pointer);
+}
+
+.jds-pressable-feedback:is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
+  outline: 2px solid var(--jds-focus, currentColor);
+  outline-offset: var(--jds-ring-offset-width, 2px);
+}
+
+:where(.jds-pressable-feedback) { border-radius: inherit; }
+
+.jds-pressable-feedback:is(:disabled, [aria-disabled="true"], [data-disabled="true"]) {
+  opacity: var(--jds-disabled-opacity, .5);
+  cursor: var(--jds-cursor-disabled, not-allowed);
+}
+
+:is(.jds-pressable-feedback__highlight, .jds-pressable-feedback__ripple, .jds-pressable-feedback__hold-confirm, .jds-pressable-feedback__progress-feedback) {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.jds-pressable-feedback__highlight {
+  background-color: var(--jds-pressable-feedback-highlight-color, currentColor);
+  opacity: 0;
+  transition: opacity var(--jds-pressable-feedback-transition-duration, .15s) ease;
+}
+
+@media (hover: hover) {
+  :is(:hover, [data-hovered="true"]) > .jds-pressable-feedback__highlight {
+    opacity: var(--jds-pressable-feedback-highlight-opacity, .08);
+  }
+
+  :is(:hover, [data-hovered="true"]) > .jds-pressable-feedback__ripple::before {
+    opacity: var(--jds-pressable-feedback-ripple-hover-opacity, .08);
+  }
+}
+
+:is(:active, [data-pressed="true"]) > .jds-pressable-feedback__highlight {
+  opacity: var(--jds-pressable-feedback-highlight-pressed-opacity, .12);
+}
+
+.jds-pressable-feedback__ripple {
+  overflow: hidden;
+}
+
+.jds-pressable-feedback__ripple::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--jds-pressable-feedback-ripple-color, currentColor);
+  opacity: 0;
+  transition: opacity var(--jds-pressable-feedback-ripple-duration, .15s), background-color var(--jds-pressable-feedback-ripple-duration, .15s);
+}
+
+.jds-pressable-feedback__ripple-surface {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--jds-pressable-feedback-ripple-origin-size, 16px);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, var(--jds-pressable-feedback-ripple-color, currentColor) max(100% - 70px, 65%), transparent 100%);
+  opacity: 0;
+  transform: translate(var(--jds-pressable-feedback-ripple-x, 0px), var(--jds-pressable-feedback-ripple-y, 0px));
+  transition: opacity .375s, transform var(--jds-pressable-feedback-ripple-duration, .15s) linear;
+}
+
+.jds-pressable-feedback__ripple[data-rippling="true"] .jds-pressable-feedback__ripple-surface {
+  opacity: var(--jds-pressable-feedback-ripple-pressed-opacity, .12);
+  transition-duration: 75ms, var(--jds-pressable-feedback-ripple-duration, .15s);
+}
+
+.jds-pressable-feedback__ripple:is([data-rippling="true"], [data-ripple-releasing="true"]) .jds-pressable-feedback__ripple-surface {
+  transform: translate(var(--jds-pressable-feedback-ripple-center-x, 0px), var(--jds-pressable-feedback-ripple-center-y, 0px)) scale(var(--jds-pressable-feedback-ripple-scale, 1));
+}
+
+.jds-pressable-feedback__ripple[data-ripple-start="true"] .jds-pressable-feedback__ripple-surface { transition: none; }
+
+:is(.jds-pressable-feedback__hold-confirm, .jds-pressable-feedback__progress-feedback) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  clip-path: var(--jds-pressable-feedback-clip);
+  transition: clip-path var(--jds-pressable-feedback-release-duration) ease-out;
+}
+
+.jds-pressable-feedback__hold-confirm {
+  --jds-pressable-feedback-duration: var(--jds-pressable-feedback-hold-confirm-duration, 2s);
+  --jds-pressable-feedback-release-duration: var(--jds-pressable-feedback-hold-confirm-release-duration, .2s);
+}
+
+.jds-pressable-feedback__progress-feedback {
+  --jds-pressable-feedback-duration: var(--jds-pressable-feedback-progress-feedback-duration, 2s);
+  --jds-pressable-feedback-release-duration: var(--jds-pressable-feedback-progress-feedback-release-duration, .3s);
+}
+
+[data-sweep="right"].jds-pressable-feedback__hold-confirm,
+[data-sweep="right"].jds-pressable-feedback__progress-feedback { --jds-pressable-feedback-clip: inset(0 100% 0 0); }
+[data-sweep="left"].jds-pressable-feedback__hold-confirm,
+[data-sweep="left"].jds-pressable-feedback__progress-feedback { --jds-pressable-feedback-clip: inset(0 0 0 100%); }
+[data-sweep="down"].jds-pressable-feedback__hold-confirm,
+[data-sweep="down"].jds-pressable-feedback__progress-feedback { --jds-pressable-feedback-clip: inset(0 0 100%); }
+[data-sweep="up"].jds-pressable-feedback__hold-confirm,
+[data-sweep="up"].jds-pressable-feedback__progress-feedback { --jds-pressable-feedback-clip: inset(100% 0 0); }
+
+.jds-pressable-feedback__hold-confirm[data-holding="true"],
+.jds-pressable-feedback__progress-feedback[data-progressing="true"] {
+  clip-path: inset(0);
+  transition: clip-path var(--jds-pressable-feedback-duration) linear;
+}
+
+:is(.jds-pressable-feedback__hold-confirm, .jds-pressable-feedback__progress-feedback)[data-complete="true"] {
+  clip-path: inset(0);
+  transition: none;
+}
+
+:is(:disabled, [aria-disabled="true"], [data-disabled="true"]) > :is(.jds-pressable-feedback__highlight, .jds-pressable-feedback__ripple, .jds-pressable-feedback__hold-confirm, .jds-pressable-feedback__progress-feedback),
+:is(.jds-pressable-feedback__ripple, .jds-pressable-feedback__hold-confirm, .jds-pressable-feedback__progress-feedback)[data-disabled="true"] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-pressable-feedback__ripple::before,
+  :is(.jds-pressable-feedback__highlight, .jds-pressable-feedback__ripple-surface, .jds-pressable-feedback__hold-confirm, .jds-pressable-feedback__progress-feedback) { transition: none; }
+  .jds-pressable-feedback__ripple-surface,
+  .jds-pressable-feedback__ripple:is([data-rippling="true"], [data-ripple-releasing="true"]) .jds-pressable-feedback__ripple-surface { background: var(--jds-pressable-feedback-ripple-color, currentColor); inset: 0; width: 100%; height: 100%; border-radius: inherit; transform: none; transition: none; }
+  .jds-pressable-feedback__hold-confirm[data-holding="true"],
+  .jds-pressable-feedback__progress-feedback[data-progressing="true"] { clip-path: var(--jds-pressable-feedback-clip); transition: none; }
+}
+
+[data-reduce-motion="true"] :is(.jds-pressable-feedback__highlight, .jds-pressable-feedback__hold-confirm, .jds-pressable-feedback__progress-feedback, .jds-pressable-feedback__ripple-surface),
+[data-reduce-motion="true"] .jds-pressable-feedback__ripple::before { transition: none; }
+[data-reduce-motion="true"] .jds-pressable-feedback__ripple-surface,
+[data-reduce-motion="true"] .jds-pressable-feedback__ripple:is([data-rippling="true"], [data-ripple-releasing="true"]) .jds-pressable-feedback__ripple-surface { background: var(--jds-pressable-feedback-ripple-color, currentColor); inset: 0; width: 100%; height: 100%; border-radius: inherit; transform: none; }
+[data-reduce-motion="true"] :is(.jds-pressable-feedback__hold-confirm[data-holding="true"], .jds-pressable-feedback__progress-feedback[data-progressing="true"]) { clip-path: var(--jds-pressable-feedback-clip); transition: none; }

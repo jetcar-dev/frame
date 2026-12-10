@@ -1,0 +1,123 @@
+---
+title: Rating
+description: 평점을 선택하거나 소수점이 있는 평점을 아이콘으로 보여줍니다.
+---
+
+## Usage
+
+리뷰에 저장된 평점을 표시하거나 사용자가 별을 골라 값을 입력하게 합니다.
+
+<RatingExample name="usage" label="기본 사용법" />
+
+## Anatomy
+
+```blade
+<x-jds::rating name="quality" aria-label="품질 평점" :default-value="2">
+    <x-jds::rating.item :value="1" />
+    <x-jds::rating.item :value="2" />
+    <x-jds::rating.item :value="3" />
+</x-jds::rating>
+```
+
+## Read Only Fractional
+
+`is-read-only`와 소수 `value`를 지정하면 다음 아이콘을 해당 비율만큼 채웁니다.
+
+<RatingExample name="read-only-fractional" label="Read Only Fractional" />
+
+## Basic
+
+별 다섯 개에서 3점이 처음 선택됩니다. 별을 선택하면 해당 값 이하를 모두 채웁니다.
+
+<RatingExample name="basic" label="Basic" />
+
+## With Label
+
+화면에 표시한 레이블을 `aria-labelledby`로 연결하세요. 선택 전에 별이 모두 비어 있습니다.
+
+<RatingExample name="with-label" label="With Label" />
+
+## Sizes
+
+실제 아이콘은 `sm` 16px, `md` 20px, `lg` 28px입니다. 항목 간격은 각각 4px, 5px, 8px입니다.
+
+<RatingExample name="sizes" label="Sizes" />
+
+## Custom Color
+
+`--jds-rating-active-color`를 바꾸면 선택한 별의 색이 달라집니다.
+
+<RatingExample name="custom-color" label="Custom Color" />
+
+## Read-Only
+
+읽기 전용 값은 포커스나 선택 대상이 아닙니다. 별 대신 현재 값과 최고점을 하나의 접근성 이름으로 읽습니다.
+
+<RatingExample name="read-only" label="Read Only" />
+
+## Disabled
+
+`is-disabled`를 지정하면 입력과 폼 제출에서 제외됩니다.
+
+<RatingExample name="disabled" label="Disabled" />
+
+## Controlled
+
+`value`를 지정한 그룹은 `ratingchange`에서 받은 값을 다시 대입해야 선택이 반영됩니다.
+
+<RatingExample name="controlled" label="Controlled" />
+
+## Custom Icon Heart
+
+`icon` 슬롯은 자체 아이콘을 지정하지 않은 모든 항목의 기본 별을 대체합니다. 색상이 적용되도록 SVG에는 `currentColor`를 사용하세요.
+
+<RatingExample name="custom-icon-heart" label="Custom Icon Heart" />
+
+## Custom Icon Per Item
+
+각 항목의 기본 슬롯에 다른 SVG를 넣을 수 있습니다.
+
+<RatingExample name="custom-icon-per-item" label="Custom Icon Per Item" />
+
+## State-specific Content
+
+React 렌더 함수 대신 Blade 항목의 `active-icon` 슬롯으로 선택 상태의 콘텐츠를 바꿉니다.
+
+<RatingExample name="render-function" label="State-specific Content" />
+
+## API Reference
+
+| 루트 속성 | 기본값 | 설명 |
+| --- | --- | --- |
+| `size` | `md` | `sm`, `md`, `lg` |
+| `default-value` | — | 사용자가 선택할 수 있는 그룹의 초기값 |
+| `value` | — | 제어하는 값. `:value="null"`은 제어형 미선택 상태 |
+| `name` | 자동 생성 | 폼 제출 필드 이름 |
+| `form` | — | 그룹과 연결할 폼의 ID |
+| `is-read-only` | `false` | 수정할 수 없는 평점. 소수 값 지원 |
+| `is-disabled` | `false` | 그룹 비활성화 |
+| `is-required` | `false` | 편집 가능한 그룹에서 제출 전 선택 요구 |
+
+루트의 `label` 슬롯은 화면 레이블, `icon` 슬롯은 그룹 공통 아이콘입니다. `rating.item`은 고유한 숫자 `value`, 선택적 `is-disabled`, 기본 아이콘 슬롯과 `active-icon` 슬롯을 받습니다. 항목에 전달한 `id`, `aria-*`는 편집 모드에서 실제 라디오 입력에 연결됩니다.
+
+## JavaScript
+
+Frame 모듈이 컴포넌트를 초기화한 뒤 편집 가능한 루트의 `rating.value`를 읽거나 설정할 수 있습니다. `null`을 대입하면 선택을 해제합니다. 페이지 코드가 값을 설정해도 이벤트를 다시 발생시키지 않습니다. 사용자의 조작은 `ratingchange`의 `event.detail.value`로 받거나 `rating.onValueChange(callback)`으로 구독합니다. 구독 함수의 반환값을 호출하면 해제됩니다.
+
+예를 들어 `id="quality-rating"`을 준 제어형 평점은 사용자가 고른 값을 받아 확정할 수 있습니다.
+
+```js
+const rating = document.getElementById('quality-rating');
+rating.addEventListener('ratingchange', ({detail: {value}}) => {
+  rating.value = value;
+});
+```
+
+## Accessibility
+
+그룹에 구체적인 `aria-label` 또는 `aria-labelledby`를 지정하세요. Tab으로 그룹에 들어가고 방향키와 Space로 선택합니다. 편집 가능한 그룹은 실제 라디오 입력을 사용합니다. 읽기 전용 평점에는 화면의 맥락에 맞는 이름을 지정하고, 값을 직접 포함하세요.
+
+## Styling Reference
+
+`.jds-rating`, `.jds-rating__item`, `.jds-rating__icon`, `.jds-rating__icon-partial`로 스타일을 지정합니다. `--jds-rating-active-color`와 `--jds-rating-inactive-color`는 각각 `--jds-warning`과 `--jds-surface-tertiary`를 기본으로 사용합니다. 상태는 `data-active`, `data-partial`, `data-readonly`, `data-disabled`로 확인합니다.
+

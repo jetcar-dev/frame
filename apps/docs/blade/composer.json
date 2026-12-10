@@ -1,5 +1,5 @@
 {
-    "name": "jetcar/jds-docs-blade",
+    "name": "jetcar/frame-docs-blade",
     "description": "Laravel renderer for Frame documentation examples",
     "type": "project",
     "license": "proprietary",
@@ -7,12 +7,12 @@
         {
             "type": "path",
             "url": "../../../packages/blade",
-            "options": {"symlink": true, "versions": {"jetcar/jds-blade": "dev-main"}}
+            "options": {"symlink": true, "versions": {"jetcar/frame": "dev-main"}}
         }
     ],
     "require": {
         "php": "^8.3",
-        "jetcar/jds-blade": "dev-main",
+        "jetcar/frame": "dev-main",
         "laravel/framework": "^13.0"
     },
     "config": {

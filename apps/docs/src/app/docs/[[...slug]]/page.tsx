@@ -2,6 +2,7 @@ import {DocsBody, DocsDescription, DocsPage, DocsTitle} from 'fumadocs-ui/layout
 import {notFound} from 'next/navigation';
 import {source} from '@/lib/source';
 import {getMDXComponents} from '@/mdx-components';
+import {getComponentsCatalog} from '@/lib/components-catalog';
 
 type Props = {params: Promise<{slug?: string[]}>};
 
@@ -22,8 +23,11 @@ export default async function Page({params}: Props) {
   if (!page) notFound();
 
   const Body = page.data.body;
+  const toc = page.path === 'components.mdx'
+    ? (await getComponentsCatalog()).map(category => ({depth: 2, title: category.title, url: `#${category.id}`}))
+    : page.data.toc;
   return (
-    <DocsPage toc={page.data.toc}>
+    <DocsPage toc={toc}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
       <DocsBody><Body components={getMDXComponents()} /></DocsBody>

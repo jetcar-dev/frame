@@ -331,6 +331,15 @@
     }
 
     Object.defineProperties(table, {
+      showColumnDividers: {
+        configurable: true,
+        get: () => table.closest('.jds-table-root')?.dataset.columnDividers === 'true',
+        set: value => {
+          const root = table.closest('.jds-table-root');
+          if (value) root?.setAttribute('data-column-dividers', 'true');
+          else root?.removeAttribute('data-column-dividers');
+        },
+      },
       selectedKeys: {configurable: true, get: () => [...selected], set: keys => select(keys, false)},
       expandedKeys: {configurable: true, get: () => [...expanded], set: keys => expand(keys, false)},
       sortDescriptor: {configurable: true, get: () => sort && {...sort}, set: value => setSort(value, false)},
@@ -371,6 +380,7 @@
       const allRows = [...(table.tHead?.rows ?? []), ...rows().filter(row => visible(row) && !disabled(row))];
       const row = target.closest('tr');
       const cell = target.closest('td, th');
+      const visibleCells = row => Array.from(row?.cells ?? []).filter(cell => !cell.hidden && getComputedStyle(cell).display !== 'none');
       const isBody = row?.matches(rowSelector);
       const index = allRows.indexOf(row);
       const rtl = table.matches(':dir(rtl)');
@@ -399,7 +409,9 @@
         focus = cell;
       } else if (['ArrowDown', 'ArrowUp'].includes(event.key)) {
         const next = index < 0 ? allRows[0] : allRows[index + (event.key === 'ArrowDown' ? 1 : -1)];
-        focus = next && (cell || next.parentElement === table.tHead ? next.cells[Math.min(cell?.cellIndex ?? 0, next.cells.length - 1)] : next);
+        const candidates = visibleCells(next);
+        focus = next && (cell || next.parentElement === table.tHead
+          ? candidates.find(candidate => candidate.cellIndex === (cell?.cellIndex ?? 0)) ?? candidates.at(-1) : next);
       } else if (['ArrowLeft', 'ArrowRight'].includes(event.key) && row) {
         if (!cell && isBody && table.hasAttribute('data-tree-column')) {
           const canToggle = step === 1 && row.getAttribute('aria-expanded') === 'false'
@@ -411,11 +423,13 @@
           }
           if (step === -1) focus = allRows.find(item => item.dataset.rowKey === row.dataset.parentKey && item.hasAttribute('data-row-key'));
         }
-        focus ??= row.cells[cell ? cell.cellIndex + step : step === 1 ? 0 : row.cells.length - 1];
+        const candidates = visibleCells(row);
+        focus ??= cell ? candidates[candidates.indexOf(cell) + step] : step === 1 ? candidates[0] : candidates.at(-1);
       } else if (['Home', 'End'].includes(event.key)) {
         const first = event.key === 'Home';
         const boundary = event.ctrlKey || !row ? (first ? allRows[0] : allRows.at(-1)) : row;
-        focus = boundary?.cells[first ? 0 : boundary.cells.length - 1];
+        const candidates = visibleCells(boundary);
+        focus = first ? candidates[0] : candidates.at(-1);
       } else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
         const now = Date.now();
         typeahead = (now - lastTypeTime < 500 ? typeahead : '') + event.key.toLocaleLowerCase();
@@ -424,7 +438,7 @@
         const match = candidates.find(item => item.matches(rowSelector) && (
           item.dataset.textValue ?? (item.querySelector('[role="rowheader"]') ?? item.cells[0])?.textContent ?? ''
         ).trim().toLocaleLowerCase().startsWith(typeahead));
-        focus = match && (cell ? (match.querySelector('[role="rowheader"]') ?? match.cells[0]) : match);
+        focus = match && (cell ? (visibleCells(match).find(candidate => candidate.getAttribute('role') === 'rowheader') ?? visibleCells(match)[0]) : match);
       }
       if (focus) {
         event.preventDefault();

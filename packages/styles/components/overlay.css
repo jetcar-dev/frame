@@ -175,7 +175,7 @@
 .jds-modal__container[data-exiting="true"] { animation: jds-modal-exit 100ms var(--jds-modal-ease) both; }
 .jds-modal__container--scroll-outside { height: auto; min-height: 100%; }
 .jds-modal__container--full { padding: 0; --jds-modal-scale-in: 1; --jds-modal-scale-out: 1; }
-.jds-modal__dialog { width: 100%; border-radius: min(32px, calc(var(--jds-radius) * 3)); }
+.jds-modal__dialog { width: 100%; border-radius: calc(min(32px, var(--jds-radius) * 3) * var(--jds-radius-scale, 1)); }
 .jds-modal__dialog:is([data-placement="auto"], [data-placement="bottom"]) { margin-block-start: auto; }
 .jds-modal__dialog[data-placement="center"] { margin-block: auto; }
 .jds-modal__dialog--scroll-inside { max-height: 100%; min-height: 0; overflow: clip; }

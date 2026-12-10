@@ -107,6 +107,11 @@
   vertical-align: middle;
 }
 
+.jds-table-root[data-column-dividers="true"] .jds-table__content > :is(thead, tbody) > tr > :is(.jds-table__column, .jds-table__cell):not([hidden], :nth-last-child(1 of :not([hidden]))) {
+  border-inline-end: 1px solid var(--jds-table-border);
+}
+.jds-table-root[data-column-dividers="true"] .jds-table__column::after { content: none; }
+
 @media (hover: hover) {
   .jds-table__column[data-allows-sorting="true"]:is(:hover, [data-hovered="true"]) { color: var(--jds-foreground); }
   .jds-table__row:is(:hover, [data-hovered="true"]) > .jds-table__cell {

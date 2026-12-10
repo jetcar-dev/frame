@@ -1,0 +1,83 @@
+.jds-inline-select.jds-select {
+  --jds-inline-select-value-max-width: 12rem;
+  --jds-inline-select-indicator-size: .75rem;
+  display: inline-flex;
+  flex-direction: row;
+  vertical-align: middle;
+  gap: .25rem;
+  min-width: 0;
+}
+.jds-inline-select .jds-inline-select__trigger {
+  --select-trigger-bg: transparent;
+  --select-trigger-hover: transparent;
+  --select-trigger-focus: transparent;
+  --select-trigger-shadow: none;
+  display: inline-flex;
+  width: auto;
+  min-height: var(--jds-inline-select-height, 1.5rem);
+  gap: .5rem;
+  padding: var(--jds-inline-select-padding-y, .125rem) var(--jds-inline-select-padding-x, .25rem);
+  border: 0;
+  border-radius: calc(var(--jds-radius) * .75 * var(--jds-radius-scale, 1));
+  background: transparent;
+  box-shadow: none;
+  color: var(--jds-muted);
+  transition: color 100ms cubic-bezier(.4, 0, .2, 1), background-color 100ms cubic-bezier(.4, 0, .2, 1);
+}
+.jds-inline-select__trigger.jds-select__trigger--sm {
+  --jds-inline-select-height: 1.25rem;
+  --jds-inline-select-padding-y: 0;
+}
+.jds-inline-select__trigger.jds-select__trigger--lg {
+  --jds-inline-select-height: 2rem;
+  --jds-inline-select-padding-y: .25rem;
+  --jds-inline-select-padding-x: .5rem;
+}
+.jds-inline-select.jds-select--outline .jds-inline-select__trigger {
+  border: var(--jds-border-width) solid var(--jds-border);
+}
+.jds-inline-select .jds-select__trigger--full-width,
+.jds-inline-select.jds-select--full-width .jds-inline-select__trigger { width: 100%; }
+@media (hover: hover) {
+  .jds-inline-select .jds-inline-select__trigger:not(:disabled, :active, [data-pressed="true"], [data-open="true"]):is(:hover, [data-hovered="true"]) {
+    color: var(--jds-foreground);
+    background-color: color-mix(in oklab, color-mix(in oklab, var(--jds-surface) 64%, var(--jds-surface-secondary)) 92%, transparent);
+  }
+}
+.jds-inline-select .jds-inline-select__trigger:is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
+  box-shadow: 0 0 0 var(--jds-ring-offset-width) var(--jds-background), 0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
+}
+.jds-inline-select .jds-inline-select__value {
+  display: block;
+  max-width: var(--jds-inline-select-value-max-width);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  color: inherit;
+}
+.jds-inline-select .jds-inline-select__value [data-jds-select-value-content] { display: inline; }
+.jds-inline-select .jds-inline-select__indicator {
+  position: static;
+  flex: none;
+  width: var(--jds-inline-select-indicator-size);
+  height: var(--jds-inline-select-indicator-size);
+  margin: 0;
+  rotate: none;
+  color: inherit;
+}
+.jds-inline-select__indicator svg { display: block; width: 100%; height: 100%; }
+.jds-inline-select__popover {
+  min-width: min(max(8rem, var(--trigger-width, 0px)), var(--jds-inline-select-available-width, calc(100vw - 24px)));
+  max-width: var(--jds-inline-select-available-width, calc(100vw - 24px));
+}
+.jds-inline-select__popover.jds-select__popover[data-placement="bottom"] { --select-enter-y: -.5rem; }
+.jds-inline-select__popover.jds-select__popover[data-placement="top"] { --select-enter-y: .5rem; }
+.jds-inline-select__popover.jds-select__popover[data-placement="left"] { --select-enter-x: .5rem; }
+.jds-inline-select__popover.jds-select__popover[data-placement="right"] { --select-enter-x: -.5rem; }
+@media (prefers-reduced-motion: reduce) {
+  .jds-inline-select .jds-inline-select__trigger { transition: none; }
+}
+[data-reduce-motion="true"] .jds-inline-select .jds-inline-select__trigger,
+.jds-inline-select[data-reduce-motion="true"] .jds-inline-select__trigger { transition: none; }

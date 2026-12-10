@@ -1,0 +1,65 @@
+---
+title: Chat Tool
+description: 도구 호출 인자, 결과, 오류와 승인 동작을 펼칠 수 있는 카드로 표시합니다.
+---
+
+## Usage
+
+`tool-name`과 `state`로 호출 이름과 상태를 표시하고, `input`과 `output`에 인자와 결과를 전달하세요. 배열이나 객체는 JSON 코드 블록으로 표시합니다. 실행 중인 응답의 일부처럼 아직 완성되지 않은 JSON은 `args-text`에 문자열로 전달할 수 있습니다.
+
+<ChatToolExample name="usage" />
+
+## 그룹
+
+`<x-jds::chat-tool-group>`으로 연속된 호출을 묶으세요. `label`이나 `trigger` 슬롯을 사용해 그룹의 이름을 지정할 수 있습니다.
+
+<ChatToolExample name="grouped" />
+
+## 스트리밍
+
+`input-streaming`과 `input-available`에서 트리거에 Text Shimmer가 나타납니다.
+
+<ChatToolExample name="streaming" />
+
+## 오류
+
+`output-error` 상태와 `error-text`를 함께 전달하면 상세 영역에 오류가 표시됩니다.
+
+<ChatToolExample name="error-state" />
+
+## 승인
+
+`requires-action` 상태에서 승인과 거절 버튼을 표시합니다. 도구의 `change` 이벤트에서 `value`를 읽어 결정 결과를 서버에 전달할 수 있습니다.
+
+<ChatToolExample name="approval" />
+
+## 조합
+
+트리거 내용을 바꾸려면 `trigger` 슬롯을 작성하세요. 기본 슬롯은 패널 내용을 교체합니다. `.args`, `.result`, `.error`, `.approval`, `.meta`로 패널을 조합할 수 있습니다. 트리거와 패널을 연결하는 HTML은 컴포넌트가 렌더링합니다.
+
+<ChatToolExample name="composable" />
+
+## API Reference
+
+| 속성 | 설명 |
+| --- | --- |
+| `tool-name`, `trigger-prefix` | 기본 트리거에 표시하는 도구 이름과 앞 문구입니다. |
+| `state` | `input-streaming`, `input-available`, `output-available`(기본값), `output-error`, `requires-action` 중 하나입니다. |
+| `input`, `args-text`, `output` | 인자, 인자에 우선하는 문자열과 결과 데이터입니다. |
+| `error-text` | 오류 메시지입니다. |
+| `approve-label`, `reject-label` | 승인과 거절 버튼의 텍스트입니다. |
+| `open`, `disabled` | 최초 렌더의 펼침 여부와 비활성 상태를 지정합니다. |
+
+`.args`의 `input`과 `.result`의 `value`에 데이터를 전달하세요. `.args`, `.result`, `.error`에 `label`을 추가할 수 있습니다. `.status-icon`과 `.approval`의 기본 슬롯으로 각 영역의 마크업을 교체할 수 있습니다.
+
+## JavaScript
+
+접을 수 있는 카드와 그룹은 네이티브 `details`입니다. `open`과 `toggle`로 펼침 여부를 읽고, 도구 상태는 `status`로 바꿉니다. 스트리밍 중 표시할 상세 영역을 처음부터 제공하면 상태 변화 중에도 행을 펼칠 수 있습니다.
+
+```js
+const tool = document.getElementById('email-tool');
+tool.ontoggle = () => console.log(tool.open);
+tool.onchange = () => saveDecision(tool.value);
+```
+
+승인 버튼의 `value`는 `approve`, 거절 버튼의 값은 `reject`입니다.

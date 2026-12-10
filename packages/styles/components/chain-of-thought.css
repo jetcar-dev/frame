@@ -1,0 +1,247 @@
+/* Visual reference: HeroUI Pro Chain Of Thought, observed 2026-12-10. See ../NOTICE. */
+.jds-chain-of-thought {
+  --chain-of-thought-ease: cubic-bezier(.23,1,.32,1);
+  --chain-of-thought-duration: .15s;
+  --chain-of-thought-mark-size: calc(var(--jds-spacing) * 5);
+  --chain-of-thought-active-ring-inset: var(--jds-spacing);
+  --chain-of-thought-line: var(--jds-muted);
+}
+@supports (color:color-mix(in lab, red, red)) {
+  .jds-chain-of-thought {
+    --chain-of-thought-line: color-mix(in oklab, var(--jds-muted) 26%, transparent);
+  }
+}
+.jds-chain-of-thought {
+  --chain-of-thought-line-pending: var(--jds-muted);
+}
+@supports (color:color-mix(in lab, red, red)) {
+  .jds-chain-of-thought {
+    --chain-of-thought-line-pending: color-mix(in oklab, var(--jds-muted) 45%, transparent);
+  }
+}
+.jds-chain-of-thought {
+  width: 100%;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  display: flex;
+}
+.jds-chain-of-thought:empty {
+  display: none;
+}
+.jds-chain-of-thought:not(:has(> [data-slot="chain-of-thought-step"])) {
+  display: none;
+}
+.jds-chain-of-thought__step {
+  gap: calc(var(--jds-spacing) * 3);
+  display: flex;
+}
+.jds-chain-of-thought__step-indicator {
+  width: var(--chain-of-thought-mark-size);
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  display: flex;
+}
+.jds-chain-of-thought__step-indicator:after {
+  content: "";
+  border-inline-start: 1px solid var(--chain-of-thought-line);
+  width: 0;
+  transition: border-color var(--chain-of-thought-duration) var(--chain-of-thought-ease);
+  flex-grow: 1;
+}
+.jds-chain-of-thought__step-indicator:is([data-status=active],[data-status=pending]):after {
+  border-inline-start-style: dashed;
+  border-inline-start-color: var(--chain-of-thought-line-pending);
+}
+.jds-chain-of-thought__step:last-child>.jds-chain-of-thought__step-indicator:after {
+  display: none;
+}
+.jds-chain-of-thought__step-body {
+  gap: var(--jds-spacing);
+  min-width: 0;
+  padding-bottom: calc(var(--jds-spacing) * 4);
+  flex-direction: column;
+  flex: 1;
+  display: flex;
+}
+.jds-chain-of-thought__step-body>:not(.jds-chain-of-thought__step-status)+:not(.jds-chain-of-thought__step-title,.jds-chain-of-thought__step-description) {
+  margin-block-start: var(--jds-spacing);
+}
+.jds-chain-of-thought__step:last-child>.jds-chain-of-thought__step-body {
+  padding-bottom: 0;
+}
+.jds-chain-of-thought__step-status {
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  position: absolute;
+  overflow: hidden;
+}
+.jds-chain-of-thought__step-title {
+  font-size: .875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  overflow-wrap: break-word;
+  color: var(--jds-foreground);
+}
+@supports (color:color-mix(in lab, red, red)) {
+  .jds-chain-of-thought__step-title {
+    color: color-mix(in oklab, var(--jds-foreground) 86%, transparent);
+  }
+}
+.jds-chain-of-thought__step-title {
+  transition: color var(--chain-of-thought-duration) var(--chain-of-thought-ease);
+}
+.jds-chain-of-thought__step:is([data-status=active],[data-status=error])>.jds-chain-of-thought__step-body>.jds-chain-of-thought__step-title {
+  color: var(--jds-foreground);
+}
+.jds-chain-of-thought__step[data-status=active]>.jds-chain-of-thought__step-body>.jds-chain-of-thought__step-title {
+  font-weight: 500;
+}
+.jds-chain-of-thought__step[data-status=pending]>.jds-chain-of-thought__step-body>.jds-chain-of-thought__step-title {
+  color: var(--jds-muted);
+}
+@supports (color:color-mix(in lab, red, red)) {
+  .jds-chain-of-thought__step[data-status=pending]>.jds-chain-of-thought__step-body>.jds-chain-of-thought__step-title {
+    color: color-mix(in oklab, var(--jds-muted) 80%, transparent);
+  }
+}
+.jds-chain-of-thought__step[data-status=interrupted]>.jds-chain-of-thought__step-body>.jds-chain-of-thought__step-title {
+  color: var(--jds-muted);
+}
+.jds-chain-of-thought__step-description {
+  font-size: .75rem;
+  line-height: 1rem;
+  overflow-wrap: break-word;
+  color: var(--jds-muted);
+}
+.jds-chain-of-thought__step-mark {
+  width: var(--chain-of-thought-mark-size);
+  height: var(--chain-of-thought-mark-size);
+  flex-shrink: 0;
+  place-items: center;
+  display: grid;
+}
+.jds-chain-of-thought__step-glyph {
+  opacity: 0;
+  transition: opacity var(--chain-of-thought-duration) var(--chain-of-thought-ease);
+  grid-area: 1/1;
+}
+.jds-chain-of-thought__step-indicator:not([data-status]) .jds-chain-of-thought__step-glyph--none,.jds-chain-of-thought__step-indicator[data-status=complete] .jds-chain-of-thought__step-glyph--complete,.jds-chain-of-thought__step-indicator[data-status=active] .jds-chain-of-thought__step-glyph--active,.jds-chain-of-thought__step-indicator[data-status=error] .jds-chain-of-thought__step-glyph--error,.jds-chain-of-thought__step-indicator[data-status=interrupted] .jds-chain-of-thought__step-glyph--interrupted,.jds-chain-of-thought__step-indicator[data-status=pending] .jds-chain-of-thought__step-glyph--pending {
+  opacity: 1;
+}
+.jds-chain-of-thought__step-glyph--none {
+  width: calc(var(--jds-spacing) * 1.5);
+  height: calc(var(--jds-spacing) * 1.5);
+  background-color: var(--jds-muted);
+  border-radius: 2147483647px;
+}
+:is(.jds-chain-of-thought__step-glyph--complete,.jds-chain-of-thought__step-glyph--error,.jds-chain-of-thought__step-glyph--interrupted) {
+  width: calc(var(--jds-spacing) * 4.5);
+  height: calc(var(--jds-spacing) * 4.5);
+  background-color: var(--jds-foreground);
+  border-radius: 2147483647px;
+  place-items: center;
+  display: grid;
+}
+@supports (color:color-mix(in lab, red, red)) {
+  :is(.jds-chain-of-thought__step-glyph--complete,.jds-chain-of-thought__step-glyph--error,.jds-chain-of-thought__step-glyph--interrupted) {
+    background-color: color-mix(in oklab, var(--jds-foreground) 7%, transparent);
+  }
+}
+.jds-chain-of-thought__step-glyph--complete {
+  color: var(--jds-muted);
+}
+.jds-chain-of-thought__step-glyph--complete>* {
+  width: calc(var(--jds-spacing) * 3);
+  height: calc(var(--jds-spacing) * 3);
+}
+.jds-chain-of-thought__step-glyph--complete>.jds-chain-of-thought__step-check,.jds-chain-of-thought__step-cross {
+  width: calc(var(--jds-spacing) * 2.5);
+  height: calc(var(--jds-spacing) * 2.5);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jds-chain-of-thought__step-glyph--active {
+  background-color: var(--jds-accent-soft);
+  width: var(--chain-of-thought-mark-size);
+  height: var(--chain-of-thought-mark-size);
+  border-radius: 2147483647px;
+  place-items: center;
+  display: grid;
+}
+.jds-chain-of-thought__step-glyph--active>.jds-loader {
+  --loader-size: calc(var(--chain-of-thought-mark-size) - var(--chain-of-thought-active-ring-inset) * 2);
+}
+.jds-chain-of-thought__step-glyph--error {
+  color: var(--jds-danger);
+}
+.jds-chain-of-thought__step-glyph--interrupted {
+  background-color: var(--jds-muted);
+}
+@supports (color:color-mix(in lab, red, red)) {
+  .jds-chain-of-thought__step-glyph--interrupted {
+    background-color: color-mix(in oklab, var(--jds-muted) 12%, transparent);
+  }
+}
+.jds-chain-of-thought__step-glyph--interrupted:before {
+  width: calc(var(--jds-spacing) * 1.5);
+  height: calc(var(--jds-spacing) * 1.5);
+  border-radius: calc(var(--jds-radius) * .25);
+  background-color: var(--jds-muted);
+  content: "";
+}
+.jds-chain-of-thought__step-glyph--pending {
+  width: calc(var(--jds-spacing) * 4.5);
+  height: calc(var(--jds-spacing) * 4.5);
+  color: var(--jds-muted);
+  stroke-width: 1.25px;
+  stroke-dasharray: 1;
+}
+.jds-chain-of-thought__step[hidden] {
+  display: none;
+}
+.jds-chain-of-thought__ring {
+  width: calc(var(--chain-of-thought-mark-size) - var(--chain-of-thought-active-ring-inset) * 2);
+  height: calc(var(--chain-of-thought-mark-size) - var(--chain-of-thought-active-ring-inset) * 2);
+  color: var(--jds-accent);
+  animation: jds-chain-of-thought-ring 24s linear infinite;
+}
+.jds-chain-of-thought__step-indicator:not([data-status="active"]) .jds-chain-of-thought__ring {
+  animation-play-state: paused;
+}
+@keyframes jds-chain-of-thought-ring {
+  to {
+    transform: rotate(10800deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jds-chain-of-thought__ring {
+    animation: none;
+  }
+}
+[data-reduce-motion="true"] .jds-chain-of-thought__ring {
+  animation: none;
+}
+.jds-chain-of-thought__step:nth-last-child(1 of :not([hidden])) > .jds-chain-of-thought__step-indicator:after {
+  display: none;
+}
+.jds-chain-of-thought__step:nth-last-child(1 of :not([hidden])) > .jds-chain-of-thought__step-body {
+  padding-bottom: 0;
+}
+.jds-chain-of-thought__step-glyph--active > .jds-loader .jds-loader__indicator {
+  width: var(--loader-size);
+  height: var(--loader-size);
+}
+.jds-chain-of-thought__step-indicator[data-status]:not([data-status="active"]) .jds-loader {
+  visibility: hidden;
+}

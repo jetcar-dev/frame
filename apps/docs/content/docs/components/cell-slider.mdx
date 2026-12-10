@@ -1,0 +1,99 @@
+---
+title: Cell Slider
+description: 설정 행에서 가로 슬라이더로 값을 조절합니다.
+---
+
+## Usage
+
+`label`로 이름을 붙이고 `min-value`, `max-value`, `step`으로 범위와 간격을 정합니다. 행을 누르거나 표시자를 끌어 값을 조정합니다.
+
+```blade
+<x-jds::cell-slider label="Spacing" name="spacing" :default-value=".5" :max-value="1" :step=".01"
+    :format-options="['minimumFractionDigits' => 2, 'maximumFractionDigits' => 2]" />
+```
+
+<CellSliderExample name="usage" label="간격·글자 크기·모서리 반경 설정" />
+
+## Anatomy
+
+하위 태그를 사용하면 행의 표시 요소를 직접 구성할 수 있습니다. `label` 태그는 실제 슬라이더의 접근성 이름을 제공합니다.
+
+```blade
+<x-jds::cell-slider name="volume" :default-value="75">
+    <x-jds::cell-slider.track>
+        <x-jds::cell-slider.fill />
+        <x-jds::cell-slider.thumb />
+        <x-jds::cell-slider.label>Volume</x-jds::cell-slider.label>
+        <x-jds::cell-slider.output />
+    </x-jds::cell-slider.track>
+</x-jds::cell-slider>
+```
+
+## Secondary Group
+
+`secondary`는 행과 채움 모두 보조 배경을 사용합니다.
+
+<CellSliderExample name="secondary-group" label="보조 변형으로 배치한 슬라이더 두 개" />
+
+## Basic
+
+<CellSliderExample name="basic" label="값을 소수 둘째 자리까지 표시하는 기본 설정 행" />
+
+## Variants
+
+<CellSliderExample name="variants" label="기본 배경과 보조 배경 비교" />
+
+## Integer Step
+
+기본 간격은 `1`입니다. 아래 예제의 범위는 `0`부터 `100`까지입니다.
+
+<CellSliderExample name="integer-step" label="정수 단위로 바뀌는 음량" />
+
+## Disabled
+
+`disabled` 또는 `:is-disabled="true"`를 지정하면 조작할 수 없고 제출에서 제외됩니다.
+
+<CellSliderExample name="disabled" label="비활성 설정 두 개" />
+
+## Controlled
+
+`default-value`만 지정하면 입력과 출력이 자동으로 함께 바뀌므로 별도 이벤트 코드는 필요 없습니다. 앱에서 값을 제어하려면 `value`를 지정하고 루트의 `jds:slider-change`에서 `detail.value`를 받습니다. 그 값을 반영하거나 앱에서 직접 값을 바꾸려면 같은 루트에 `jds:slider-set-value`를 보냅니다. 값을 적용한다고 변경 이벤트가 다시 발생하지는 않습니다.
+
+<CellSliderExample name="controlled" label="이벤트로 변경값을 적용하는 간격 설정" />
+
+조작이 끝날 때만 저장하거나 요청을 보내려면 `jds:slider-change-end`를 사용합니다. `name`을 지정하면 실제 범위 입력이 서식 없는 숫자를 폼에 제출합니다. 폼을 리셋하면 `default-value` 방식은 처음 값으로 돌아가고, `value` 방식은 앱에서 적용한 값을 유지합니다. Tab으로 슬라이더에 접근한 후 화살표, Page Up·Down, Home·End로 조작합니다.
+
+## Styling Reference
+
+행은 기본 높이 36px, 기본 반경 12px이며 양옆 여백은 12px입니다. 표시자는 20px 영역 내의 2×16px 막대입니다. 예제의 최대 너비 252px과 행 사이 8px은 미리보기 배치입니다.
+
+| CSS 클래스 | 역할 |
+| --- | --- |
+| `.jds-cell-slider` | 가로 Slider 루트 |
+| `.jds-cell-slider__track`, `__track--default`, `__track--secondary` | 설정 행과 배경 변형 |
+| `.jds-cell-slider__fill`, `__thumb` | 채움과 드래그 표시자 |
+| `.jds-cell-slider__label`, `__output` | 라벨과 표시 값 |
+
+채움은 항상 현재 값을 나타냅니다. 막대 표시자는 마우스를 올리거나 키보드로 접근하거나 드래그할 때 나타납니다. 키보드 포커스 링은 표시자에 표시하고, 전환은 모션 감소 설정을 따릅니다.
+
+## API Reference
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `variant` | `default \| secondary` | `default` | 배경 변형 |
+| `label` | `string \| null` | `null` | 자동 구성할 행의 라벨. 라벨이 보이지 않을 때는 `aria-label`을 지정합니다. |
+| `min-value`, `max-value`, `step` | `number` | `0`, `100`, `1` | 닫힌 범위와 양수 간격 |
+| `default-value`, `value` | `number \| null` | `null` | 초기값 또는 제어값. 둘 다 없으면 최소값을 사용합니다. |
+| `locale`, `format-options` | `string`, `array` | — | 출력과 접근성 값의 숫자 서식 |
+| `is-disabled`, `disabled` | `bool` | `false` | 조작 및 폼 제출 제외 |
+| `id`, `name`, `form`, `aria-*`, `oninput`, `onchange` | HTML 속성 | — | 실제 범위 입력에 전달 |
+
+Cell Slider는 가로 단일 값만 지원합니다. 범위 선택과 세로 배치에는 [Slider](/docs/components/slider)를 사용합니다.
+
+| 하위 태그 | 역할 |
+| --- | --- |
+| `cell-slider.track` | 채움·표시자·라벨·출력을 감싸는 행 |
+| `cell-slider.fill` | 현재 값까지 배경을 채우는 요소 |
+| `cell-slider.thumb` | 실제 범위 입력을 포함하는 표시자 |
+| `cell-slider.label` | 시각적 라벨. 접근성 연결에 쓰는 ID는 자동 생성됩니다. |
+| `cell-slider.output` | 슬롯이 없으면 서식 적용된 현재 값. 슬롯을 쓰면서 값을 반영하려면 안에 `<span data-jds-slider-value></span>`을 둡니다. |

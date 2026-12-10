@@ -3,7 +3,7 @@ title: Breadcrumbs
 description: 현재 페이지와 그 위의 탐색 경로를 표시합니다.
 ---
 
-## 기본 사용법
+## Usage
 
 `<x-jds::breadcrumbs>`에 상위 페이지부터 항목을 순서대로 배치합니다. 상위 항목에는 `href`를 지정합니다. 마지막 항목은 현재 페이지로 표시되며 구분선 없이 끝납니다.
 
@@ -17,7 +17,7 @@ description: 현재 페이지와 그 위의 탐색 경로를 표시합니다.
 
 <BreadcrumbsExample name="level-3" label="세 단계 탐색 경로" />
 
-## 비활성 상태
+## Disabled
 
 `is-disabled`를 루트에 지정하면 모든 항목의 이동을 막습니다. 항목에 지정하면 그 항목만 비활성화합니다.
 
@@ -35,13 +35,13 @@ description: 현재 페이지와 그 위의 탐색 경로를 표시합니다.
 
 <BreadcrumbsExample name="custom-attributes" label="이름 있는 탐색 영역" />
 
-## 스타일 수정
+## Customization
 
 `jds-breadcrumbs`, `jds-breadcrumbs__item`, `jds-breadcrumbs__link`, `jds-breadcrumbs__separator` 클래스에 스타일을 적용할 수 있습니다.
 
 <BreadcrumbsExample name="custom-styles" label="간격과 구분선 색상 변경" />
 
-## API와 접근성
+## API Reference
 
 | 위치 | 속성 또는 슬롯 | 동작 |
 | --- | --- | --- |
@@ -50,5 +50,7 @@ description: 현재 페이지와 그 위의 탐색 경로를 표시합니다.
 | `<x-jds::breadcrumbs.item>` | `href` | 상위 항목의 이동 주소입니다. 마지막 항목은 `href`를 지정해도 이동하지 않습니다. |
 | `<x-jds::breadcrumbs.item>` | `is-disabled` | 기본값은 `false`입니다. 해당 항목의 이동을 비활성화합니다. |
 | `<x-jds::breadcrumbs.item>` | `link-class` | 링크 또는 현재 페이지 텍스트에 클래스를 추가합니다. |
+
+## Accessibility
 
 루트 속성은 `ol`에, Item의 `id`, `class`, `data-*`는 `li`에 전달합니다. Item의 `aria-*`, 링크의 `target`과 `rel`은 내부 링크에 전달합니다. 마지막 항목에는 `aria-current="page"`가 적용됩니다. 활성 링크는 Tab으로 이동하고 Enter로 열며 현재 페이지와 비활성 항목은 탭 순서에서 빠집니다. `dir="rtl"`에서는 화살표가 반전됩니다.

@@ -1,0 +1,196 @@
+---
+title: Data Grid
+description: 열 정의와 데이터로 정렬 가능한 표를 만들고 행 선택, 열 고정과 계층을 설정합니다.
+---
+
+## Usage
+
+`columns`에 열 정의를, `rows`에 행 데이터를 전달합니다. 행 키는 기본적으로 `id`에서 읽습니다. 표에 `aria-label`을 지정하거나 표시 중인 제목을 `aria-labelledby`로 연결하세요.
+
+<DataGridExample name="usage" label="이름과 직책, 이메일 및 역할을 표시하는 팀 구성원 그리드" />
+
+## 결제 내역
+
+여러 행을 선택하려면 `selection-mode="multiple"`을 지정합니다. `show-selection-checkboxes`는 행 선택과 전체 선택 체크박스를 표시합니다. `allows-column-resize`와 열의 `allowsResizing`을 함께 설정하면 손잡이를 드래그하거나 포커스를 준 후 방향키로 너비를 조절할 수 있습니다. 이 예제는 고객 순으로 정렬한 결제 목록을 보여줍니다.
+
+<DataGridExample name="payments" label="선택, 정렬과 너비 조절을 지원하는 결제 내역" />
+
+## 팀원
+
+직원 식별자, 아바타, 국가, 상태와 소속 팀을 한 행에 배치합니다. 상단 컨트롤로 고용 형태와 상태의 표시 범위를 좁힐 수 있습니다.
+
+<DataGridExample name="team-members" label="고용 형태와 상태 필터가 있는 팀원 목록" />
+
+## 고정 열
+
+`pinned: 'start'` 또는 `pinned: 'end'`로 가로 스크롤 중에도 열을 가장자리에 표시합니다. 이 예제에서는 회사 이름과 선택 체크박스가 왼쪽에 남습니다.
+
+<DataGridExample name="pinned-columns" label="회사 열을 왼쪽에 고정한 그리드" />
+
+## 펼칠 수 있는 행
+
+중첩 데이터를 `children`에 담으면 상위 행에 펼침 버튼이 생깁니다. `tree-column`을 생략하면 행 머리글이 있는 첫 번째 열을, 행 머리글이 없으면 첫 번째 열을 사용합니다.
+
+<DataGridExample name="expandable-rows" label="폴더를 펼쳐 하위 파일을 볼 수 있는 그리드" />
+
+## 편집 가능한 셀
+
+`cell`에 Input, Inline Select, Number Stepper 또는 Switch를 넣어 행 안에서 정보를 바꿀 수 있습니다. 제목 옆 편집 버튼을 누르면 입력창이 열리고, Enter로 저장하거나 Escape로 취소합니다. 우선순위·포인트·활성 상태를 바꾸면 표 아래 요약도 갱신됩니다.
+
+<DataGridExample name="editable-cells" label="기능 이름, 우선순위, 포인트와 활성화 여부를 편집하는 그리드" />
+
+## 행 순서 바꾸기
+
+`allows-reordering`을 지정한 평면 그리드에서는 마우스로 행 본문이나 손잡이를 끌 수 있습니다. 터치에서는 손잡이를 사용합니다. 마우스로 끌 때는 브라우저의 행 미리보기가 포인터를 따라가며, 삽입선은 놓을 위치를 표시합니다. 스크롤 영역의 위·아래 가장자리로 끌면 다른 행까지 이동할 수 있습니다.
+
+키보드에서는 Enter 또는 Space로 행을 집고, 위·아래 방향키나 Home·End로 삽입 위치를 고른 뒤 Enter 또는 Space로 놓습니다. Escape는 이동을 취소합니다. 정렬이 활성 상태이면 손잡이가 비활성화됩니다.
+
+<DataGridExample name="drag-and-drop" label="손잡이로 작업 순서를 바꾸는 그리드" />
+
+## 서버
+
+서버 상태, 용량과 요청 추세를 한 행에 배치합니다.
+
+<DataGridExample name="servers" label="서버 상태, 용량과 요청 추세를 표시하는 그리드" />
+
+## 일괄 작업
+
+Action Bar를 그리드에 연결하면 선택한 행에 적용할 작업을 표시할 수 있습니다.
+
+<DataGridExample name="bulk-actions" label="선택한 직원에게 일괄 작업을 적용하는 그리드" />
+
+## With Footer
+
+`footer` 슬롯에 Pagination을 배치하고 현재 페이지에 맞춰 행과 결과 범위를 바꿉니다.
+
+<DataGridExample name="footer" label="청구서의 표시 범위와 페이지를 바꾸는 그리드" />
+
+## Empty State
+
+`empty` 슬롯에 Empty State를 배치해 표시할 행이 없을 때의 메시지와 다음 작업을 안내합니다.
+
+<DataGridExample name="empty-state" label="프로젝트가 없을 때 표시하는 메시지와 생성 버튼" />
+
+## Asynchronous Loading
+
+`loading` 슬롯이 스크롤 영역에 들어오면 `loadmore` 이벤트가 발생합니다. 예제는 다음 묶음을 가져오는 동안 Spinner를 표시하고 목록 끝에 청구서를 추가합니다.
+
+<DataGridExample name="async-loading" label="스크롤하면 다음 청구서를 불러오는 그리드" />
+
+## 고정 머리글
+
+`sticky-header`를 지정하고 CSS 변수 `--jds-data-grid-scroll-height`로 높이를 제한하면 그리드 안에서 세로로 스크롤할 때 머리글이 남습니다.
+
+<DataGridExample name="sticky-header" label="스크롤 영역 위에 머리글이 고정된 결제 목록" />
+
+## Virtualized
+
+고정 높이 행을 사용하는 경우 현재 보이는 상품과 앞뒤 몇 행만 DOM에 배치할 수 있습니다. 예제의 스크립트는 스크롤 위치에서 필요한 범위를 계산하고 나머지 행의 높이를 빈 공간으로 유지합니다. 필터를 바꾸면 범위와 상품 집계를 다시 계산합니다.
+
+<DataGridExample name="virtualized" label="1,000개 상품에서 화면 주변의 행만 배치하는 그리드" />
+
+## 세로 구분선
+
+`show-column-dividers`로 열 사이의 세로선을 켭니다. 기본값은 `false`입니다. Table과 DataGrid에서 같은 옵션을 사용하며, Frame에서 추가로 제공합니다.
+
+<DataGridExample name="column-dividers" label="열 사이에 세로 구분선이 있는 데이터 그리드" />
+
+```blade
+<x-jds::data-grid :columns="$columns" :rows="$rows" show-column-dividers />
+```
+
+## 열 정의
+
+| 키 | 기본값 | 역할 |
+| --- | --- | --- |
+| `id` | 필수 | 중복되지 않는 열 키입니다. 정렬과 계층 열 지정에도 사용합니다. |
+| `header` | `id` | 머리글 텍스트 또는 신뢰할 수 있는 `Htmlable` 값입니다. |
+| `accessorKey` | `id` | 행 데이터에서 셀 값을 읽을 키입니다. |
+| `cell` | 열 값 | `fn ($row, $column) => ...`으로 셀 내용을 구성합니다. 일반 문자열은 이스케이프됩니다. |
+| `headerClass`, `cellClass` | — | 머리글과 본문 셀에 적용하는 클래스입니다. |
+| `sortValue` | 열 값 | `fn ($row, $column) => ...`으로 표시와 다른 정렬 값을 전달합니다. |
+| `isRowHeader` | `false` | 행을 식별하는 셀을 행 머리글로 렌더링합니다. |
+| `allowsSorting` | `false` | 머리글에서 오름차순·내림차순을 바꿉니다. |
+| `allowsResizing` | `false` | 루트에서 조절을 허용했을 때 손잡이를 표시합니다. |
+| `width`, `defaultWidth` | — | 초기 너비입니다. 숫자는 픽셀이며 `defaultWidth`를 우선합니다. |
+| `minWidth`, `maxWidth` | — | 조절 범위를 픽셀로 지정합니다. |
+| `pinned` | — | 열 순서를 유지하면서 가로 스크롤 시 `start` 또는 `end`에 고정합니다. 숫자 `width` 또는 `minWidth`가 필요합니다. |
+| `align` | `start` | `start`, `center`, `end` 중 셀과 머리글의 정렬을 지정합니다. |
+
+## API Reference
+
+| 속성 | 기본값 | 역할 |
+| --- | --- | --- |
+| `columns`, `rows` | 필수 | 열 정의와 행 데이터입니다. `rows`에는 빈 배열도 전달할 수 있습니다. |
+| `row-key` | `id` | 행 키로 사용할 필드 또는 `fn ($row) => ...`입니다. |
+| `variant` | `primary` | `secondary`를 지정하면 본문이 표 외곽의 배경과 구분되지 않는 변형을 사용합니다. |
+| `show-column-dividers` | `false` | 머리글과 본문의 열 사이에 세로 구분선을 표시합니다. |
+| `selection-mode`, `selected-keys` | `none`, `[]` | `none`, `single`, `multiple` 중 선택 모드와 초기 선택 키입니다. 행의 `disabled`가 참이면 선택할 수 없습니다. |
+| `show-selection-checkboxes` | `false` | 선택 모드에 맞는 체크박스를 추가합니다. |
+| `sort-column`, `sort-direction`, `sort-mode` | —, `ascending`, `auto` | 초기 정렬 열과 방향입니다. `manual`로 지정하면 데이터를 앱에서 정렬합니다. |
+| `allows-column-resize`, `sticky-header`, `allows-reordering` | `false` | 열 너비 조절, 머리글 고정, 행 이동을 각각 켭니다. |
+| `children-key`, `tree-column`, `tree-indent`, `expanded-keys` | `children`, 자동, `20`, `[]` | 하위 행을 읽는 키, 펼침 버튼이 있는 열, 단계별 픽셀 들여쓰기와 초기 펼침 키입니다. |
+| `vertical-align` | `middle` | `top`, `middle`, `bottom` 중 셀의 수직 정렬을 지정합니다. |
+| `root-class`, `scroll-class` | — | 각각 바깥 래퍼와 스크롤 영역의 클래스입니다. `id`, `class`, `aria-*` 같은 나머지 HTML 속성은 실제 `<table>`에 전달됩니다. |
+
+`footer` 슬롯에는 집계나 페이지 이동을, `empty` 슬롯에는 빈 상태를 넣습니다. `loading` 슬롯은 스크롤 영역에 나타나면 `loadmore`가 발생하는 감시 행을 추가합니다. 서버 조회와 요청 중복 방지, 편집 저장과 가상 스크롤의 행 배치는 앱에서 처리합니다. 렌더링된 평면 행의 검색·필터·페이지 이동은 아래 속성으로 제어할 수 있습니다.
+
+## JavaScript
+
+`id`는 실제 `<table>`에 전달됩니다. 행을 하나씩 숨기거나 페이지 범위를 계산하는 대신 표의 속성에 값을 넣습니다. 아래 예제의 `users`는 사용할 DataGrid의 ID로 바꾸세요.
+
+```js
+const users = document.getElementById('users');
+
+users.search = 'Lindsay';          // 검색; ''로 해제
+users.filters = {role: 'Admin'};   // 열별 필터; {}로 해제
+users.pageSize = 10;              // 한 페이지의 행 수; 0이면 전체
+users.page = 2;                   // 페이지 이동; 범위를 벗어나면 보정
+users.visibleColumns = ['name', 'email']; // 표시할 열; null이면 전체
+users.showColumnDividers = true;  // 세로선 표시
+```
+
+각 줄은 독립적인 사용 예시입니다. 검색과 필터는 함께 적용됩니다. `filters`의 키는 `columns`의 `id`이며, 여러 값을 허용하려면 `{role: ['Admin', 'Owner']}`처럼 배열로 전달합니다. 검색·필터·페이지 크기를 바꾸면 첫 페이지로 이동합니다. 이 기능은 서버에서 렌더링한 평면 행 목록에 적용되며, 계층 그리드와 앱이 직접 관리하는 가상 스크롤·서버 조회는 해당 예제의 방식을 사용합니다.
+
+### 검색 입력과 연결하기
+
+```js
+const users = document.getElementById('users');
+const search = document.getElementById('user-search');
+
+search.addEventListener('input', () => {
+    users.search = search.value;
+});
+
+users.addEventListener('viewchange', () => {
+    console.log(users.filteredRowCount, users.page, users.totalPages);
+});
+```
+
+| 속성 | 값 |
+| --- | --- |
+| `search` | 검색어 문자열. 대소문자를 구분하지 않습니다. |
+| `filters` | 열 ID와 필터 값의 객체. 열끼리는 AND, 배열 안의 값은 OR로 비교합니다. `null`과 빈 문자열은 해당 필터를 해제합니다. |
+| `page`, `pageSize` | 페이지는 1부터 시작합니다. `pageSize`의 기본값 `0`은 전체 행입니다. |
+| `visibleColumns` | 표시할 열 ID 배열. `null`로 모든 열을 복원합니다. 열 순서는 Blade의 정의를 유지합니다. |
+| `showColumnDividers` | 세로 구분선 표시 여부인 boolean입니다. |
+| `rowCount`, `filteredRowCount`, `visibleRowCount`, `totalPages` | 각각 전체·필터 결과·현재 보이는 행 수와 전체 페이지 수입니다. 읽기 전용입니다. |
+
+검색·필터·페이지가 바뀌면 `viewchange`, 표시 열이 바뀌면 `columnschange`가 발생합니다. 선택과 정렬은 아래의 기존 속성을 그대로 사용합니다. `table.rows`는 브라우저의 기본 행 컬렉션으로 유지됩니다.
+
+`id`로 실제 표를 찾은 뒤 속성을 읽거나 바꿉니다. 사용자 조작을 처리할 때는 이벤트에서 같은 속성을 읽으면 됩니다. 정렬·선택·펼침은 [Table의 JavaScript API](/docs/components/table#javascript)를 따르며, 선택 키와 행 키는 문자열입니다.
+
+| 읽거나 변경하는 속성 | 사용자 조작 이벤트 |
+| --- | --- |
+| `selectedKeys` | `selectionchange` |
+| `sortDescriptor` | `sortchange` |
+| `expandedKeys` | `expandedchange` |
+
+`reorder`는 실제 행 순서가 바뀌었을 때만 발생하며 `detail`에 `{ rowKey, index, rowKeys }`를 전달합니다. `index`는 전체 본문 행에서 0부터 셉니다. 기존 `jds:data-grid-reorder`는 호환용 이름입니다. 둘 중 하나만 구독하세요.
+
+```js
+const payments = document.getElementById('payments');
+payments.addEventListener('selectionchange', () => {
+    console.log(payments.selectedKeys);
+});
+```

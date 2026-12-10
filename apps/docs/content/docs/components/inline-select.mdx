@@ -1,0 +1,61 @@
+---
+title: Inline Select
+description: 문장이나 툴바 안에서 옵션을 고르는 작은 선택 메뉴입니다.
+---
+
+## Usage
+
+<InlineSelectExample name="usage" />
+
+## Anatomy
+
+트리거에 값과 아이콘을 배치하고, 팝오버에 ListBox를 넣습니다. 선택값의 앞에 아이콘이나 짧은 텍스트를 직접 배치할 수 있습니다.
+
+## Team Switcher
+
+<InlineSelectExample name="team-switcher" />
+
+## Placement
+
+<InlineSelectExample name="placements" />
+
+## Multiple Selection
+
+<InlineSelectExample name="multi-select" />
+
+## Custom Indicator
+
+<InlineSelectExample name="custom-indicator" />
+
+## API Reference
+
+| 태그 | 사용법 |
+| --- | --- |
+| `x-jds::inline-select` | Select와 동일하게 `name`, `value`, `default-value`, `selection-mode`, `placeholder`, `disabled`를 사용합니다. |
+| `x-jds::inline-select.trigger` | 선택값과 아이콘을 감쌉니다. `full-width`를 선택적으로 적용합니다. |
+| `x-jds::inline-select.value` | 선택값이나 `placeholder`를 표시합니다. |
+| `x-jds::inline-select.indicator` | 기본 화살표를 표시합니다. 슬롯으로 교체할 수 있습니다. |
+| `x-jds::inline-select.popover` | 기본 위치는 `bottom end`, 기본 간격은 8px입니다. ListBox로 옵션을 구성합니다. |
+
+`--jds-inline-select-value-max-width`로 값의 최대 폭을, `--jds-inline-select-indicator-size`로 아이콘 크기를 바꿉니다.
+
+루트에 `variant="outline"`을 지정하면 트리거에만 테두리가 표시됩니다. `size`는 `sm`, `md`(기본), `lg`를, `radius`는 `none`, `sm`, `md`(기본), `lg`를 지원합니다.
+
+## JavaScript
+
+오버레이, 키보드 이동, 폼 제출과 리셋은 [Select](/docs/components/select) 동작을 그대로 사용합니다. `name`만 지정하면 별도 스크립트 없이 폼으로 제출됩니다. 화면의 다른 부분과 연동할 때는 루트의 `change` 이벤트를 받습니다.
+
+```js
+const language = document.querySelector('#language-picker');
+language.value = 'es';           // 옵션의 value
+language.placement = 'top end';  // 화면 공간이 부족하면 반대편에 열릴 수 있음
+language.addEventListener('change', (event) => {
+  console.log(event.detail); // 단일 선택은 문자열, 다중 선택은 배열
+});
+```
+
+메뉴를 코드에서 열고 닫을 때는 `language.isOpen = true` 또는 `false`를 사용합니다.
+
+## Accessibility
+
+외부 라벨 없이 쓸 때는 `aria-label`을 지정합니다. Escape로 메뉴를 닫으면 트리거로 포커스가 돌아옵니다.

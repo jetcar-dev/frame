@@ -3,13 +3,13 @@ title: Loader
 description: 일반 로딩과 파일 읽기·추론 같은 작업을 서로 다른 움직임으로 표시합니다.
 ---
 
-## 사용법
+## Usage
 
 진행률을 알 수 없는 작업에 사용합니다. 아래 예제에서 Blade와 CSS로 만든 14가지 모양과 애니메이션을 비교할 수 있습니다.
 
 <LoaderExample name="usage" label="Loader 변형 14가지" />
 
-## 구조
+## Anatomy
 
 기본값은 `ring` / `md` / `accent`입니다. 짧은 문구는 `label` 속성으로 전달하고, 마크업이 필요할 때는 하위 태그를 조합합니다.
 
@@ -28,13 +28,13 @@ description: 일반 로딩과 파일 읽기·추론 같은 작업을 서로 다�
 
 <LoaderExample name="labels" label="작업 상태를 표시하는 Loader" />
 
-## 크기
+## Sizes
 
 `sm`은 16px, `md`는 20px, `lg`는 24px입니다. `infinity`는 같은 높이에서 너비만 1.5배입니다.
 
 <LoaderExample name="sizes" label="Loader 크기" />
 
-## 색상
+## Colors
 
 색상은 인디케이터에 적용되고, 라벨에는 테마의 `--jds-muted`를 사용합니다. `current`는 부모의 글자색을 상속합니다.
 아래 미리보기는 Frame에서 색상 5가지를 한 번에 비교할 수 있도록 추가한 예제입니다.
@@ -43,9 +43,9 @@ description: 일반 로딩과 파일 읽기·추론 같은 작업을 서로 다�
 
 ## 조합
 
-`x-jds::loader.indicator`에 SVG 요소를 넣으면 기본 그림을 대체합니다. 사용자 SVG에는 기본 회전이나 깜빡임을 강제로 적용하지 않습니다. 라벨에는 텍스트 외에 사용자 마크업도 넣을 수 있습니다.
+`x-jds::loader.indicator`와 `x-jds::loader.label`을 직접 배치할 수 있습니다. 아래 예제는 Text Shimmer를 라벨로 사용합니다. 인디케이터 슬롯에 사용자 SVG를 넣으면 기본 도형을 대체하며 선택한 variant의 스타일이 적용됩니다.
 
-<LoaderExample name="composition" label="반짝이는 라벨과 사용자 정의 SVG" />
+<LoaderExample name="composition" label="반짝이는 라벨" />
 
 ## API Reference
 
@@ -76,6 +76,6 @@ description: 일반 로딩과 파일 읽기·추론 같은 작업을 서로 다�
 
 기본 인디케이터는 `prefers-reduced-motion: reduce` 또는 상위 요소의 `data-reduce-motion="true"`에서 정지합니다.
 
-## 접근성
+## Accessibility
 
 Loader는 `role="status"`이며, 표시할 라벨이 없으면 “로딩 중”을 상태 문구로 제공합니다. 장식 SVG는 화면 읽기 도구에서 제외합니다. 새 작업을 알릴 때는 Loader를 제거하고 다시 넣기보다, 이미 표시된 라벨의 내용을 갱신하세요. 모션 감소 환경에서도 그림과 라벨은 표시됩니다. 부모가 같은 상태를 이미 알리면 Loader에 `aria-hidden="true"`를 지정하세요.

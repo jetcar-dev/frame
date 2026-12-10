@@ -1,0 +1,115 @@
+---
+title: Checkbox Button Group
+description: 버튼처럼 보이는 카드에서 여러 항목을 선택합니다.
+---
+
+## Usage
+
+여러 카드를 선택하도록 하려면 같은 `<x-jds::checkbox-button-group>` 안에 항목을 배치합니다. 카드 전체를 클릭하거나 입력으로 Tab 이동 후 Space로 각 선택을 전환합니다. PHP에서 여러 값을 배열로 받으려면 `name`에 `options[]`처럼 `[]`를 붙이세요.
+
+<CheckboxButtonGroupExample name="usage" label="사용할 기능" />
+
+## Anatomy
+
+`.item` 안에서 텍스트, 장식 아이콘과 선택 표시를 조합합니다. 그룹 이름은 `<x-jds::label>` 또는 `aria-label`로 제공하세요. 항목 제목과 보조 설명을 구분하려면 제목 ID를 `aria-labelledby`에, 설명 ID를 `aria-describedby`에 연결합니다.
+
+```blade
+<x-jds::checkbox-button-group name="features[]" :default-value="['security']">
+    <x-jds::label>기능</x-jds::label>
+    <x-jds::checkbox-button-group.item value="security">
+        <x-jds::checkbox-button-group.item-content>보안</x-jds::checkbox-button-group.item-content>
+        <x-jds::checkbox-button-group.indicator />
+    </x-jds::checkbox-button-group.item>
+</x-jds::checkbox-button-group>
+```
+
+## Subscription Plans
+
+요금제 이름, 설명과 청구 금액을 카드에 넣습니다. 선택 카드의 맞춤 색은 예제 CSS에 포함되어 있습니다.
+
+<CheckboxButtonGroupExample name="subscription-plans" label="구독 플랜" />
+
+## Icon Cards
+
+카드의 제목, 보조 배지, 설명을 조합합니다. 선택 아이콘에는 기본 표시 대신 직접 전달한 체크 표시를 사용합니다. 예제에서 배경은 `--jds-default`로 지정합니다.
+
+<CheckboxButtonGroupExample name="icon-cards" label="보안 도구" />
+
+## Grid Layout
+
+`layout="grid"`로 그룹을 그리드로 전환합니다. 열 수와 반응형 전환 지점은 예제의 CSS에 지정합니다.
+
+<CheckboxButtonGroupExample name="grid-layout" label="추가 서비스" />
+
+## With Icons
+
+장식 아이콘을 `.item-icon`에 넣습니다. 아이콘을 넣더라도 제목과 설명은 텍스트로 제공하세요. 이 예제는 선택 표시를 따로 추가하지 않습니다.
+
+<CheckboxButtonGroupExample name="with-icons" label="팀 권한" />
+
+## With Ripple
+
+항목에 `feedback="ripple"`을 지정하면 호버 색과 누름 효과를 표시합니다. 모션 감소가 설정되어 있으면 호버 색은 유지하고 애니메이션을 생략합니다.
+
+<CheckboxButtonGroupExample name="with-ripple" label="연동 서비스" />
+
+## Disabled Group
+
+그룹의 `is-disabled`는 모든 입력을 비활성화합니다. 서버에서 선택된 항목은 계속 표시되지만 해당 값은 폼에 제출되지 않습니다. 한 항목만 비활성화하려면 `.item`에 `is-disabled`를 지정하세요.
+
+<CheckboxButtonGroupExample name="disabled-group" label="사용할 수 없는 기능 카드 (비활성화)" />
+
+## Controlled
+
+`value`는 서버에서 렌더링할 현재 값입니다. 렌더링 이후의 상태는 네이티브 입력이 관리합니다. 이 예제는 별도 React 상태 대신 브라우저의 `change` 이벤트를 받아 선택한 값을 출력합니다.
+
+<CheckboxButtonGroupExample name="controlled" label="관리할 서비스" />
+
+## Custom Indicator
+
+`.indicator`에 SVG 같은 장식을 전달하면 항목이 선택된 동안에만 표시합니다. 접근성 트리에는 네이티브 입력이 선택 여부를 전달합니다.
+
+<CheckboxButtonGroupExample name="custom-indicator" label="받을 소식" />
+
+## No Indicator
+
+`.indicator`를 생략하면 선택 표시는 렌더링하지 않습니다. 카드 테두리와 네이티브 입력의 선택 상태는 유지됩니다.
+
+<CheckboxButtonGroupExample name="no-indicator" label="사용할 기능" />
+
+## Render Prop Children
+
+Blade에는 React의 render prop이 없습니다. 이 예제는 선택된 입력을 `:has(> input:checked)`로 찾아 같은 카드에 상태 문구를 표시합니다.
+
+<CheckboxButtonGroupExample name="render-prop-children" label="선택 상태를 표시하는 추가 서비스" />
+
+## API Reference
+
+### CheckboxButtonGroup
+
+| 속성 | 타입·기본값 | 설명 |
+| --- | --- | --- |
+| `name` | `string \| null` · `null` | 폼에서 사용할 각 체크박스의 공통 이름입니다. 생략하면 제출되지 않습니다. |
+| `default-value`, `value` | `array<string> \| null` · `null` | 초기 선택값입니다. 둘 다 지정하면 `value`를 적용합니다. |
+| `layout` | `flex \| grid` · `flex` | 플렉스 또는 그리드로 배치합니다. 그리드의 열은 `grid-template-columns`로 지정합니다. |
+| `variant` | `primary \| secondary` · `primary` | 기본 선택 표시의 스타일입니다. |
+| `is-disabled`, `is-required`, `is-read-only` | `bool` · `false` | 비활성화, 한 개 이상 선택 필요, 읽기 전용 상태를 적용합니다. 그룹 단위 필수 검증과 읽기 전용 동작에는 Frame 스크립트가 필요합니다. |
+| `is-invalid`, `validation-errors` | `bool \| null`, `array` · `null`, `[]` | 서버의 오류 상태를 전달합니다. 그룹의 설명과 오류를 각각 `<x-jds::description>`, `<x-jds::field-error>`로 연결할 수 있습니다. |
+| `form` | `string \| null` · `null` | 그룹이 폼 밖에 있다면 폼 요소의 ID를 지정합니다. |
+
+### Composition Components
+
+| 이름 | 사용 방법 |
+| --- | --- |
+| `.item` | `value`는 폼에서 제출하는 값입니다. `is-disabled`, `feedback="ripple"`을 지정할 수 있습니다. 체크박스는 항목의 `checked`, `is-required`, `is-read-only`, `is-indeterminate`도 지원합니다. |
+| `.item-content` | 제목, 설명, 가격 등의 텍스트 영역입니다. |
+| `.item-icon` | 장식 아이콘을 넣습니다. 이 영역은 접근성 트리에서 제외됩니다. |
+| `.indicator` | 비어 있으면 기본 선택 표시, 내용이 있으면 선택될 때만 나타나는 사용자 정의 표시입니다. |
+
+루트의 `id`와 `class`는 그룹에 적용됩니다. 항목의 `id`와 `aria-*`는 네이티브 입력에, `class`는 보이는 카드에 적용됩니다. 항목의 다른 `data-*`는 항목 래퍼에 적용됩니다. 카드의 `data-selected`는 현재 선택 상태를 보여 줍니다. 별도 스타일에서 카드 모서리 반경을 바꾸려면 `--jds-checkbox-button-group-item-radius`를 재정의하세요.
+
+## JavaScript
+
+선택, 제출, 리셋은 네이티브 체크박스가 처리합니다. 페이지에 자동으로 연결되는 Frame 모듈은 상태 속성 동기화, 읽기 전용 동작, 그룹 단위 필수 검증과 선택적 리플을 처리합니다.
+
+사용자가 값을 바꿨을 때 추가 작업이 필요하면 그룹에 네이티브 `change` 리스너를 붙입니다. 폼에 실제로 제출되는 값만 읽으려면 `new FormData(form).getAll('features[]')`을 사용하세요. `form.reset()`은 기본값을 복원하지만 `change`를 발생시키지 않습니다. 별도로 선택 결과를 출력한다면 폼의 `reset` 이후에도 그 출력을 갱신하세요.

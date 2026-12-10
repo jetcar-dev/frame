@@ -1,0 +1,244 @@
+/* Visual reference: HeroUI Pro Prompt Suggestion, 2026-12-10. */
+.jds-prompt-suggestion {
+  gap: calc(var(--jds-spacing) * 8);
+  flex-direction: column;
+  width: 100%;
+  display: flex;
+}
+.jds-prompt-suggestion__header {
+  gap: calc(var(--jds-spacing) * 2);
+  flex-direction: column;
+  display: flex;
+}
+.jds-prompt-suggestion__title {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  color: var(--jds-foreground);
+}
+.jds-prompt-suggestion__description {
+  max-width: 640px;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  color: var(--jds-muted);
+}
+.jds-prompt-suggestion__group {
+  gap: calc(var(--jds-spacing) * 3);
+  flex-direction: column;
+  display: flex;
+}
+.jds-prompt-suggestion__group-header {
+  gap: var(--jds-spacing);
+  flex-direction: column;
+  display: flex;
+}
+.jds-prompt-suggestion__group-label {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  color: var(--jds-foreground);
+}
+.jds-prompt-suggestion__group-description {
+  font-size: .875rem;
+  line-height: 1.25rem;
+  color: var(--jds-muted);
+}
+.jds-prompt-suggestion__items--pill {
+  gap: calc(var(--jds-spacing) * 2);
+  grid-template-columns: repeat(1,minmax(0,1fr));
+  grid-auto-rows: auto;
+  width: 100%;
+  display: grid;
+}
+@media (min-width:40rem) {
+  .jds-prompt-suggestion__items--pill {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+.jds-prompt-suggestion__items--card {
+  gap: calc(var(--jds-spacing) * 3);
+  grid-template-columns: repeat(1,minmax(0,1fr));
+  grid-auto-rows: auto;
+  display: grid;
+}
+@media (min-width:40rem) {
+  .jds-prompt-suggestion__items--card {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+@media (min-width:64rem) {
+  .jds-prompt-suggestion__items--card {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+.jds-prompt-suggestion__items--card>* {
+  height: 100%;
+}
+.jds-prompt-suggestion__item--pill {
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: calc(var(--jds-spacing) * 3);
+  border-radius: calc(var(--jds-radius) * 2);
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--jds-border);
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding-inline: calc(var(--jds-spacing) * 4);
+  padding-block: calc(var(--jds-spacing) * 3);
+  text-align: start;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  line-height: 1.375;
+  white-space: normal;
+  color: var(--jds-foreground);
+  -webkit-tap-highlight-color: transparent;
+  background-color: #0000;
+  outline-style: none;
+  display: flex;
+}
+@media (hover:hover) {
+  .jds-prompt-suggestion__item--pill:hover {
+    background-color: var(--jds-default);
+  }
+  @supports (color:color-mix(in lab, red, red)) {
+    .jds-prompt-suggestion__item--pill:hover {
+      background-color: color-mix(in oklab, var(--jds-default) 40%, transparent);
+    }
+  }
+}
+.jds-prompt-suggestion__item--pill {
+  transition: transform .25s var(--jds-ease-smooth), background-color .1s var(--jds-ease-out), box-shadow .1s var(--jds-ease-out);
+  transform: translateZ(0);
+}
+.jds-prompt-suggestion__item--pill:is([data-reduce-motion=true],[data-reduce-motion=true] *),.jds-prompt-suggestion__item--pill:is([data-reduce-motion=true],[data-reduce-motion=true] *):before,.jds-prompt-suggestion__item--pill:is([data-reduce-motion=true],[data-reduce-motion=true] *):after {
+  transition-property: none;
+}
+@media (prefers-reduced-motion:reduce) {
+  .jds-prompt-suggestion__item--pill:not(:is([data-reduce-motion=true],[data-reduce-motion=true] *)),.jds-prompt-suggestion__item--pill:not(:is([data-reduce-motion=true],[data-reduce-motion=true] *)):before,.jds-prompt-suggestion__item--pill:not(:is([data-reduce-motion=true],[data-reduce-motion=true] *)):after {
+    transition-property: none;
+  }
+}
+.jds-prompt-suggestion__item--pill {
+  cursor: var(--jds-cursor-interactive);
+}
+.jds-prompt-suggestion__item--pill:focus-visible:not([data-focused]),.jds-prompt-suggestion__item--pill[data-focus-visible=true] {
+  outline: none;
+  box-shadow: 0 0 0 var(--jds-ring-offset-width) var(--jds-background), 0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
+}
+.jds-prompt-suggestion__item--pill:active,.jds-prompt-suggestion__item--pill[data-pressed=true] {
+  will-change: transform;
+  transform: scale(.97);
+}
+.jds-prompt-suggestion__item--pill:disabled,.jds-prompt-suggestion__item--pill[aria-disabled=true] {
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
+  pointer-events: none;
+}
+.jds-prompt-suggestion__item-label {
+  text-wrap: pretty;
+  align-items: center;
+  min-width: 0;
+  display: flex;
+}
+.jds-prompt-suggestion__item-end-icon {
+  margin-top: calc(var(--jds-spacing) * .5);
+  width: calc(var(--jds-spacing) * 4);
+  height: calc(var(--jds-spacing) * 4);
+  color: var(--jds-muted);
+  opacity: 0;
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(.4,0,.2,1);
+  transition-duration: 150ms;
+  flex-shrink: 0;
+}
+@media (hover:hover) {
+  .jds-prompt-suggestion__item--pill:hover .jds-prompt-suggestion__item-end-icon,.jds-prompt-suggestion__item--pill[data-hovered=true] .jds-prompt-suggestion__item-end-icon {
+    opacity: 1;
+  }
+}
+.jds-prompt-suggestion__item-end-icon:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)) {
+  scale: -1 1;
+}
+.jds-prompt-suggestion__item--card {
+  border-radius: calc(var(--jds-radius) * 2);
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+  width: 100%;
+  height: 100%;
+  transition: transform .25s var(--jds-ease-smooth), background-color .1s var(--jds-ease-out), box-shadow .1s var(--jds-ease-out);
+  transform: translateZ(0);
+  outline-style: none;
+}
+.jds-prompt-suggestion__item--card:is([data-reduce-motion=true],[data-reduce-motion=true] *),.jds-prompt-suggestion__item--card:is([data-reduce-motion=true],[data-reduce-motion=true] *):before,.jds-prompt-suggestion__item--card:is([data-reduce-motion=true],[data-reduce-motion=true] *):after {
+  transition-property: none;
+}
+@media (prefers-reduced-motion:reduce) {
+  .jds-prompt-suggestion__item--card:not(:is([data-reduce-motion=true],[data-reduce-motion=true] *)),.jds-prompt-suggestion__item--card:not(:is([data-reduce-motion=true],[data-reduce-motion=true] *)):before,.jds-prompt-suggestion__item--card:not(:is([data-reduce-motion=true],[data-reduce-motion=true] *)):after {
+    transition-property: none;
+  }
+}
+.jds-prompt-suggestion__item--card {
+  cursor: var(--jds-cursor-interactive);
+}
+@media (hover:hover) {
+  .jds-prompt-suggestion__item--card:hover,.jds-prompt-suggestion__item--card[data-hovered=true] {
+    background-color: var(--jds-surface-secondary);
+  }
+}
+.jds-prompt-suggestion__item--card:focus-visible:not([data-focused]),.jds-prompt-suggestion__item--card[data-focus-visible=true] {
+  outline: none;
+  box-shadow:
+    0 0 0 var(--jds-ring-offset-width) var(--jds-background),
+    0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus),
+    var(--jds-surface-shadow, 0 0 transparent);
+}
+.jds-prompt-suggestion__item--card:active,.jds-prompt-suggestion__item--card[data-pressed=true] {
+  will-change: transform;
+  transform: scale(.97);
+}
+.jds-prompt-suggestion__item--card:disabled,.jds-prompt-suggestion__item--card[aria-disabled=true] {
+  opacity: var(--jds-disabled-opacity);
+  cursor: var(--jds-cursor-disabled);
+  pointer-events: none;
+}
+.jds-prompt-suggestion__item-description {
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+.jds-prompt-suggestion__item-footer {
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 0;
+  display: flex;
+}
+.jds-prompt-suggestion__item-tags {
+  gap: calc(var(--jds-spacing) * 1.5);
+  flex-wrap: wrap;
+  display: flex;
+}
+.jds-prompt-suggestion__item-meta {
+  font-size: .75rem;
+  line-height: 1rem;
+  color: var(--jds-muted);
+}
+.jds-prompt-suggestion :is(h2,h3,p) {
+  margin: 0;
+}
+.jds-prompt-suggestion__item {
+  font-family: inherit;
+  text-decoration: none;
+}
+@media(hover:hover) {
+  .jds-prompt-suggestion__item--pill[data-hovered="true"] {
+    background-color: color-mix(in oklab,var(--jds-default) 40%,transparent);
+  }
+}
+.jds-prompt-suggestion__item--card {
+  border: 0;
+  font: inherit;
+  color: var(--jds-foreground);
+}

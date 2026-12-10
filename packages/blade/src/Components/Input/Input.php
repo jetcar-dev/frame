@@ -7,10 +7,11 @@ use Illuminate\View\Component;
 use Illuminate\View\ComponentAttributeBag;
 use InvalidArgumentException;
 use Jetcar\Jds\Support\FieldAttributes;
+use Jetcar\Jds\Support\VisualOptions;
 
 final class Input extends Component
 {
-    private const VARIANTS = ['primary', 'secondary'];
+    private const VARIANTS = ['primary', 'secondary', 'outline', 'bordered'];
 
     private const MASKABLE_TYPES = ['text', 'tel', 'search', 'url', 'password'];
 
@@ -22,7 +23,10 @@ final class Input extends Component
         ?string $variant = null,
         public bool $fullWidth = false,
         public ?string $mask = null,
+        public string $size = 'md',
+        public ?string $radius = null,
     ) {
+        VisualOptions::validate($this->radius, $this->size);
         $this->variant = $variant ?? 'primary';
         $this->usesDefaultVariant = $variant === null;
 
@@ -73,6 +77,8 @@ final class Input extends Component
         return (new ComponentAttributeBag($normalized))->class($grouped ? ['jds-input-group__input'] : [
             'jds-input',
             "jds-input--{$variant}",
+            "jds-input--{$this->size}",
+            VisualOptions::radiusClass($this->radius),
             'jds-input--full-width' => $this->fullWidth,
         ])->merge([
             'type' => 'text',

@@ -1,0 +1,10 @@
+.jds-number-value {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.jds-number-value--proportional { font-variant-numeric: proportional-nums; }
+.jds-number-value__prefix, .jds-number-value__suffix { font: inherit; }
+.jds-number-value[hidden]:not([hidden="until-found"]) { display: none; }

@@ -1,0 +1,170 @@
+---
+title: Theming with Agents
+description: frame 스킬로 앱 전역 스타일을 조정하고 라이트·다크 테마를 만듭니다.
+---
+
+`frame` 스킬로 Laravel 앱의 강조색과 모서리를 바꾸거나, 라이트·다크 값을 가진 이름 있는 테마를 만들 수 있습니다. 원하는 색상, 밀도, 깊이와 상태를 에이전트에 알려 주세요.
+
+## 테마가 적용되는 방식
+
+Frame의 Blade와 브라우저 모듈은 마크업과 상호작용을 제공하고, CSS는 시각적 표현을 정합니다.
+
+- `--jds-accent`, `--jds-radius`, `--jds-surface-shadow`처럼 여러 컴포넌트에 영향을 주는 **테마 토큰**
+- `.jds-button--primary`, `.jds-card__header`처럼 대상을 고르는 **공개 BEM 클래스**와 각 컴포넌트가 읽는 CSS 변수
+- Frame의 `jds-theme`, `jds-base`, `jds-components`보다 뒤에 앱의 재정의를 배치하는 **캐스케이드 레이어**
+
+에이전트는 설치된 Frame CSS에서 값과 선택자를 확인한 뒤 앱 CSS에 변경을 적용합니다. 예를 들어 Button은 `--jds-button-bg`를 읽고 Switch는 `--switch-control-bg-checked`를 읽습니다.
+
+## 스킬 사용하기
+
+Codex에서 `$frame`, Claude Code에서 `/frame`을 호출합니다. 테마를 만들 때는 스킬의 `references/theming.md`와 `references/theme-recipe.md`를 사용합니다. [Frame 스킬 설치 및 사용법](/docs/getting-started/agent-skills)
+
+프로젝트 루트에서 스킬에 포함된 스크립트를 실행하면 설치한 버전의 토큰과 CSS를 확인할 수 있습니다. 아래 예제의 `<스킬 경로>`에는 설치된 `frame` 스킬의 경로를 넣으세요. 설치 경로를 지정하려면 `--dir vendor/jetcar/frame` 또는 스타일 디렉터리 경로를 넘깁니다.
+
+```bash
+node "<스킬 경로>/scripts/list-tokens.mjs" --mode dark --names
+node "<스킬 경로>/scripts/list-component-classes.mjs" button switch --json
+node "<스킬 경로>/scripts/list-component-classes.mjs" button --css
+```
+
+## 요청 예시
+
+### 앱 전역 스타일 조정
+
+```text
+Frame의 강조색을 보라색으로 바꾸고 모서리를 더 작게 해줘.
+라이트와 다크에서 버튼 글자와 포커스 링의 대비를 확인해줘.
+```
+
+```text
+모든 Button의 글자를 조금 더 굵게 하고 기본 Card에 얇은 테두리를 넣어줘.
+버튼의 호버·눌림·포커스·비활성 상태는 유지해줘.
+```
+
+### 이름 있는 테마 만들기
+
+```text
+우리 주문 앱에 studio라는 Frame 테마를 만들어줘.
+차분한 회색 표면, 보라색 강조색, 얇은 테두리를 써줘.
+라이트와 다크를 만들고 선택된 Switch와 입력 오류 상태도 확인해줘.
+```
+
+기존 테마의 형태를 유지하려면 바꿀 색상과 유지할 모서리·그림자·모션을 함께 지정하세요. 화면 캡처나 브랜드 색상표가 있으면 기준으로 전달할 수 있습니다.
+
+## 에이전트가 만드는 CSS
+
+Frame은 CSS를 `</head>` 앞에 자동으로 연결합니다. 앱 CSS에서 Frame과 앱 레이어의 순서를 먼저 선언하면 뒤에 로드된 Frame 기본 스타일 위로 앱 재정의가 적용됩니다. 토큰은 `frame-app-theme`, 컴포넌트 재정의는 `frame-app-components`에 둡니다. [CSS 레이어 순서](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer)
+
+예를 들어 모서리와 Button의 글자 굵기를 앱 전역에서 조정할 수 있습니다.
+
+```css title="resources/css/app.css"
+@layer jds-theme, jds-base, jds-components, frame-app-theme, frame-app-components;
+
+@layer frame-app-theme {
+  :root {
+    --jds-radius: 0.375rem;
+  }
+}
+
+@layer frame-app-components {
+  .jds-button {
+    font-weight: 600;
+  }
+}
+```
+
+### 이름 있는 테마의 파일 구조
+
+```text
+resources/css/themes/studio/
+├── index.css
+├── variables.css
+└── components/
+    ├── index.css
+    ├── button.css
+    └── card.css
+```
+
+```css title="themes/studio/index.css"
+@import "./variables.css" layer(frame-app-theme);
+@import "./components/index.css" layer(frame-app-components);
+```
+
+```css title="themes/studio/variables.css"
+[data-frame-theme="studio"][data-jds-theme="light"] {
+  --jds-accent: oklch(0.48 0.18 285);
+  --jds-accent-foreground: var(--jds-white);
+  --jds-radius: 0.375rem;
+}
+
+[data-frame-theme="studio"][data-jds-theme="dark"] {
+  --jds-accent: oklch(0.78 0.14 285);
+  --jds-accent-foreground: var(--jds-eclipse);
+  --jds-radius: 0.375rem;
+}
+```
+
+```css title="themes/studio/components/index.css"
+@import "./button.css";
+@import "./card.css";
+```
+
+```css title="themes/studio/components/button.css"
+[data-frame-theme="studio"] .jds-button--primary {
+  --jds-button-press-scale: 0.985;
+}
+```
+
+```css title="themes/studio/components/card.css"
+[data-frame-theme="studio"] .jds-card--default {
+  border: var(--jds-border-width) solid var(--jds-border);
+}
+```
+
+이 예제는 강조색과 반경에 손대고 나머지 토큰은 각 모드의 Frame 기본값을 사용합니다. 테마 전용 변수가 필요하면 `--studio-*`처럼 테마 이름을 접두사로 붙입니다. 캔버스·표면·필드 등 팔레트 전체를 바꾸려면 스킬의 `references/theme-recipe.md`를 확인합니다.
+
+## 테마 적용하기
+
+앱 CSS의 첫 부분에 레이어 순서를 선언하고 테마를 가져옵니다. 기존 앱 스타일시트 진입점에 적용합니다. CSS 빌드가 없는 Laravel 앱에서는 같은 파일 구조를 `public/css/` 아래에 두고 Blade 레이아웃의 `<head>`에 `<link rel="stylesheet" href="{{ asset('css/app.css') }}">`를 추가합니다.
+
+```css title="resources/css/app.css"
+@layer jds-theme, jds-base, jds-components, frame-app-theme, frame-app-components;
+
+@import "./themes/studio/index.css";
+
+.app-canvas {
+  color-scheme: var(--jds-color-scheme);
+  background: var(--jds-background);
+  color: var(--jds-foreground);
+}
+```
+
+Blade 레이아웃의 `<html>`에 테마 이름과 모드를 설정합니다. 루트에서 선언한 값은 대화상자와 메뉴가 열린 상태에도 적용됩니다.
+
+```html
+<html lang="ko" data-jds-theme="light" data-frame-theme="studio">
+```
+
+다크 모드에서는 `data-frame-theme="studio"`를 유지하고 `data-jds-theme="dark"`로 바꿉니다. 브라우저에서는 `document.documentElement.dataset.jdsTheme = 'dark'`로 전환할 수 있습니다. [테마 전환 가이드](/docs/getting-started/theming)
+
+## 변경 범위 선택하기
+
+| 원하는 변경 | 적용할 방법 |
+| --- | --- |
+| 앱 전체 강조색·모서리·그림자 | 모드별 배경·전경을 짝지어 테마 토큰 변경 |
+| Primary Button 한 종류의 색 | `--jds-button-bg`, `--jds-button-bg-hover`, `--jds-button-bg-pressed`, `--jds-button-fg`로 상태별 색 변경 |
+| 모든 Button의 글자, 기본 Card의 테두리 | 공개 BEM 클래스에 컴포넌트 규칙 적용 |
+| 기존 Button과 함께 쓸 앱 전용 스타일 | 앱 클래스를 정의하고 Blade의 `class`로 추가 |
+| 앱 전체에서 선택할 테마 | 이름 있는 테마 폴더에 라이트·다크 토큰과 컴포넌트 규칙 배치 |
+| 기존 테마의 형태와 새로운 색상 | 같은 테마의 모드별 선택자에서 팔레트 토큰 조정 |
+
+라이트와 다크에서 본문, 약한 강조색과 오류 텍스트의 대비를 확인하세요. 버튼의 호버·눌림·포커스·비활성, 선택된 컨트롤과 오버레이의 표면을 확인합니다. 상태 규칙을 바꿀 때는 설치된 CSS의 가상 클래스와 공개 상태 선택자를 따르고 포커스 표시와 모션 감소 동작을 검수합니다.
+
+## 관련 문서
+
+- [테마](/docs/getting-started/theming)
+- [색상](/docs/getting-started/colors)
+- [스타일링](/docs/getting-started/styling)
+- [DESIGN.md](/docs/getting-started/design-md)
+- [Frame 스킬](/docs/getting-started/agent-skills)
+

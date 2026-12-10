@@ -1,0 +1,106 @@
+/* Visual reference: HeroUI Pro Reasoning, observed 2026-12-10. See ../NOTICE. */
+.jds-reasoning {
+  --reasoning-ease: cubic-bezier(.23, 1, .32, 1);
+  --reasoning-duration: 150ms;
+  --reasoning-trigger-inset: calc(var(--jds-spacing) * 2);
+  --reasoning-trigger-gap: calc(var(--jds-spacing) * 2);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+.jds-reasoning__heading { display: flex; min-width: 0; margin: 0; font: inherit; }
+.jds-reasoning[hidden] { display: none; }
+.jds-reasoning__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--reasoning-trigger-gap);
+  min-height: calc(var(--jds-spacing) * 8);
+  min-width: 0;
+  max-width: calc(100% + var(--reasoning-trigger-inset));
+  margin-inline-start: calc(var(--reasoning-trigger-inset) * -1);
+  padding: 0 var(--reasoning-trigger-inset);
+  border: 0;
+  border-radius: calc(var(--jds-radius) * 1.25);
+  background: transparent;
+  color: var(--jds-muted);
+  font: inherit;
+  font-weight: 500;
+  cursor: var(--jds-cursor-interactive);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--reasoning-duration) var(--reasoning-ease), color var(--reasoning-duration) var(--reasoning-ease);
+}
+.jds-reasoning__trigger:is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
+  outline: none;
+  box-shadow: 0 0 0 var(--jds-ring-offset-width) var(--jds-background), 0 0 0 calc(var(--jds-ring-offset-width) + 2px) var(--jds-focus);
+  color: var(--jds-foreground);
+}
+.jds-reasoning__trigger:is(:active, [data-pressed="true"]) {
+  color: var(--jds-foreground);
+  background: color-mix(in oklab, var(--jds-default) 60%, transparent);
+}
+@media (hover: hover) {
+  .jds-reasoning__trigger:is(:hover, [data-hovered="true"]) {
+    color: var(--jds-foreground);
+    background: color-mix(in oklab, var(--jds-default) 60%, transparent);
+  }
+}
+.jds-reasoning__trigger:disabled { pointer-events: none; opacity: var(--jds-disabled-opacity); cursor: var(--jds-cursor-disabled); }
+.jds-reasoning__loader {
+  --loader-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--loader-size);
+  height: var(--loader-size);
+  overflow: clip;
+  transition: opacity var(--reasoning-duration) var(--reasoning-ease), width var(--reasoning-duration) var(--reasoning-ease), margin-inline-end var(--reasoning-duration) var(--reasoning-ease);
+}
+.jds-reasoning__loader[data-exiting] { opacity: 0; width: 0; margin-inline-end: calc(var(--reasoning-trigger-gap) * -1); }
+.jds-reasoning__loader[hidden] { display: none; }
+.jds-reasoning__loader--md { --loader-size: 20px; }
+.jds-reasoning__loader--lg { --loader-size: 24px; }
+.jds-reasoning__grid { display: block; width: var(--loader-size); height: var(--loader-size); color: var(--jds-accent); }
+.jds-reasoning__grid rect { rx: calc(var(--jds-radius) * .2); animation: jds-reasoning-grid 16s infinite; animation-delay: calc(var(--_index) * 120ms - 640ms); }
+@keyframes jds-reasoning-grid{0%,2.2%,4%,6.2%,8%,10.2%,12%,14.2%,16%,18.2%,20%,22.2%,24%,26.2%,28%,30.2%,32%,34.2%,36%,38.2%,40%,42.2%,44%,46.2%,48%,50.2%,52%,54.2%,56%,58.2%,60%,62.2%,64%,66.2%,68%,70.2%,72%,74.2%,76%,78.2%,80%,82.2%,84%,86.2%,88%,90.2%,92%,94.2%,96%,98.2%,to{opacity:.12}.8%,4.8%,8.8%,12.8%,16.8%,20.8%,24.8%,28.8%,32.8%,36.8%,40.8%,44.8%,48.8%,52.8%,56.8%,60.8%,64.8%,68.8%,72.8%,76.8%,80.8%,84.8%,88.8%,92.8%,96.8%{opacity:.58}}
+.jds-reasoning__label { overflow: hidden; min-width: 0; text-overflow: ellipsis; white-space: nowrap; transition: opacity var(--reasoning-duration) var(--reasoning-ease); }
+@starting-style { .jds-reasoning__label[data-swapped] { opacity: 0; } }
+.jds-reasoning__duration { color: var(--jds-foreground); font-variant-numeric: tabular-nums; }
+.jds-reasoning__indicator {
+  display: block;
+  width: calc(var(--jds-spacing) * 3.5);
+  height: calc(var(--jds-spacing) * 3.5);
+  flex-shrink: 0;
+  transition: rotate 250ms cubic-bezier(.4, 0, .2, 1);
+}
+.jds-reasoning[data-expanded="true"] > .jds-reasoning__heading .jds-reasoning__indicator { rotate: -180deg; }
+.jds-reasoning__content { overflow: clip; }
+.jds-reasoning__content[hidden] { display: none; }
+.jds-reasoning__panel-body { padding-top: calc(var(--jds-spacing) * 2); }
+.jds-reasoning__panel-body:has(> .jds-reasoning__body:empty) { padding-top: 0; }
+.jds-reasoning__panel-body:has(> .jds-reasoning__body > .jds-reasoning__text:only-child:empty) { padding-top: 0; }
+.jds-reasoning__body, .jds-reasoning__text { overflow-wrap: break-word; font-size: .875rem; line-height: 1.25rem; color: var(--jds-muted); }
+.jds-reasoning__text { white-space: pre-wrap; }
+.jds-reasoning__text:empty { display: none; }
+.jds-reasoning__shimmer {
+  --spread: 4ch;
+  display: inline-block;
+  position: relative;
+  width: fit-content;
+}
+.jds-reasoning__shimmer-text { color: oklch(from currentColor l c h / calc(alpha * .45)); }
+.jds-reasoning__shimmer-highlight { pointer-events: none; position: absolute; inset: 0; contain: strict; -webkit-text-fill-color: transparent; overflow: clip; mask-image: linear-gradient(#fff, #fff); -webkit-mask-clip: text; }
+.jds-reasoning__shimmer-highlight:after { pointer-events: none; content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent calc(50% - var(--spread)), currentColor 50%, transparent calc(50% + var(--spread))); will-change: transform; animation: jds-reasoning-shimmer 2.5s infinite; }
+@keyframes jds-reasoning-shimmer { from { translate: -100%; } to { translate: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .jds-reasoning :is(.jds-reasoning__trigger, .jds-reasoning__loader, .jds-reasoning__label, .jds-reasoning__indicator) { transition: none; }
+  .jds-reasoning__shimmer-highlight { display: none; }
+  .jds-reasoning__shimmer-text { color: currentColor; }
+  .jds-reasoning__grid rect { animation: none; opacity: .58; }
+}
+[data-reduce-motion="true"] :is(.jds-reasoning__trigger, .jds-reasoning__loader, .jds-reasoning__label, .jds-reasoning__indicator) { transition: none; }
+[data-reduce-motion="true"] .jds-reasoning__shimmer-highlight { display: none; }
+[data-reduce-motion="true"] .jds-reasoning__shimmer-text { color: currentColor; }
+[data-reduce-motion="true"] .jds-reasoning__grid rect { animation: none; opacity: .58; }

@@ -1,0 +1,20 @@
+@props(['zoom' => true, 'compass' => true, 'fullscreen' => true, 'locate' => false, 'position' => 'bottom-right', 'zoomInLabel' => '확대', 'zoomOutLabel' => '축소', 'compassLabel' => '북쪽으로 돌리기', 'fullscreenLabel' => '전체 화면', 'locateLabel' => '현재 위치'])
+
+<div {{ $attributes->class(['jds-map__controls', 'jds-map__controls--'.(in_array($position, ['top-left','top-right','bottom-left','bottom-right'], true) ? $position : 'bottom-right')])->merge(['role' => 'group', 'aria-label' => '지도 조작']) }} data-slot="map-controls" hidden>
+    @if ($zoom)
+        <x-jds::button-group orientation="vertical" class="jds-map__controls-group">
+            <x-jds::button variant="tertiary" size="sm" is-icon-only class="jds-map__control-button" data-jds-map-action="zoom-in" aria-label="{{ $zoomInLabel }}" title="{{ $zoomInLabel }}"><svg aria-hidden="true" fill="none" height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg" class="jds-map__control-icon" data-slot="map-control-icon"><path clip-rule="evenodd" d="M8 1.75a.75.75 0 0 1 .75.75v4.75h4.75a.75.75 0 0 1 0 1.5H8.75v4.75a.75.75 0 0 1-1.5 0V8.75H2.5a.75.75 0 0 1 0-1.5h4.75V2.5A.75.75 0 0 1 8 1.75" fill="currentColor" fill-rule="evenodd"></path></svg></x-jds::button>
+            <x-jds::button variant="tertiary" size="sm" is-icon-only class="jds-map__control-button" data-jds-map-action="zoom-out" aria-label="{{ $zoomOutLabel }}" title="{{ $zoomOutLabel }}"><svg aria-hidden="true" fill="none" height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg" class="jds-map__control-icon" data-slot="map-control-icon"><path clip-rule="evenodd" d="M1.75 8a.75.75 0 0 1 .75-.75h11a.75.75 0 0 1 0 1.5h-11A.75.75 0 0 1 1.75 8" fill="currentColor" fill-rule="evenodd"></path></svg></x-jds::button>
+        </x-jds::button-group>
+    @endif
+    @if ($compass)
+        <x-jds::button variant="tertiary" size="sm" is-icon-only class="jds-map__control-button" data-jds-map-action="compass" aria-label="{{ $compassLabel }}" title="{{ $compassLabel }}"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24" class="jds-map__compass-icon" data-slot="map-compass-icon"><path d="M12 2L16 12H12V2Z" data-needle="north-right"></path><path d="M12 2L8 12H12V2Z" data-needle="north-left"></path><path d="M12 22L16 12H12V22Z" data-needle="south-right"></path><path d="M12 22L8 12H12V22Z" data-needle="south-left"></path></svg></x-jds::button>
+    @endif
+    @if ($locate)
+        <x-jds::button variant="tertiary" size="sm" is-icon-only class="jds-map__control-button" data-jds-map-action="locate" aria-label="{{ $locateLabel }}" title="{{ $locateLabel }}"><svg aria-hidden="true" fill="none" viewBox="0 0 16 16" class="jds-map__control-icon" data-slot="map-control-icon"><path clip-rule="evenodd" d="M8.75 1.75a.75.75 0 0 0-1.5 0v.79A5.51 5.51 0 0 0 2.54 7.25h-.79a.75.75 0 0 0 0 1.5h.79a5.51 5.51 0 0 0 4.71 4.71v.79a.75.75 0 0 0 1.5 0v-.79a5.51 5.51 0 0 0 4.71-4.71h.79a.75.75 0 0 0 0-1.5h-.79a5.51 5.51 0 0 0-4.71-4.71zM8 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 2.25a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5" fill="currentColor" fill-rule="evenodd"></path></svg></x-jds::button>
+    @endif
+    @if ($fullscreen)
+        <x-jds::button variant="tertiary" size="sm" is-icon-only class="jds-map__control-button" data-jds-map-action="fullscreen" aria-label="{{ $fullscreenLabel }}" title="{{ $fullscreenLabel }}" aria-pressed="false"><svg aria-hidden="true" fill="none" viewBox="0 0 16 16" class="jds-map__control-icon" data-slot="map-control-icon"><path clip-rule="evenodd" d="M2.5 1.75a.75.75 0 0 0-.75.75v3a.75.75 0 0 0 1.5 0V4.31l2.22 2.22a.75.75 0 0 0 1.06-1.06L4.31 3.25H5.5a.75.75 0 0 0 0-1.5zm7.25.75a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75v3a.75.75 0 0 1-1.5 0V4.31l-2.22 2.22a.75.75 0 1 1-1.06-1.06l2.22-2.22H10.5a.75.75 0 0 1-.75-.75m-3.22 8.03a.75.75 0 0 0-1.06-1.06l-2.22 2.22V10.5a.75.75 0 0 0-1.5 0v3c0 .414.336.75.75.75h3a.75.75 0 0 0 0-1.5H4.31zm2.94-1.06a.75.75 0 0 1 1.06 0l2.22 2.22V10.5a.75.75 0 0 1 1.5 0v3a.75.75 0 0 1-.75.75h-3a.75.75 0 0 1 0-1.5h1.19z" fill="currentColor" fill-rule="evenodd"></path></svg></x-jds::button>
+    @endif
+    {{ $slot }}
+</div>

@@ -1,0 +1,452 @@
+.jds-prompt-input {
+  --jds-prompt-input-editor-min-height: calc(var(--jds-spacing) * 14);
+  --jds-prompt-input-toolbar-space: calc(var(--jds-spacing) * 14);
+  position: relative;
+  width: 100%;
+}
+
+:where(.jds-prompt-input, .jds-prompt-input *) { box-sizing: border-box; }
+
+.jds-prompt-input--sm {
+  --jds-prompt-input-editor-min-height: calc(var(--jds-spacing) * 12);
+  --jds-prompt-input-toolbar-space: calc(var(--jds-spacing) * 10);
+}
+
+.jds-prompt-input--lg {
+  --jds-prompt-input-editor-min-height: calc(var(--jds-spacing) * 18);
+}
+
+.jds-prompt-input__shell,
+.jds-prompt-input__queue {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+  border: var(--jds-field-border-width, 1px) solid var(--jds-field-border, var(--jds-border));
+  border-radius: calc(var(--jds-radius) * 2);
+  background-color: var(--jds-field-background, var(--jds-default));
+  transition: background-color 150ms var(--jds-ease-smooth), border-color 150ms var(--jds-ease-smooth), box-shadow 150ms var(--jds-ease-out);
+}
+
+.jds-prompt-input__shell {
+  --jds-chat-attachment-drop-surface: var(--jds-field-background, var(--jds-default));
+  display: flex;
+  flex-direction: column;
+}
+
+.jds-prompt-input__shell--secondary,
+.jds-prompt-input[data-variant="secondary"] .jds-prompt-input__queue {
+  background-color: var(--jds-default);
+}
+
+.jds-prompt-input__shell--secondary { --jds-chat-attachment-drop-surface: var(--jds-default); }
+
+@media (hover: hover) {
+  .jds-prompt-input__shell--primary:is(:hover, [data-hovered="true"]),
+  .jds-prompt-input[data-variant="primary"] .jds-prompt-input__queue:hover {
+    border-color: var(--jds-field-border-hover, var(--jds-border));
+  }
+
+  .jds-prompt-input__shell--secondary:is(:hover, [data-hovered="true"]) {
+    background-color: var(--jds-default-hover);
+  }
+}
+
+.jds-prompt-input:focus-within .jds-prompt-input__shell,
+.jds-prompt-input:focus-within .jds-prompt-input__queue {
+  border-color: var(--jds-field-border-focus, var(--jds-border));
+}
+
+.jds-prompt-input:focus-within .jds-prompt-input__shell--primary {
+  background-color: var(--jds-field-focus, var(--jds-field-background, var(--jds-default)));
+}
+
+.jds-prompt-input:focus-within .jds-prompt-input__shell--secondary { background-color: var(--jds-default); }
+
+.jds-prompt-input__shell:is([data-dragging="true"], [data-drop-target="true"], [data-drop-target="true"] *) {
+  border-color: var(--jds-accent);
+  border-style: dotted;
+  background-color: var(--jds-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--jds-accent);
+}
+
+.jds-prompt-input__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--jds-spacing);
+  min-height: 0;
+}
+
+.jds-prompt-input__attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--jds-spacing) * 2);
+  padding: calc(var(--jds-spacing) * 3) calc(var(--jds-spacing) * 3) var(--jds-spacing);
+}
+
+.jds-prompt-input__attachments:not(:has(> :not([hidden]))),
+.jds-prompt-input__attachments:has(> [data-chat-attachment-list]):not(:has([data-slot="chat-attachment"])) {
+  display: none;
+}
+
+.jds-prompt-input__textarea,
+.jds-prompt-input__token-input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: var(--jds-prompt-input-editor-min-height);
+  max-height: var(--prompt-input-max-height, 240px);
+  margin: 0 0 var(--jds-prompt-input-toolbar-space);
+  padding: calc(var(--jds-spacing) * 3) calc(var(--jds-spacing) * 3) calc(var(--jds-spacing) * 2);
+  overflow: auto;
+  border: 0;
+  border-radius: var(--jds-field-radius);
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--jds-field-foreground, var(--jds-foreground));
+  font: inherit;
+  line-height: 1.5;
+}
+
+.jds-prompt-input__textarea {
+  resize: none;
+  transition: height 100ms var(--jds-ease-out);
+}
+
+.jds-prompt-input__textarea::placeholder { color: var(--jds-field-placeholder, var(--jds-muted)); }
+.jds-prompt-input[data-pending="true"] :is(.jds-prompt-input__textarea:read-only, .jds-prompt-input__token-input[aria-readonly="true"]) {
+  opacity: var(--jds-disabled-opacity);
+}
+
+.jds-prompt-input__token-input {
+  position: relative;
+  padding-block-end: 0;
+  border-radius: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.jds-prompt-input__attachments:has(> :not([hidden])):not(:has(> [data-chat-attachment-list]:not(:has([data-slot="chat-attachment"]))))
+  + :is(.jds-prompt-input__textarea, .jds-prompt-input__token-input) {
+  padding-block-start: var(--jds-spacing);
+}
+
+@media (width >= 40rem) {
+  .jds-prompt-input__textarea,
+  .jds-prompt-input__token-input {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+
+.jds-prompt-input__token-input[data-empty]::before {
+  position: absolute;
+  color: var(--jds-field-placeholder, var(--jds-muted));
+  content: attr(data-placeholder);
+  pointer-events: none;
+}
+
+.jds-prompt-input__token {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding-inline: var(--jds-spacing);
+  border-radius: calc(var(--jds-radius) * 0.75);
+  background: var(--jds-accent-soft);
+  color: var(--jds-accent);
+  vertical-align: baseline;
+}
+
+.jds-prompt-input__token[data-selected] { background: var(--jds-accent); color: var(--jds-accent-foreground); }
+.jds-prompt-input__token[data-disabled] { opacity: 0.6; }
+
+.jds-prompt-input__token-suggestions {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  min-width: min(calc(var(--jds-spacing) * 56), 80svw);
+  max-width: min(22rem, 80svw);
+  margin: 0;
+  padding: var(--jds-spacing);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--jds-spacing);
+  border: 0;
+  border-radius: calc(var(--jds-radius) * 2);
+  color: var(--jds-overlay-foreground, var(--jds-foreground));
+  background: var(--jds-overlay);
+  box-shadow: var(--jds-overlay-shadow);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.jds-prompt-input__token-option {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--jds-spacing) * 2);
+  padding: calc(var(--jds-spacing) * 1.5) calc(var(--jds-spacing) * 2);
+  border-radius: calc(var(--jds-radius) * 2);
+  cursor: var(--jds-cursor-interactive);
+}
+
+.jds-prompt-input__token-option[aria-selected="true"] {
+  box-shadow: 0 0 0 2px var(--jds-background), 0 0 0 4px var(--jds-focus);
+}
+
+@media (hover: hover) {
+  .jds-prompt-input__token-option:hover { background: var(--jds-default); }
+}
+.jds-prompt-input__token-option[hidden] { display: none; }
+
+.jds-prompt-input__toolbar {
+  position: absolute;
+  inset-inline: calc(var(--jds-spacing) * 3);
+  bottom: calc(var(--jds-spacing) * 3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--jds-spacing) * 2);
+  cursor: default;
+}
+
+.jds-prompt-input__toolbar-start,
+.jds-prompt-input__toolbar-end {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--jds-spacing) * 2);
+}
+
+.jds-prompt-input__toolbar-end { margin-inline-start: auto; }
+
+.jds-prompt-input__footer {
+  margin: var(--jds-spacing) 0 0;
+  color: var(--jds-muted);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-align: center;
+}
+
+.jds-prompt-input .jds-button:is(.jds-prompt-input__action, .jds-prompt-input__send, [class*="jds-prompt-input__queue-item-"]) {
+  border-radius: calc(var(--jds-radius) * 3);
+}
+
+.jds-prompt-input__send { flex-shrink: 0; }
+.jds-prompt-input__send-state { display: none; }
+
+.jds-prompt-input__send[data-send-state="ready"] [data-send-icon="ready"],
+.jds-prompt-input__send[data-send-state="submitted"] [data-send-icon="submitted"],
+.jds-prompt-input__send[data-send-state="streaming"] [data-send-icon="streaming"],
+.jds-prompt-input__send[data-send-state="error"] [data-send-icon="error"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jds-prompt-input .jds-prompt-input__send .jds-prompt-input__send-icon { width: 1rem; height: 1rem; }
+.jds-prompt-input[data-disabled="true"] { opacity: 0.6; }
+.jds-prompt-input[data-pending="true"] .jds-prompt-input__shell { opacity: 0.95; }
+
+.jds-prompt-input__send[data-send-state="error"] {
+  --jds-button-bg: var(--jds-danger);
+  --jds-button-bg-hover: var(--jds-danger-hover);
+  --jds-button-fg: var(--jds-danger-foreground);
+}
+
+.jds-prompt-input[data-disabled="true"] .jds-prompt-input__shell { cursor: var(--jds-cursor-disabled); }
+.jds-prompt-input:not([data-disabled="true"]) .jds-prompt-input__shell { cursor: text; }
+
+.jds-prompt-input:is([data-layout="inline"], [data-layout="compact"]) .jds-prompt-input__shell {
+  border-radius: 1rem;
+  transition: background-color 150ms var(--jds-ease-smooth), border-color 150ms var(--jds-ease-smooth), box-shadow 150ms var(--jds-ease-out), border-radius 200ms var(--jds-ease-out), min-height 200ms var(--jds-ease-out);
+}
+
+.jds-prompt-input:is([data-layout="inline"], [data-layout="compact"]) :is(.jds-prompt-input__send, .jds-prompt-input__action) {
+  --jds-button-height: calc(var(--jds-spacing) * 8);
+}
+
+.jds-prompt-input:is([data-layout="inline"], [data-layout="compact"]:not([data-expanded])) .jds-prompt-input__shell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(calc(var(--jds-spacing) * 12), auto);
+  grid-template-areas: "attachments attachments attachments" "toolbar-start textarea toolbar-end";
+  min-height: calc(var(--jds-spacing) * 12);
+}
+
+.jds-prompt-input:is([data-layout="inline"], [data-layout="compact"]:not([data-expanded])):not([data-expanded]) .jds-prompt-input__shell {
+  border-radius: calc(var(--jds-radius) * 3);
+}
+
+.jds-prompt-input:is([data-layout="inline"], [data-layout="compact"]:not([data-expanded])) :is(.jds-prompt-input__content, .jds-prompt-input__toolbar, .jds-prompt-input__tokens) {
+  display: contents;
+}
+
+.jds-prompt-input:is([data-layout="inline"], [data-layout="compact"]:not([data-expanded])) .jds-prompt-input__attachments {
+  grid-area: attachments;
+}
+
+.jds-prompt-input:is([data-layout="inline"], [data-layout="compact"]:not([data-expanded])) :is(.jds-prompt-input__textarea, .jds-prompt-input__token-input) {
+  grid-area: textarea;
+  align-self: flex-start;
+  min-height: calc(var(--jds-spacing) * 12);
+  margin: 0;
+  padding: calc(var(--jds-spacing) * 3.5) calc(var(--jds-spacing) * 2);
+  transition: height 100ms var(--jds-ease-out), min-height 200ms var(--jds-ease-out);
+}
+
+.jds-prompt-input[data-layout="compact"]:not([data-expanded]) :is(.jds-prompt-input__textarea, .jds-prompt-input__token-input) {
+  align-self: center;
+  max-height: calc(var(--jds-spacing) * 12);
+  overflow-y: hidden;
+}
+
+.jds-prompt-input:is([data-layout="inline"], [data-layout="compact"]:not([data-expanded])) .jds-prompt-input__toolbar-start {
+  grid-area: toolbar-start;
+  height: calc(var(--jds-spacing) * 8);
+  padding-inline-start: calc(var(--jds-spacing) * 2);
+}
+
+.jds-prompt-input:is([data-layout="inline"], [data-layout="compact"]:not([data-expanded])) .jds-prompt-input__toolbar-end {
+  grid-area: toolbar-end;
+  height: calc(var(--jds-spacing) * 8);
+  padding-inline-end: calc(var(--jds-spacing) * 2);
+}
+
+.jds-prompt-input[data-layout="inline"] :is(.jds-prompt-input__toolbar-start, .jds-prompt-input__toolbar-end) {
+  align-self: flex-start;
+  margin-top: calc(var(--jds-spacing) * 2);
+}
+
+.jds-prompt-input[data-layout="compact"]:not([data-expanded]) :is(.jds-prompt-input__toolbar-start, .jds-prompt-input__toolbar-end) {
+  align-self: center;
+}
+
+.jds-prompt-input[data-layout="compact"][data-expanded] {
+  --jds-prompt-input-editor-min-height: calc(var(--jds-spacing) * 18);
+  --jds-prompt-input-toolbar-space: calc(var(--jds-spacing) * 12);
+}
+
+.jds-prompt-input[data-layout="compact"][data-expanded] .jds-prompt-input__shell {
+  min-height: calc(var(--jds-spacing) * 28);
+}
+
+.jds-prompt-input:has(> .jds-prompt-input__queue:not([hidden])) {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--jds-spacing) * 2);
+}
+
+.jds-prompt-input__queue { flex-shrink: 0; }
+
+.jds-prompt-input__queue-list {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: calc(var(--jds-spacing) * 40);
+  overflow: auto;
+}
+
+.jds-prompt-input__queue-list-items { margin: 0; padding: 0; list-style: none; }
+.jds-prompt-input__queue-list[data-axis="x"] .jds-prompt-input__queue-list-items { display: flex; }
+
+.jds-prompt-input__queue-item {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--jds-spacing) * 2);
+  min-width: 0;
+  padding: var(--jds-spacing) calc(var(--jds-spacing) * 2);
+}
+
+.jds-prompt-input__queue-item + .jds-prompt-input__queue-item {
+  border-top: 1px solid color-mix(in oklab, var(--jds-border) 50%, transparent);
+}
+
+.jds-prompt-input__queue-item[data-dragging="true"] { background: var(--jds-default); }
+
+.jds-prompt-input .jds-button.jds-prompt-input__queue-item-handle {
+  --jds-button-height: calc(var(--jds-spacing) * 7);
+  --jds-button-fg: var(--jds-muted);
+  width: calc(var(--jds-spacing) * 7);
+}
+
+.jds-prompt-input .jds-button.jds-prompt-input__queue-item-handle:not(:disabled) { cursor: grab; touch-action: none; }
+.jds-prompt-input .jds-button.jds-prompt-input__queue-item-handle:not(:disabled):active,
+.jds-prompt-input .jds-prompt-input__queue-item[data-dragging="true"] .jds-button.jds-prompt-input__queue-item-handle { cursor: grabbing; }
+
+.jds-prompt-input__queue-item-body {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: calc(var(--jds-spacing) * 2);
+  min-width: 0;
+}
+
+.jds-prompt-input__queue-item-body:has(.jds-prompt-input__queue-item-attachments) {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.jds-prompt-input__queue-item-icon { display: flex; flex-shrink: 0; color: var(--jds-muted); }
+.jds-prompt-input__queue-icon { width: 0.875rem; height: 0.875rem; }
+
+.jds-prompt-input__queue-item-content {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--jds-muted);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.jds-prompt-input__queue-item-description,
+.jds-prompt-input__queue-item-attachments-overflow {
+  margin: 0;
+  color: var(--jds-muted);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.jds-prompt-input__queue-item-actions,
+.jds-prompt-input__queue-item-attachments { display: flex; align-items: center; gap: calc(var(--jds-spacing) * 0.5); }
+.jds-prompt-input__queue-item-actions { flex-shrink: 0; }
+.jds-prompt-input__queue-item-attachments { flex-wrap: wrap; gap: var(--jds-spacing); }
+.jds-prompt-input__queue-item:has(> .jds-prompt-input__queue-item-attachments) { flex-wrap: wrap; }
+.jds-prompt-input__queue-item > .jds-prompt-input__queue-item-attachments { flex-basis: 100%; padding-inline-start: calc(var(--jds-spacing) * 9); }
+
+@media (hover: hover) {
+  .jds-prompt-input__queue[data-actions-visibility="hover"] .jds-prompt-input__queue-item-actions {
+    opacity: 0;
+    transition: opacity 150ms var(--jds-ease-out);
+  }
+
+  .jds-prompt-input__queue[data-actions-visibility="hover"] .jds-prompt-input__queue-item:is(:hover, :focus-within, :has([aria-expanded="true"], [data-open="true"])) .jds-prompt-input__queue-item-actions {
+    opacity: 1;
+  }
+}
+
+.jds-prompt-input__queue-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jds-prompt-input[data-layout] .jds-prompt-input__shell {
+    transition: background-color 150ms var(--jds-ease-smooth), border-color 150ms var(--jds-ease-smooth), box-shadow 150ms var(--jds-ease-out);
+  }
+
+  .jds-prompt-input :is(.jds-prompt-input__textarea, .jds-prompt-input__token-input, .jds-prompt-input__queue-item-actions) {
+    transition: none;
+  }
+}
+
+:is([data-reduce-motion="true"], [data-reduce-motion="true"] *) :is(.jds-prompt-input__shell, .jds-prompt-input__textarea, .jds-prompt-input__token-input, .jds-prompt-input__queue-item-actions) {
+  transition: none;
+}

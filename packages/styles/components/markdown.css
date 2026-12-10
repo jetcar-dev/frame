@@ -1,0 +1,49 @@
+/* HeroUI Pro Markdown visual reference, observed 2026-12-10. */
+.jds-markdown { width: 100%; min-width: 0; font-size: .875rem; line-height: 1.625; color: var(--jds-foreground); overflow-wrap: break-word; }
+.jds-markdown :is(p, h1, h2, h3, h4, ul, ol, blockquote, pre) { margin: 0; }
+.jds-markdown p { margin-bottom: calc(var(--jds-spacing) * 3); }
+.jds-markdown p:last-child { margin-bottom: 0; }
+.jds-markdown :is(h1,h2,h3,h4) { margin-top: calc(var(--jds-spacing) * 4); margin-bottom: calc(var(--jds-spacing) * 2); font-weight: 600; color: var(--jds-foreground); }
+.jds-markdown :is(h1,h2,h3,h4):first-child { margin-top: 0; }
+.jds-markdown h1 { font-size: 1.25rem; line-height: 1.75rem; }
+.jds-markdown h2 { font-size: 1.125rem; line-height: 1.75rem; }
+.jds-markdown h3 { font-size: .875rem; line-height: 1.25rem; }
+.jds-markdown h4 { font-size: inherit; line-height: inherit; }
+.jds-markdown :is(ul,ol) { margin-bottom: calc(var(--jds-spacing) * 3); list-style-position: inside; padding-inline-start: calc(var(--jds-spacing) * 2); }
+.jds-markdown :is(ul,ol)>:not(:last-child) { margin-bottom: var(--jds-spacing); }
+.jds-markdown :is(ul,ol):last-child { margin-bottom: 0; }
+.jds-markdown ul { list-style-type: disc; }
+.jds-markdown ul li::marker { color: color-mix(in oklab, var(--jds-muted) 40%, transparent); }
+.jds-markdown ol { list-style-type: decimal; }
+.jds-markdown li { line-height: 1.625; }
+.jds-markdown a { color: var(--jds-link); text-underline-offset: 2px; text-decoration: underline; }
+.jds-markdown blockquote { margin-block: calc(var(--jds-spacing) * 3); border-inline-start: 2px solid var(--jds-border); color: var(--jds-muted); padding-inline-start: calc(var(--jds-spacing) * 4); font-style: italic; }
+.jds-markdown hr { margin-block: calc(var(--jds-spacing) * 4); border: 0; border-top: 1px solid var(--jds-border); }
+.jds-markdown table { margin-bottom: calc(var(--jds-spacing) * 3); border-collapse: collapse; width: 100%; font-size: .875rem; line-height: 1.625; }
+.jds-markdown :is(th,td) { border: 1px solid var(--jds-border); padding: calc(var(--jds-spacing) * 2) calc(var(--jds-spacing) * 3); text-align: start; }
+.jds-markdown th { background: var(--jds-surface-secondary); font-weight: 500; }
+.jds-markdown__block { width: 100%; }
+.jds-markdown__inline-code { border-radius: calc(var(--jds-radius) * .5); background: var(--jds-default); padding: calc(var(--jds-spacing) * .5) calc(var(--jds-spacing) * 1.5); font-family: var(--jds-font-mono, 'JetBrains Mono', monospace); color: var(--jds-foreground); font-size: .875em; }
+.jds-markdown__code-language { font-size: .75rem; line-height: 1rem; color: var(--jds-muted); text-transform: uppercase; }
+.jds-markdown[data-animated="true"] .jds-markdown__word { animation: jds-markdown-enter 150ms ease both; }
+@keyframes jds-markdown-enter { from { opacity: 0; } to { opacity: 1; } }
+@media(prefers-reduced-motion:reduce) { .jds-markdown .jds-markdown__word { animation: none!important; } }
+[data-reduce-motion="true"] .jds-markdown .jds-markdown__word { animation: none!important; }
+
+/* Streamdown's default typography is separate from the compact Markdown style. */
+.jds-markdown--stream { font-size: 1rem; line-height: 1.5; }
+.jds-markdown--stream > .jds-markdown__block { display: contents; }
+.jds-markdown--stream :is(h1,h2,h3,h4) { margin-top: 24px; margin-bottom: 8px; }
+.jds-markdown--stream h1 { font-size: 30px; line-height: 36px; }
+.jds-markdown--stream h2 { font-size: 24px; line-height: 32px; }
+.jds-markdown--stream h3 { font-size: 20px; line-height: 28px; }
+.jds-markdown--stream h4 { font-size: 18px; line-height: 28px; }
+.jds-markdown--stream p:last-child, .jds-markdown--stream :is(ul,ol):last-child { margin-bottom: 16px; }
+.jds-markdown--stream :is(ul,ol) { padding-inline-start: 0; }
+.jds-markdown--stream li { padding-block: 4px; line-height: 24px; }
+.jds-markdown--stream :is(ul,ol)>:not(:last-child) { margin-bottom: 0; }
+.jds-markdown--stream ul li::marker { color: currentColor; }
+.jds-markdown--stream li :is(ul,ol) { padding-inline-start: 24px; }
+
+.jds-markdown__caret { display:inline-block; width:.5em; height:1em; margin-inline-start:.15em; background:currentColor; vertical-align:-.1em; }
+.jds-markdown[data-caret="bar"] .jds-markdown__caret {width:2px}

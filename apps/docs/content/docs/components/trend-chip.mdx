@@ -1,0 +1,63 @@
+---
+title: Trend Chip
+description: 지표의 증감 방향을 화살표, 수치와 비교 문구로 표시합니다.
+---
+
+## Usage
+
+표시할 수치는 기본 슬롯에 넣고, `trend`로 방향을 정하세요. `up`은 상승, `down`은 하락, `neutral`은 변화 없음을 나타냅니다. 컴포넌트는 부호나 백분율을 계산하지 않습니다.
+
+<TrendChipExample name="usage" label="상승, 하락, 변화 없음" />
+
+## Anatomy
+
+```blade
+<x-jds::trend-chip trend="up">
+    <x-slot:prefix>+</x-slot:prefix>
+    3.3%
+    <x-slot:suffix>지난달 대비</x-slot:suffix>
+</x-jds::trend-chip>
+```
+
+## Variants
+
+`variant`로 `primary`, `secondary`, `tertiary`, `soft` 중 하나를 선택합니다. 방향별 색상은 유지되고 배경 강조가 달라집니다.
+
+<TrendChipExample name="variants" label="네 가지 변형과 방향" />
+
+## Sizes
+
+`size`의 기본값은 `sm`입니다. 더 큰 라벨 옆에서는 `md` 또는 `lg`를 사용할 수 있습니다.
+
+<TrendChipExample name="sizes" label="Trend Chip 크기" />
+
+## Prefix and Suffix
+
+숫자 앞에는 통화 기호를, 뒤에는 비교 기간처럼 짧은 문구를 넣을 수 있습니다.
+
+<TrendChipExample name="prefix-and-suffix" label="수치 앞뒤에 기호와 설명 표시" />
+
+## Tabular Numbers
+
+값의 숫자에는 기본으로 `tabular-nums`가 적용됩니다. `:tabular-nums="true"`를 지정하면 접두사와 접미사에 있는 숫자에도 적용됩니다.
+
+<TrendChipExample name="tabular-nums" label="숫자 폭을 맞춘 증감률" />
+
+## Custom Icons
+
+`indicator` 슬롯에 SVG를 전달하면 기본 화살표를 바꿀 수 있습니다. 아무 내용이 없는 슬롯을 전달하면 화살표를 숨깁니다. 아이콘 자체는 장식이며, 색상이나 아이콘 없이도 의미를 알 수 있는 값을 제공하세요.
+
+<TrendChipExample name="custom-indicator" label="사용자 정의 화살표와 상태 아이콘" />
+
+## API Reference
+
+| 속성·슬롯 | 기본값 | 설명 |
+| --- | --- | --- |
+| `trend` | `up` | `up`, `down`, `neutral`. 루트의 `data-trend`에 방향이 표시됩니다. |
+| `size` | `sm` | `sm`, `md`, `lg` |
+| `variant` | `soft` | `primary`, `secondary`, `soft`, `tertiary` |
+| `radius` | — | [Chip](/docs/components/chip)의 범위에서 모서리 반경을 지정합니다. |
+| `tabular-nums` | `false` | 앞뒤 문구까지 숫자 폭을 맞춥니다. |
+| `indicator`, `prefix`, `suffix` | — | 각각 아이콘, 값 앞 문구, 값 뒤 문구의 이름 슬롯입니다. |
+
+루트는 `span`이고 `id`, `class`, `aria-*`, `data-*`는 이 요소로 전달됩니다. 스타일은 `jds-trend-chip`, `jds-trend-chip__indicator`, `jds-trend-chip__value`, `jds-trend-chip__prefix`, `jds-trend-chip__suffix`로 지정할 수 있습니다.

@@ -1,30 +1,21 @@
 ---
 title: 테마
 icon: Palette
-description: CSS 변수와 BEM 클래스로 JET의 색상과 컴포넌트 스타일을 조정하는 방법
+description: 라이트·다크 모드를 적용하고 앱 CSS에서 Frame 테마를 조정합니다.
 ---
 
-JET의 테마는 CSS 변수와 BEM 클래스로 색상부터 컴포넌트 스타일을 조정합니다. 이 문서는 Blade 레이아웃과 일반 CSS로 구성하는 테마 예제를 제공합니다.
+Frame 테마는 CSS 변수로 색상, 간격, 모서리와 글꼴을 정의합니다. Blade 컴포넌트는 활성 테마의 값을 읽습니다. [설치](/docs/getting-started/installation)에서 Frame을 연결한 다음 공통 레이아웃과 앱 CSS에서 설정하세요.
 
-## 동작 방식
+## 라이트·다크 적용하기
 
-기본 테마는 `:root`에 정의하고, `data-jds-theme`으로 모드별 값을 지정합니다. Blade가 출력하는 BEM 클래스는 해당 영역의 CSS 변수를 참조합니다. 기본 스타일, 테마, 컴포넌트, 앱 재정의의 우선순위는 CSS 레이어로 정합니다.
-
-기존 테마를 가져올 때는 `data-theme="dark"` 또는 `.dark` 대신 `data-jds-theme="dark"`를 사용하고, `--accent`처럼 공통 테마 값을 재정의하던 CSS는 `--jds-accent`로 바꿉니다. `data-scrollbar`와 `data-vibrant-palette`도 각각 `data-jds-scrollbar`, `data-jds-vibrant-palette`로 바꿉니다. 공개 `data-slot`은 바뀌지 않습니다.
-
-- `--jds-accent`, `--jds-surface`처럼 접미사가 없는 색상 변수는 배경에 사용합니다.
-- `--jds-accent-foreground`, `--jds-surface-foreground`처럼 `-foreground`로 끝나는 변수는 해당 배경 위의 텍스트와 아이콘에 사용합니다.
-- `-hover`와 `-soft` 등 상태와 강조 강도는 테마의 기본 색상에서 파생할 수 있습니다.
-
-## 빠른 시작
-
-**테마 적용하기**
-
-Blade 레이아웃의 `<html>`에 `data-jds-theme`를 지정합니다. 다음은 서버에서 전달한 값이 `dark`인 경우 다크 테마를 적용하는 예입니다.
+Blade 레이아웃의 `<html>`에서 `data-jds-theme` 값을 `light` 또는 `dark`로 설정하세요. 속성을 생략하면 기본 라이트 테마가 적용됩니다. 아래 예제는 서버에서 받은 `$theme`을 사용합니다.
 
 ```blade
 <!doctype html>
 <html lang="ko" data-jds-theme="{{ ($theme ?? 'light') === 'dark' ? 'dark' : 'light' }}">
+    <head>
+        <link rel="stylesheet" href="{{ asset('css/app-theme.css') }}">
+    </head>
     <body class="app-shell">
         {{ $slot }}
     </body>
@@ -33,371 +24,113 @@ Blade 레이아웃의 `<html>`에 `data-jds-theme`를 지정합니다. 다음은
 
 ```css
 .app-shell {
-  background-color: var(--jds-background);
+  color-scheme: var(--jds-color-scheme);
+  background: var(--jds-background);
   color: var(--jds-foreground);
 }
 ```
 
-**모드 전환하기**
+테마 전환 UI를 제공할 때는 브라우저에서 `document.documentElement.dataset.jdsTheme`를 바꿀 수 있습니다. 새로고침 후에도 선택값을 적용하려면 사용자 설정에 저장하고 서버가 다음 레이아웃을 렌더링할 때 사용하세요.
 
-```html
-<!-- Light -->
-<html lang="ko" data-jds-theme="light">
+## 앱의 강조색 바꾸기
 
-<!-- Dark -->
-<html lang="ko" data-jds-theme="dark">
-```
-
-**브라우저에서 전환하기**
-
-앱에서 제공하는 전환 버튼을 클릭하면 루트의 `data-jds-theme`를 바꿀 수 있습니다. 서버에서 선택값을 관리한다면 다음 렌더링에도 같은 값이 전달되게 합니다.
-
-```html
-<button type="button" id="theme-toggle">Light / Dark 전환</button>
-```
-
-```js
-const root = document.documentElement;
-
-document.querySelector('#theme-toggle')?.addEventListener('click', () => {
-  root.dataset.jdsTheme = root.dataset.jdsTheme === 'dark' ? 'light' : 'dark';
-});
-```
-
-**색상 덮어쓰기**
-
-기본 테마를 불러온 뒤 앱에서 필요한 색상을 지정합니다. 배경을 바꾸면 기존 전경색과의 대비를 확인합니다. 다른 토큰은 [색상](/docs/getting-started/colors)에서 확인할 수 있습니다.
+아래는 기본 테마 위에 앱의 강조색을 적용하는 예입니다. 앱 CSS의 최상위에서 토큰을 재정의하세요.
 
 ```css
 :root {
-  --jds-accent: oklch(0.7 0.25 260);
-  --jds-success: oklch(0.65 0.15 155);
-}
-```
-
-**새 테마 정의하기**
-
-아래 Ocean 예시는 라이트와 다크의 배경, 전경, 강조색, 입력 필드와 상태색을 정의합니다. 두 모드는 기본 테마의 공통 변수도 함께 사용합니다.
-
-<details className="docs-code-details">
-<summary>Ocean 테마 코드 보기</summary>
-
-```css
-/* themes/ocean.css */
-[data-jds-theme="ocean"] {
-  --jds-color-scheme: light;
-  --jds-background: oklch(0.985 0.015 225);
-  --jds-foreground: var(--jds-eclipse);
-  --jds-surface: var(--jds-white);
-  --jds-surface-foreground: var(--jds-foreground);
-  --jds-overlay: var(--jds-white);
-  --jds-overlay-foreground: var(--jds-foreground);
-  --jds-muted: oklch(0.5517 0.0138 285.94);
-  --jds-default: oklch(94% 0.001 286.375);
-  --jds-default-foreground: var(--jds-eclipse);
-  --jds-accent: oklch(0.45 0.15 230);
-  --jds-accent-foreground: var(--jds-snow);
-  --jds-field-background: var(--jds-white);
-  --jds-field-foreground: var(--jds-eclipse);
-  --jds-warning: oklch(0.7819 0.1585 72.33);
-  --jds-danger: oklch(0.6532 0.2328 25.74);
-  --jds-border: oklch(0.5 0.06 230 / 22%);
-  --jds-separator: oklch(92% 0.004 286.32);
-}
-
-[data-jds-theme="ocean-dark"] {
-  --jds-color-scheme: dark;
-  --jds-background: oklch(0.14 0.02 230);
-  --jds-foreground: var(--jds-snow);
-  --jds-surface: var(--jds-eclipse);
-  --jds-surface-foreground: var(--jds-foreground);
-  --jds-overlay: oklch(0.22 0.0059 285.89);
-  --jds-overlay-foreground: var(--jds-foreground);
-  --jds-muted: oklch(70.5% 0.015 286.067);
-  --jds-default: oklch(27.4% 0.006 286.033);
-  --jds-default-foreground: var(--jds-snow);
-  --jds-accent: oklch(0.86 0.08 230);
-  --jds-accent-foreground: var(--jds-eclipse);
-  --jds-field-background: var(--jds-default);
-  --jds-field-foreground: var(--jds-foreground);
-  --jds-warning: oklch(0.8203 0.1388 76.34);
-  --jds-danger: oklch(0.594 0.1967 24.63);
-  --jds-border: oklch(22% 0.006 286.033);
-  --jds-separator: oklch(22% 0.006 286.033);
-}
-
-[data-jds-theme="ocean"],
-[data-jds-theme="ocean-dark"] {
-  --jds-field-placeholder: var(--jds-muted);
-  --jds-success: oklch(0.7329 0.1935 150.81);
-  --jds-success-foreground: var(--jds-eclipse);
-  --jds-warning-foreground: var(--jds-eclipse);
-  --jds-danger-foreground: var(--jds-snow);
-  --jds-focus: var(--jds-accent);
-  --jds-link: var(--jds-accent);
-}
-```
-
-</details>
-
-**새 테마 불러오기**
-
-```css
-@layer base, theme, components, overrides;
-
-@import "./themes/default.css" layer(theme);
-@import "./themes/ocean.css" layer(theme);
-```
-
-**새 테마 적용하기**
-
-```html
-<!-- Ocean Light -->
-<html lang="ko" data-jds-theme="ocean">
-
-<!-- Ocean Dark -->
-<html lang="ko" data-jds-theme="ocean-dark">
-```
-
-`--jds-color-scheme`은 Frame 내부 브라우저 기본 컨트롤과 스크롤바에 적용됩니다. 기존 앱의 `color-scheme`은 바꾸지 않습니다.
-
-## 컴포넌트 사용자 정의
-
-여러 컴포넌트가 함께 쓰는 값은 테마 변수에서 바꾸고, 특정 컴포넌트만 바꿀 때는 BEM 클래스에 규칙을 추가합니다. 아래 클래스는 기본 블록, 변형, 하위 요소를 각각 수정하는 예입니다.
-
-```css
-@layer overrides {
-  .jds-button {
-    font-weight: 600;
-  }
-
-  .jds-button--primary {
-    background-color: var(--jds-accent);
-    color: var(--jds-accent-foreground);
-  }
-
-  .jds-button--primary:hover {
-    background-color: var(--jds-accent-hover);
-  }
-
-  .jds-accordion__trigger {
-    font-size: 1.125rem;
-    font-weight: 700;
-  }
-}
-```
-
-## CSS 불러오기
-
-다음은 앱에서 CSS 파일을 구성하는 예시입니다. 상대 경로는 앱의 파일 위치에 맞춰 지정합니다.
-
-**전체 불러오기**
-
-모든 스타일을 묶은 진입 파일을 사용합니다.
-
-```css
-@import "./styles/index.css";
-```
-
-**선택 불러오기**
-
-기본 스타일과 테마에 필요한 컴포넌트만 추가합니다. 앱에서 바꿀 규칙은 같은 순서로 선언된 `overrides` 레이어에 둡니다.
-
-```css
-/* app.css */
-@layer base, theme, components, overrides;
-
-@import "./base.css" layer(base);
-@import "./themes/default.css" layer(theme);
-@import "./components/button.css" layer(components);
-@import "./components/accordion.css" layer(components);
-```
-
-**컴포넌트 스타일 직접 정의하기 (Headless)**
-
-```css
-@layer base, theme, components;
-
-@import "./base.css" layer(base);
-@import "./themes/default.css" layer(theme);
-
-@layer components {
-  .jds-button {
-    border-radius: var(--jds-radius);
-    background-color: var(--jds-default);
-    color: var(--jds-default-foreground);
-  }
-}
-```
-
-## 사용자 정의 색상 추가
-
-새 색상 역할은 라이트·다크 각각에 배경과 전경을 함께 정의합니다. Blade에서 출력하는 클래스는 테마에 관계없이 동일합니다.
-
-```css
-:root,
-[data-jds-theme="light"] {
-  --info: oklch(0.6 0.15 210);
-  --info-foreground: oklch(0.98 0 0);
+  --jds-accent: oklch(0.46 0.16 275);
+  --jds-accent-foreground: var(--jds-white);
 }
 
 [data-jds-theme="dark"] {
-  --info: oklch(0.7 0.12 210);
-  --info-foreground: oklch(0.15 0 0);
-}
-
-.notice--info {
-  background-color: var(--info);
-  color: var(--info-foreground);
+  --jds-accent: oklch(0.78 0.13 275);
+  --jds-accent-foreground: var(--jds-eclipse);
 }
 ```
 
+배경과 전경을 함께 바꾸면 해당 값을 사용하는 파생 변수도 새 색으로 계산됩니다. 두 모드에서 기본, 호버, 포커스, 옅은 배경 상태의 글자 대비를 확인하세요.
+
+새 배경과 전경 쌍을 추가할 때는 [색상 사용자 정의](/docs/getting-started/colors#색상-사용자-정의) 예제를 참고하세요.
+
+## 특정 컴포넌트 바꾸기
+
+앱 클래스에 CSS 변수를 설정하면 해당 요소와 그 하위 영역에 적용됩니다. 예를 들어 주문 관리 화면에서만 카드의 모서리를 크게 만들 수 있습니다.
+
 ```blade
-<p class="notice--info">{{ $message }}</p>
+<x-jds::card class="order-card">
+    <x-jds::card.header>
+        <x-jds::card.title>주문 내역</x-jds::card.title>
+    </x-jds::card.header>
+</x-jds::card>
+```
+
+```css
+.order-card {
+  --jds-radius: 0.75rem;
+}
+```
+
+앱 전역에 적용할 값은 `:root`, 모드별 값은 `[data-jds-theme]`의 해당 모드, 특정 인스턴스의 값은 그 인스턴스의 앱 클래스에 지정하세요.
+
+## CSS 레이어 순서 정하기
+
+Frame 스타일은 컴포넌트를 사용한 페이지에 자동으로 연결되며 `jds-theme`, `jds-base`, `jds-components` 레이어를 사용합니다. 앱의 레이어 없는 일반 선언은 Frame 레이어보다 우선합니다. 앱에서도 레이어를 쓰는 경우 앱 CSS의 첫 부분에서 순서를 지정하세요.
+
+```css
+@layer jds-theme, jds-base, jds-components, app;
+
+@layer app {
+  .app-shell {
+    padding: calc(var(--jds-spacing) * 4);
+  }
+}
 ```
 
 ## 변수 레퍼런스
 
-| 구분 | 예시 | 역할 |
-| --- | --- | --- |
-| 기본 변수 | `--jds-white`, `--black`, `--jds-spacing`, `--jds-radius` | 공통 색상과 스타일 단위 |
-| 테마 변수 | `--jds-background`, `--jds-surface`, `--jds-field-background`, `--jds-scrollbar-thumb` | 모드별 배경, 컨테이너, 입력 필드, 스크롤바 |
-| 파생 변수 | `--jds-accent-hover`, `--jds-accent-soft`, `--jds-separator-secondary` | 기본 토큰을 조합해 만든 상태와 대비 단계 |
+| 적용 대상 | 변수 |
+| --- | --- |
+| 화면 바탕과 본문 | `--jds-background`, `--jds-foreground` |
+| 카드와 패널 | `--jds-surface`, `--jds-surface-foreground` |
+| 주요 동작과 키보드 포커스 | `--jds-accent`, `--jds-accent-foreground`, `--jds-focus` |
+| 양식 필드 | `--jds-field-background`, `--jds-field-foreground`, `--jds-field-radius` |
+| 간격과 모서리 | `--jds-spacing`, `--jds-radius` |
+| 글꼴 | `--jds-font-sans` |
 
-<details className="docs-code-details">
-<summary>CSS 변수 연결 예제 보기</summary>
-
-```css
-[data-jds-theme="light"] {
-  --jds-field-background: var(--jds-white);
-  --jds-field-foreground: var(--jds-foreground);
-  --jds-field-border: transparent;
-  --jds-field-hover: color-mix(in oklab, var(--jds-field-background) 90%, var(--jds-field-foreground));
-  --jds-field-focus: var(--jds-field-background);
-}
-
-.jds-input {
-  background-color: var(--jds-field-background);
-  color: var(--jds-field-foreground);
-  border-color: var(--jds-field-border);
-}
-
-.jds-input:hover {
-  background-color: var(--jds-field-hover);
-}
-
-.jds-input:focus-visible {
-  background-color: var(--jds-field-focus);
-  outline: 2px solid var(--jds-focus);
-}
-```
-
-</details>
-
-입력 필드의 배경, 테두리, hover, focus를 조정할 때는 `--field-*` 변수를 사용합니다. 카드 같은 컨테이너는 `--jds-surface`를 참조합니다. 토큰의 이름과 역할은 [색상](/docs/getting-started/colors)에 정리되어 있습니다.
+색상 토큰의 전체 역할과 색 견본은 [색상](/docs/getting-started/colors)에서 확인하세요.
 
 ## 스크롤바
 
-테이블, 팝오버, 드로어의 스크롤 영역에 같은 스타일을 적용할 수 있습니다. `data-jds-scrollbar`는 문서 루트, 컴포넌트 루트, 개별 스크롤 영역에 지정할 수 있습니다. CSS 변수를 상속받는 스크롤 영역에 해당 설정이 적용됩니다.
+Frame의 스크롤 영역에는 `data-jds-scrollbar`를 설정할 수 있습니다. 상위 요소에 설정한 값은 그 하위 영역에도 적용됩니다.
 
-| 값 | 동작 |
+| 값 | 표시 방식 |
 | --- | --- |
-| `thin` 또는 생략 | 테마 색을 사용하는 얇은 스크롤바 |
+| `thin` | 테마 색상을 사용하는 얇은 스크롤바 |
 | `default` | 브라우저 기본 스크롤바 |
 | `none` | 스크롤바를 숨기고 스크롤 동작은 유지 |
 
-```html
-<html data-jds-scrollbar="default">
-  <body>
-    <main data-jds-scrollbar="thin">
-      <div class="scroll-area">...</div>
-      <div class="scroll-area" data-jds-scrollbar="none">...</div>
-    </main>
-  </body>
-</html>
+앱에서 만든 스크롤 영역에도 Frame의 스크롤바 변수를 연결할 수 있습니다.
+
+```blade
+<div class="order-history" data-jds-scrollbar="thin">
+    {{ $slot }}
+</div>
 ```
 
-**테마 변수**
-
-| 변수 | 역할과 기본값 |
-| --- | --- |
-| `--jds-scrollbar-thumb` | 손잡이 색상. `--jds-foreground`를 투명색에 15% 섞은 값 |
-| `--jds-scrollbar-track` | 트랙 색상. 기본값은 `transparent` |
-| `--jds-scrollbar-gutter` | 스크롤바 공간. 기본값은 `auto` |
-| `--jds-scrollbar-width` | 스크롤바 너비. 기본값은 `thin` |
-| `--jds-scrollbar-color` | 손잡이와 트랙 색상 쌍 |
-
-**전역 설정과 개별 스크롤 영역**
-
-`:root` 또는 각 테마에서 기본값을 정하고, 직접 만든 스크롤 영역에 `.scroll-area`를 적용합니다.
-
 ```css
-:root {
-  --jds-scrollbar-thumb: color-mix(in oklch, var(--jds-foreground) 15%, transparent);
-  --jds-scrollbar-track: transparent;
-  --jds-scrollbar-width: thin;
-  --jds-scrollbar-gutter: auto;
-  --jds-scrollbar-color: var(--jds-scrollbar-thumb) var(--jds-scrollbar-track);
-}
-
-.scroll-area {
+.order-history {
+  max-block-size: 16rem;
   overflow: auto;
   scrollbar-width: var(--jds-scrollbar-width);
   scrollbar-color: var(--jds-scrollbar-color);
   scrollbar-gutter: var(--jds-scrollbar-gutter);
 }
-
-[data-jds-scrollbar="thin"] {
-  --jds-scrollbar-width: thin;
-  --jds-scrollbar-color: var(--jds-scrollbar-thumb) var(--jds-scrollbar-track);
-  --jds-scrollbar-gutter: auto;
-}
-
-[data-jds-scrollbar="default"],
-[data-jds-scrollbar="none"] {
-  --jds-scrollbar-color: auto;
-  --jds-scrollbar-gutter: auto;
-}
-
-[data-jds-scrollbar="default"] {
-  --jds-scrollbar-width: auto;
-}
-
-[data-jds-scrollbar="none"] {
-  --jds-scrollbar-width: none;
-}
 ```
 
-`none`을 선택할 때는 키보드와 터치로 내용을 계속 탐색할 수 있는지 확인합니다. 레이아웃이 스크롤바 등장으로 흔들릴 때는 `--jds-scrollbar-gutter: stable`을 적용할 수 있습니다.
+## 선명한 상태색
 
-## Vibrant Palette
-
-기본 Soft 전경은 상태색과 기본 전경색을 섞어 대비를 높입니다. 문서 루트에 `data-jds-vibrant-palette="true"`를 지정하면 아래 CSS가 Accent, Success, Warning, Danger의 Soft 전경에 상태색을 92%씩 적용합니다.
+문서 루트에 `data-jds-vibrant-palette="true"`를 지정하면 Accent, Success, Warning, Danger의 옅은 배경에 쓰이는 전경색에서 각 상태색의 비율이 92%로 높아집니다. 적용한 뒤 양쪽 테마에서 상태 텍스트의 대비를 확인하세요.
 
 ```html
 <html lang="ko" data-jds-vibrant-palette="true">
 ```
-
-```css
-[data-jds-vibrant-palette="true"] {
-  --jds-accent-soft-foreground: color-mix(in oklab, var(--jds-accent) 92%, var(--jds-foreground));
-  --jds-success-soft-foreground: color-mix(in oklab, var(--jds-success) 92%, var(--jds-foreground));
-  --jds-warning-soft-foreground: color-mix(in oklab, var(--jds-warning) 92%, var(--jds-foreground));
-  --jds-danger-soft-foreground: color-mix(in oklab, var(--jds-danger) 92%, var(--jds-foreground));
-}
-```
-
-| 모드 | Soft 전경을 만드는 방식 |
-| --- | --- |
-| 기본 | 테마와 상태색에 따라 혼합 비율을 조정해 대비 확보 |
-| Vibrant | 상태색 92%와 기본 전경색 8%를 혼합 |
-
-> Vibrant Palette는 색상을 더 선명하게 표현하는 만큼 일부 조합의 대비를 낮출 수 있습니다. 특히 밝은 Accent를 쓸 때는 라이트·다크 양쪽에서 Soft 배경과 텍스트의 대비를 확인합니다.
-
-## 관련 문서
-
-- [색상](/docs/getting-started/colors)
-- [스타일링](/docs/getting-started/styling)
-- [디자인 원칙](/docs/getting-started/design-principles)
-- [BEM 방법론](https://bem.info/en/methodology/)
-- [OKLCH 색상 도구](https://oklch.com/)

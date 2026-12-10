@@ -1,0 +1,14 @@
+/* Reset on every supported surface so a wrapper's radius does not leak into nested controls. */
+:where(.jds-button, .jds-card, .jds-chip, .jds-input, .jds-textarea, .jds-select__trigger, .jds-autocomplete__trigger, .jds-modal__dialog) {
+  --jds-radius-scale: 1;
+}
+
+.jds-radius-none { --jds-radius-scale: 0; }
+.jds-radius-sm { --jds-radius-scale: .5; }
+.jds-radius-md { --jds-radius-scale: 1; }
+.jds-radius-lg { --jds-radius-scale: 1.5; }
+
+/* Pill-shaped controls use their original radius as lg. */
+:is(.jds-button, .jds-chip).jds-radius-sm { --jds-radius-scale: calc(1 / 3); }
+:is(.jds-button, .jds-chip).jds-radius-md { --jds-radius-scale: .5; }
+:is(.jds-button, .jds-chip).jds-radius-lg { --jds-radius-scale: 1; }

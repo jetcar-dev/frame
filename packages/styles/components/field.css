@@ -3,14 +3,14 @@
   --jds-field-fill: var(--jds-field-background, var(--jds-default));
   --jds-field-fill-hover: var(--jds-field-hover);
   --jds-field-fill-focus: var(--jds-field-focus);
-  --jds-field-shadow: var(--jds-field-shadow);
+  --jds-field-rest-shadow: var(--jds-field-shadow, 0 0 0 0 transparent);
   --jds-field-ring: 0 0 0 0 transparent;
 
   box-sizing: border-box;
   margin: 0;
-  padding: calc(var(--jds-spacing) * 2) calc(var(--jds-spacing) * 3);
+  padding: var(--jds-field-padding-y, calc(var(--jds-spacing) * 2)) var(--jds-field-padding-x, calc(var(--jds-spacing) * 3));
   border: var(--jds-field-border-width, var(--jds-border-width)) solid var(--jds-field-border);
-  border-radius: var(--jds-field-radius);
+  border-radius: calc(var(--jds-field-radius) * var(--jds-radius-scale, 1));
   background-color: var(--jds-field-fill);
   color: var(--jds-field-foreground, var(--jds-foreground));
   font: inherit;
@@ -20,7 +20,8 @@
   font-size: 1rem;
   letter-spacing: inherit;
   line-height: 1.5;
-  box-shadow: var(--jds-field-shadow);
+  /* Keep the ring in the same slot so it never animates from the resting shadow. */
+  box-shadow: var(--jds-field-ring), var(--jds-field-rest-shadow);
   outline: none;
   transition:
     background-color 150ms var(--jds-ease-smooth),
@@ -44,12 +45,48 @@
   --jds-field-fill: var(--jds-default);
   --jds-field-fill-hover: var(--jds-default-hover);
   --jds-field-fill-focus: var(--jds-default);
-  --jds-field-shadow: 0 0 0 0 transparent;
-  box-shadow: none;
+  --jds-field-rest-shadow: 0 0 0 0 transparent;
 }
 
 :is(.jds-input--full-width, .jds-textarea--full-width) {
   width: 100%;
+}
+
+:is(.jds-input--sm, .jds-textarea--sm) {
+  --jds-field-padding-y: calc(var(--jds-spacing) * 1.5);
+  --jds-field-padding-x: calc(var(--jds-spacing) * 2.5);
+}
+
+:is(.jds-input--lg, .jds-textarea--lg) {
+  --jds-field-padding-y: calc(var(--jds-spacing) * 3);
+  --jds-field-padding-x: calc(var(--jds-spacing) * 4);
+}
+
+:is(.jds-input--outline, .jds-textarea--outline) {
+  --jds-field-fill: transparent;
+  --jds-field-fill-hover: color-mix(in oklab, var(--jds-default) 60%, transparent);
+  --jds-field-fill-focus: transparent;
+}
+
+:is(.jds-input--outline, .jds-textarea--outline, .jds-input--bordered) {
+  --jds-field-rest-shadow: 0 0 0 0 transparent;
+  --jds-field-border: var(--jds-border);
+  --jds-field-border-width: var(--jds-border-width);
+  --jds-field-border-hover: color-mix(in oklab, var(--jds-border) 85%, var(--jds-field-foreground));
+  --jds-field-border-focus: var(--jds-focus);
+  --jds-field-focus-ring: 0 0 0 0 transparent;
+  --jds-field-invalid-focus-ring: 0 0 0 0 transparent;
+}
+
+:is(.jds-input--outline, .jds-input--bordered) {
+  --jds-field-border-width: 2px;
+  --jds-field-border: color-mix(in oklab, var(--jds-border) 60%, var(--jds-field-foreground, var(--jds-foreground)));
+  --jds-field-border-hover: color-mix(in oklab, var(--jds-field-border) 85%, var(--jds-field-foreground, var(--jds-foreground)));
+
+  /* Keep the text inset and outer height the same across Input variants. */
+  padding:
+    calc(var(--jds-field-padding-y, var(--jds-spacing) * 2) - var(--jds-field-border-width))
+    calc(var(--jds-field-padding-x, var(--jds-spacing) * 3) - var(--jds-field-border-width));
 }
 
 @media (hover: hover) {
@@ -62,9 +99,8 @@
 
 :is(.jds-input, .jds-textarea):is(:focus, [data-focused="true"]) {
   --jds-field-fill: var(--jds-field-fill-focus);
-  --jds-field-ring: 0 0 0 2px var(--jds-focus);
+  --jds-field-ring: var(--jds-field-focus-ring, 0 0 0 2px var(--jds-focus));
   border-color: var(--jds-field-border-focus);
-  box-shadow: var(--jds-field-ring), var(--jds-field-shadow);
 }
 
 :is(.jds-input, .jds-textarea):where([data-invalid="true"], [aria-invalid]:not([aria-invalid="false"], [aria-invalid=""])) {
@@ -76,8 +112,18 @@
   :focus, :focus-visible, :focus-within,
   [data-focused="true"], [data-focus-visible="true"], [data-focus-within="true"]
 ) {
-  --jds-field-ring: 0 0 0 2px var(--jds-danger);
-  box-shadow: var(--jds-field-ring), var(--jds-field-shadow);
+  --jds-field-ring: var(--jds-field-invalid-focus-ring, 0 0 0 2px var(--jds-danger));
+  /* The danger ring already identifies the focused field. */
+  outline-color: transparent;
+}
+
+:is(.jds-input--outline, .jds-textarea--outline, .jds-input--bordered):where(
+  [data-invalid="true"], [aria-invalid]:not([aria-invalid="false"], [aria-invalid=""])
+) {
+  --jds-field-border: var(--jds-danger);
+  --jds-field-border-hover: var(--jds-danger);
+  --jds-field-border-focus: var(--jds-danger);
+  outline: none;
 }
 
 :is(.jds-input, .jds-textarea):is(:disabled, [data-disabled="true"], [aria-disabled="true"]) {
@@ -88,7 +134,7 @@
 
 /* Keep the variant's fill and text color when the browser supplies an autofilled value. */
 :is(.jds-input, .jds-textarea):is(:-webkit-autofill, :autofill) {
-  box-shadow: 0 0 0 1000px var(--jds-field-fill) inset, var(--jds-field-ring), var(--jds-field-shadow);
+  box-shadow: 0 0 0 1000px var(--jds-field-fill) inset, var(--jds-field-ring), var(--jds-field-rest-shadow);
   -webkit-text-fill-color: var(--jds-field-foreground, var(--jds-foreground));
   caret-color: var(--jds-field-foreground, var(--jds-foreground));
   transition:
@@ -103,5 +149,16 @@
 
   :is(.jds-input, .jds-textarea):is(:-webkit-autofill, :autofill) {
     transition: background-color 9999s ease-in-out;
+  }
+}
+
+@media (forced-colors: active) {
+  :is(.jds-input, .jds-textarea):is(:focus-visible, [data-focus-visible="true"]) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  :is(.jds-input--outline, .jds-textarea--outline, .jds-input--bordered):is(:focus-visible, [data-focus-visible="true"]) {
+    outline-offset: -2px;
   }
 }

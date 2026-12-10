@@ -1,0 +1,67 @@
+---
+title: Approval Card
+description: 한 번에 하나씩 질문하고, 사용자의 답변이나 승인 결과를 받습니다.
+---
+
+## Usage
+
+`questions`에 질문과 선택지를 전달합니다. 선택지가 있는 질문은 답을 입력하거나 선택한 뒤 다음으로 넘어갈 수 있습니다. 마지막 질문에서 전송하면 답변과 건너뛴 질문 ID를 함께 받을 수 있습니다.
+
+<ApprovalCardExample name="usage" />
+
+## Examples
+
+### 확인 요청
+
+선택지와 직접 입력이 없는 질문은 즉시 승인할 수 있습니다. 질문이 하나일 때 기본 슬롯에 세부 정보를 넣고, `labels`로 버튼 문구를 바꿉니다. `escape-skips`를 지정하면 Escape도 거절 버튼처럼 동작합니다. 예제에서는 실제 예약을 실행하지 않습니다.
+
+<ApprovalCardExample name="custom-approval" />
+
+### 채팅에서 답변 받기
+
+채팅 도중 확인이 필요하면 카드로 질문을 표시하고, 받은 결과를 앱의 대화 흐름으로 연결합니다. 아래 예제는 브라우저에서 답변 요약과 후속 메시지를 표시합니다. AI SDK나 추가 패키지 설치 없이 실행할 수 있습니다.
+
+<ApprovalCardExample name="with-ai-sdk" />
+
+## JavaScript
+
+선택, 단계 이동과 닫기는 컴포넌트가 처리합니다. 답변을 받으려면 ID로 카드를 찾고 `onsubmit`을 지정하세요.
+
+```blade
+<x-jds::approval-card id="booking-approval" :questions="[['id' => 'booking', 'title' => '예약할까요?']]" auto-close />
+```
+
+```js
+document.getElementById('booking-approval').onsubmit = ({ detail: { answers } }) => {
+  const approved = Object.hasOwn(answers, 'booking');
+  // approved를 기존 앱의 승인 처리로 전달합니다.
+};
+```
+
+- `card.value`: 현재 답변을 읽거나 새 값으로 덮어씁니다. 답변 형식은 질문 ID를 키로 하는 `{ selected: string[], custom?: string }`입니다. 승인만 하는 질문은 승인 시 `{ selected: [] }`로 기록됩니다.
+- `card.currentStep`: 현재 단계입니다. 첫 질문은 `0`입니다.
+- `card.onsubmit`: 마지막 질문을 전송할 때 `event.detail`에서 `{ answers, skipped }`를 받습니다. `event.preventDefault()`로 자동 닫기를 취소할 수 있습니다. 이벤트 위임에는 버블링하는 `approval:submit`을 사용합니다.
+- `approval:change` → `{ value }`, `approval:stepchange` → `{ currentStep }`, `approval:skip` → `{ questionId }`, `approval:dismiss` → 닫기 요청입니다. `auto-close`가 없으면 카드 숨김은 호출자가 처리합니다.
+
+## API Reference
+
+| 속성 | 타입 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `questions` | `array` | `[]` | 질문의 순서입니다. 비어 있으면 카드를 렌더링하지 않습니다. |
+| `variant` | `default\|secondary\|tertiary\|transparent` | `default` | Card 표면 스타일입니다. |
+| `default-value` | `array` | `[]` | 질문 ID별 초기 응답입니다. |
+| `default-step` | `int` | `0` | 처음 표시할 질문의 인덱스입니다. |
+| `dismissible` | `bool` | `false` | 닫기 요청 버튼을 표시합니다. |
+| `auto-close` | `bool` | `false` | 최종 전송 또는 닫기 요청 후 카드를 숨깁니다. |
+| `escape-skips` | `bool` | `false` | 카드 안에서 Escape를 누르면 현재 질문을 건너뜁니다. 단일 승인 질문에서는 거절에 해당합니다. |
+| `max-visible` | `int` | `7` | 동시에 보이는 단계 표시 수입니다. 최소값은 3입니다. |
+| `labels` | `array` | — | `skip`, `continue`, `send`, `dismiss`, `other`, `placeholder` 등의 문구를 바꿉니다. |
+| `skip-variant` | Button variant | `ghost` | 건너뛰기 또는 거절 버튼의 스타일입니다. |
+
+질문에는 고유한 `id`와 `title`이 필요합니다. `options`의 각 항목에는 질문 안에서 고유한 `id`와 `label`을 지정하고, 필요하면 `description`과 `disabled`를 추가합니다. `selectionMode`는 `single`(기본) 또는 `multiple`입니다. `allowCustom: true`(PHP에서는 `'allowCustom' => true`)는 직접 입력을 열고, `'allowSkip' => false`는 현재 질문의 건너뛰기 버튼을 숨깁니다.
+
+헤더와 푸터는 `media`, `subtitle`, `footerStart`, `skipShortcut`, `continueShortcut` 슬롯으로 구성합니다. 단축키 슬롯은 안내만 표시합니다. 동작 자체는 기본 키보드 조작이나 호출자의 이벤트 처리로 연결합니다.
+
+## Accessibility
+
+선택지는 라디오 또는 체크박스로 렌더링합니다. 카드 안에서 숫자 키로 선택할 수 있고, 선택지 또는 직접 입력에 포커스한 상태에서 Enter를 누르거나 Ctrl/⌘+Enter로 다음 단계로 이동합니다. 진행하거나 건너뛰면 다음 질문의 선택된 항목 또는 첫 번째 항목에 포커스가 이동합니다. 단계 표시에서는 방향키와 Home/End를 쓸 수 있습니다. 질문 전환은 모션 감소 설정을 따릅니다.

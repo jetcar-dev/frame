@@ -51,6 +51,8 @@ Laravel의 `$errors->get('username')`처럼 여러 메시지를 받으면 한 Fi
 
 Checkbox의 `error` 슬롯은 FieldError를 렌더링하고 실제 입력에 연결합니다. [Checkbox의 Invalid 예제](/docs/components/checkbox#invalid)와 같은 구성입니다. 기본 레이블은 `--jds-foreground`, 체크박스의 오류 테두리는 `--jds-danger`, 아래 오류 문구는 `--jds-muted` 색상으로 표시됩니다.
 
+아래 예제에서는 체크하면 오류가 사라지고, 다시 해제하면 나타납니다. `change`에서 입력의 `aria-invalid`만 갱신하면 Checkbox가 오류 표시와 `aria-describedby`를 함께 갱신합니다.
+
 <FieldErrorExample name="with-checkbox" label="Checkbox 검증 실패 메시지" />
 
 ## Customization

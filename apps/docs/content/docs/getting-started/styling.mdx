@@ -1,333 +1,120 @@
 ---
 title: 스타일링
 icon: Brush
-description: Blade에서 BEM 클래스, CSS 변수, 상태 선택자로 컴포넌트 스타일을 조정하는 방법
+description: Blade 속성, CSS 변수와 BEM 클래스로 Frame 컴포넌트를 조정합니다.
 ---
 
-Frame 스타일링은 Blade가 출력하는 HTML과 CSS를 기준으로 합니다. 공통 색상과 스타일 값은 테마 변수로 정하고, 컴포넌트의 구조와 변형은 BEM 클래스로 표현합니다. 아래 코드는 앱에 적용하는 스타일링 예제입니다.
+Frame 컴포넌트에는 기본 스타일과 상태 스타일이 적용됩니다. 앱에 맞게 조정할 때는 컴포넌트의 공개 속성을 먼저 사용하고, 위치나 여백처럼 화면에 필요한 규칙은 앱 CSS로 추가하세요.
 
-## 기본 스타일링
+## 클래스 추가하기
 
-**클래스 추가하기**
-
-특정 인스턴스에만 스타일을 적용할 때는 앱 클래스를 기본 BEM 클래스와 함께 사용합니다.
+Blade 태그에 전달한 `class`는 컴포넌트의 공개 클래스와 합쳐집니다. 아래의 주문 버튼에는 `jds-button`, `jds-button--primary`, `checkout-button`이 실제 버튼 요소에 적용됩니다.
 
 ```blade
-<button type="button" class="jds-button jds-button--primary checkout-button">
+<x-jds::button type="submit" class="checkout-button">
     주문하기
-</button>
-
-<section class="jds-accordion order-accordion" aria-label="주문 정보">
-    <details class="jds-accordion__item">
-        <summary class="jds-accordion__trigger">배송 안내</summary>
-        <div class="jds-accordion__panel">{{ $shippingDetails }}</div>
-    </details>
-</section>
+</x-jds::button>
 ```
 
 ```css
-@layer overrides {
+.checkout-button {
+  inline-size: 100%;
+}
+
+@media (width >= 42rem) {
   .checkout-button {
-    inline-size: 100%;
-  }
-
-  .order-accordion {
-    border: 1px solid var(--jds-border);
-    border-radius: var(--jds-radius);
+    inline-size: auto;
+    min-inline-size: 12rem;
   }
 }
 ```
 
-**인라인 스타일 지정하기**
+모든 화면에서 버튼을 가로로 채우려면 Button의 `full-width` 속성으로도 지정할 수 있습니다.
 
-한 요소의 속성만 바꿀 때는 `style`을 사용할 수 있습니다. 인스턴스별 값에 기본값이나 상태별 규칙이 필요할 때는 인라인 CSS 변수로 값을 전달하세요.
+## 상태 스타일링
 
-```blade
-<button type="button" class="jds-button jds-button--primary" style="inline-size: 100%">
-    주문하기
-</button>
-```
+컴포넌트 레퍼런스의 상태 속성을 기준으로 CSS를 작성하세요. 예를 들어 Toggle Button의 선택 상태는 `aria-pressed`와 `data-selected`로 확인할 수 있습니다. 아래 예제는 기본 선택색 위에 테두리를 추가합니다.
 
 ```blade
-<button type="button" class="jds-button jds-button--primary checkout-button"
-        style="--checkout-button-min-width: 12rem">
-    주문하기
-</button>
+<x-jds::toggle-button class="favorites-toggle">
+    즐겨찾기
+</x-jds::toggle-button>
 ```
 
 ```css
-@layer overrides {
-  .checkout-button {
-    min-inline-size: var(--checkout-button-min-width, 0);
-  }
+.favorites-toggle[data-selected="true"] {
+  border: 1px solid var(--jds-accent);
 }
 ```
 
-## 스크롤바
+포커스 스타일을 바꿀 때는 키보드 포커스에서 표시가 유지되는지 확인하세요. 버튼처럼 Frame이 포커스 표시를 관리하는 경우에는 `:focus-visible:not([data-focused])`와 `[data-focus-visible="true"]`를 함께 사용합니다. 포인터를 올리는 스타일은 `@media (hover: hover)`에서 지원 기기를 대상으로 적용할 수 있습니다.
 
-직접 만든 overflow 컨테이너에는 테마의 `--scrollbar-*` 변수를 연결합니다. [테마의 스크롤바 예제](/docs/getting-started/theming#스크롤바)에 있는 `.scroll-area`가 스크롤 동작과 테마 변수를 연결합니다.
-
-```blade
-<div class="scroll-area order-history" data-jds-scrollbar="thin">
-    {{ $slot }}
-</div>
-```
-
-```css
-.order-history {
-  max-block-size: 16rem;
-}
-```
-
-| 적용 방식 | 동작 |
+| 상태 | 선택자 예 |
 | --- | --- |
-| `data-jds-scrollbar` 생략 | 상위 영역의 설정이나 기본 테마 변수 적용 |
-| `data-jds-scrollbar="thin"` | 테마 색상을 사용하는 얇은 스크롤바 |
-| `data-jds-scrollbar="default"` | 브라우저 기본 스크롤바 |
-| `data-jds-scrollbar="none"` | 스크롤바 숨김과 스크롤 동작 유지 |
+| 포인터가 올라감 | `:hover`, `[data-hovered="true"]` |
+| 누르는 중 | `:active`, `[data-pressed="true"]` |
+| 선택된 토글 | `[data-selected="true"]`, `[aria-pressed="true"]` |
+| 비활성화 | `:disabled`, 컴포넌트가 사용하는 `[aria-disabled="true"]` |
 
-## 상태 기반 스타일링
+### 서버 상태 반영하기
 
-기본 버튼은 `:hover`, `:active`, `:focus-visible`, `:disabled`로 스타일링합니다. 컴포넌트 동작에서 상태 속성을 출력하는 경우에는 같은 상태에 `data-*` 선택자를 연결할 수 있습니다. `aria-disabled="true"`로 비활성 상태를 전달하는 경우 앱에서 클릭과 키보드 활성화에 따른 동작도 차단합니다.
-
-```css
-@layer overrides {
-  .jds-button--primary:not(:disabled, [aria-disabled="true"]):is(:hover, [data-hovered="true"]) {
-    background-color: var(--jds-accent-hover);
-  }
-
-  .jds-button:is(:focus-visible, [data-focus-visible="true"]) {
-    outline: 2px solid var(--jds-focus);
-    outline-offset: 2px;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .jds-button:not(:disabled, [aria-disabled="true"]):is(:active, [data-pressed="true"]) {
-      transform: scale(0.97);
-    }
-  }
-}
-```
-
-`data-pressed`는 누르는 중의 상태를 표현합니다. 선택 상태를 유지하는 토글 버튼은 `aria-pressed`로 현재 값을 전달합니다.
-
-## 상태에 따라 마크업 바꾸기
-
-서버가 알고 있는 상태는 Blade에서 클래스, 텍스트, 접근성 속성에 함께 반영합니다. 브라우저에서 상태가 바뀌는 UI는 JavaScript에서 이 값들을 함께 갱신합니다.
+서버에서 주문 잠금 상태를 알 수 있다면 Button의 비활성 속성과 사유를 함께 렌더링하세요. 상태에 따른 앱 스타일은 실제 버튼의 `:disabled`에 연결할 수 있습니다.
 
 ```blade
-<button
-    type="button"
-    @class(['jds-button', 'jds-button--secondary', 'favorite-button', 'favorite-button--selected' => $isFavorite])
-    data-favorite-toggle
-    aria-pressed="{{ $isFavorite ? 'true' : 'false' }}"
+<x-jds::button
+    type="submit"
+    class="checkout-button"
+    :is-disabled="$isLocked"
+    :aria-describedby="$isLocked ? 'order-lock-message' : null"
 >
-    <span data-favorite-icon aria-hidden="true">{{ $isFavorite ? '♥' : '♡' }}</span>
-    <span class="favorite-button__label">즐겨찾기</span>
-</button>
-```
-
-```css
-@layer overrides {
-  .favorite-button--selected {
-    background-color: var(--jds-accent-soft);
-    color: var(--jds-accent-soft-foreground);
-  }
-
-  .favorite-button:is(:hover, :focus-visible) .favorite-button__label {
-    text-decoration: underline;
-  }
-}
-```
-
-```js
-for (const button of document.querySelectorAll('[data-favorite-toggle]')) {
-  const icon = button.querySelector('[data-favorite-icon]');
-
-  button.addEventListener('click', () => {
-    const selected = button.getAttribute('aria-pressed') !== 'true';
-
-    button.setAttribute('aria-pressed', String(selected));
-    button.classList.toggle('favorite-button--selected', selected);
-    icon.textContent = selected ? '♥' : '♡';
-  });
-}
-```
-
-이 예제는 현재 화면의 상태를 바꿉니다. 선택을 저장하는 앱은 서버에 변경을 전달하고 다음 렌더링의 `$isFavorite`에도 같은 값을 사용합니다.
-
-## BEM 클래스
-
-Frame은 BEM 클래스에 `jds-` 접두사를 붙입니다.
-
-| 구분 | 예시 | 역할 |
-| --- | --- | --- |
-| Block | `.jds-button`, `.jds-accordion` | 컴포넌트 단위 |
-| Element | `.jds-accordion__trigger`, `.jds-accordion__panel` | 컴포넌트의 하위 요소 |
-| Modifier | `.jds-button--primary`, `.jds-button--lg`, `.jds-accordion--surface` | 변형, 크기, 표시 옵션 |
-
-**전역 스타일 재정의하기**
-
-공통 변경은 컴포넌트 스타일 뒤의 `overrides` 레이어에 둡니다. 앱에서 추가한 변형 클래스도 기본 블록과 함께 사용합니다.
-
-```css
-@layer base, theme, components, overrides;
-
-@layer overrides {
-  .jds-button {
-    font-weight: 600;
-  }
-
-  .jds-button--primary {
-    background-color: var(--jds-accent);
-    color: var(--jds-accent-foreground);
-  }
-
-  .jds-button--primary:hover:not(:disabled) {
-    background-color: var(--jds-accent-hover);
-  }
-
-  .jds-button.checkout-button--quiet {
-    background-color: var(--jds-accent-soft);
-    color: var(--jds-accent-soft-foreground);
-  }
-}
-```
-
-## 래퍼 컴포넌트 만들기
-
-앱에서 반복하는 변형과 크기는 Blade의 익명 컴포넌트로 묶을 수 있습니다. `$attributes`를 실제 `button`에 전달하면 호출자가 지정한 클래스, 폼 속성, ARIA 속성이 같은 요소에 적용됩니다.
-
-```blade
-{{-- resources/views/components/action-button.blade.php --}}
-@props(['intent' => 'primary', 'size' => 'md'])
-
-@php
-    $intentClass = match ($intent) {
-        'secondary' => 'jds-button--secondary',
-        'danger' => 'jds-button--danger',
-        default => 'jds-button--primary',
-    };
-
-    $sizeClass = match ($size) {
-        'sm' => 'jds-button--sm',
-        'lg' => 'jds-button--lg',
-        default => 'jds-button--md',
-    };
-@endphp
-
-<button {{ $attributes->class(['jds-button', $intentClass, $sizeClass])->merge(['type' => 'button']) }}>
-    {{ $slot }}
-</button>
-```
-
-```blade
-<x-action-button intent="danger" size="sm" type="submit" form="delete-order">
-    주문 삭제
-</x-action-button>
-```
-
-## 런타임 스타일 조정
-
-브라우저에서 스타일을 변경할 때는 JavaScript가 값을 바꾸고 CSS가 스타일을 해석하도록 구성합니다. 아래 예제는 토글 버튼으로 영역의 간격을 전환합니다.
-
-```html
-<button type="button" id="compact-toggle" aria-pressed="false">
-  좁은 간격
-</button>
-<div id="order-actions" class="order-actions">
-  <button type="button" class="jds-button jds-button--secondary">취소</button>
-  <button type="submit" class="jds-button jds-button--primary" form="checkout">주문하기</button>
-</div>
-```
-
-```css
-.order-actions {
-  display: flex;
-  gap: var(--order-actions-gap, 1rem);
-}
-```
-
-```js
-const toggle = document.querySelector('#compact-toggle');
-const actions = document.querySelector('#order-actions');
-
-toggle.addEventListener('click', () => {
-  const compact = toggle.getAttribute('aria-pressed') !== 'true';
-  toggle.setAttribute('aria-pressed', String(compact));
-  actions.style.setProperty('--order-actions-gap', compact ? '0.5rem' : '1rem');
-});
-```
-
-## 반응형 스타일링
-
-뷰포트에 따라 컴포넌트 스타일을 바꿀 때는 앱 클래스에 미디어 쿼리를 추가합니다.
-
-```blade
-<button type="submit" form="checkout" class="jds-button jds-button--primary checkout-button">
     주문하기
-</button>
+</x-jds::button>
+
+@if ($isLocked)
+    <p id="order-lock-message">주문 확인이 끝나면 다시 제출할 수 있습니다.</p>
+@endif
 ```
 
+## BEM 클래스 사용하기
+
+Frame 스타일은 컴포넌트 블록, 하위 요소, 변형을 공개 클래스에 표시합니다.
+
+| 클래스 | 적용 대상 |
+| --- | --- |
+| `.jds-button` | Button의 기본 스타일 |
+| `.jds-button--secondary` | Button의 보조 동작 변형 |
+| `.jds-card__header` | Card의 헤더 |
+| `.jds-accordion__trigger` | Accordion의 트리거 |
+
+특정 카드 안의 헤더만 바꾸려면 앱의 카드 클래스 아래에서 공개 하위 클래스에 스타일을 적용합니다.
+
 ```css
-@layer overrides {
-  .jds-button.checkout-button {
-    inline-size: 100%;
-    font-size: 0.875rem;
-    padding-inline: 0.75rem;
-  }
-
-  @media (min-width: 48rem) {
-    .jds-button.checkout-button {
-      inline-size: auto;
-      font-size: 1rem;
-      padding-inline: 1rem;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .jds-button.checkout-button {
-      font-size: 1.125rem;
-      padding-inline: 1.5rem;
-    }
-  }
+.order-card .jds-card__header {
+  border-block-end: 1px solid var(--jds-separator);
+  padding-block-end: calc(var(--jds-spacing) * 3);
 }
 ```
 
-## 영역별 스타일링
+컴포넌트별 클래스와 `data-slot`은 [컴포넌트 레퍼런스](/docs/components)에서 확인하세요.
 
-특정 Blade 화면의 컴포넌트에만 적용할 때는 화면의 루트 클래스로 범위를 정합니다. 아래 예제는 주문서의 기본 버튼만 바꿉니다.
+인스턴스마다 값이 달라지면 앱 CSS 변수로 전달하고, 반응형이나 상태별 적용은 스타일시트에 두세요. 예를 들어 `style="--checkout-min-width: 12rem"`를 버튼에 전달하고 넓은 화면에서 `min-inline-size: var(--checkout-min-width, 0)`을 적용할 수 있습니다.
+
+## 재사용하는 스타일 묶기
+
+여러 폼에서 같은 제출 버튼을 쓰려면 앱의 Blade 컴포넌트로 묶을 수 있습니다. `resources/views/components/order-submit.blade.php`에서 Button 속성은 명시적으로 전달하고, ID나 클래스 같은 HTML 속성은 `$attributes`로 합치세요.
 
 ```blade
-<section class="checkout" aria-labelledby="checkout-title">
-    <h2 id="checkout-title">주문서</h2>
-    <button type="submit" form="checkout" class="jds-button jds-button--primary">주문하기</button>
-</section>
+@props(['isDisabled' => false])
+
+<x-jds::button type="submit" :is-disabled="$isDisabled" {{ $attributes->class('checkout-button') }}>
+    {{ $slot }}
+</x-jds::button>
 ```
 
-```css
-@layer overrides {
-  .checkout .jds-button--primary {
-    border-radius: var(--jds-radius);
-    box-shadow: var(--jds-surface-shadow);
-  }
-}
+```blade
+<x-order-submit id="checkout" :is-disabled="$cart->isEmpty()">
+    주문하기
+</x-order-submit>
 ```
 
-## 컴포넌트 클래스 참고
-
-다음은 Frame 예제의 BEM 클래스입니다. 컴포넌트별 공개 클래스는 구현 범위가 확정되면 각 레퍼런스에 기록합니다.
-
-| 컴포넌트 | 기본 클래스 | 하위 요소 | 변형과 옵션 |
-| --- | --- | --- | --- |
-| Button | `.jds-button` | — | `.jds-button--primary`, `.jds-button--sm`, `.jds-button--md`, `.jds-button--lg`, `.jds-button--icon-only` |
-| Accordion | `.jds-accordion` | `.jds-accordion__item`, `.jds-accordion__trigger`, `.jds-accordion__panel` | `.jds-accordion--surface` |
-
-예를 들어 Accordion의 표면 변형에는 `.jds-accordion--surface`를 사용합니다.
-
-## 관련 문서
-
-- [애니메이션](/docs/getting-started/animation)에서 상태 전환과 모션 감소를 적용합니다.
-- [컴포넌트](/docs/components)에서 Frame 레퍼런스를 확인합니다.
-- [테마](/docs/getting-started/theming)에서 토큰, CSS 레이어, 스크롤바 설정을 확인합니다.
-- [디자인 원칙](/docs/getting-started/design-principles)에서 변형, 상태, 접근성 구현 기준을 확인합니다.
+컴포넌트 전체에 공통으로 적용할 색상과 간격은 [테마](/docs/getting-started/theming)에서 조정하세요. 앱에서 만든 스크롤 영역은 [테마의 스크롤바 예제](/docs/getting-started/theming#스크롤바)처럼 Frame 변수를 연결할 수 있습니다.

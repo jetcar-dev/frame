@@ -10,6 +10,7 @@ use InvalidArgumentException;
 use Jetcar\Jds\Components\ButtonGroup\ButtonGroup;
 use Jetcar\Jds\Components\Disclosure\Disclosure;
 use Jetcar\Jds\Components\Disclosure\DisclosureGroup;
+use Jetcar\Jds\Support\VisualOptions;
 
 final class Button extends Component
 {
@@ -38,7 +39,9 @@ final class Button extends Component
         ?bool $isDisabled = null,
         public bool $isPending = false,
         public ?string $loadingText = null,
+        public ?string $radius = null,
     ) {
+        VisualOptions::validate($this->radius);
         $this->variant = $variant ?? 'primary';
         $this->size = $size ?? 'md';
         $this->fullWidth = $fullWidth ?? false;
@@ -67,6 +70,7 @@ final class Button extends Component
             'jds-button',
             "jds-button--{$size}",
             "jds-button--{$variant}",
+            VisualOptions::radiusClass($this->radius),
             'jds-button--full-width' => $fullWidth,
             'jds-button--icon-only' => $this->isIconOnly,
         ];

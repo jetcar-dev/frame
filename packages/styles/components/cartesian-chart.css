@@ -1,0 +1,146 @@
+.jds-cartesian-chart {
+  inline-size: var(--jds-cartesian-chart-width, 100%);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.jds-cartesian-chart__plot,
+.jds-cartesian-chart__empty {
+  position: relative;
+  block-size: var(--jds-cartesian-chart-height, 300px);
+}
+
+.jds-cartesian-chart__empty {
+  display: grid;
+  place-items: center;
+  color: var(--jds-muted);
+  font-size: .875rem;
+}
+
+.jds-cartesian-chart__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.jds-cartesian-chart__grid line {
+  stroke: var(--jds-muted);
+  stroke-opacity: .15;
+  vector-effect: non-scaling-stroke;
+}
+
+.jds-cartesian-chart__label {
+  position: absolute;
+  overflow: hidden;
+  color: var(--jds-muted);
+  font-family: var(--jds-font-sans, inherit);
+  font-size: .625rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.jds-cartesian-chart__label--x {
+  margin-block-start: .5rem;
+  translate: -50% 0;
+}
+
+.jds-cartesian-chart__label--x[data-edge='start'] { translate: none; }
+.jds-cartesian-chart__label--x[data-edge='end'] { translate: -100% 0; }
+
+.jds-cartesian-chart__label--y,
+.jds-cartesian-chart__label--y-right {
+  margin-right: .375rem;
+  max-inline-size: calc(100% - .375rem);
+  translate: 0 -50%;
+}
+
+.jds-cartesian-chart__label--y-right {
+  margin-right: 0;
+  margin-left: .375rem;
+}
+
+.jds-cartesian-chart__line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.jds-cartesian-chart__line--dashed { stroke-dasharray: 5 4; }
+
+.jds-cartesian-chart__dot {
+  stroke: var(--jds-surface);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.jds-cartesian-chart__hit {
+  fill: transparent;
+  vector-effect: non-scaling-stroke;
+}
+
+.jds-cartesian-chart__target:focus { outline: none; }
+
+.jds-cartesian-chart__target:focus-visible .jds-cartesian-chart__hit {
+  stroke: var(--jds-focus);
+  stroke-width: 1;
+}
+
+.jds-cartesian-chart__cursor {
+  stroke: var(--jds-muted);
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.jds-cartesian-chart__cursor,
+.jds-cartesian-chart__dot--active {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.jds-cartesian-chart__target[data-chart-active='true'] :is(.jds-cartesian-chart__cursor, .jds-cartesian-chart__dot--active) {
+  visibility: visible;
+}
+
+.jds-bar-chart .jds-cartesian-chart__target[data-chart-active='true'] .jds-cartesian-chart__hit {
+  fill: var(--jds-muted);
+  fill-opacity: .10;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jds-cartesian-chart[data-animated]:not([data-reduce-motion]) .jds-cartesian-chart__reveal {
+    animation: jds-cartesian-chart-reveal 1.5s ease both;
+    clip-path: inset(-8px 0 -8px -8px);
+  }
+
+  .jds-cartesian-chart[data-animated]:not([data-reduce-motion]) .jds-cartesian-chart__bar {
+    --jds-chart-bar-start: scaleY(0);
+    animation: jds-cartesian-chart-grow 1.5s ease both;
+    transform-box: fill-box;
+    transform-origin: center bottom;
+  }
+
+  .jds-cartesian-chart[data-animated] .jds-cartesian-chart__bar[data-negative] { transform-origin: center top; }
+
+  .jds-cartesian-chart[data-orientation='horizontal'][data-animated] .jds-cartesian-chart__bar {
+    --jds-chart-bar-start: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .jds-cartesian-chart[data-orientation='horizontal'][data-animated] .jds-cartesian-chart__bar[data-negative] { transform-origin: right center; }
+}
+
+@keyframes jds-cartesian-chart-reveal {
+  from { clip-path: inset(-8px 100% -8px -8px); }
+  to { clip-path: inset(-8px -8px -8px -8px); }
+}
+
+@keyframes jds-cartesian-chart-grow {
+  from { transform: var(--jds-chart-bar-start); }
+  to { transform: none; }
+}

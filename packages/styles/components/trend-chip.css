@@ -1,0 +1,27 @@
+.jds-trend-chip {
+  --jds-trend-chip-icon-size: calc(var(--jds-spacing) * 3);
+  white-space: nowrap;
+}
+
+.jds-trend-chip--md { --jds-trend-chip-icon-size: calc(var(--jds-spacing) * 3.5); }
+.jds-trend-chip--lg { --jds-trend-chip-icon-size: calc(var(--jds-spacing) * 4); }
+
+.jds-trend-chip__indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--jds-trend-chip-icon-size);
+  height: var(--jds-trend-chip-icon-size);
+}
+
+.jds-trend-chip__indicator > svg { width: 100%; height: 100%; }
+
+.jds-trend-chip__label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--jds-spacing);
+  padding-inline: calc(var(--jds-spacing) * .5);
+}
+
+.jds-trend-chip__value, .jds-trend-chip--tabular { font-variant-numeric: tabular-nums; }

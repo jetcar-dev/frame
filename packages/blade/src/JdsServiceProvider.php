@@ -57,6 +57,8 @@ use Jetcar\Jds\Components\ListBox\ListBox;
 use Jetcar\Jds\Components\ListView\ListView;
 use Jetcar\Jds\Components\DropZone\DropZone;
 use Jetcar\Jds\Components\Stepper\Stepper;
+use Jetcar\Jds\Components\ChainOfThought\ChainOfThought;
+use Jetcar\Jds\Components\Reasoning\Reasoning;
 use Jetcar\Jds\Components\Select\Select;
 use Jetcar\Jds\Components\Autocomplete\Autocomplete;
 use Jetcar\Jds\Components\ComboBox\ComboBox;
@@ -77,11 +79,172 @@ use Jetcar\Jds\Components\Table\TableRow;
 
 final class JdsServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        $this->app->singleton(\Jetcar\Jds\Assets\AssetManager::class);
+    }
+
     public function boot(): void
     {
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'jds');
         $compiler = $this->app->make('blade.compiler');
+        $compiler->directive('frameAssets', static fn (string $expression): string =>
+            '<?php app(\\Jetcar\\Jds\\Assets\\AssetManager::class)->enable((bool) ('.$expression.')); ?>');
+        $this->app->make('view')->composer('jds::*', static function (): void {
+            app(\Jetcar\Jds\Assets\AssetManager::class)->used();
+        });
+        $this->callAfterResolving('router', static function (\Illuminate\Routing\Router $router): void {
+            $router->aliasMiddleware('frame.assets', \Jetcar\Jds\Assets\InjectAssets::class);
+        });
+        $this->callAfterResolving(\Illuminate\Contracts\Http\Kernel::class, static function ($kernel): void {
+            $kernel->appendMiddlewareToGroup('web', \Jetcar\Jds\Assets\InjectAssets::class);
+        });
+        $this->loadRoutesFrom(__DIR__.'/../routes/assets.php');
+        foreach ([
+            'chart-tooltip' => ['header', 'item', 'indicator', 'label', 'value'],
+            'trend-chip' => ['indicator', 'prefix', 'suffix'],
+            'kpi' => ['header', 'content', 'icon', 'title', 'value', 'trend', 'progress', 'actions', 'chart', 'separator', 'footer'],
+            'kpi-group' => ['separator'],
+            'floating-toc' => ['trigger','bar','content','item'],
+            'hover-card' => ['trigger','content','arrow'],
+            'file-tree' => ['item','indicator','section','header'],
+            'carousel' => ['content','item','previous','next','dots','thumbnails','thumbnail'],
+            'kanban' => ['column','column-header','column-indicator','column-title','column-count','column-actions','column-body','card-list','card','drag-handle'],
+            'data-grid' => [],
+            'map' => ['marker','popup','route','layer','controls'],
+        ] as $name => $parts) {
+            $compiler->component("jds::components.$name.$name", "jds::$name");
+            foreach ($parts as $part) {
+                $compiler->component("jds::components.$name.$part", "jds::$name.$part");
+            }
+        }
+        $compiler->component(\Jetcar\Jds\Components\Markdown\StreamMarkdown::class, 'jds::stream-markdown');
         $compiler->components([
+            \Jetcar\Jds\Components\Charts\CartesianAreaChart::class => 'jds::area-chart',
+            \Jetcar\Jds\Components\Charts\CartesianBarChart::class => 'jds::bar-chart',
+            \Jetcar\Jds\Components\Charts\CartesianComposedChart::class => 'jds::composed-chart',
+            \Jetcar\Jds\Components\Charts\CartesianLineChart::class => 'jds::line-chart',
+            \Jetcar\Jds\Components\Charts\PolarPieChart::class => 'jds::pie-chart',
+            \Jetcar\Jds\Components\Charts\PolarRadarChart::class => 'jds::radar-chart',
+            \Jetcar\Jds\Components\Charts\PolarRadialChart::class => 'jds::radial-chart',
+            \Jetcar\Jds\Components\NumberValue\NumberValue::class => 'jds::number-value',
+            'jds::components.number-value.prefix' => 'jds::number-value.prefix',
+            'jds::components.number-value.suffix' => 'jds::number-value.suffix',
+            \Jetcar\Jds\Components\ModelSelector\ModelSelector::class => 'jds::model-selector',
+            \Jetcar\Jds\Components\PromptInput\PromptInput::class => 'jds::prompt-input',
+            'jds::components.model-selector.trigger' => 'jds::model-selector.trigger',
+            'jds::components.model-selector.popover' => 'jds::model-selector.popover',
+            'jds::components.model-selector.search' => 'jds::model-selector.search',
+            'jds::components.model-selector.list' => 'jds::model-selector.list',
+            'jds::components.model-selector.group' => 'jds::model-selector.group',
+            'jds::components.model-selector.item' => 'jds::model-selector.item',
+            'jds::components.model-selector.effort' => 'jds::model-selector.effort',
+            'jds::components.model-selector.detail' => 'jds::model-selector.detail',
+            'jds::components.prompt-input.shell' => 'jds::prompt-input.shell',
+            'jds::components.prompt-input.content' => 'jds::prompt-input.content',
+            'jds::components.prompt-input.textarea' => 'jds::prompt-input.textarea',
+            'jds::components.prompt-input.toolbar' => 'jds::prompt-input.toolbar',
+            'jds::components.prompt-input.toolbar-start' => 'jds::prompt-input.toolbar-start',
+            'jds::components.prompt-input.toolbar-end' => 'jds::prompt-input.toolbar-end',
+            'jds::components.prompt-input.action' => 'jds::prompt-input.action',
+            'jds::components.prompt-input.send' => 'jds::prompt-input.send',
+            'jds::components.prompt-input.footer' => 'jds::prompt-input.footer',
+            'jds::components.prompt-input.attachments' => 'jds::prompt-input.attachments',
+            'jds::components.prompt-input.tokens' => 'jds::prompt-input.tokens',
+            'jds::components.prompt-input.token-input' => 'jds::prompt-input.token-input',
+            'jds::components.prompt-input.token' => 'jds::prompt-input.token',
+            'jds::components.prompt-input.token-suggestions' => 'jds::prompt-input.token-suggestions',
+            'jds::components.prompt-input.token-option' => 'jds::prompt-input.token-option',
+            'jds::components.prompt-input.queue' => 'jds::prompt-input.queue',
+            'jds::components.prompt-input.queue-list' => 'jds::prompt-input.queue.list',
+            'jds::components.prompt-input.queue-item' => 'jds::prompt-input.queue.item',
+            'jds::components.prompt-input.queue-item-handle' => 'jds::prompt-input.queue.item.handle',
+            'jds::components.prompt-input.queue-item-body' => 'jds::prompt-input.queue.item.body',
+            'jds::components.prompt-input.queue-item-icon' => 'jds::prompt-input.queue.item.icon',
+            'jds::components.prompt-input.queue-item-content' => 'jds::prompt-input.queue.item.content',
+            'jds::components.prompt-input.queue-item-description' => 'jds::prompt-input.queue.item.description',
+            'jds::components.prompt-input.queue-item-actions' => 'jds::prompt-input.queue.item.actions',
+            'jds::components.prompt-input.queue-item-action' => 'jds::prompt-input.queue.item.action',
+            'jds::components.prompt-input.queue-item-remove' => 'jds::prompt-input.queue.item.remove',
+            'jds::components.prompt-input.queue-item-more' => 'jds::prompt-input.queue.item.more',
+            'jds::components.prompt-input.queue-item-steer' => 'jds::prompt-input.queue.item.steer',
+            'jds::components.prompt-input.queue-item-attachments' => 'jds::prompt-input.queue.item.attachments',
+            'jds::components.prompt-input.queue-item-attachments-overflow' => 'jds::prompt-input.queue.item.attachments-overflow',
+
+            \Jetcar\Jds\Components\Markdown\Markdown::class => 'jds::markdown',
+            \Jetcar\Jds\Components\ChatSource\ChatSource::class => 'jds::chat-source',
+            \Jetcar\Jds\Components\ChatSource\ChatSources::class => 'jds::chat-sources',
+            'jds::components.chat-tool.chat-tool' => 'jds::chat-tool',
+            'jds::components.chat-tool.group' => 'jds::chat-tool-group',
+            'jds::components.chat-conversation.chat-conversation' => 'jds::chat-conversation',
+            'jds::components.chat-source.trigger' => 'jds::chat-source.trigger',
+            'jds::components.chat-source.icon' => 'jds::chat-source.icon',
+            'jds::components.chat-source.title' => 'jds::chat-source.title',
+            'jds::components.chat-source.preview' => 'jds::chat-source.preview',
+            'jds::components.chat-source.document-icon' => 'jds::chat-source.document-icon',
+            'jds::components.chat-source.sources-trigger' => 'jds::chat-sources.trigger',
+            'jds::components.chat-source.sources-content' => 'jds::chat-sources.content',
+            'jds::components.chat-source.sources-list' => 'jds::chat-sources.list',
+            'jds::components.chat-tool.status-icon' => 'jds::chat-tool.status-icon',
+            'jds::components.chat-tool.args' => 'jds::chat-tool.args',
+            'jds::components.chat-tool.result' => 'jds::chat-tool.result',
+            'jds::components.chat-tool.error' => 'jds::chat-tool.error',
+            'jds::components.chat-tool.approval' => 'jds::chat-tool.approval',
+            'jds::components.chat-tool.meta' => 'jds::chat-tool.meta',
+            'jds::components.chat-conversation.content' => 'jds::chat-conversation.content',
+            'jds::components.chat-conversation.scroll-anchor' => 'jds::chat-conversation.scroll-anchor',
+            'jds::components.chat-conversation.scroll-button' => 'jds::chat-conversation.scroll-button',
+            'jds::components.prompt-suggestion.prompt-suggestion' => 'jds::prompt-suggestion',
+            'jds::components.prompt-suggestion.header' => 'jds::prompt-suggestion.header',
+            'jds::components.prompt-suggestion.title' => 'jds::prompt-suggestion.title',
+            'jds::components.prompt-suggestion.description' => 'jds::prompt-suggestion.description',
+            'jds::components.prompt-suggestion.group' => 'jds::prompt-suggestion.group',
+            'jds::components.prompt-suggestion.items' => 'jds::prompt-suggestion.items',
+            'jds::components.prompt-suggestion.item' => 'jds::prompt-suggestion.item',
+            'jds::components.prompt-suggestion.item-header' => 'jds::prompt-suggestion.item-header',
+            'jds::components.prompt-suggestion.item-title' => 'jds::prompt-suggestion.item-title',
+            'jds::components.prompt-suggestion.item-description' => 'jds::prompt-suggestion.item-description',
+            'jds::components.prompt-suggestion.item-meta' => 'jds::prompt-suggestion.item-meta',
+            'jds::components.prompt-suggestion.item-tags' => 'jds::prompt-suggestion.item-tags',
+            'jds::components.prompt-suggestion.item-footer' => 'jds::prompt-suggestion.item-footer',
+            'jds::components.text-shimmer.text-shimmer' => 'jds::text-shimmer',
+            'jds::components.chat-loader.dots' => 'jds::chat-loader.dots',
+            'jds::components.chat-loader.pulse' => 'jds::chat-loader.pulse',
+            'jds::components.chat-loader.spinner' => 'jds::chat-loader.spinner',
+            'jds::components.chat-loader.skeleton-avatar' => 'jds::chat-loader.skeleton-avatar',
+            'jds::components.chat-loader.skeleton-block' => 'jds::chat-loader.skeleton-block',
+            'jds::components.chat-loader.skeleton-line' => 'jds::chat-loader.skeleton-line',
+            'jds::components.chat-message-actions.chat-message-actions' => 'jds::chat-message-actions',
+            'jds::components.chat-message-actions.action' => 'jds::chat-message-actions.action',
+            'jds::components.chat-message-actions.copy' => 'jds::chat-message-actions.copy',
+            'jds::components.chat-message-actions.thumbs-up' => 'jds::chat-message-actions.thumbs-up',
+            'jds::components.chat-message-actions.thumbs-down' => 'jds::chat-message-actions.thumbs-down',
+            'jds::components.chat-message-actions.regenerate' => 'jds::chat-message-actions.regenerate',
+            'jds::components.chat-message-actions.menu' => 'jds::chat-message-actions.menu',
+            'jds::components.chat-message-actions.copy-icon' => 'jds::chat-message-actions.copy-icon',
+            'jds::components.chat-message-actions.copied-icon' => 'jds::chat-message-actions.copied-icon',
+            'jds::components.chat-message-actions.thumbs-up-icon' => 'jds::chat-message-actions.thumbs-up-icon',
+            'jds::components.chat-message-actions.thumbs-down-icon' => 'jds::chat-message-actions.thumbs-down-icon',
+            'jds::components.chat-message-actions.regenerate-icon' => 'jds::chat-message-actions.regenerate-icon',
+            'jds::components.chat-message-actions.menu-icon' => 'jds::chat-message-actions.menu-icon',
+            'jds::components.chat-list-view.chat-list-view' => 'jds::chat-list-view',
+            'jds::components.chat-list-view.item' => 'jds::chat-list-view.item',
+            'jds::components.chat-list-view.item-content' => 'jds::chat-list-view.item-content',
+            'jds::components.chat-list-view.icon' => 'jds::chat-list-view.icon',
+            'jds::components.chat-list-view.text' => 'jds::chat-list-view.text',
+            'jds::components.chat-list-view.title' => 'jds::chat-list-view.title',
+            'jds::components.chat-list-view.preview' => 'jds::chat-list-view.preview',
+            'jds::components.chat-list-view.meta' => 'jds::chat-list-view.meta',
+            'jds::components.chat-message.assistant' => 'jds::chat-message.assistant',
+            'jds::components.chat-message.user' => 'jds::chat-message.user',
+            'jds::components.chat-message.avatar' => 'jds::chat-message.avatar',
+            'jds::components.chat-message.body' => 'jds::chat-message.body',
+            'jds::components.chat-message.bubble' => 'jds::chat-message.bubble',
+            'jds::components.chat-message.content' => 'jds::chat-message.content',
+            'jds::components.chat-message.media' => 'jds::chat-message.media',
+            'jds::components.chat-message.actions' => 'jds::chat-message.actions',
+            'jds::components.chat-message.action' => 'jds::chat-message.action',
+            \Jetcar\Jds\Components\ChatLoader\Skeleton::class => 'jds::chat-loader.skeleton',
             Alert::class => 'jds::alert',
             'jds::components.alert.indicator' => 'jds::alert.indicator',
             'jds::components.alert.content' => 'jds::alert.content',
@@ -162,6 +325,18 @@ final class JdsServiceProvider extends ServiceProvider
             ListBox::class => 'jds::list-box',
             DropZone::class => 'jds::drop-zone',
             Stepper::class => 'jds::stepper',
+            ChainOfThought::class => 'jds::chain-of-thought',
+            Reasoning::class => 'jds::reasoning',
+            'jds::components.chain-of-thought.step' => 'jds::chain-of-thought.step',
+            'jds::components.chain-of-thought.step-title' => 'jds::chain-of-thought.step-title',
+            'jds::components.chain-of-thought.step-description' => 'jds::chain-of-thought.step-description',
+            'jds::components.reasoning.trigger' => 'jds::reasoning.trigger',
+            'jds::components.reasoning.content' => 'jds::reasoning.content',
+            'jds::components.reasoning.label' => 'jds::reasoning.label',
+            'jds::components.reasoning.loader' => 'jds::reasoning.loader',
+            'jds::components.reasoning.indicator' => 'jds::reasoning.indicator',
+            'jds::components.reasoning.duration' => 'jds::reasoning.duration',
+            'jds::components.reasoning.text' => 'jds::reasoning.text',
             'jds::components.drop-zone.area' => 'jds::drop-zone.area',
             'jds::components.drop-zone.input' => 'jds::drop-zone.input',
             'jds::components.drop-zone.icon' => 'jds::drop-zone.icon',
@@ -216,6 +391,14 @@ final class JdsServiceProvider extends ServiceProvider
             'jds::components.code-block.code' => 'jds::code-block.code',
             'jds::components.code-block.copy-button' => 'jds::code-block.copy-button',
             'jds::components.empty-state.empty-state' => 'jds::empty-state',
+            'jds::components.approval-card.approval-card' => 'jds::approval-card',
+            'jds::components.chat-attachment.chat-attachment' => 'jds::chat-attachment',
+            'jds::components.chat-attachment.group' => 'jds::chat-attachment-group',
+            'jds::components.chat-attachment.icon' => 'jds::chat-attachment.icon',
+            'jds::components.chat-attachment.input' => 'jds::chat-attachment-input',
+            'jds::components.chat-attachment.trigger' => 'jds::chat-attachment-input.trigger',
+            'jds::components.chat-attachment.dropzone' => 'jds::chat-attachment-input.dropzone',
+            'jds::components.chat-attachment.list' => 'jds::chat-attachment-input.list',
             'jds::components.empty-state.header' => 'jds::empty-state.header',
             'jds::components.empty-state.media' => 'jds::empty-state.media',
             'jds::components.empty-state.title' => 'jds::empty-state.title',
@@ -271,6 +454,31 @@ final class JdsServiceProvider extends ServiceProvider
         $compiler->component('jds::components.action-bar.action-bar', 'jds::action-bar');
         $compiler->component(CellSelect::class, 'jds::cell-select');
         $compiler->component(CellSwitch::class, 'jds::cell-switch');
+        $compiler->component(\Jetcar\Jds\Components\InlineSelect\InlineSelect::class, 'jds::inline-select');
+        $compiler->component(\Jetcar\Jds\Components\ChoiceButtonGroup\CheckboxButtonGroup::class, 'jds::checkbox-button-group');
+        $compiler->component(\Jetcar\Jds\Components\ChoiceButtonGroup\RadioButtonGroup::class, 'jds::radio-button-group');
+        $compiler->component(\Jetcar\Jds\Components\NumberStepper\NumberStepper::class, 'jds::number-stepper');
+        $compiler->component(\Jetcar\Jds\Components\CellSlider\CellSlider::class, 'jds::cell-slider');
+        $compiler->component(\Jetcar\Jds\Components\Rating\Rating::class, 'jds::rating');
+        $compiler->component('jds::components.resizable.resizable', 'jds::resizable');
+        $compiler->component('jds::components.pressable-feedback.pressable-feedback', 'jds::pressable-feedback');
+        foreach ([
+            'resizable' => ['panel', 'handle', 'indicator'],
+            'inline-select' => ['trigger', 'value', 'indicator', 'popover'],
+            'number-stepper' => ['group', 'value', 'decrement-button', 'increment-button'],
+            'cell-slider' => ['track', 'fill', 'thumb', 'label', 'output'],
+            'rating' => ['item'],
+            'pressable-feedback' => ['highlight', 'ripple', 'hold-confirm', 'progress-feedback'],
+        ] as $name => $parts) {
+            foreach ($parts as $part) {
+                $compiler->component('jds::components.'.$name.'.'.$part, 'jds::'.$name.'.'.$part);
+            }
+        }
+        foreach (['checkbox-button-group', 'radio-button-group'] as $name) {
+            foreach (['item', 'item-content', 'item-icon', 'indicator'] as $part) {
+                $compiler->component('jds::components.choice-button-group.'.$part, 'jds::'.$name.'.'.$part);
+            }
+        }
         foreach (['trigger', 'label', 'control'] as $part) {
             $compiler->component('jds::components.cell-switch.'.$part, 'jds::cell-switch.'.$part);
         }

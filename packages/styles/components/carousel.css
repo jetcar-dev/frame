@@ -1,0 +1,160 @@
+.jds-carousel {
+  --jds-carousel-gap: 0px;
+  --jds-carousel-controls-gap: calc(var(--jds-spacing) * 4);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'playback' 'viewport' 'dots' 'thumbnails';
+  align-items: center;
+  min-inline-size: 0;
+  color: var(--jds-foreground);
+  font-family: var(--jds-font-sans);
+}
+
+.jds-carousel--modal {
+  --jds-carousel-modal-gap: clamp(0.5rem, 5vw, calc(var(--jds-spacing) * 7));
+  column-gap: var(--jds-carousel-modal-gap);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: '. playback .' 'previous viewport next' '. dots .' 'thumbnails thumbnails thumbnails';
+}
+.jds-carousel--miniatures {
+  column-gap: calc(var(--jds-spacing) * 2);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: '. playback .' 'viewport viewport viewport' '. dots .' 'previous thumbnails next';
+}
+
+.jds-carousel__viewport-wrapper { position: relative; grid-area: viewport; min-inline-size: 0; }
+.jds-carousel__viewport {
+  overflow: auto hidden;
+  border-radius: var(--jds-carousel-viewport-radius, 0);
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  scroll-snap-type: inline mandatory;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.jds-carousel__viewport::-webkit-scrollbar { display: none; }
+.jds-carousel__viewport[data-dragging] { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.jds-carousel__content { display: flex; gap: var(--jds-carousel-gap); }
+.jds-carousel__item { min-inline-size: 0; flex: 0 0 var(--jds-carousel-item-basis, 100%); scroll-snap-align: start; }
+.jds-carousel__viewport[data-looping] { overflow: clip; scroll-snap-type: none; touch-action: pan-y pinch-zoom; }
+.jds-carousel__viewport[data-looping] > .jds-carousel__content { translate: var(--jds-carousel-track-offset, 0px) 0; }
+.jds-carousel__viewport[data-looping] > .jds-carousel__content > .jds-carousel__item { translate: var(--jds-carousel-item-offset, 0px) 0; }
+
+.jds-carousel__previous { grid-area: previous; }
+.jds-carousel__next { grid-area: next; }
+.jds-carousel__previous, .jds-carousel__next { z-index: 1; }
+.jds-carousel--modal > .jds-carousel__previous { justify-self: end; }
+.jds-carousel--modal > .jds-carousel__next { justify-self: start; }
+.jds-carousel--in-place > :is(.jds-carousel__previous, .jds-carousel__next) { position: absolute; grid-area: viewport; align-self: center; }
+.jds-carousel--in-place > .jds-carousel__previous { inset-inline-start: calc(var(--jds-spacing) * 5); }
+.jds-carousel--in-place > .jds-carousel__next { inset-inline-end: calc(var(--jds-spacing) * 5); }
+.jds-carousel__arrow:dir(rtl) { scale: -1 1; }
+.jds-carousel :is(.jds-carousel__previous, .jds-carousel__next)[aria-disabled="true"] { opacity: var(--jds-disabled-opacity); cursor: var(--jds-cursor-disabled); }
+
+.jds-carousel__dots, .jds-carousel__thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--jds-carousel-controls-gap);
+}
+.jds-carousel__dots { grid-area: dots; gap: 0; margin-block-start: calc(var(--jds-carousel-controls-gap) - .5rem); }
+.jds-carousel__thumbnails {
+  grid-area: thumbnails;
+  flex-wrap: nowrap;
+  justify-content: safe center;
+  gap: calc(var(--jds-spacing) * 3);
+  min-inline-size: 0;
+  margin-block-start: var(--jds-carousel-controls-gap);
+  margin-inline: calc(var(--jds-spacing) * -1);
+  padding: calc(var(--jds-ring-offset-width, 2px) + 2px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.jds-carousel:has(> .jds-carousel__dots:not([hidden])) > .jds-carousel__thumbnails { margin-block-start: calc(var(--jds-carousel-controls-gap) - .5rem); }
+.jds-carousel--modal > .jds-carousel__thumbnails {
+  inline-size: max-content;
+  max-inline-size: calc(100% + var(--jds-spacing) * 2);
+  justify-self: center;
+  margin-block-start: calc(var(--jds-carousel-controls-gap) * 2);
+}
+.jds-carousel--modal:has(> .jds-carousel__dots:not([hidden])) > .jds-carousel__thumbnails { margin-block-start: var(--jds-carousel-controls-gap); }
+.jds-carousel--miniatures > :is(.jds-carousel__thumbnails, .jds-carousel__previous, .jds-carousel__next) { margin-block-start: var(--jds-carousel-controls-gap); }
+.jds-carousel__dot, .jds-carousel__thumbnail, .jds-carousel__playback {
+  border: 0;
+  color: var(--jds-foreground);
+  cursor: var(--jds-cursor-interactive, pointer);
+  font: inherit;
+}
+.jds-carousel__dot {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1rem;
+  min-block-size: 1.5rem;
+  padding: calc(var(--jds-spacing) / 2);
+  border-radius: 999px;
+  background: none;
+  color: var(--jds-muted);
+}
+.jds-carousel__dot::before {
+  content: '';
+  block-size: .5rem;
+  inline-size: .5rem;
+  border-radius: 999px;
+  background: var(--jds-default);
+  transition: background-color 200ms;
+}
+.jds-carousel__dot[data-custom]::before { content: none; }
+.jds-carousel__dot[data-selected="true"] { color: var(--jds-accent); }
+.jds-carousel__dot[data-selected="true"]::before { background: var(--jds-accent); }
+.jds-carousel__thumbnail {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 4rem;
+  block-size: 4rem;
+  padding: 0;
+  overflow: hidden;
+  border-radius: calc(var(--jds-radius) * 2);
+  background: var(--jds-default);
+  transition: box-shadow 150ms, opacity 150ms, transform 150ms;
+}
+.jds-carousel__thumbnail img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.jds-carousel__thumbnail[data-selected="true"] { box-shadow: 0 0 0 2px var(--jds-accent); }
+.jds-carousel__thumbnail[aria-disabled="true"] { opacity: var(--jds-disabled-opacity); cursor: var(--jds-cursor-disabled); }
+@media (hover: hover) {
+  .jds-carousel__thumbnail:not([aria-disabled="true"]):is(:hover, [data-hovered="true"]) { opacity: .85; }
+  .jds-carousel__dot:not([data-selected="true"]):hover::before { background: var(--jds-default-hover); }
+}
+.jds-carousel__thumbnail:not([aria-disabled="true"]):is(:active, [data-pressed="true"]) { transform: scale(.95); }
+.jds-carousel__playback {
+  grid-area: playback;
+  justify-self: start;
+  margin-block-end: calc(var(--jds-spacing) * 2);
+  padding: var(--jds-spacing) calc(var(--jds-spacing) * 2);
+  border-radius: var(--jds-radius);
+  background: var(--jds-default);
+  font-size: .75rem;
+}
+.jds-carousel :is(.jds-carousel__dot, .jds-carousel__thumbnail, .jds-carousel__viewport, .jds-carousel__playback):is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
+  outline: 2px solid var(--jds-focus);
+  outline-offset: var(--jds-ring-offset-width, 2px);
+}
+.jds-carousel__dots[hidden], .jds-carousel__playback[hidden] { display: none; }
+.jds-carousel__status,
+.jds-carousel__playback--on-focus:not(:focus-visible) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.jds-carousel[data-reduce-motion] .jds-carousel__thumbnail,
+.jds-carousel[data-reduce-motion] .jds-carousel__dot::before { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .jds-carousel__thumbnail, .jds-carousel__dot::before { transition: none; }
+}

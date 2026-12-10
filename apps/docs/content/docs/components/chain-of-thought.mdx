@@ -1,0 +1,264 @@
+---
+title: Chain Of Thought
+description: 파일 확인, 도구 실행과 수정 등 작업 단계의 진행 상태를 표시합니다.
+---
+
+## Usage
+
+`ChainOfThought`는 작업 단계를 순서대로 표시하는 목록입니다. `Reasoning` 안에 넣으면 버튼으로 접고 펼칠 수 있습니다. 아래 예제는 텍스트와 작업 단계가 순서대로 들어오는 상황을 재생합니다. 재생용 타이머는 예제의 동작입니다.
+
+<ChainOfThoughtExample name="usage" />
+
+## Anatomy
+
+```blade
+<x-jds::reasoning default-expanded>
+    <x-jds::reasoning.trigger />
+    <x-jds::reasoning.content>
+        <x-jds::chain-of-thought>
+            <x-jds::chain-of-thought.step status="complete">
+                <x-jds::chain-of-thought.step-title>Searched the web</x-jds::chain-of-thought.step-title>
+                <x-jds::chain-of-thought.step-description>Found 4 sources</x-jds::chain-of-thought.step-description>
+            </x-jds::chain-of-thought.step>
+        </x-jds::chain-of-thought>
+    </x-jds::reasoning.content>
+</x-jds::reasoning>
+```
+
+설명은 생략할 수 있습니다. 목록만 필요하면 `Reasoning` 없이 `ChainOfThought`를 사용하세요. 기본 스타일과 아이콘에는 별도 CSS가 필요하지 않습니다.
+
+## Status
+
+단계의 `status`는 `complete`, `active`, `pending`, `error`입니다. 생략하면 중립적인 점을 표시합니다. 목록의 작업 상태는 부모 `Reasoning`에서 상속하며, 목록에 `status`를 지정하면 해당 값을 우선합니다.
+
+작업이 `stopped` 또는 `error`이면 진행 중인 단계는 `interrupted` 표시로 바뀌고 대기 단계는 숨겨집니다. 다시 `streaming`으로 바꾸면 원래 상태로 돌아옵니다.
+
+<ChainOfThoughtExample name="status" />
+
+## With AI SDK
+
+서버에서 전달받은 도구 실행 상태를 단계의 `status`에 연결합니다. Blade 컴포넌트에 React나 AI SDK를 설치할 필요는 없습니다.
+
+```javascript
+const run = document.getElementById('agent-run');
+const step = document.getElementById('agent-task');
+
+// 서버에서 도구 실행 상태를 받을 때 호출합니다.
+function updateTool(state) {
+    const statuses = {
+        'output-available': 'complete',
+        'output-error': 'error',
+        'approval-requested': 'pending',
+        'input-streaming': 'active',
+        'input-available': 'active',
+        'approval-responded': 'active',
+    };
+    step.status = statuses[state]; // output-denied는 상태 없는 점으로 표시
+}
+
+run.status = 'streaming';
+updateTool('output-available');
+run.status = 'complete';
+```
+
+여러 도구 호출이 이어지면 같은 목록에 단계를 추가합니다. 생각을 표시하는 `reasoning.text`와 도구 작업 목록은 각각의 `Reasoning`으로 나누면 Usage처럼 단계별로 볼 수 있습니다. `collapse-delay="Infinity"`는 작업 완료 후에도 열린 상태를 유지합니다.
+
+## History
+
+저장된 기록은 실행 상태를 생략해도 됩니다. 기본 작업 상태는 `complete`이며 각 단계에 저장한 상태를 표시합니다.
+
+<ChainOfThoughtExample name="history" />
+
+## Custom Label
+
+버튼의 문구를 바꾸려면 `reasoning.label`에 내용을 넣습니다. 로딩 표시와 펼침 아이콘도 독립적으로 조합할 수 있습니다.
+
+```blade
+<x-jds::reasoning id="custom-run" status="streaming">
+    <x-jds::reasoning.trigger>
+        <x-jds::reasoning.loader />
+        <x-jds::reasoning.label id="run-label">Working</x-jds::reasoning.label>
+        <x-jds::reasoning.indicator />
+    </x-jds::reasoning.trigger>
+    <x-jds::reasoning.content>
+        {{-- 작업 목록 또는 설명 --}}
+    </x-jds::reasoning.content>
+</x-jds::reasoning>
+```
+
+```javascript
+document.getElementById('custom-run').status = 'complete';
+document.getElementById('run-label').textContent = 'Completed';
+```
+
+내용 없는 `reasoning.label`은 현재 상태와 `duration`에 맞는 기본 문구를 자동으로 표시합니다. React의 렌더 함수 대신 Blade 슬롯과 DOM 속성으로 내용을 바꿉니다.
+
+## Custom Step Indicator
+
+단계의 `indicator` 슬롯은 완료 표시의 체크 아이콘을 교체합니다. 배경 원과 다른 상태의 표시는 유지됩니다. 전체 상태별 아이콘을 바꾸는 React 렌더 함수는 제공하지 않습니다.
+
+<ChainOfThoughtExample name="custom-indicator" />
+
+## Controlled
+
+`id`로 요소를 가져와 속성을 바꾸면 됩니다. 상태마다 아이콘이나 접근성 속성을 직접 수정할 필요가 없습니다. 인라인 JavaScript도 사용할 수 있습니다.
+
+<ChainOfThoughtExample name="controlled" />
+
+```javascript
+const run = document.getElementById('agent-run');
+const step = document.getElementById('agent-task');
+
+step.status = 'complete';
+step.text = '로그인 화면 작성 완료';
+step.description = '이메일과 비밀번호 입력을 추가했습니다.';
+run.duration = '5s';
+run.status = 'complete';
+run.isExpanded = false;
+
+// 버튼을 눌러 펼치거나 접을 때도 현재 값을 읽을 수 있습니다.
+run.onchange = () => console.log(run.isExpanded);
+```
+
+단계를 동적으로 추가할 때도 아이콘이나 HTML을 만들 필요가 없습니다.
+
+```blade
+<x-jds::chain-of-thought id="tasks" />
+```
+
+```javascript
+const tasks = document.getElementById('tasks');
+const task = tasks.addStep({text: '파일 확인 중', status: 'active'});
+task.status = 'complete';
+task.description = '파일 3개를 확인했습니다.';
+```
+
+진행 중인 작업에 내용이 생기면 자동으로 펼쳐집니다. 완료되면 기본 1초 후 접히지만, 사용자가 직접 접고 펼친 경우에는 그 선택을 유지합니다. 내부에 키보드 포커스가 있으면 자동 접힘을 기다렸다가 포커스가 나간 뒤 접습니다. 중단·오류 상태에서는 자동으로 접지 않습니다.
+
+## Styling Reference
+
+### CSS Classes
+
+| 클래스 | 용도 |
+| --- | --- |
+| `.jds-chain-of-thought` | 순서 있는 단계 목록 |
+| `.jds-chain-of-thought__step` | 개별 단계 |
+| `.jds-chain-of-thought__step-indicator` | 상태 아이콘과 연결선 영역 |
+| `.jds-chain-of-thought__step-body` | 단계 콘텐츠 |
+| `.jds-chain-of-thought__step-status` | 스크린 리더용 상태 문구 |
+| `.jds-chain-of-thought__step-title` | 제목 |
+| `.jds-chain-of-thought__step-description` | 설명 |
+| `.jds-reasoning` | 펼침·접힘 영역 |
+| `.jds-reasoning__heading`, `.jds-reasoning__trigger` | 제목 영역과 버튼 |
+| `.jds-reasoning__loader`, `.jds-reasoning__label`, `.jds-reasoning__duration`, `.jds-reasoning__indicator` | 버튼의 로딩 표시·문구·소요 시간·화살표 |
+| `.jds-reasoning__content`, `.jds-reasoning__body`, `.jds-reasoning__text` | 접히는 패널과 콘텐츠 |
+
+`step-mark`, `step-glyph`, `step-check`, `step-cross` 클래스는 내부 구현입니다. 완료 아이콘 변경에는 `indicator` 슬롯을 사용하세요.
+
+### Data Attributes
+
+| 속성 | 적용 위치·값 |
+| --- | --- |
+| `data-status` | 목록과 Reasoning: `streaming`, `complete`, `stopped`, `error` |
+| `data-status` | 단계와 표시 영역: `complete`, `active`, `pending`, `error`, `interrupted`; 상태 없으면 생략 |
+| `data-expanded="true"` | 펼쳐진 Reasoning과 패널 |
+| `data-streaming="true"` | 진행 중인 Reasoning |
+| `data-entering`, `data-exiting` | 열고 닫히는 패널; `data-exiting`은 사라지는 로딩 표시에도 적용 |
+
+### CSS Variables
+
+| 변수 | 기본값 |
+| --- | --- |
+| `--chain-of-thought-mark-size` | `calc(var(--jds-spacing) * 5)` — 20px |
+| `--chain-of-thought-active-ring-inset` | `var(--jds-spacing)` — 4px |
+| `--chain-of-thought-line` | Muted 26% |
+| `--chain-of-thought-line-pending` | Muted 45% |
+| `--chain-of-thought-duration` | `150ms` |
+| `--chain-of-thought-ease` | `cubic-bezier(.23, 1, .32, 1)` |
+| `--reasoning-duration`, `--reasoning-ease` | `150ms`, 같은 easing |
+| `--reasoning-trigger-inset`, `--reasoning-trigger-gap` | `calc(var(--jds-spacing) * 2)` — 8px |
+
+## API Reference
+
+### ChainOfThought
+
+`<x-jds::chain-of-thought>`는 `ol`을 출력합니다. `id`, `class`, `aria-*`, `data-*` 등 네이티브 속성을 목록에 전달합니다. 비어 있는 목록은 표시하지 않습니다.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `status` | `streaming \| complete \| stopped \| error` | 부모 상태 또는 `complete` | 전체 작업 상태 |
+| `status-labels` | `array` | 기본 영문 문구 | 상태별 스크린 리더 문구. 빈 값은 기본 문구 사용 |
+| 기본 슬롯 | Blade 콘텐츠 | — | 단계 목록 |
+
+### ChainOfThought.Step
+
+`<x-jds::chain-of-thought.step>`는 `li`를 출력하며 네이티브 속성을 전달합니다. 단계 콘텐츠는 입력한 순서대로 표시합니다.
+
+| Prop / Slot | Type | Default | Description |
+| --- | --- | --- | --- |
+| `status` | `complete \| active \| pending \| error` | — | 생략하면 중립적인 점 |
+| `indicator` 슬롯 | Blade 콘텐츠 | 체크 아이콘 | 완료 아이콘 교체 |
+| 기본 슬롯 | Blade 콘텐츠 | — | 제목·설명과 추가 콘텐츠 |
+
+`<x-jds::chain-of-thought.step-title>`과 `<x-jds::chain-of-thought.step-description>`은 네이티브 속성을 받는 `div`입니다. 제목 14px/20px, 설명 12px/16px이며 앱의 글꼴을 상속합니다.
+
+### Reasoning
+
+`<x-jds::reasoning>`은 상태와 펼침을 관리하는 `div`입니다.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `status` | `streaming \| complete \| stopped \| error` | `complete` | 작업 상태 |
+| `duration` | `string` | — | `5s`, `1m 12s` 등의 표시 문구. 직접 계산하지 않음 |
+| `default-expanded` | `boolean` | `false` | 처음 펼침 상태 |
+| `is-expanded` | `boolean \| null` | `null` | 서버에서 지정하는 처음 펼침 상태 |
+| `auto-expand` | `boolean` | `true` | 진행 중에 내용이 생기면 자동으로 펼침 |
+| `collapse-delay` | `number \| "Infinity"` | `1000` | 완료 후 자동 접힘 지연(ms). `Infinity`는 자동 접힘 해제 |
+| `is-disabled` | `boolean` | `false` | 펼침 버튼 비활성화 |
+| `id` | `string` | — | JavaScript로 찾을 루트 ID. 버튼·패널의 참조 ID는 자동 생성 |
+
+### Reasoning Parts
+
+| 태그 | 출력·동작 |
+| --- | --- |
+| `reasoning.trigger` | 제목 역할의 영역 안에 `button`. `level` 기본 3. 기본 콘텐츠는 Loader·Label·Indicator이며 슬롯으로 교체 가능 |
+| `reasoning.content` | 버튼과 ID로 연결된 패널. 닫히면 숨김·비활성 처리 |
+| `reasoning.label` | `span`. 내용 생략 시 상태별 기본 문구 |
+| `reasoning.loader` | 진행 중에 표시하는 로딩 영역. `variant` 기본 `grid`, `size` 기본 `sm`. 슬롯으로 교체 가능 |
+| `reasoning.duration` | 소요 시간 `span`. 기본은 부모의 `duration`, 슬롯으로 문구 지정 가능 |
+| `reasoning.indicator` | 펼침 상태에 따라 회전하는 SVG 화살표 |
+| `reasoning.text` | 공백과 줄바꿈을 보존하는 설명 `div` |
+
+모든 하위 요소는 `id`, `class`, ARIA 등 네이티브 속성을 해당 요소에 전달합니다.
+
+### JavaScript
+
+| 대상 | 속성 / 이벤트 | 사용 |
+| --- | --- | --- |
+| 목록 | `status` | 전체 작업 상태 읽기·변경 |
+| 목록 | `statusLabels` | 상태별 스크린 리더 문구 객체 읽기·변경 |
+| 목록 | `steps` | 현재 단계 요소 배열 읽기 |
+| 목록 | `addStep(text)` / `addStep({text, description, status})` | 단계를 추가하고 해당 요소 반환 |
+| 단계 | `status` | 단계 상태 읽기·변경. `undefined` 또는 `null`로 상태 제거 |
+| 단계 | `text`, `description` | 제목·설명 읽기·변경. 빈 설명은 자동으로 숨김 |
+| Reasoning | `status`, `duration` | 작업 상태와 소요 시간 읽기·변경 |
+| Reasoning | `text`, `label` | 본문·제목 읽기·변경. 진행 중 제목의 반짝임은 자동 처리 |
+| Reasoning | `isExpanded` | `true`로 펼침, `false`로 접기 |
+| Reasoning | `autoExpand`, `collapseDelay` | 자동 펼침과 접힘 지연 변경 |
+| Reasoning | `change` / `onchange` | 펼침 상태 변경 후 알림 |
+
+## Localization
+
+상태는 색상만으로 구분하지 않습니다. 진행 중인 단계에는 `aria-current="step"`을 적용하고, 각 단계의 상태는 스크린 리더용 문구로 제공합니다. `status-labels`로 문구를 바꿀 수 있습니다. 작업 중인 패널에는 `aria-busy="true"`가 적용됩니다.
+
+| 기본 문구 | 상태 |
+| --- | --- |
+| Completed | `complete` |
+| In progress | `active` |
+| Not started | `pending` |
+| Failed | `error` |
+| Didn't finish | `interrupted` |
+
+<ChainOfThoughtExample name="localization" />
+
+펼침 버튼은 Enter·Space로 조작하며 키보드 포커스를 표시합니다. 시스템 모션 감소와 `data-reduce-motion="true"`에서는 펼침 애니메이션과 회전·반짝임을 줄입니다.

@@ -194,7 +194,8 @@
     });
 
     const form = inputs[0].form;
-    form?.addEventListener('reset', (event) => queueMicrotask(() => {
+    // A native reset can restore input defaults after microtasks from the reset event.
+    form?.addEventListener('reset', (event) => setTimeout(() => {
       if (event.defaultPrevented || !slider.isConnected) return;
       if (!controlled) values = [...initial];
       render();

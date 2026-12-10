@@ -1,0 +1,108 @@
+---
+title: Bar Chart
+description: 범주별 값을 세로 또는 가로 막대로 비교합니다.
+---
+
+## Usage
+
+값을 나란히 비교하려면 `series`에 데이터 키를 여러 개 전달합니다. 같은 막대에 값을 쌓거나 가로 방향으로 배치할 수도 있습니다.
+
+<BarChartExample name="usage" label="Daily Sales" />
+
+## Anatomy
+
+```blade
+<x-jds::bar-chart :data="$rows" :series="[
+    ['dataKey' => 'orders', 'label' => '주문'],
+    ['dataKey' => 'completed', 'label' => '완료'],
+]" orientation="horizontal" aria-label="지역별 주문 및 완료">
+    <x-slot:tooltip>
+        <x-jds::chart-tooltip value-suffix="건" />
+    </x-slot:tooltip>
+</x-jds::bar-chart>
+```
+
+## Grouped
+
+`series`를 여러 개 지정하면 같은 범주의 막대를 나란히 배치합니다.
+
+<BarChartExample name="grouped" label="분기별 주문과 완료 건수" />
+
+## Stacked
+
+막대에 같은 `stackId`를 지정하면 같은 범주에 누적합니다.
+
+<BarChartExample name="stacked" label="채널별 분기 주문 수" />
+
+## Horizontal
+
+범주 레이블을 왼쪽에 두려면 `orientation="horizontal"`을 지정합니다.
+
+<BarChartExample name="horizontal" label="지역별 주문 수" />
+
+## Horizontal Stacked
+
+가로 방향에서 같은 `stackId`의 막대를 누적합니다.
+
+<BarChartExample name="horizontal-stacked" label="지역별 온라인·매장 주문 수" />
+
+## Comparison
+
+양수와 음수를 같은 0 기준선으로 비교합니다.
+
+<BarChartExample name="comparison" label="월별 순증 비교" />
+
+## KPI With Bar Chart
+
+[`KPI`](/docs/components/kpi)의 `kpi.value`에 판매량 합계를 넣고 `kpi.content`에 월별 막대를 배치합니다. 월 이름은 남기고 세로 눈금과 격자선만 숨깁니다.
+
+<BarChartExample name="kpi" label="월별 판매량 지표와 막대 차트" />
+
+## Custom Tooltip
+
+`tooltip` 슬롯에서 표시자 모양이나 숫자 서식을 바꿉니다.
+
+<BarChartExample name="custom-tooltip" label="요일별 처리 건수" />
+
+## Accessibility
+
+차트가 무엇을 보여 주는지 `aria-label`로 설명합니다. 각 범주에는 계열 이름과 값이 함께 제공됩니다. Tab으로 차트에 진입한 뒤 방향키로 값을 읽고 Home / End로 처음과 마지막 범주로 이동합니다. Escape는 열린 툴팁을 닫습니다. 차트 밖으로 이동하려면 Tab을 사용합니다.
+
+## API Reference
+
+### `x-jds::bar-chart`
+
+| 이름 | 유형 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `data` | `array` | `[]` | 한 항목이 한 범주인 연관 배열 목록입니다. |
+| `series` | `array` | `['value']` | 데이터 키 문자열 또는 아래 계열 옵션의 배열입니다. |
+| `x-key` | `string` | `label` | 범주 이름이 담긴 `data`의 키입니다. 빠진 이름은 1부터 매깁니다. |
+| `height` | `int` | `300` | 차트 영역의 높이(px)입니다. 24~1600px 범위로 제한합니다. |
+| `width` | `int` 또는 `string` | `100%` | 숫자는 px이며 `px`, `%` 단위 문자열도 받습니다. 부모보다 넓어지지 않습니다. |
+| `margin` | `array` | `[]` | `top`, `right`, `bottom`, `left` 방향의 여백을 각각 조정합니다. 생략한 방향은 축의 종류에 맞는 기본 여백을 사용합니다. |
+| `show-grid`, `show-x-axis`, `show-y-axis` | `bool` | `true` | 격자와 각 축의 레이블을 각각 표시합니다. |
+| `sparkline` | `bool` | `false` | 작은 추이 그래프를 위해 격자와 양쪽 축 레이블을 모두 숨깁니다. |
+| `show-tooltip` | `bool` | `true` | 차트에서 Frame의 값 말풍선을 표시합니다. |
+| `animated` | `bool` | `true` | 첫 표시 때 도형이 나타나는 동작을 적용합니다. 모션 감소 환경에서는 동작 없이 표시합니다. |
+| `left-axis` | `array` | `[]` | 기본 수치 축의 범위, 눈금 값과 표기 방식을 설정합니다. |
+| `orientation` | `vertical`, `horizontal` | `vertical` | 막대가 뻗는 방향을 정합니다. 가로 막대에서는 X축에 수치, Y축에 범주를 표시합니다. |
+
+### Series Options
+
+| 옵션 | 유형 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `dataKey` | `string` | 필수 | 표시할 숫자 데이터의 키입니다. |
+| `label` | `string` | `dataKey` | 툴팁과 접근성 이름에 표시할 계열 이름입니다. |
+| `color` | `string` | `var(--jds-chart-1)`부터 순환 | CSS 색상 또는 CSS 변수입니다. |
+| `valuePrefix`, `valueSuffix` | `string` | — | 이 계열의 툴팁 값에만 단위를 붙입니다. |
+| `stackId` | `string` | — | 같은 ID의 막대끼리 누적합니다. 양수와 음수는 따로 쌓입니다. |
+| `radius` | `number` 또는 `array` | `4` | 막대의 모서리 반경입니다. 배열은 왼쪽 위부터 시계 방향으로 지정합니다. |
+| `size` | `number` | 자동 | 각 막대의 최대 두께를 SVG 좌표 단위로 지정합니다. |
+
+누적된 막대에서도 툴팁은 각 계열의 원래 값을 표시합니다. 값이 `0`인 경우 면적이 없으므로 막대는 보이지 않지만 툴팁에서 확인할 수 있습니다.
+
+수치 축 설정에서 `domain: [최솟값, 최댓값]`으로 범위를 지정하고 `ticks`에 표시할 눈금 값의 배열을 넘깁니다. `prefix` 및 `suffix`는 눈금 레이블 앞뒤에 붙이고, `divisor`는 표시할 값만 나눕니다. `compact: false`로 천 단위 축약을 끌 수 있습니다. 축 설정은 도형과 툴팁의 원래 값을 바꾸지 않습니다.
+
+`tooltip` 슬롯은 기본 [Chart Tooltip](/docs/components/chart-tooltip)을 대체하고, `empty` 슬롯은 표시할 값이 없을 때의 메시지를 대체합니다. 기본 슬롯은 그래프 아래에 렌더링됩니다. HTML 속성은 `data-slot="bar-chart"` 루트로 전달합니다.
+
+Frame은 서버에서 SVG를 그립니다. React, Recharts와 개별 축 태그 없이 Blade 속성으로 계열과 축을 구성합니다.

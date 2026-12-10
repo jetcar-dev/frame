@@ -1,0 +1,121 @@
+.jds-chat-attachment-group { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px; min-inline-size: 0; }
+:where(.jds-chat-attachment, .jds-chat-attachment *, .jds-chat-attachment-input, .jds-chat-attachment-input *) { box-sizing: border-box; }
+.jds-chat-attachment-input,
+.jds-chat-attachment-input [data-chat-attachment-dropzone] { min-inline-size: 0; }
+.jds-chat-attachment-input [data-chat-attachment-list]:not(:has(> .jds-chat-attachment)) { display: none; }
+.jds-chat-attachment-input [data-chat-attachment-dropzone] {
+  background-color: var(--jds-chat-attachment-drop-surface, transparent);
+  transition: background-color 150ms var(--jds-ease-out), border-color 150ms var(--jds-ease-out), box-shadow 150ms var(--jds-ease-out);
+}
+.jds-chat-attachment-input [data-chat-attachment-dropzone][data-drop-target] {
+  background-color: color-mix(in oklab, var(--jds-accent) 15%, transparent);
+  border-color: var(--jds-accent);
+  box-shadow: 0 0 0 1px var(--jds-accent);
+}
+.jds-button[data-chat-attachment-trigger] .jds-chat-attachment__icon { inline-size: 16px; block-size: 16px; margin: 0; }
+
+.jds-chat-attachment {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 10px;
+  min-inline-size: 0;
+  max-inline-size: min(100%, 256px);
+  block-size: 64px;
+  padding-inline: 12px;
+  border: 1px solid var(--jds-border);
+  border-radius: calc(var(--jds-radius) * 1.5);
+  color: var(--jds-foreground);
+}
+
+.jds-chat-attachment[data-variant="media"] {
+  display: block;
+  overflow: hidden;
+  flex: 0 0 64px;
+  inline-size: 64px;
+  padding: 0;
+}
+
+.jds-chat-attachment__preview { display: flex; align-items: center; justify-content: center; overflow: hidden; flex: none; color: var(--jds-muted); }
+.jds-chat-attachment__icon { display: block; inline-size: 20px; block-size: 20px; }
+.jds-chat-attachment[data-variant="media"] .jds-chat-attachment__preview {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--jds-radius) * 1.5 - 1px);
+}
+
+.jds-chat-attachment__preview-image,
+.jds-chat-attachment__preview-video { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.jds-chat-attachment__info { display: grid; flex: 1; gap: 2px; min-inline-size: 0; }
+.jds-chat-attachment__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .875rem; font-weight: 500; line-height: 1.25rem; }
+.jds-chat-attachment__size { color: var(--jds-muted); font-size: .75rem; line-height: 1rem; font-variant-numeric: tabular-nums; }
+.jds-chat-attachment[data-variant="media"] .jds-chat-attachment__info {
+  position: absolute;
+  inset: auto 0 0;
+  gap: 0;
+  border-end-start-radius: calc(var(--jds-radius) * 1.5 - 1px);
+  border-end-end-radius: calc(var(--jds-radius) * 1.5 - 1px);
+  padding: 20px 6px 4px;
+  background: linear-gradient(to top, rgb(0 0 0 / 75%), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.jds-chat-attachment[data-variant="media"] .jds-chat-attachment__name { color: #fff; font-size: .75rem; line-height: 1rem; }
+.jds-chat-attachment[data-variant="media"] .jds-chat-attachment__size { display: none; }
+.jds-chat-attachment[data-variant="media"]:focus-within .jds-chat-attachment__info { opacity: 1; }
+@media (hover: hover) {
+  .jds-chat-attachment[data-variant="media"]:hover .jds-chat-attachment__info { opacity: 1; }
+}
+@media (hover: none) {
+  .jds-chat-attachment[data-variant="media"] .jds-chat-attachment__info { opacity: 1; }
+}
+
+.jds-chat-attachment .jds-chat-attachment__remove {
+  inline-size: 20px;
+  block-size: 20px;
+  padding: 4px;
+  color: var(--jds-muted);
+  background-color: transparent;
+}
+.jds-chat-attachment[data-variant="file"] .jds-chat-attachment__remove {
+  transition: color 150ms cubic-bezier(.4, 0, .2, 1), background-color 150ms cubic-bezier(.4, 0, .2, 1);
+}
+.jds-chat-attachment .jds-chat-attachment__remove svg { inline-size: 12px; block-size: 12px; margin: 0; }
+.jds-chat-attachment[data-variant="media"] .jds-chat-attachment__remove {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  inline-size: 12px;
+  block-size: 12px;
+  color: var(--jds-muted);
+  background-color: var(--jds-default);
+  box-shadow: var(--jds-overlay-shadow);
+  border-radius: 50%;
+  backdrop-filter: blur(8px);
+  transition: opacity 150ms cubic-bezier(.4, 0, .2, 1);
+}
+.jds-chat-attachment[data-variant="media"] .jds-chat-attachment__remove::after {
+  position: absolute;
+  inset: -6px;
+  content: "";
+}
+.jds-chat-attachment[data-variant="media"] .jds-chat-attachment__remove svg { inline-size: 8px; block-size: 8px; }
+@media (hover: hover) {
+  .jds-chat-attachment[data-variant="media"]:not(:hover, :focus-within) .jds-chat-attachment__remove { opacity: 0; }
+  .jds-chat-attachment[data-variant="file"] .jds-chat-attachment__remove:hover { background-color: var(--jds-default); }
+  .jds-chat-attachment[data-variant="media"] .jds-chat-attachment__remove:hover { background-color: var(--jds-default-hover); }
+  .jds-chat-attachment .jds-chat-attachment__remove:hover { color: var(--jds-foreground); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jds-chat-attachment[data-variant="media"] .jds-chat-attachment__info,
+  .jds-chat-attachment .jds-chat-attachment__remove,
+  .jds-chat-attachment-input [data-chat-attachment-dropzone] { transition: none; }
+}
+[data-reduce-motion="true"] .jds-chat-attachment[data-variant="media"] .jds-chat-attachment__info,
+[data-reduce-motion="true"] .jds-chat-attachment .jds-chat-attachment__remove,
+[data-reduce-motion="true"] .jds-chat-attachment-input [data-chat-attachment-dropzone] { transition: none; }

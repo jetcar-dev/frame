@@ -1,0 +1,76 @@
+---
+title: Model Selector
+description: 제공자별 모델을 찾고 모델마다 사용할 노력 수준을 설정합니다.
+---
+
+## Usage
+
+`models`에 모델 목록을 전달하면 모델 선택 버튼과 제공자별 팝오버가 나타납니다. 각 모델의 이름과 ID만 있으면 선택할 수 있습니다. 로고와 상세 정보, 노력 수준은 모델마다 추가할 수 있습니다.
+
+```blade
+<x-jds::model-selector
+    id="composer-model"
+    name="model"
+    effort-name="effort"
+    :models="$models"
+/>
+```
+
+아래 미리보기의 모델명, 로고, 평점과 가격은 조합을 보여주기 위한 예시입니다.
+
+<ModelSelectorExample name="usage" />
+
+## 노력 수준
+
+모델의 `efforts`에 낮은 수준부터 차례대로 배열을 전달하세요. 단계가 두 개 이상이면 슬라이더가 나타납니다. `tone="max"`와 `tone="ultra"`는 더 많은 사용량이 드는 단계를 표시합니다. Ultra는 마지막 단계에 지정하면 광원과 슬라이더 위치가 맞습니다.
+
+모델을 바꿀 때 사용할 수 있는 현재 수준을 이어받습니다. 지원하지 않으면 대상 모델의 기본값으로 이동하며, 이전 모델로 돌아오면 그 모델에서 사용하던 수준을 복원합니다.
+
+<ModelSelectorExample name="effort-levels" />
+
+## Anatomy
+
+기본 팝오버에 검색을 추가하려면 `.search`를 `.list` 앞에 배치하세요. 모델 이름과 제공자로 필터링하며, 일치하는 모델이 없으면 상태 영역이 이를 알립니다. `.item`의 기본 슬롯에 가격처럼 짧은 부가 정보를 넣을 수 있습니다.
+
+`.item`의 `detail` 슬롯으로 해당 모델의 상세 카드 내용을 추가할 수 있습니다. 공통 콘텐츠는 `.detail`의 기본 슬롯에 둡니다. 가리키거나 포커스한 행의 상세 카드는 공간이 있는 쪽에 표시됩니다.
+
+<ModelSelectorExample name="composition" />
+
+## 값 변경과 폼
+
+`value`와 `effort`에서 현재 ID를 읽고 바꿀 수 있습니다. 화면에 선택값을 표시할 때는 `modelLabel`과 `effortLabel`을 읽습니다. 사용자 선택은 `change`, 슬라이더 조작과 모델 변경에 따른 수준 변화는 `effortchange`로 알립니다. 값을 코드로 변경할 때는 `change` 이벤트가 발생하지 않습니다.
+
+```js
+const selector = document.getElementById('composer-model');
+selector.addEventListener('change', () => console.log(selector.value));
+selector.addEventListener('effortchange', () => console.log(selector.effort));
+```
+
+`name`과 `effort-name`을 주면 각 값이 브라우저의 폼 제출에 포함됩니다. 노력 수준이 없는 모델은 해당 필드를 제출하지 않습니다. 폼 초기화는 첫 렌더의 모델과 노력 수준을 복원합니다.
+
+<ModelSelectorExample name="controlled" />
+
+## API Reference
+
+| 속성 | 설명 |
+| --- | --- |
+| `models` | 모델 배열입니다. 각 항목에 고유한 `id`와 `name`을 지정합니다. |
+| `value`, `default-value` | 처음 선택할 모델 ID입니다. 둘 다 생략하면 첫 활성 모델을 선택합니다. |
+| `effort`, `default-effort` | 처음 선택할 노력 수준의 ID입니다. 현재 모델의 수준에 맞춰 정합니다. |
+| `name`, `effort-name`, `form` | 모델과 노력 수준의 폼 필드 이름, 외부 폼 ID입니다. |
+| `labels`, `aria-label` | 보이는 문구와 접근성 이름을 설정합니다. |
+| `is-disabled` | 팝오버를 열 수 없게 하고 폼 제출에서 제외합니다. |
+
+모델에는 `shortName`, `provider`, `icon`, `badge`, `description`, `intelligence`, `speed`, `contextWindow`, `efforts`, `defaultEffort`, `isDisabled`를 추가할 수 있습니다. `icon`은 이미지 URL 또는 Blade의 `Htmlable` 값입니다. 평점은 1부터 5까지이며 컨텍스트 수는 토큰 단위입니다. 각 노력 수준에는 `id`, `label`, 선택적인 `description`과 `tone`을 넣습니다.
+
+| 태그 | 설명 |
+| --- | --- |
+| `model-selector.trigger` | 선택한 모델을 표시하는 버튼입니다. `size`의 기본값은 `md`, `variant`의 기본값은 `ghost`입니다. |
+| `model-selector.popover` | 팝오버 내부입니다. `placement` 기본값은 `top end`이며 처음 열린 쪽을 유지합니다. 버튼과의 `offset`은 8px, 화면 가장자리의 `container-padding`은 12px입니다. |
+| `model-selector.search` | 모델 검색 입력입니다. 기본값에 따라 열릴 때 포커스를 받습니다. `:auto-focus="false"`로 변경할 수 있습니다. |
+| `model-selector.list` | 스크롤되는 모델 목록입니다. `title`을 변경하거나 `:title="null"`로 제목을 숨길 수 있습니다. |
+| `model-selector.group`, `.item` | 제공자 그룹과 모델 행입니다. `.item`에 `model`을 전달합니다. |
+| `model-selector.effort` | 현재 모델의 노력 수준 슬라이더입니다. 기본 슬롯으로 빠름·깊이 레이블을 교체하고, `:show-ends="false"`로 숨길 수 있습니다. `:show-outer-sparks="false"`는 트랙 밖의 입자만 숨깁니다. |
+| `model-selector.detail` | 모델 행의 상세 정보를 표시할 공간입니다. |
+
+선택기를 열려면 Enter, Space 또는 아래 방향키를 사용하세요. 열린 목록에서 위·아래 방향키로 움직이고, 검색 입력에서 Enter를 누르면 활성 모델을 선택합니다. 검색이 없는 목록에서는 이름을 입력해 행을 찾을 수 있습니다. Tab으로 노력 수준에 이동하며, 방향키와 Home, End로 수준을 바꿉니다. Escape로 닫으면 포커스가 모델 버튼으로 돌아갑니다. 모션 감소 환경에는 트랙의 정적 색상과 Ultra 광원만 표시됩니다.

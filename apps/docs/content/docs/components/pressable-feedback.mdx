@@ -1,0 +1,151 @@
+---
+title: Pressable Feedback
+description: 버튼에 강조, 파동, 길게 눌러 확인, 진행 표시 효과를 추가합니다.
+---
+
+## Usage
+
+클릭할 대상 안에 피드백 레이어를 바로 넣으세요. 아래 예제는 Frame 버튼의 여러 변형에 같은 Ripple을 적용합니다. 피드백만 제공하며 버튼의 배경이나 글자색은 호출자가 정합니다.
+
+<PressableFeedbackExample name="usage" label="기본 사용법" />
+
+## Anatomy
+
+```blade
+<x-jds::pressable-feedback>
+    변경 사항 저장
+    <x-jds::pressable-feedback.highlight />
+</x-jds::pressable-feedback>
+```
+
+`highlight`, `ripple`, `hold-confirm`, `progress-feedback` 중 작업에 필요한 레이어를 고릅니다. Hold Confirm은 일반 클릭을 막고 `holdconfirm` 이벤트로만 완료를 알리므로 Progress Feedback과 같은 버튼에 섞지 않습니다.
+
+## Pressable Cards
+
+카드 전체가 하나의 버튼일 때 루트 내부에 다른 버튼이나 링크를 중첩하지 않습니다. 이 데모의 카드는 사진 대신 텍스트와 기호로 구성합니다.
+
+<PressableFeedbackExample name="pressable-cards" label="Pressable Cards" />
+
+## Comparison
+
+동일한 버튼 변형에 네 가지 피드백을 적용한 예제입니다.
+
+<PressableFeedbackExample name="comparison" label="Comparison" />
+
+## With Highlight
+
+호버와 누름 상태에서 표면 전체를 반투명한 색으로 덮습니다.
+
+<PressableFeedbackExample name="with-highlight" label="With Highlight" />
+
+## With Ripple
+
+포인터 위치에서 원형 효과가 시작해 버튼 중심으로 퍼집니다. 키보드로 조작하면 가운데에서 시작합니다.
+
+<PressableFeedbackExample name="with-ripple" label="With Ripple" />
+
+## With Hold Confirm
+
+정해진 시간 동안 누르면 확인됩니다. 완료 전에 놓거나 포인터가 버튼을 벗어나면 취소됩니다.
+
+<PressableFeedbackExample name="with-hold-confirm" label="With Hold Confirm" />
+
+## With Progress Feedback
+
+한 번 누르면 자동으로 진행하며 도중에 같은 버튼을 다시 눌러도 타이머는 재시작하지 않습니다.
+
+<PressableFeedbackExample name="with-progress-feedback" label="With Progress Feedback" />
+
+## Hold Confirm Durations
+
+`duration`으로 확인까지 눌러야 하는 시간(밀리초)을 설정합니다.
+
+<PressableFeedbackExample name="hold-confirm-durations" label="Hold Confirm Durations" />
+
+## Hold Confirm Sweep
+
+`sweep`은 오버레이가 채워지는 방향입니다.
+
+<PressableFeedbackExample name="hold-confirm-sweep" label="Hold Confirm Sweep" />
+
+## Progress Feedback Durations
+
+`duration`으로 진행 완료까지의 시간(밀리초)을 설정합니다.
+
+<PressableFeedbackExample name="progress-feedback-durations" label="Progress Feedback Durations" />
+
+## Progress Feedback Sweep
+
+`right`, `left`, `down`, `up` 방향을 비교합니다.
+
+<PressableFeedbackExample name="progress-feedback-sweep" label="Progress Feedback Sweep" />
+
+## Progress Feedback No Reset
+
+`:auto-reset="false"`일 때는 완료된 오버레이를 유지합니다.
+
+<PressableFeedbackExample name="progress-feedback-no-reset" label="Progress Feedback No Reset" />
+
+## Standalone Highlight
+
+레이어는 기존 버튼의 직계 하위 요소로도 사용할 수 있습니다. 버튼에는 `position: relative; overflow: hidden`을 지정하세요.
+
+<PressableFeedbackExample name="standalone-highlight" label="Standalone Highlight" />
+
+## Standalone Ripple
+
+기존 버튼 안에서 Ripple만 사용합니다. 부모의 포커스와 클릭 동작은 그대로 유지됩니다.
+
+<PressableFeedbackExample name="standalone-ripple" label="Standalone Ripple" />
+
+## Disabled
+
+루트에 `is-disabled`를 지정하면 클릭하거나 키보드로 조작할 수 없고 피드백도 표시되지 않습니다.
+
+<PressableFeedbackExample name="disabled" label="Disabled" />
+
+## Hold Confirm Callback
+
+길게 누르기가 완료될 때 `holdconfirm`으로 완료 횟수를 갱신합니다.
+
+<PressableFeedbackExample name="hold-confirm-callback" label="Hold Confirm Callback" />
+
+## Progress Feedback Callback
+
+진행이 끝날 때 `progresscomplete`로 완료 횟수를 갱신합니다. `progressreset`은 초기화가 끝난 뒤 발생합니다.
+
+<PressableFeedbackExample name="progress-feedback-callback" label="Progress Feedback Callback" />
+
+## API Reference
+
+| 태그 | 속성 | 기본값 |
+| --- | --- | --- |
+| `pressable-feedback` | `as`, `is-disabled` | `button`, `false` |
+| `pressable-feedback.highlight` | HTML 속성 | — |
+| `pressable-feedback.ripple` | `duration`, `hover-opacity`, `pressed-opacity`, `minimum-press-duration` | 150ms, 0.08, 0.12, 225ms |
+| `pressable-feedback.hold-confirm` | `duration`, `release-duration`, `sweep`, `reset-on-complete` | 2000ms, 200ms, `right`, `true` |
+| `pressable-feedback.progress-feedback` | `duration`, `release-duration`, `sweep`, `auto-reset`, `reset-delay` | 2000ms, 300ms, `right`, `true`, 1500ms |
+
+Ripple, Hold Confirm, Progress Feedback에는 개별 `is-disabled`도 지정할 수 있습니다. Hold Confirm과 Progress Feedback의 기본 슬롯에는 오버레이 내용을 넣습니다. 루트의 `as`는 `button`, `a`, `div`, `span`을 받습니다. 명령에는 기본 버튼, 이동에는 `href`가 있는 링크를 씁니다. `div`와 `span`은 기본적으로 버튼 역할과 키보드 조작을 제공하지만 네이티브 버튼을 우선하세요.
+
+## JavaScript
+
+`holdconfirm`, `progresscomplete`, `progressreset` 이벤트는 각 레이어에서 발생해 부모로 버블링합니다. 진행 표시의 완료는 설정 시간이 지났다는 뜻이며 서버 작업이 실제로 성공했음을 보장하지 않습니다.
+
+별도로 초기화할 필요는 없습니다. `id="delete-draft"`를 루트에 지정했다면, 일반 `click` 대신 `holdconfirm`에 완료 시 실행할 함수를 연결합니다.
+
+```js
+const button = document.getElementById('delete-draft');
+button.addEventListener('holdconfirm', () => deleteDraft());
+```
+
+## Accessibility
+
+버튼에 접근 가능한 이름을 지정하세요. 피드백 레이어 자체는 보조 기술에서 숨깁니다. 완료 결과가 중요하면 애플리케이션에서 별도로 안내하세요. 길게 누르는 확인은 Space 또는 Enter를 누른 채 동작합니다. 모션 감소 설정에서는 확대와 진행 방향 애니메이션을 생략해도 같은 시간에 확인 및 완료 이벤트가 발생합니다.
+
+## Styling Reference
+
+`.jds-pressable-feedback`와 `__highlight`, `__ripple`, `__ripple-surface`, `__hold-confirm`, `__progress-feedback` 요소를 사용합니다. Highlight의 색상과 불투명도는 `--jds-pressable-feedback-highlight-color`, `--jds-pressable-feedback-highlight-opacity`, `--jds-pressable-feedback-highlight-pressed-opacity`입니다. Ripple에는 `--jds-pressable-feedback-ripple-color`, `--jds-pressable-feedback-ripple-hover-opacity`, `--jds-pressable-feedback-ripple-pressed-opacity`를 사용합니다.
+
+시간은 레이어 속성 또는 같은 접두사의 `-duration`·`-release-duration` CSS 변수로 설정합니다. `data-sweep`, `data-holding`, `data-progressing`, `data-complete`로 레이어의 방향과 상태를 확인할 수 있습니다.
+

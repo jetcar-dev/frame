@@ -15,7 +15,89 @@ import {previewLargeViewport, previewMediumViewport, previewSmallViewport} from 
 
 type ExampleProps<Component extends BladeExampleComponent> = {
   name: BladeExampleName<Component>;
-  label: string;
+  label?: string;
+};
+
+// Preview heights from the public HeroUI Pro demo metadata (2026-12-10).
+const aiPreviewHeights: Record<string, Record<string, number>> = {
+  "approval-card": {
+    "usage": 480,
+    "custom-approval": 480,
+    "with-ai-sdk": 560
+  },
+  "chain-of-thought": {
+    "status": 460
+  },
+  "chat-attachment": {
+    "composer": 360
+  },
+  "chat-conversation": {
+    "usage": 600,
+    "full-chat": 760,
+    "scroll-button": 600
+  },
+  "loader": {
+    "usage": 420,
+    "labels": 420
+  },
+  "markdown": {
+    "usage": 520,
+    "streaming": 520,
+    "with-streamdown": 520
+  },
+  "model-selector": {
+    "usage": 560,
+    "effort-levels": 560,
+    "composition": 620,
+    "controlled": 560
+  },
+  "prompt-input": {
+    "usage": 560,
+    "review-composer": 520,
+    "secondary": 560,
+    "inline": 340,
+    "compact": 340,
+    "with-suggestions": 640,
+    "token-input": 420,
+    "queue": 420,
+    "run-state": 340,
+    "with-attachments": 360
+  },
+  "prompt-suggestion": {
+    "usage": 420,
+    "cards": 520
+  }
+};
+const aiPreviewComponents = new Set(["approval-card","chain-of-thought","chat-attachment","chat-conversation","chat-list-view","chat-loader","chat-message","chat-message-actions","chat-source","chat-tool","code-block","loader","markdown","model-selector","prompt-input","prompt-suggestion","reasoning","text-shimmer"]);
+
+const referencePreviewHeights: Record<string, Record<string, number>> = {
+  'area-chart': {usage: 360},
+  'bar-chart': {usage: 410},
+  'composed-chart': {usage: 440},
+  'line-chart': {usage: 400},
+  'chart-tooltip': {usage: 500, 'auto-content': 360, 'line-indicator': 340, 'no-header': 300, 'chart-colors': 360, inactive: 360, 'custom-formatters': 360},
+  'pie-chart': {usage: 400, donut: 424, 'donut-with-label': 480, 'donut-with-content': 480, 'nested-donut': 480, 'with-breakdown': 360, 'custom-tooltip': 400},
+  'radar-chart': {usage: 430, 'dots-only': 430, 'with-radius-axis': 450, 'multi-series': 450, comparison: 450},
+  'radial-chart': {usage: 520, gauge: 360, 'progress-ring': 360, 'gauge-grid': 510, 'with-legend': 500},
+  'trend-chip': {},
+  'number-value': {},
+  kpi: {'with-chart-bottom': 500, 'with-icon': 364, 'with-progress': 388, 'with-actions': 376},
+  'kpi-group': {vertical: 430},
+  'floating-toc': {usage: 340, 'in-page-context': 520, hierarchical: 420, 'press-mode': 420, 'press-mode-in-page': 600, virtualized: 460},
+  'hover-card': {usage: 380, 'with-arrow': 380, placements: 600, 'with-image': 560, 'custom-delays': 560, controlled: 480},
+  'file-tree': {usage: 510, 'pr-file-review': 620, sizes: 570, 'guide-lines': 510, 'reduced-motion': 590, 'drag-and-drop': 450},
+  carousel: {usage: 580, modal: 460, 'multiple-slides': 420},
+  kanban: {usage: 796, 'notion-board': 1103, 'project-board': 551, sizes: 2366},
+  'data-grid': {usage: 482, payments: 588, 'team-members': 988, 'pinned-columns': 774, 'expandable-rows': 385, 'editable-cells': 671, 'drag-and-drop': 540, servers: 672, 'bulk-actions': 567, footer: 372, 'empty-state': 514, 'async-loading': 546, 'sticky-header': 424, virtualized: 789},
+  map: {usage: 502, 'live-visitors': 582, 'property-listings': 502, 'live-tracking': 502, 'store-locator': 502, 'fleet-dispatch': 502, 'coverage-zones': 502, heatmap: 502, 'flight-paths': 502, 'incident-monitor': 502},
+  resizable: {usage: 480, vertical: 500, 'handle-types': 1050, variants: 800, 'with-indicator': 540, 'nested-groups': 640, 'collapsible-panels': 580},
+  'inline-select': {},
+  'number-stepper': {'guest-picker': 430, 'with-custom-buttons': 430},
+  'cell-slider': {},
+  'checkbox-button-group': {usage: 430, 'subscription-plans': 690, 'icon-cards': 520, 'disabled-group': 430, controlled: 510, 'render-prop-children': 430},
+  'radio-button-group': {usage: 500, 'delivery-and-payment': 500, 'icon-cards': 820, 'disabled-group': 500, controlled: 500, 'no-indicator': 500, 'render-prop-children': 500},
+  rating: {},
+  'pressable-feedback': {'pressable-cards': 720, comparison: 500},
 };
 
 const scrollShadowPreviewHeights: Record<string, number> = {
@@ -38,7 +120,7 @@ function applyPreviewBreakpoints(styles: string) {
 const dropZonePreviewHeights: Record<string, number> = {usage:360,'with-file-list':630,'compact-file-list':360,'image-only':360,'max-size-limit':360,'multiple-files':360,disabled:360,'custom-icon':360,'custom-triggers':760,controlled:450,form:450};
 
 async function BladeExample<Component extends BladeExampleComponent>({
-  component, name, label,
+  component, name, label = `${component} ${name} 예제`,
 }: ExampleProps<Component> & {component: Component}) {
   const hasProgressPlayground = name === 'usage'
     && (component === 'meter' || component === 'progress-bar' || component === 'progress-circle');
@@ -52,16 +134,23 @@ async function BladeExample<Component extends BladeExampleComponent>({
   const hasDropdown = component === 'dropdown';
   const hasOverlay = component === 'drawer' || component === 'modal' || component === 'alert-dialog' || component === 'sheet';
   const hasSubmenu = hasDropdown && (name === 'with-submenus' || name === 'with-custom-submenu-indicator');
+  const referenceHeight = referencePreviewHeights[component] && (referencePreviewHeights[component][name] ?? 360);
+  const isChoicePreview = component === 'checkbox-button-group' || component === 'radio-button-group';
+  const hasReferencePreviewAutoHeight = isChoicePreview || component === 'rating' || component === 'pressable-feedback';
   const hasResizablePreview = component === 'accordion' || component === 'disclosure' || component === 'disclosure-group' || component === 'alert' || component === 'button-group' || (component === 'toggle-button-group' && !hasPlayground)
     || (component === 'alert-dialog' && (name === 'controlled' || name === 'close-methods' || name === 'dismiss-behavior' || name === 'custom-portal'))
     || component === 'checkbox-group' || component === 'number-field' || component === 'list-box' || hasPickerPopover || (component === 'textarea' && name === 'rows')
+    || (component === 'input' && (name === 'visual-options' || name === 'variants'))
     || ((component === 'calendar' || component === 'date-field' || component === 'radio-group' || component === 'time-field') && !hasPlayground)
     || (component === 'switch' && name === 'form') || component === 'slider' || component === 'range-calendar'
-    || component === 'drop-zone' || component === 'stepper'
-    || component === 'tag-group' || component === 'search-field'
+    || component === 'model-selector' || component === 'prompt-input' || component === 'prompt-suggestion' || component === 'text-shimmer' || component === 'chat-loader' || component === 'chat-message-actions' || component === 'chat-list-view' || component === 'chat-message' || component === 'markdown' || component === 'chat-source' || component === 'chat-tool' || component === 'chat-conversation' || component === 'reasoning' || component === 'chain-of-thought' || component === 'drop-zone' || component === 'stepper' || component === 'approval-card' || component === 'chat-attachment'
+    || component === 'tag-group' || component === 'search-field' || hasReferencePreviewAutoHeight
+    || ['file-tree', 'kanban', 'data-grid', 'map'].includes(component)
+    || ['area-chart', 'bar-chart', 'chart-tooltip', 'composed-chart', 'line-chart', 'pie-chart', 'radar-chart', 'radial-chart', 'trend-chip', 'number-value', 'kpi', 'kpi-group'].includes(component)
     || (component === 'list-view' && name !== 'with-action-bar');
-  const hasForm = (hasOverlay && name === 'with-form') || (component === 'card' && name === 'with-form') || (component === 'input' && name === 'action-types')
-    || (component === 'drop-zone' && name === 'form')
+  const hasForm = component === 'prompt-input' || component === 'model-selector' || component === 'chat-conversation'
+    || (hasOverlay && name === 'with-form') || (component === 'card' && name === 'with-form') || (component === 'input' && name === 'action-types')
+    || (component === 'drop-zone' && name === 'form') || (component === 'chat-attachment' && name === 'composer')
     || (hasPickerPopover && (name === 'required' || name === 'on-surface'))
     || (component === 'combo-box' && (name === 'allows-custom-value' || name === 'form-value' || name === 'validation-behavior' || name === 'custom-validation'))
     || (component === 'range-calendar' && name === 'booking-calendar')
@@ -72,7 +161,7 @@ async function BladeExample<Component extends BladeExampleComponent>({
     || (component === 'search-field' && name === 'form-example')
     || (component === 'input-otp' && ['on-complete', 'form-example', 'with-validation'].includes(name));
   const PreviewFrame = hasFieldPlayground || hasTogglePlayground || hasResizablePreview ? FieldPreviewFrame : 'iframe';
-  const [blade, html, {font, theme, base, styles, script, previewStyles}, playground, overlayPreview] = await Promise.all([
+  const [blade, html, {font, theme, base, styles, script, previewStyles, highlighterUrl}, playground, overlayPreview] = await Promise.all([
     readBladeExample(component, name),
     renderBladeExample(component, name),
     readPreviewAssets(component),
@@ -81,22 +170,26 @@ async function BladeExample<Component extends BladeExampleComponent>({
   ]);
   const source = blade.trim();
   const canExpandCode = hasPlayground || source.split('\n').length > 5;
-  // Package breakpoints follow the page viewport. Demo layout can still use the iframe width.
-  const componentStyles = applyPreviewBreakpoints(styles);
+  // These reference demos use the iframe viewport for component breakpoints.
+  const componentStyles = aiPreviewComponents.has(component) || referenceHeight ? styles : applyPreviewBreakpoints(styles);
   const followsPageViewport = component === 'alert' || (component === 'skeleton' && name === 'animation-types')
     || (component === 'progress-bar' && name === 'custom-value');
   const exampleHtml = followsPageViewport ? applyPreviewBreakpoints(html) : html;
   const previewHtml = hasPlayground ? `<div class="demo-actions">${html}</div>` : exampleHtml;
   const isTallUsage = name === 'usage' && !hasPickerPopover;
-  const previewMinHeight = component === 'accordion' && name === 'usage' ? 464
+  const previewMinHeight = referenceHeight ?? (aiPreviewComponents.has(component) ? aiPreviewHeights[component]?.[name] ?? 360
+    : component === 'accordion' && name === 'usage' ? 464
     : component === 'disclosure' && ['usage', 'custom-attributes'].includes(name) ? 480
     : component === 'disclosure-group' && ['usage', 'controlled'].includes(name) ? (name === 'controlled' ? 590 : 530)
+    : component === 'chat-attachment' ? 360
+    : component === 'approval-card' ? (name === 'with-ai-sdk' ? 460 : 420)
+    : component === 'chain-of-thought' ? 360
     : component === 'stepper' ? ({'package-tracking': 640, sizes: 400, 'custom-color': 540} as Record<string, number>)[name] ?? 360
     : component === 'drop-zone' ? dropZonePreviewHeights[name] ?? 360
     : hasDropdown ? (name === 'with-section-level-selection' ? 560 : hasSubmenu ? 448 : name === 'usage' ? 400 : 360)
     : hasPickerPopover
     ? (component === 'autocomplete' ? (name === 'scrolling' ? 480 : 420) : 360)
-    : (isTallUsage ? 340 : 220);
+    : (isTallUsage ? 340 : 220));
   // Keep room for a six-week calendar below the field without resizing the frame on open.
   const datePickerPreviewHeight = hasDatePicker && name !== 'disabled'
     ? previewMinHeight / 2 + 360
@@ -138,7 +231,6 @@ async function BladeExample<Component extends BladeExampleComponent>({
         ${font.replace('./PretendardVariable.woff2', '/fonts/PretendardVariable.woff2')}
         ${theme}
       }
-      ${hasOverlay || component === 'popover' ? `
         @font-face {
           font-family: "JetBrains Mono Variable";
           src: url("/fonts/JetBrainsMonoVariable.woff2") format("woff2");
@@ -147,7 +239,6 @@ async function BladeExample<Component extends BladeExampleComponent>({
         }
         :root { --jds-font-mono: "JetBrains Mono Variable", ui-monospace, monospace; }
         code, kbd { font-family: var(--jds-font-mono); }
-      ` : ''}
       @layer jds-base { ${base} }
       @layer jds-components { ${componentStyles} }
       :root {
@@ -172,14 +263,23 @@ async function BladeExample<Component extends BladeExampleComponent>({
         font-family: "Pretendard Variable", "Pretendard", system-ui, sans-serif;
       }
       body:is([data-component="card"], [data-component="surface"]) { line-height: 1.5; }
+      ${referenceHeight ? `
+        body[data-component] { padding: 24px; background: var(--jds-background); }
+        @media (width >= 40rem) { body[data-component] { padding: 40px; } }
+      ` : ''}
       body:is([data-component="calendar"], [data-component="range-calendar"]) :is(.jds-calendar, .jds-range-calendar) {
         color: color-mix(in oklab, var(--jds-foreground) 90%, transparent);
       }
       body:is([data-component="accordion"], [data-component="slider"]) { padding: 32px; color: color-mix(in oklab, var(--jds-foreground) 90%, transparent); }
       body[data-component="drop-zone"] { min-height: ${previewMinHeight}px; padding: 24px; background-color: var(--jds-background); }
+      ${aiPreviewComponents.has(component) ? `
+        body[data-component] { min-height: max(100vh, ${previewMinHeight}px); padding: 40px; line-height: 1.5; background-color: var(--jds-background); }
+        @media (width < 40rem) { body[data-component] { padding: 24px; } }
+      ` : ''}
       body[data-component="stepper"] { min-height: ${previewMinHeight}px; padding: 40px; line-height: 1.5; background-color: var(--jds-background); }
       body[data-component="stepper"] #resizable-preview { overflow-x: auto; justify-content: safe center !important; }
       body[data-component="stepper"] #resizable-preview > * { flex-shrink: 0; }
+      @media (width >= 40rem) { body[data-component="chat-attachment"] { padding: 40px; } }
       @media (width >= 40rem) { body[data-component="drop-zone"] { padding: 40px; } }
       :where(:root[data-preview-sm]) body:is([data-component="calendar"], [data-component="range-calendar"], [data-component="select"], [data-component="autocomplete"], [data-component="combo-box"]):not([data-playground]) { padding: 32px; }
       body:is([data-component="select"], [data-component="autocomplete"], [data-component="combo-box"]) { align-content: start; padding-block-start: 32px; }
@@ -275,24 +375,28 @@ async function BladeExample<Component extends BladeExampleComponent>({
     </script>
     <body data-component="${component}" data-example="${name}" ${hasPlayground ? 'data-playground' : ''}>
       ${hasResizablePreview ? resizablePreview : previewHtml}
-      ${localFragments}${playground}${overlayPreview ? `<script>${overlayPreview}</script>` : ''}${script ? `<script>${script}</script>` : ''}
+      ${highlighterUrl ? `<script src="${highlighterUrl}"></script>` : ''}${localFragments}${playground}${overlayPreview ? `<script>${overlayPreview}</script>` : ''}${script ? `<script>${script}</script>` : ''}
     </body>
     </html>`;
 
   const frame = {
+    ...(component === 'map' ? {allowFullScreen: true, allow: 'fullscreen; geolocation *'} : {}),
     className: isTallUsage ? 'jds-demo-stage jds-demo-stage--usage' : 'jds-demo-stage',
     'data-example': `${component}.${name}`,
     loading: name === 'usage' ? 'eager' : 'lazy',
     sandbox: component === 'action-bar' || (component === 'list-view' && name === 'with-action-bar') ? 'allow-scripts allow-forms allow-downloads'
       : hasForm ? 'allow-scripts allow-forms' : 'allow-scripts',
     srcDoc,
-    style: datePickerPreviewHeight ? {height: datePickerPreviewHeight}
+    style: aiPreviewComponents.has(component) ? {height: previewMinHeight}
+      : datePickerPreviewHeight ? {height: datePickerPreviewHeight}
       : component === 'popover' ? {minHeight: name === 'interactive' ? 400 : 340}
       : component === 'context-menu' ? {height: 520}
+      : component === 'approval-card' || component === 'chat-attachment' ? {minHeight: previewMinHeight}
       : component === 'segment' ? {height: 360}
       : component === 'action-bar' ? {height: 540}
       : component === 'cell-select' ? {height: name === 'font-family' ? 430 : 360}
       : component === 'cell-switch' ? {height: 360}
+      : referenceHeight ? {height: referenceHeight}
         : component === 'drop-zone' ? {height: dropZonePreviewHeights[name] ?? 360}
         : component === 'list-view' ? {height: ({usage: 417, 'with-action-bar': 615, variants: 346, 'selection-modes': 382, disabled: 309} as Record<string, number>)[name] ?? 417}
         : component === 'item-card-group' ? {height: ({usage: 660, 'linked-accounts': 360, 'wallet-list': 460, variants: 560, list: 360, grid: 360, 'grid-three-columns': 360, 'with-header': 400, 'multiple-sections': 490, pressable: 400, 'notification-preferences': 400, 'permission-levels': 400} as Record<string, number>)[name] ?? 400}
@@ -329,6 +433,34 @@ async function BladeExample<Component extends BladeExampleComponent>({
       )}
     </div>
   );
+}
+
+export function FloatingTocExample(props: ExampleProps<'floating-toc'>) {
+  return <BladeExample component="floating-toc" {...props} />;
+}
+
+export function HoverCardExample(props: ExampleProps<'hover-card'>) {
+  return <BladeExample component="hover-card" {...props} />;
+}
+
+export function FileTreeExample(props: ExampleProps<'file-tree'>) {
+  return <BladeExample component="file-tree" {...props} />;
+}
+
+export function CarouselExample(props: ExampleProps<'carousel'>) {
+  return <BladeExample component="carousel" {...props} />;
+}
+
+export function KanbanExample(props: ExampleProps<'kanban'>) {
+  return <BladeExample component="kanban" {...props} />;
+}
+
+export function DataGridExample(props: ExampleProps<'data-grid'>) {
+  return <BladeExample component="data-grid" {...props} />;
+}
+
+export function MapExample(props: ExampleProps<'map'>) {
+  return <BladeExample component="map" {...props} />;
 }
 
 export function DisclosureExample(props: ExampleProps<'disclosure'>) {
@@ -390,6 +522,55 @@ export function AccordionExample(props: ExampleProps<'accordion'>) {
 export function ActionBarExample(props: ExampleProps<'action-bar'>) {
   return <BladeExample component="action-bar" {...props} />;
 }
+
+export function AreaChartExample(props: ExampleProps<'area-chart'>) {
+  return <BladeExample component="area-chart" {...props} />;
+}
+
+export function BarChartExample(props: ExampleProps<'bar-chart'>) {
+  return <BladeExample component="bar-chart" {...props} />;
+}
+
+export function ChartTooltipExample(props: ExampleProps<'chart-tooltip'>) {
+  return <BladeExample component="chart-tooltip" {...props} />;
+}
+
+export function ComposedChartExample(props: ExampleProps<'composed-chart'>) {
+  return <BladeExample component="composed-chart" {...props} />;
+}
+
+export function LineChartExample(props: ExampleProps<'line-chart'>) {
+  return <BladeExample component="line-chart" {...props} />;
+}
+
+export function PieChartExample(props: ExampleProps<'pie-chart'>) {
+  return <BladeExample component="pie-chart" {...props} />;
+}
+
+export function RadarChartExample(props: ExampleProps<'radar-chart'>) {
+  return <BladeExample component="radar-chart" {...props} />;
+}
+
+export function RadialChartExample(props: ExampleProps<'radial-chart'>) {
+  return <BladeExample component="radial-chart" {...props} />;
+}
+
+export function TrendChipExample(props: ExampleProps<'trend-chip'>) {
+  return <BladeExample component="trend-chip" {...props} />;
+}
+
+export function NumberValueExample(props: ExampleProps<'number-value'>) {
+  return <BladeExample component="number-value" {...props} />;
+}
+
+export function KpiExample(props: ExampleProps<'kpi'>) {
+  return <BladeExample component="kpi" {...props} />;
+}
+
+export function KpiGroupExample(props: ExampleProps<'kpi-group'>) {
+  return <BladeExample component="kpi-group" {...props} />;
+}
+
 
 export function CellSelectExample(props: ExampleProps<'cell-select'>) {
   return <BladeExample component="cell-select" {...props} />;
@@ -643,6 +824,64 @@ export function DropZoneExample(props: ExampleProps<'drop-zone'>) {
   return <BladeExample component="drop-zone" {...props} />;
 }
 
+export function ChainOfThoughtExample(props: ExampleProps<'chain-of-thought'>) { return <BladeExample component="chain-of-thought" {...props} />; }
+
 export function StepperExample(props: ExampleProps<'stepper'>) {
   return <BladeExample component="stepper" {...props} />;
 }
+
+export function ResizableExample(props: ExampleProps<'resizable'>) {
+  return <BladeExample component="resizable" {...props} />;
+}
+
+export function InlineSelectExample(props: ExampleProps<'inline-select'>) {
+  return <BladeExample component="inline-select" {...props} />;
+}
+
+export function CheckboxButtonGroupExample(props: ExampleProps<'checkbox-button-group'>) {
+  return <BladeExample component="checkbox-button-group" {...props} />;
+}
+
+export function RadioButtonGroupExample(props: ExampleProps<'radio-button-group'>) {
+  return <BladeExample component="radio-button-group" {...props} />;
+}
+
+export function NumberStepperExample(props: ExampleProps<'number-stepper'>) {
+  return <BladeExample component="number-stepper" {...props} />;
+}
+
+export function CellSliderExample(props: ExampleProps<'cell-slider'>) {
+  return <BladeExample component="cell-slider" {...props} />;
+}
+
+export function RatingExample(props: ExampleProps<'rating'>) {
+  return <BladeExample component="rating" {...props} />;
+}
+
+export function PressableFeedbackExample(props: ExampleProps<'pressable-feedback'>) {
+  return <BladeExample component="pressable-feedback" {...props} />;
+}
+
+export function ApprovalCardExample(props: ExampleProps<'approval-card'>) {
+  return <BladeExample component="approval-card" {...props} />;
+}
+
+export function ChatAttachmentExample(props: ExampleProps<'chat-attachment'>) {
+  return <BladeExample component="chat-attachment" {...props} />;
+}
+
+export function PromptSuggestionExample(props: ExampleProps<'prompt-suggestion'>) { return <BladeExample component="prompt-suggestion" {...props} />; }
+export function TextShimmerExample(props: ExampleProps<'text-shimmer'>) { return <BladeExample component="text-shimmer" {...props} />; }
+export function ChatLoaderExample(props: ExampleProps<'chat-loader'>) { return <BladeExample component="chat-loader" {...props} />; }
+export function ChatMessageActionsExample(props: ExampleProps<'chat-message-actions'>) { return <BladeExample component="chat-message-actions" {...props} />; }
+export function ChatListViewExample(props: ExampleProps<'chat-list-view'>) { return <BladeExample component="chat-list-view" {...props} />; }
+export function ChatMessageExample(props: ExampleProps<'chat-message'>) { return <BladeExample component="chat-message" {...props} />; }
+
+export function MarkdownExample(props: ExampleProps<'markdown'>) { return <BladeExample component="markdown" {...props} />; }
+export function ChatSourceExample(props: ExampleProps<'chat-source'>) { return <BladeExample component="chat-source" {...props} />; }
+export function ChatToolExample(props: ExampleProps<'chat-tool'>) { return <BladeExample component="chat-tool" {...props} />; }
+export function ChatConversationExample(props: ExampleProps<'chat-conversation'>) { return <BladeExample component="chat-conversation" {...props} />; }
+export function ReasoningExample(props: ExampleProps<'reasoning'>) { return <BladeExample component="reasoning" {...props} />; }
+
+export function ModelSelectorExample(props: ExampleProps<'model-selector'>) { return <BladeExample component="model-selector" {...props} />; }
+export function PromptInputExample(props: ExampleProps<'prompt-input'>) { return <BladeExample component="prompt-input" {...props} />; }
