@@ -8,15 +8,15 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
-COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
-RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
+COPY --from=node /usr/local/lib/node_modules/corepack /usr/local/lib/node_modules/corepack
+RUN ln -s ../lib/node_modules/corepack/dist/pnpm.js /usr/local/bin/pnpm
 COPY --from=composer /usr/bin/composer /usr/local/bin/composer
 
 WORKDIR /frame
 COPY . .
-RUN npm ci && composer install --working-dir=apps/docs/blade --no-interaction --no-progress --prefer-dist
+RUN pnpm install --frozen-lockfile && composer install --working-dir=apps/docs/blade --no-interaction --no-progress --prefer-dist
 ENV FRAME_DOCS_STANDALONE=1 NEXT_TELEMETRY_DISABLED=1
-RUN npm run build --workspace=@jetcar/docs
+RUN pnpm --filter @jetcar/docs build
 
 FROM node:22-bookworm-slim
 WORKDIR /frame

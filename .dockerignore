@@ -9,7 +9,8 @@
 !skills/frame/**
 !AGENTS.md
 !package.json
-!package-lock.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
 !turbo.json
 **/node_modules
 **/vendor

@@ -10,7 +10,9 @@ on:
       - '.github/workflows/docs.yml'
       - '.dockerignore'
       - 'AGENTS.md'
-      - 'package*.json'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
       - 'turbo.json'
   pull_request:
     paths: *docs_paths
@@ -53,6 +55,7 @@ jobs:
           curl -fsS -o /dev/null "$origin/skills/frame/SKILL.md"
           curl -fsSI -o /dev/null "$origin/jet-logo.svg"
           curl -fsSI -o /dev/null "$origin/fonts/PretendardVariable.woff2"
+          curl -fsSI -o /dev/null "$origin/fonts/JetBrainsMonoVariable.woff2"
           [[ $(curl -sS -o /dev/null -w '%{http_code}' "$origin/no-such-frame-page") == 404 ]]
           [[ $(curl -sS -o /dev/null -w '%{http_code}' "$origin/docs/no-such-frame-page") == 404 ]]
           [[ $(curl -sS -o /dev/null -w '%{redirect_url}' "$origin/") == "$origin/docs" ]]

@@ -19,7 +19,7 @@ Read the checkout root's `AGENTS.md` for the current workspace commands and veri
 
 Inspect the public attributes, registered tags, slots, rendered HTML, and controller properties before editing. Preserve the native form value, ID/ARIA relationships, and state semantics, not just the screenshot.
 
-After a change, update the matching API/example rather than adding a parallel demonstration that hides a component defect. Rendering and copied code use the same Blade demo source. `npm run build` renders the docs and examples; install the docs renderer's Composer dependencies first as instructed by AGENTS.md.
+After a change, update the matching API/example rather than adding a parallel demonstration that hides a component defect. Rendering and copied code use the same Blade demo source. `pnpm build` renders the docs and examples. Install the docs renderer's Composer dependencies first as instructed by AGENTS.md.
 
 When changing asset delivery, also run `php apps/docs/blade/check-assets.php`. DOM measurement, focus traps, pointer capture, scroll locking, and transition completion need browser verification.
 

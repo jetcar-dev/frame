@@ -10,12 +10,12 @@ Frame v3는 Laravel Blade 컴포넌트 라이브러리입니다. 워크스페이
 
 | 영역 | 기술 |
 | --- | --- |
-| 워크스페이스 | Node.js 22 이상, npm, Turborepo |
+| 워크스페이스 | Node.js 22 이상, pnpm, Turborepo |
 | 문서 앱 | Next.js, Fumadocs, MDX, TypeScript, Tailwind CSS v4 |
 | Blade 예제 렌더러 | PHP 8.3 이상, Composer, Laravel |
 | Frame 컴포넌트 | Laravel Blade, 일반 CSS, 필요한 브라우저 JavaScript |
 
-의존성의 정확한 버전은 각 `package.json`과 `package-lock.json`을 확인합니다.
+pnpm 버전은 루트 `package.json`의 `packageManager`를, 의존성 버전은 각 `package.json`과 `pnpm-lock.yaml`을 확인합니다.
 
 ### 모노레포 구조
 
@@ -34,8 +34,9 @@ packages/blade/      Blade 컴포넌트와 브라우저 동작
 packages/styles/     컴포넌트 CSS와 기본 테마
 skills/frame/        Blade 작업 지침과 개발용 도구
 composer.json        Laravel 앱에 제공하는 jetcar/frame 패키지
-package.json         npm 워크스페이스 범위와 루트 명령
-package-lock.json    워크스페이스 의존성 락파일
+package.json         pnpm 버전과 루트 명령
+pnpm-workspace.yaml  워크스페이스 범위와 설치 설정
+pnpm-lock.yaml       워크스페이스 의존성 락파일
 turbo.json           공통 작업 설정
 ```
 
@@ -45,12 +46,12 @@ turbo.json           공통 작업 설정
 
 | 작업 | 명령 |
 | --- | --- |
-| 락파일 기준으로 의존성 설치 | `npm ci` |
+| 락파일 기준으로 의존성 설치 | `pnpm install --frozen-lockfile` |
 | Blade 예제 의존성 설치 | `composer install --working-dir=apps/docs/blade` |
-| 의존성 변경 후 락파일 갱신 | `npm install` |
-| 문서 개발 서버 | `npm run dev` |
-| 프로덕션 빌드 | `npm run build` |
-| 빌드 결과 실행 | `npm start` |
+| 의존성 변경 후 락파일 갱신 | `pnpm install` |
+| 문서 개발 서버 | `pnpm dev` |
+| 프로덕션 빌드 | `pnpm build` |
+| 빌드 결과 실행 | `pnpm start` |
 
 문서 기본 주소는 `http://localhost:3803/docs`입니다.
 
@@ -62,7 +63,7 @@ turbo.json           공통 작업 설정
 
 | 변경 | 확인할 동작 |
 | --- | --- |
-| MDX와 탐색 | `npm run build` 성공, 문서 URL과 사이드바 링크 일치 |
+| MDX와 탐색 | `pnpm build` 성공, 문서 URL과 사이드바 링크 일치 |
 | 문서 라우트 | 개발 서버에서 대상 페이지와 존재하지 않는 페이지의 응답 |
 | Blade 예제 | `php apps/docs/blade/render.php button.usage`의 HTML과 문서 미리보기 동작 |
 | 자산 자동 연결 | `php apps/docs/blade/check-assets.php`의 사용 감지·페이지 제외·요청 격리·자산 응답 검증 |
@@ -282,6 +283,6 @@ Frame Blade 컴포넌트를 설계하거나 수정·검수할 때는 [디자인 
 
 ## 놓치기 쉬운 점
 
-1. `npm run build`는 문서 앱을 빌드하고 Blade 예제를 렌더링합니다. 먼저 문서의 Composer 의존성을 설치합니다.
+1. `pnpm build`는 문서 앱을 빌드하고 Blade 예제를 렌더링합니다. 먼저 문서의 Composer 의존성을 설치합니다.
 2. `@generated/`가 가리키는 `.source/`는 Fumadocs가 생성합니다. 컬렉션 경로를 바꿀 때는 `source.config.ts`와 문서 출력에서 읽는 경로를 함께 확인합니다.
 3. 문서 앱이 React를 사용하더라도 Frame 컴포넌트의 공개 API와 검증 대상은 Blade입니다.

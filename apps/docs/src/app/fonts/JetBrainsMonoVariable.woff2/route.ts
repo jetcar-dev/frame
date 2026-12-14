@@ -6,7 +6,7 @@ export const dynamic = 'force-static';
 export async function GET() {
   const font = await readFile(resolve(
     process.cwd(),
-    '../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2',
+    'node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2',
   ));
 
   return new Response(new Uint8Array(font), {

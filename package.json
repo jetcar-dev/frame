@@ -1,8 +1,7 @@
 {
   "name": "frame",
   "private": true,
-  "packageManager": "npm@10.9.7",
-  "workspaces": ["apps/*", "packages/*"],
+  "packageManager": "pnpm@10.34.9",
   "scripts": {
     "dev": "turbo run dev --filter=@jetcar/docs",
     "build": "turbo run build",

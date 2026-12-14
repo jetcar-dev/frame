@@ -31,12 +31,12 @@ packages/blade/      Blade 컴포넌트와 브라우저 스크립트
 packages/styles/     일반 CSS 스타일과 테마
 ```
 
-문서 개발과 빌드에는 Node.js 22 이상, npm, PHP 8.3 이상, Composer가 필요합니다.
+문서 개발과 빌드에는 Node.js 22 이상, pnpm, PHP 8.3 이상, Composer가 필요합니다. 저장소 루트에서 실행하세요. Corepack을 사용하면 `package.json`에 지정한 pnpm 버전이 선택됩니다.
 
 ```sh
-npm ci
+pnpm install --frozen-lockfile
 composer install --working-dir=apps/docs/blade
-npm run dev
+pnpm dev
 ```
 
-문서는 `http://localhost:3803/docs`에서 열립니다. 프로덕션 빌드는 `npm run build`로 실행합니다.
+문서는 `http://localhost:3803/docs`에서 열립니다. 프로덕션 빌드는 `pnpm build`로 만들고 `pnpm start`로 실행합니다.
