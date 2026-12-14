@@ -14,13 +14,13 @@ final class InjectAssets
     {
         // State belongs to this request, including in long-lived Laravel workers.
         $previous = $request->attributes->get(AssetManager::STATE);
-        $state = (object) ['used' => false, 'enabled' => true];
+        $state = (object) ['components' => [], 'enabled' => true];
         $request->attributes->set(AssetManager::STATE, $state);
 
         try {
             $response = $next($request);
 
-            if (! $state->used || ! $state->enabled || $request->isMethod('HEAD')
+            if (! $state->components || ! $state->enabled || $request->isMethod('HEAD')
                 || $response instanceof StreamedResponse || $response instanceof BinaryFileResponse
                 || ! str_starts_with(strtolower($response->headers->get('Content-Type', '')), 'text/html')
                 || $response->getStatusCode() === 204 || $response->isRedirection()) {
@@ -33,29 +33,44 @@ final class InjectAssets
             }
 
             // Tokenize whole tags and raw text, so quoted markup cannot become an insertion point.
-            $inserted = false;
+            // Shared views such as Select and Calendar can render different BEM blocks.
+            // Include nested markup and template contents, but ignore scripts and comments.
+            $headEnd = null;
             $templateDepth = 0;
-            $html = preg_replace_callback(
-                '~<!--[\s\S]*?-->|<(script|style|title|textarea)\b(?:[^\x22\x27<>]|\x22[^\x22]*\x22|\x27[^\x27]*\x27)*>[\s\S]*?</\1\s*>|<(?:[^\x22\x27<>]|\x22[^\x22]*\x22|\x27[^\x27]*\x27)*>~i',
-                static function (array $match) use (&$inserted, &$templateDepth): string {
-                    if (preg_match('~^<template(?:\s|>)~i', $match[0])) {
+            $cursor = 0;
+            $pattern = '~<!--[\s\S]*?-->|<(script|style|title|textarea)\b(?:[^\x22\x27<>]|\x22[^\x22]*\x22|\x27[^\x27]*\x27)*>[\s\S]*?</\1\s*>|<(?:[^\x22\x27<>]|\x22[^\x22]*\x22|\x27[^\x27]*\x27)*>~i';
+            while (preg_match($pattern, $html, $match, PREG_OFFSET_CAPTURE, $cursor)) {
+                [$tag, $offset] = $match[0];
+                $cursor = $offset + strlen($tag);
+                if (isset($match[1]) || str_starts_with($tag, '<!--')) {
+                    continue;
+                }
+                if ($headEnd === null) {
+                    if (preg_match('~^<template(?:\s|>)~i', $tag)) {
                         $templateDepth++;
-                    } elseif (preg_match('~^</template\s*>~i', $match[0])) {
+                    } elseif (preg_match('~^</template\s*>~i', $tag)) {
                         $templateDepth = max(0, $templateDepth - 1);
+                    } elseif ($templateDepth === 0 && preg_match('~^</head\s*>$~i', $tag)) {
+                        $headEnd = $offset;
                     }
-                    if (! $inserted && $templateDepth === 0 && preg_match('~^</head\s*>$~i', $match[0])) {
-                        $inserted = true;
-
-                        return app(AssetManager::class)->tags()->toHtml()."\n".$match[0];
+                }
+                if (! str_contains($tag, 'jds-')) {
+                    continue;
+                }
+                if (preg_match('~\sclass=(["\x27])(.*?)\1~s', $tag, $classes)) {
+                    preg_match_all('~(?:^|\s)jds-([a-z0-9]+(?:-[a-z0-9]+)*)~', $classes[2], $blocks);
+                    foreach ($blocks[1] as $name) {
+                        $state->components[$name] = true;
                     }
+                }
+                if (preg_match('~\sdata-jds-overlay=["\x27]([a-z-]+)~', $tag, $overlay)) {
+                    $state->components[$overlay[1]] = true;
+                }
+            }
 
-                    return $match[0];
-                },
-                $html,
-            );
-
-            if ($inserted && is_string($html)) {
-                $response->setContent($html);
+            if ($headEnd !== null) {
+                $tags = app(AssetManager::class)->tags()->toHtml();
+                $response->setContent(substr_replace($html, $tags."\n", $headEnd, 0));
                 // The response body changed; downstream middleware may calculate fresh validators.
                 $response->headers->remove('Content-Length');
                 $response->headers->remove('ETag');

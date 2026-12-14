@@ -8,7 +8,7 @@ Frame은 Laravel 12와 13을 지원합니다. Laravel 12는 PHP 8.2 이상, Lara
 
 ## 설치하기
 
-Packagist 등록 후 Laravel 앱 루트에서 실행하세요.
+Laravel 앱 루트에서 실행하세요.
 
 ```bash
 composer require jetcar/frame
@@ -22,7 +22,13 @@ Laravel 패키지 자동 발견이 `jds` Blade 네임스페이스를 등록합�
 <x-jds::button>저장</x-jds::button>
 ```
 
-Frame은 `web` 미들웨어 그룹을 거치는 HTML 응답에서 Frame 컴포넌트가 렌더링된 경우 `</head>` 앞에 스타일시트와 JavaScript 모듈을 추가합니다. 자산은 Composer가 설치한 패키지의 파일을 사용합니다. 개발자 도구의 네트워크 패널에서 `/frame/assets/styles/index.css`와 `/frame/assets/blade/index.js`를 확인할 수 있습니다.
+Frame은 `web` 미들웨어 그룹을 거치는 HTML 응답에 렌더링된 컴포넌트의 스타일과 동작을 자동으로 연결합니다. Laravel 앱에서 별도로 npm을 설치하거나 빌드할 필요가 없습니다.
+
+개발자 도구의 네트워크 패널에서 `/frame/assets/bundle/`을 검색하세요. 위 예제에서는 기본 테마와 버튼 스타일을 담은 `button.css`, 버튼 동작을 담은 `button.js`를 받습니다. 같은 버튼을 여러 번 사용해도 요청은 늘어나지 않습니다. 글꼴은 브라우저가 필요할 때 별도로 받습니다.
+
+여러 컴포넌트를 함께 사용하면 필요한 파일을 CSS 한 개와 JavaScript 한 개로 묶습니다. 정적인 Card처럼 JavaScript가 필요 없는 화면에서는 CSS만 연결합니다. 컴포넌트를 사용하지 않으면 둘 다 요청하지 않습니다.
+
+처음 화면을 보낸 후 JavaScript로 다른 컴포넌트를 추가하려면 해당 Blade 컴포넌트를 페이지의 `<template>` 안에 미리 렌더링해 두세요. 초기 HTML에 포함되지 않은 컴포넌트의 파일은 자동으로 추가되지 않습니다.
 
 ## 페이지별 자동 연결 끄기
 

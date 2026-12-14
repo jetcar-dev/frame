@@ -90,8 +90,8 @@ final class JdsServiceProvider extends ServiceProvider
         $compiler = $this->app->make('blade.compiler');
         $compiler->directive('frameAssets', static fn (string $expression): string =>
             '<?php app(\\Jetcar\\Jds\\Assets\\AssetManager::class)->enable((bool) ('.$expression.')); ?>');
-        $this->app->make('view')->composer('jds::*', static function (): void {
-            app(\Jetcar\Jds\Assets\AssetManager::class)->used();
+        $this->app->make('view')->composer('jds::*', static function ($view): void {
+            app(\Jetcar\Jds\Assets\AssetManager::class)->used($view->name());
         });
         $this->callAfterResolving('router', static function (\Illuminate\Routing\Router $router): void {
             $router->aliasMiddleware('frame.assets', \Jetcar\Jds\Assets\InjectAssets::class);

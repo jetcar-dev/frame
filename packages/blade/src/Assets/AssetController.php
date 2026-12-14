@@ -4,11 +4,22 @@ namespace Jetcar\Jds\Assets;
 
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 final class AssetController
 {
-    public function __invoke(Request $request, string $path): BinaryFileResponse
+    public function __invoke(Request $request, string $path): Response
     {
+        if (str_starts_with($path, 'bundle/')) {
+            $response = new Response(AssetBundle::content($path), headers: [
+                'Content-Type' => str_ends_with($path, '.css') ? 'text/css; charset=utf-8' : 'text/javascript; charset=utf-8',
+                'X-Content-Type-Options' => 'nosniff',
+            ]);
+            $response->setEtag(hash('sha256', $response->getContent()));
+
+            return $this->cache($request, $response);
+        }
+
         $blade = dirname(__DIR__, 2);
         $styles = dirname($blade).'/styles';
         $allowed = ($path === 'blade/index.js')
@@ -35,10 +46,19 @@ final class AssetController
         $response = new BinaryFileResponse($file, headers: [
             'Content-Type' => $mime,
             'X-Content-Type-Options' => 'nosniff',
-            'Cache-Control' => 'public, max-age=0, must-revalidate',
         ]);
         $response->setEtag(hash_file('sha256', $file));
         $response->setLastModified(\DateTimeImmutable::createFromFormat('U', (string) filemtime($file)));
+
+        return $this->cache($request, $response);
+    }
+
+    private function cache(Request $request, Response $response): Response
+    {
+        $version = AssetBundle::version();
+        $response->headers->set('Cache-Control', $version !== null && $request->query('v') === $version
+            ? 'public, max-age=31536000, immutable'
+            : 'public, max-age=0, must-revalidate');
         $response->isNotModified($request);
 
         return $response;

@@ -4,13 +4,13 @@ Frame은 Laravel 앱에서 사용하는 Blade 컴포넌트 라이브러리입니
 
 ## Laravel 앱에서 사용하기
 
-패키지가 Packagist에 등록되면 Laravel 12 또는 13 앱의 루트에서 설치합니다.
+Laravel 12 또는 13 앱의 루트에서 설치합니다.
 
 ```sh
 composer require jetcar/frame
 ```
 
-Blade 페이지에서 컴포넌트를 사용하면 Laravel이 응답의 `<head>`에 Frame CSS와 JavaScript를 자동으로 연결합니다.
+Frame은 페이지에 렌더링된 Blade 컴포넌트에 필요한 CSS와 JavaScript를 각각 한 파일로 묶어 `<head>`에 연결합니다. JavaScript가 필요 없는 페이지에는 CSS만 연결합니다.
 
 ```blade
 <x-jds::button type="submit">저장</x-jds::button>

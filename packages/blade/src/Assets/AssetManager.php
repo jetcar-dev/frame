@@ -9,11 +9,12 @@ final class AssetManager
 {
     public const STATE = '_frame.assets';
 
-    public function used(): void
+    public function used(string $view): void
     {
         $state = $this->state();
         if ($state !== null) {
-            $state->used = true;
+            $name = explode('.', $view, 3)[1] ?? $view;
+            $state->components[$name] = true;
         }
     }
 
@@ -28,11 +29,16 @@ final class AssetManager
     public function tags(): HtmlString
     {
         $base = app('request')->getBaseUrl();
-        $css = e($base.route('frame.assets', ['path' => 'styles/index.css'], false));
-        $js = e($base.route('frame.assets', ['path' => 'blade/index.js'], false));
+        $version = AssetBundle::version();
+        $tags = [];
+        foreach (AssetBundle::paths($this->state()?->components ?? []) as $type => $path) {
+            $url = e($base.route('frame.assets', ['path' => $path, 'v' => $version], false));
+            $tags[] = $type === 'css'
+                ? '<link rel="stylesheet" href="'.$url.'">'
+                : '<script type="module" src="'.$url.'"></script>';
+        }
 
-        return new HtmlString('<link rel="stylesheet" href="'.$css.'">'."\n".
-            '<script type="module" src="'.$js.'"></script>');
+        return new HtmlString(implode("\n", $tags));
     }
 
     private function state(): ?object
