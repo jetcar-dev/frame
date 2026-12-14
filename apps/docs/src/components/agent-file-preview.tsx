@@ -12,8 +12,8 @@ export async function AgentFilePreview({name, collapsible}: {name: keyof typeof 
   if (!content) return null;
 
   const preview = (
-    <CodeBlock title={name} className="docs-code-card">
-      <Pre>{content}</Pre>
+    <CodeBlock title={name} className="docs-code-card" viewportProps={{className: 'p-4'}}>
+      <Pre className="w-full whitespace-pre-wrap wrap-anywhere">{content}</Pre>
     </CodeBlock>
   );
 
